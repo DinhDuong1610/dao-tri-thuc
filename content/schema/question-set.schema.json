@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dao-tri-thuc.example/schema/question-set.schema.json",
+  "title": "Bộ đề Đảo Tri Thức v1",
+  "$comment": "Các luật liên trường, NFC, số lựa chọn, đáp án/lời giải rỗng và cấu hình biến thể được kiểm bằng tools/content/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rewardScopeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "enum": [
+        "python"
+      ]
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "passThreshold": {
+      "type": "integer"
+    },
+    "waveGroupSizes": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1
+    },
+    "mandatoryRequirementCodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "synthetic",
+        "approved"
+      ]
+    },
+    "approval": {
+      "$ref": "#/$defs/approval"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "code",
+    "rewardScopeId",
+    "title",
+    "subject",
+    "grade",
+    "version",
+    "passThreshold",
+    "waveGroupSizes",
+    "mandatoryRequirementCodes",
+    "status",
+    "requirements"
+  ],
+  "if": {
+    "properties": {
+      "status": {
+        "const": "approved"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "required": [
+      "approval"
+    ]
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approvedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedAt": {
+          "type": "string",
+          "minLength": 1,
+          "format": "date"
+        }
+      },
+      "required": [
+        "approvedBy",
+        "approvedAt"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "waveGroup": {
+          "type": "integer"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "title",
+        "waveGroup",
+        "order",
+        "questions"
+      ]
+    },
+    "question": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "original",
+                "variant"
+              ],
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "const": "singleChoice"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "codeBlock": {
+              "type": "string"
+            },
+            "answerDisplay": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/option"
+              }
+            },
+            "correctOptionId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "role",
+            "kind",
+            "prompt",
+            "explanation",
+            "options",
+            "correctOptionId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "original",
+                "variant"
+              ],
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "const": "trueFalse"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "codeBlock": {
+              "type": "string"
+            },
+            "answerDisplay": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "correctAnswer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "role",
+            "kind",
+            "prompt",
+            "explanation",
+            "correctAnswer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "original",
+                "variant"
+              ],
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "const": "shortAnswer"
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "codeBlock": {
+              "type": "string"
+            },
+            "answerDisplay": {
+              "type": "string",
+              "minLength": 1
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "acceptedAnswers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "trimEdges": {
+              "type": "boolean",
+              "default": true
+            },
+            "ignoreCase": {
+              "type": "boolean",
+              "default": false
+            },
+            "collapseSpaces": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [
+            "code",
+            "role",
+            "kind",
+            "prompt",
+            "explanation",
+            "acceptedAnswers"
+          ]
+        }
+      ]
+    }
+  }
+}
