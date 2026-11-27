@@ -63,3 +63,6 @@ Mục có `[PM]` cần PM xác nhận ở gate G0a; mục còn lại CL-1 áp d�
 | P-25 | Remote `origin` = `github.com/DinhDuong1610/dao-tri-thuc` (riêng tư, PM tạo); chỉ push `dev` và nhánh task; `main` PM tự tạo | Q-05 | **PM Accepted 28/11** |
 | P-26 | GM-1: việc nhiều vòng (Blender, xem ảnh, UI) chạy trong **Antigravity tương tác** do PM mở (model `neon`); headless `gemini-task.sh` dùng `gemini-2.5-pro` sau khi PM đăng nhập lại Gemini CLI | Q-04 | **PM Accepted 28/11** |
 | P-27 | Chưa chốt ngày pilot (Q-15): kế hoạch tính theo tuần tương đối từ G0a (W1 = 30/11/2026); tránh thi HK I và Tết 06/02/2027 khi PM chốt | Q-15 | PM 28/11: chưa chốt |
+| P-28 | **GAME_RULES v0.1 duyệt** (Q-24); các mặc định gắn Q-07, Q-08, Q-10, Q-11, Q-17, Q-21, Q-22 áp dụng theo khuyến nghị CL-1 cho tới khi PM đổi | PM trả lời "Duyệt cả ba" | **PM Accepted 28/11** |
+| P-29 | 0.1 dùng **một chiến trường `standard`**; bỏ anh hùng triệu hồi và chọn phong cách đảo của bản cũ (Q-25) | Giảm phạm vi art/level | **PM Accepted 28/11** |
+| P-30 | Attempt bỏ dở > 12 giờ tự đóng (giữ kết quả học, không thưởng chiến đấu); nhiệm vụ quá hạn vẫn làm được, báo cáo ghi "trễ" (Q-26) | Vận hành lớp đơn giản | **PM Accepted 28/11** |

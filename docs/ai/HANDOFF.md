@@ -11,7 +11,7 @@
 - Kiểm kê đĩa lần 1 timeout; đang chạy lại theo thư mục (nền), kết quả sẽ vào `docs/ai/reports/T-001-disk.md`.
 
 **Còn lại / bước tiếp**
-- PM: Q-24 "duyệt GAME_RULES", Q-25, Q-26.
+- PM đã duyệt Q-24…Q-26 (P-28…P-30). CL-2: review + merge PR #1.
 - Sau T-005 merge: spec T-201 (schema nội dung) và T-211 (cổng + mock) cho CX-1 theo API_CONTRACT.
 - CX-2 rà API_CONTRACT §11 khi S-01.
 
