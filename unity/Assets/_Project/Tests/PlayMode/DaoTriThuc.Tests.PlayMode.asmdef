@@ -1,0 +1,24 @@
+{
+  "name": "DaoTriThuc.Tests.PlayMode",
+  "rootNamespace": "DaoTriThuc.Tests.PlayMode",
+  "references": [
+    "DaoTriThuc.Domain",
+    "DaoTriThuc.Application",
+    "DaoTriThuc.Infrastructure",
+    "DaoTriThuc.Presentation",
+    "UnityEngine.TestRunner"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
