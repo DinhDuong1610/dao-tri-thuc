@@ -1,5 +1,20 @@
 # Handoff
 
+## 28/11/2026 (tối) — CL-1: T-010 + T-011 bản nháp
+
+**Đã làm**
+- `docs/design/GAME_RULES.md` v0.1-draft: học/chấm, tiến trình requirement, PvE (tiếp viện, nâng quân trong trận, tất định, C+, khôi phục), kinh tế, đảo + danh mục (tổng 1.210), contest, khu vực, chấm lại, bảng bất biến.
+- `content/config/{learning,combat,economy,island,contest,region}.json` + `name-blocklist.txt` (đã kiểm JSON, tick, tổng danh mục; không quân → thua ở đợt 2).
+- `docs/tech/DATA_MODEL.md` (bảng, ràng buộc, RLS, hàm) và `docs/tech/API_CONTRACT.md` (quy ước, lỗi, idempotency, endpoint game/web/vận hành, vector dùng chung).
+- ARCHITECTURE §5: C+ Accepted, lệnh triển khai do server kiểm trước mỗi đợt (`wave-start`).
+- QUESTIONS: thêm G0b Q-24…Q-26.
+- Kiểm kê đĩa lần 1 timeout; đang chạy lại theo thư mục (nền), kết quả sẽ vào `docs/ai/reports/T-001-disk.md`.
+
+**Còn lại / bước tiếp**
+- PM: Q-24 "duyệt GAME_RULES", Q-25, Q-26.
+- Sau T-005 merge: spec T-201 (schema nội dung) và T-211 (cổng + mock) cho CX-1 theo API_CONTRACT.
+- CX-2 rà API_CONTRACT §11 khi S-01.
+
 ## 28/11/2026 (chiều) — CL-1: chốt G0a, spec vòng thử, remote
 
 **Đã làm**

@@ -24,6 +24,16 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 | A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
 | A-04 | Chốt ngày pilot (Q-15) | Trước M3 |
 
+## G0b — duyệt luật (gửi 28/11/2026)
+
+| # | Câu hỏi | Khuyến nghị CL-1 |
+| --- | --- | --- |
+| Q-24 | **Duyệt `docs/design/GAME_RULES.md` v0.1** (trả lời "duyệt GAME_RULES" hoặc ghi mục cần sửa). Các mục `[chờ Q-xx]` dùng khuyến nghị dưới đây làm mặc định | Duyệt |
+| Q-25 | 0.1 chỉ dùng **một chiến trường `standard`** cho mọi trận (đảo riêng từng em để sau G2); bỏ anh hùng triệu hồi và chọn phong cách đảo của bản cũ | Đồng ý — giảm phạm vi art/level |
+| Q-26 | Attempt bỏ dở quá 12 giờ tự đóng (giữ kết quả học, không thưởng chiến đấu); nhiệm vụ quá hạn vẫn làm được, báo cáo ghi "trễ" | Đồng ý |
+
+Các mục `[chờ]` trong GAME_RULES gắn với câu đã có ở dưới: Q-07 (máu ×10), Q-08 (cấp đảo theo mốc 0/100/250/450/700/1000), Q-10 (hiện đáp án đúng khi sai), Q-11 (16 đảo theo thứ tự tạo), Q-17 (tự chốt khi đóng; thưởng hoàn thành contest), Q-21 (không thu hồi), Q-22 (tên đảo).
+
 ## Trước M3–M5
 
 | # | Câu hỏi | Khuyến nghị CL-1 |
