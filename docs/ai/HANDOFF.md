@@ -8,7 +8,7 @@
 - Kiểm kê đĩa xong: `docs/ai/reports/T-001-disk.md` (C: 6.6 GB, D: 15.4 GB trống). Khuyến nghị: dọn Docker WSL 54 GB (D:), Temp + Gradle cache ~8 GB (C:).
 
 **Đang chặn**
-- T-013 (CL-2) chưa bắt đầu → T-005, T-004a, T-201, T-211 chờ. PR #1 chờ CL-2 review.
+- T-013: CL-1 làm xong (PR #2, worktree `dtt-wt/T-013-unity-tools`). PR #1, #2 chờ review/merge → sau đó giao T-005 (CX-1).
 - PM: A-01 dọn đĩa dời sang 29/11 (đã prune image, chưa nén vhdx — D: vẫn 15.4 GB); A-02 đăng nhập Gemini CLI.
 
 **Lệnh tiếp**
