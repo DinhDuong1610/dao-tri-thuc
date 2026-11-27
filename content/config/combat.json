@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": "0.1-draft-1",
-  "status": "draft-pending-balance-T-206",
+  "configVersion": "0.1.0",
+  "status": "rules-approved-values-pending-balance-T-206",
   "docs": "docs/design/GAME_RULES.md#3",
   "unitsNote": "Do dai mm, thoi gian ms (boi so tickMs), phan tram nguyen. Tri so quan/quai tu legacy DEC-026 rev 2; toc do quai, hoi chieu Bang va toa do layout la gia tri khoi dau, can bang o T-206.",
   "tickMs": 50,

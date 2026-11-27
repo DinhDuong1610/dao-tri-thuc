@@ -63,7 +63,7 @@ Supabase Auth email + mật khẩu trực tiếp (`/auth/v1/token?grant_type=pas
 ## 3. Cấu hình
 
 ### `get_app_config` — RPC, anon
-Response `{ "minClientVersion": "0.1.0", "configVersion": "0.1-draft-1", "serverTime": "…", "pollIntervalSeconds": 4 }`
+Response `{ "minClientVersion": "0.1.0", "configVersion": "0.1.0", "serverTime": "…", "pollIntervalSeconds": 4 }`
 
 ## 4. Game — đọc trạng thái (RPC, học sinh)
 
@@ -115,7 +115,7 @@ Response
 ```json
 {
   "attemptId": "…", "resumed": false, "mode": "mission",
-  "seed": 2918273, "configVersion": "0.1-draft-1", "layoutId": "standard",
+  "seed": 2918273, "configVersion": "0.1.0", "layoutId": "standard",
   "workshopLevel": 1, "baseHp": 10, "reinforcement": 6, "waveCount": 3,
   "passThreshold": 6, "requirementCount": 8, "mandatoryRequirementIds": [],
   "groups": [

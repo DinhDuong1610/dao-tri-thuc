@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "configVersion": "0.1-draft-1",
-  "status": "draft-pending-pm-approval",
+  "configVersion": "0.1.0",
+  "status": "pm-approved-2026-11-28",
   "docs": "docs/design/GAME_RULES.md#6",
   "grid": { "cols": 16, "rows": 10, "cellMm": 2000 },
   "buildingLevelCappedByTownHall": true,

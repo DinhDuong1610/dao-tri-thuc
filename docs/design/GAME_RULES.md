@@ -1,8 +1,8 @@
 # Luật game (chính thức) — bản 0.1
 
-Trạng thái: **v0.1-draft, 28/11/2026 — CL-1 viết (T-010), chờ PM trả lời "duyệt GAME_RULES"**. Sau khi duyệt, đổi luật = mục mới trong `docs/ai/DECISIONS.md`.
+Trạng thái: **v0.1 — PM duyệt 28/11/2026 (P-28, P-29, P-30)**. Sau khi duyệt, đổi luật = mục mới trong `docs/ai/DECISIONS.md`.
 
-Nguồn: [PROJECT_BRIEF](../context/PROJECT_BRIEF.md) (bất biến mục 6), [DECISIONS](../ai/DECISIONS.md), [legacy game-rules](../sources/legacy-v1/game-rules.md), [legacy decisions](../sources/legacy-v1/decisions.md) (DEC-026, DEC-028, DEC-033, DEC-036). Trị số nằm trong `content/config/*.json` (mỗi file có `configVersion`); tài liệu này giải thích **luật**, file JSON là **nguồn số**. Mục ghi `[chờ Q-xx]` dùng khuyến nghị CL-1 làm mặc định cho tới khi PM trả lời.
+Nguồn: [PROJECT_BRIEF](../context/PROJECT_BRIEF.md) (bất biến mục 6), [DECISIONS](../ai/DECISIONS.md), [legacy game-rules](../sources/legacy-v1/game-rules.md), [legacy decisions](../sources/legacy-v1/decisions.md) (DEC-026, DEC-028, DEC-033, DEC-036). Trị số nằm trong `content/config/*.json` (mỗi file có `configVersion`); tài liệu này giải thích **luật**, file JSON là **nguồn số**. Mục ghi `(Q-xx)` là mặc định theo khuyến nghị CL-1, PM duyệt cùng tài liệu (P-28); PM đổi được bằng quyết định mới.
 
 Quy ước: "phải" = bắt buộc, kiểm bằng test; "server" = Supabase (Edge Function/RPC); "client" = game Unity.
 
@@ -41,7 +41,7 @@ Quân, công trình, quái dùng ID kỹ thuật (`archer`, `workshop`…), khô
 ### 2.2 Tiến trình một requirement
 ```text
 Original ─đúng─▶ FirstTry (đạt ngay)
-Original ─sai──▶ Feedback (lời giải + đáp án đúng [chờ Q-10]) ─▶ Variant
+Original ─sai──▶ Feedback (lời giải + đáp án đúng (Q-10)) ─▶ Variant
 Variant  ─đúng─▶ AfterRetry (đạt sau sửa)
 Variant  ─sai──▶ Feedback ─▶ NotMet (chưa đạt) ─▶ requirement tiếp theo
 ```
@@ -77,7 +77,7 @@ Review (làm nốt requirement chưa làm) → Result → Island
 
 ### 3.2 Chiến trường
 - Một tuyến đường quái cố định (waypoint), một Nhà chính ở cuối đường, **5 ô đặt quân** cố định; quân không chặn đường.
-- 0.1 dùng **một mẫu chiến trường `standard`** cho mọi trận (nhiệm vụ, luyện tập, contest). Mẫu riêng cho từng đảo: sau G2, nếu còn thời gian (Proposed).
+- 0.1 dùng **một mẫu chiến trường `standard`** cho mọi trận (nhiệm vụ, luyện tập, contest) — P-29. Mẫu riêng cho từng đảo: sau G2, nếu còn thời gian.
 - Trận diễn ra trên đảo của học sinh (hiển thị); công trình trang trí không ảnh hưởng chiến trường.
 
 ### 3.3 Tiếp viện (thuộc lượt — bất biến #3)
@@ -102,7 +102,7 @@ Review (làm nốt requirement chưa làm) → Result → Island
 - 3 loại: thường `normal`, nhanh `fast`, trâu `tank` (có giáp). Đợt 1–3 theo chuỗi trong `combat.json` (7/11/13 quái).
 - Giáp trừ phẳng mỗi phát của quân không xuyên giáp, sát thương tối thiểu 1.
 - Làm chậm: không cộng dồn; trúng lại thì làm mới thời gian.
-- Quái tới Nhà chính gây mất máu theo loại rồi rời trận. Nhà chính `baseHp` = 10 (hiển thị ×10 = 100 [chờ Q-07]). Hết máu → thua.
+- Quái tới Nhà chính gây mất máu theo loại rồi rời trận. Nhà chính `baseHp` = 10 (hiển thị ×10 = 100 (Q-07)). Hết máu → thua.
 
 ### 3.6 Tất định (điều kiện cho audit C+ và phương án A)
 - Tick cố định `combat.tickMs`; mọi trị số là số nguyên: độ dài mm, thời gian ms (bội số của tick), phần trăm nguyên.
@@ -133,7 +133,7 @@ Review (làm nốt requirement chưa làm) → Result → Island
 
 ## 4. Nhiệm vụ thường
 
-- Giáo viên giao một phiên bản bộ đề cho lớp (`assignment.kind = mission`), có thể đặt hạn chót. Quá hạn vẫn làm được, báo cáo đánh dấu "trễ" (Proposed).
+- Giáo viên giao một phiên bản bộ đề cho lớp (`assignment.kind = mission`), có thể đặt hạn chót. Quá hạn vẫn làm được, báo cáo đánh dấu "trễ" (P-30).
 - Hoàn thành nhiệm vụ = đạt ngưỡng học (mục 2.3). Thắng trận là điều kiện riêng cho thưởng chiến đấu.
 
 ## 5. Kinh tế
@@ -164,7 +164,7 @@ Review (làm nốt requirement chưa làm) → Result → Island
 
 ### 5.4 Nguồn khác
 - Thưởng hạng contest: mục 7.4.
-- Chấm lại do đáp án sai (mục 9): cấp bù phần thiếu, **không thu hồi** phần thừa [chờ Q-21].
+- Chấm lại do đáp án sai (mục 9): cấp bù phần thiếu, **không thu hồi** phần thừa (Q-21).
 - Không mua bán, tặng, chuyển, cướp vật liệu (bất biến #5). Không phạt khi thua/sai/vắng.
 
 ## 6. Đảo, xây và nâng
@@ -205,9 +205,9 @@ Catalog → Preview → Valid | Invalid(lý do) → ConfirmPending → Committed
 
 ### 6.4 Điểm xây dựng và cấp đảo
 - **Điểm xây dựng** = tổng vật liệu đã chi cho công trình còn sở hữu (kể cả đang cất), không tính giá trị khởi đầu (D-13, DEC-035).
-- **Cấp đảo** (chỉ hiển thị, [chờ Q-08]): theo mốc điểm xây dựng trong `island.json` (`islandLevelThresholds`).
+- **Cấp đảo** (chỉ hiển thị, (Q-08)): theo mốc điểm xây dựng trong `island.json` (`islandLevelThresholds`).
 
-### 6.5 Tên đảo [chờ Q-22]
+### 6.5 Tên đảo (Q-22)
 - Học sinh đặt lần đầu (2–24 ký tự sau NFC + trim, lọc từ cấm `content/config/name-blocklist.txt`); sau đó chỉ giáo viên sửa.
 - Chưa đặt: "Đảo của <tên>".
 
@@ -215,7 +215,7 @@ Catalog → Preview → Valid | Invalid(lý do) → ConfirmPending → Committed
 
 ### 7.1 Vòng đời
 ```text
-Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên bấm mở) → Closed (giáo viên đóng | hết giờ server) → Finalized (tự động ngay sau Closed [chờ Q-17])
+Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên bấm mở) → Closed (giáo viên đóng | hết giờ server) → Finalized (tự động ngay sau Closed (Q-17))
 ```
 - Server giữ đồng hồ; `closesAt = openedAt + duration`. Hết giờ server tự đóng kể cả khi không ai online (`pg_cron`, idempotent).
 - Mở lại sau khi đóng: không cho phép.
@@ -231,7 +231,7 @@ Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên b
 - Đồng điểm đồng hạng (xếp hạng kiểu 1, 1, 3). Bảng sắp theo điểm giảm dần, cùng điểm theo tên.
 
 ### 7.4 Thưởng
-- Hoàn thành (đạt ngưỡng học) → thưởng như nhiệm vụ thường theo khóa bộ đề (mục 5.2): nhận 80/20 nếu chưa có, nếu đã có thì nhận như một lượt luyện tập (10, theo trần ngày) [chờ Q-17].
+- Hoàn thành (đạt ngưỡng học) → thưởng như nhiệm vụ thường theo khóa bộ đề (mục 5.2): nhận 80/20 nếu chưa có, nếu đã có thì nhận như một lượt luyện tập (10, theo trần ngày) (Q-17).
 - Khi Finalized: top 3 theo hạng nhận +30/+20/+10 và huy hiệu vàng/bạc/đồng; mọi người đồng hạng nhận thưởng của hạng đó. Khóa `(studentId, contestId, "rank")`. Chỉ người có điểm > 0 mới vào top.
 - Huy hiệu hiện trên đảo và bảng, không cộng sức mạnh.
 
@@ -240,7 +240,7 @@ Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên b
 
 ## 8. Khu vực lớp và xếp hạng
 
-- Mỗi lớp một khu vực, tối đa 16 đảo trong 0.1, vị trí theo thứ tự tạo tài khoản [chờ Q-11].
+- Mỗi lớp một khu vực, tối đa 16 đảo trong 0.1, vị trí theo thứ tự tạo tài khoản (Q-11).
 - Học sinh thấy mọi đảo cùng khu vực, không thấy lớp khác. Thông tin công khai: tên thật, tên đảo, công trình và cấp, cấp đảo, điểm xây dựng và hạng, số nhiệm vụ/contest đã hoàn thành, huy hiệu, online, hoạt động gần đây.
 - **Không** công khai: kết quả từng câu, báo cáo kỹ năng, số dư vật liệu.
 - Thăm đảo bạn: chỉ xem.
@@ -251,7 +251,7 @@ Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên b
 ## 9. Sửa đề sau khi đã có lượt làm
 
 - Phiên bản bộ đề bất biến. Sửa = phiên bản mới; giáo viên/PM chọn chấm lại các lượt của phiên bản cũ.
-- Chấm lại chỉ đổi kết quả học (`RequirementResult`), giữ lịch sử gốc. Nếu lượt nay đạt ngưỡng mà trước chưa đạt → cấp bù 80 theo khóa bộ đề (nếu chưa có). Không thu hồi vật liệu, không gỡ công trình [chờ Q-21].
+- Chấm lại chỉ đổi kết quả học (`RequirementResult`), giữ lịch sử gốc. Nếu lượt nay đạt ngưỡng mà trước chưa đạt → cấp bù 80 theo khóa bộ đề (nếu chưa có). Không thu hồi vật liệu, không gỡ công trình (Q-21).
 - Không chấm lại kết quả trận.
 
 ## 10. Mạng và phiên
