@@ -1,5 +1,21 @@
 # Handoff
 
+## 28/11/2026 (khuya) — CL-1: spec T-201, T-211; báo cáo đĩa
+
+**Đã làm**
+- Spec `docs/ai/tasks/T-201.md` (schema bộ đề, validator Python + mã lỗi dùng chung, model C#, bộ ví dụ) và `T-211.md` (IBackendClient, DTO, file mẫu API, mock tĩnh). BACKLOG tách T-201b (Excel).
+- T-004a loại `Infrastructure/Mock/**` (vùng T-211) để CX-1/CX-3 chạy song song.
+- Kiểm kê đĩa xong: `docs/ai/reports/T-001-disk.md` (C: 6.6 GB, D: 15.4 GB trống). Khuyến nghị: dọn Docker WSL 54 GB (D:), Temp + Gradle cache ~8 GB (C:).
+
+**Đang chặn**
+- T-013 (CL-2) chưa bắt đầu → T-005, T-004a, T-201, T-211 chờ. PR #1 chờ CL-2 review.
+- PM: A-01 dọn đĩa; A-02 đăng nhập Gemini CLI.
+
+**Lệnh tiếp**
+```bash
+tools/agents/new-worktree.sh T-013 unity-tools feat --code-only   # CL-2
+```
+
 ## 28/11/2026 (tối) — CL-1: T-010 + T-011 bản nháp
 
 **Đã làm**

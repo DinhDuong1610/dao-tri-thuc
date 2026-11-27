@@ -6,13 +6,15 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | InProgress | Q-01 đồng ý; danh sách ở `docs/ai/reports/T-001-disk.md`, chờ PM chọn (A-01) |
+| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | InProgress | Báo cáo `docs/ai/reports/T-001-disk.md` xong 28/11; chờ PM chọn mục (A-01) |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-013 | `gen-meta.py` + `run-tests.ps1` | CL-2 | `dtt-wt/T-013-unity-tools` | `tools/unity/**` | Ready | Spec `docs/ai/tasks/T-013.md`; làm ngay |
 | T-010 | GAME_RULES chính thức + `content/config/*.json` | CL-1 | – | `docs/design/**`, `content/config/**` | Review | PM duyệt 28/11 (P-28); chờ CL-2 review + merge PR #1 |
 | T-011 | DATA_MODEL + API_CONTRACT bản nháp | CL-1 + CX-2 | – | `docs/tech/**` | Review | Nháp v0.1 28/11; CX-2 rà khi S-01/T-301 (API_CONTRACT §11); đủ cho T-201, T-211 dựng mock |
 | T-005 | Khung `sim/` | CX-1 | `dtt-wt/T-005-sim-harness` (`--code-only`) | xem spec | Ready | Spec `docs/ai/tasks/T-005.md`; giao khi T-013 merge |
 | T-004a | Khung Unity viết tay (URP) | CX-3 | `dtt-wt/T-004a-unity-skeleton` | `unity/**` trừ vùng T-005 | Ready | Spec `docs/ai/tasks/T-004a.md`; giao khi T-005 merge |
+| T-201 | Định dạng bộ đề (schema, validator, model C#) | CX-1 | `dtt-wt/T-201-content-format` (`--code-only`) | xem spec | Ready | Spec `docs/ai/tasks/T-201.md`; giao khi T-005 + PR #1 merge |
+| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Spec `docs/ai/tasks/T-211.md`; giao sau T-201 hoặc song song nếu CX-1 rảnh |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
 

@@ -56,7 +56,8 @@ Cập nhật 28/11/2026 (sau rà soát vòng 1). Khi task được chọn, CL-1 
 
 | ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-201 | Mô hình nội dung + `question-set.schema.json` + validator Python (NFC, ≥ 2 biến thể, một đáp án đúng) + chuyển Excel mẫu → JSON | CX-1 (CO) | T-010, T-011 | `Domain/Content/**`, `content/schema/**`, `tools/content/**` | Validator bắt đủ lỗi trong danh sách content-ux | M |
+| T-201 | Định dạng bộ đề: `question-set.schema.json` + validator Python (mã lỗi dùng chung) + mô hình C# `Domain/Content` + bộ ví dụ tổng hợp (spec `docs/ai/tasks/T-201.md`) | CX-1 (CO) | T-010, T-005 | `Domain/Content/**`, `content/{schema,examples/sets,test-vectors/content-validation}/**`, `tools/content/**` | Mọi mã lỗi có file kiểm; validator + `dotnet test` xanh | M |
+| T-201b | Excel mẫu (`content/templates/question-set.xlsx`) + chuyển Excel → JSON (Python `openpyxl` cho PM; web làm lại ở T-503) | CX-1 (CO) | T-201 | `content/templates/**`, `tools/content/xlsx*` | File mẫu → JSON hợp lệ qua validator | S |
 | T-202 | Vector chấm `content/test-vectors/grading.json` + chấm C# cho mock | CX-1 (CO) | T-201 | `Domain/Learning/Grading/**`, `content/test-vectors/**` | Test 3 dạng câu | S |
 | T-203 | Tiến trình nhóm câu (đạt ngay/sau sửa/chưa đạt, biến thể, không lặp vô hạn) | CX-1 (CO) | T-202 | `Domain/Learning/**` | Test máy trạng thái | M |
 | T-204 | Tiếp viện theo lượt + **nâng quân trong trận** (chi tiếp viện, tối đa cấp 3, reset mỗi lượt) | CX-1 (CO) | T-203 | `Domain/Combat/Reinforcement/**` | Test | S |
