@@ -88,10 +88,10 @@ Bối cảnh: thưởng chiến đấu 20/100, chơi trong lớp có giáo viên
 
 | Phương án | Mô tả |
 | --- | --- |
-| **C+ (đề xuất cho pilot — cần PM chấp nhận, Q-23)** | Server cấp `seed` khi `attempt-start`; server tự tính ngân sách tiếp viện từ câu đã chấm; client gửi chuỗi lệnh (tick, loại, ô) + kết quả; server kiểm lệnh hợp lệ (đủ tiếp viện, ô hợp lệ, số đợt), giới hạn hợp lý của kết quả, **lưu `CombatCommandLog`**. Công cụ `sim/BalanceRunner --audit` chạy lại log bằng sim C# chuẩn để phát hiện sai lệch sau buổi học. |
+| **C+ (PM chấp nhận cho pilot 28/11, P-07)** | Server cấp `seed` khi `attempt-start`; server tự tính ngân sách tiếp viện từ câu đã chấm; **lệnh triển khai gửi và được server kiểm trước mỗi đợt** (`wave-start`: đủ tiếp viện, ô hợp lệ, cấp ≤ 3, đúng pha); client báo kết quả từng đợt (`wave-checkpoint`), server từ chối kết quả không thể và gắn cờ kết quả đáng ngờ (GAME_RULES 3.7), **lưu `combat_commands` + `wave_checkpoints`**. Công cụ `sim/BalanceRunner --audit` chạy lại log bằng sim C# chuẩn để phát hiện sai lệch sau buổi học. |
 | A (bảo đảm đầy đủ) | Bản sim TS trong Edge Function chạy lại toàn bộ trước khi phát thưởng chiến đấu; khớp C# bằng golden vectors. Tốn thêm khoảng 1 tuần CX-1/CX-2. |
 
-**Lưu ý (rà soát vòng 2):** C+ **không** chứng minh được kết quả thắng tại thời điểm phát thưởng — client vẫn có thể khai một kết quả "hợp lý" sai; audit chỉ phát hiện sau buổi học. Bất biến #6 vì vậy chỉ được giữ một phần. PM chọn ở Q-23: chấp nhận C+ cho pilot (thưởng chiến đấu 20/100, có giám sát, audit sau buổi) hoặc làm A.
+**Lưu ý (rà soát vòng 2):** C+ **không** chứng minh được kết quả thắng tại thời điểm phát thưởng — client vẫn có thể khai một kết quả "hợp lý" sai; audit chỉ phát hiện sau buổi học. Bất biến #6 vì vậy chỉ được giữ một phần. PM đã chọn C+ cho pilot (Q-23, 28/11/2026); A làm sau pilot.
 
 Spike S-03 chỉ cần chứng minh: sim C# tất định, log lệnh đủ để chạy lại, audit phát hiện được kết quả bị sửa. Yêu cầu tất định (cũng là điều kiện để làm A sau này): tick cố định, số nguyên/fixed-point, chia nguyên rõ ràng (`Math.trunc` khi port), PRNG uint32 tự viết, không duyệt `Dictionary/HashSet` để ra quyết định, sort luôn có khóa phụ (sort C# không ổn định), `checked` hoặc biên nhỏ chống tràn int32.
 

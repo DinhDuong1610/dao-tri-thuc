@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1.0",
+  "status": "pm-approved-2026-11-28",
+  "docs": "docs/design/GAME_RULES.md#8",
+  "maxIslandsPerRegion": 16,
+  "slotOrder": "accountCreation",
+  "pollIntervalSeconds": 4,
+  "onlineWindowSeconds": 30,
+  "activityFeedLimit": 30,
+  "leaderboard": { "primary": "buildScore", "secondary": "contestsCompleted", "tieBreak": "displayNameAsc" }
+}

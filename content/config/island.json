@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1.0",
+  "status": "pm-approved-2026-11-28",
+  "docs": "docs/design/GAME_RULES.md#6",
+  "grid": { "cols": 16, "rows": 10, "cellMm": 2000 },
+  "buildingLevelCappedByTownHall": true,
+  "name": {
+    "minLength": 2,
+    "maxLength": 24,
+    "blocklistFile": "content/config/name-blocklist.txt",
+    "studentSetsOnce": true,
+    "teacherCanEdit": true
+  },
+  "starting": [
+    { "type": "town_hall", "level": 2, "cell": [13, 4], "rotation": 0 },
+    { "type": "barracks", "level": 1, "cell": [0, 0], "rotation": 0 },
+    { "type": "storage", "level": 1, "cell": [2, 7], "rotation": 0 }
+  ],
+  "catalog": [
+    { "type": "town_hall", "category": "essential", "footprint": [2, 2], "max": 1, "movable": false, "storable": false, "startLevel": 2, "levels": [{ "level": 3, "cost": 120 }, { "level": 4, "cost": 200 }] },
+    { "type": "workshop", "category": "combat", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 60 }, { "level": 2, "cost": 30 }, { "level": 3, "cost": 80 }], "effect": { "damagePctPerLevel": 15, "appliesInContest": false } },
+    { "type": "barracks", "category": "essential", "footprint": [2, 2], "max": 1, "movable": true, "storable": false, "startLevel": 1, "levels": [{ "level": 2, "cost": 70 }, { "level": 3, "cost": 120 }] },
+    { "type": "storage", "category": "essential", "footprint": [2, 1], "max": 1, "movable": true, "storable": false, "startLevel": 1, "levels": [{ "level": 2, "cost": 50 }, { "level": 3, "cost": 90 }] },
+    { "type": "dock", "category": "prestige", "footprint": [2, 1], "max": 1, "movable": true, "storable": true, "edgeOnly": true, "levels": [{ "level": 1, "cost": 80 }] },
+    { "type": "watchtower", "category": "prestige", "footprint": [1, 1], "max": 2, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 60 }] },
+    { "type": "house", "category": "decor", "footprint": [1, 1], "max": 3, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 25 }] },
+    { "type": "crystal", "category": "decor", "footprint": [1, 1], "max": 3, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 15 }] },
+    { "type": "tree", "category": "decor", "footprint": [1, 1], "max": 4, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 10 }] },
+    { "type": "crate", "category": "decor", "footprint": [1, 1], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] }
+  ],
+  "islandLevelThresholds": [0, 100, 250, 450, 700, 1000]
+}

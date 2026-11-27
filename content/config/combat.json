@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1.0",
+  "status": "rules-approved-values-pending-balance-T-206",
+  "docs": "docs/design/GAME_RULES.md#3",
+  "unitsNote": "Do dai mm, thoi gian ms (boi so tickMs), phan tram nguyen. Tri so quan/quai tu legacy DEC-026 rev 2; toc do quai, hoi chieu Bang va toa do layout la gia tri khoi dau, can bang o T-206.",
+  "tickMs": 50,
+  "baseHp": 10,
+  "baseHpDisplayMultiplier": 10,
+  "reinforcement": { "initial": 6, "perRequirementMet": 2 },
+  "upgrade": { "cost": 3, "damagePctPerLevel": 50, "maxLevel": 3 },
+  "units": [
+    { "id": "archer", "cost": 3, "damage": 10, "rangeMm": 6500, "cooldownMs": 800, "targeting": "single", "armorPiercing": false },
+    { "id": "cannon", "cost": 4, "damage": 12, "rangeMm": 6000, "cooldownMs": 1600, "targeting": "splash", "splashRadiusMm": 2200, "armorPiercing": true },
+    { "id": "frost", "cost": 3, "damage": 4, "rangeMm": 5500, "cooldownMs": 1000, "targeting": "single", "armorPiercing": false, "slowPct": 50, "slowDurationMs": 1500, "slowStacks": false }
+  ],
+  "enemies": [
+    { "id": "normal", "code": "n", "hp": 48, "armor": 0, "speedMmPerS": 1500, "baseDamage": 1 },
+    { "id": "fast", "code": "f", "hp": 27, "armor": 0, "speedMmPerS": 2600, "baseDamage": 1 },
+    { "id": "tank", "code": "t", "hp": 130, "armor": 6, "speedMmPerS": 900, "baseDamage": 3 }
+  ],
+  "waves": [
+    { "index": 1, "sequence": "nnnnnnn", "spawnIntervalMs": 1050 },
+    { "index": 2, "sequence": "nfnnfnnfnfn", "spawnIntervalMs": 1050 },
+    { "index": 3, "sequence": "tnfntnfnfntnf", "spawnIntervalMs": 1050 }
+  ],
+  "targetPriority": ["pathProgressDesc", "distanceSqAsc", "spawnIdAsc"],
+  "tickOrder": ["spawn", "enemyMove", "unitCooldownAndFire", "applyDamage", "removeDead", "enemyReachBase"],
+  "layouts": [
+    {
+      "id": "standard",
+      "pathWaypointsMm": [[0, 5000], [10000, 5000], [10000, 15000], [20000, 15000], [20000, 10000], [26000, 10000]],
+      "pathCorridorMm": 2000,
+      "slots": [
+        { "id": 1, "posMm": [6000, 8000] },
+        { "id": 2, "posMm": [13000, 12000] },
+        { "id": 3, "posMm": [15000, 18000] },
+        { "id": 4, "posMm": [17000, 7000] },
+        { "id": 5, "posMm": [23000, 13000] }
+      ]
+    }
+  ],
+  "validation": {
+    "rejectHpIncrease": true,
+    "rejectLeakAboveWaveCount": true,
+    "rejectHpLossMismatch": true,
+    "flagWinWithoutUnits": true
+  },
+  "balanceTargets": {
+    "noUnitsLosesByWave": 2,
+    "met0to3AlwaysLoses": true,
+    "met6CanWin": true,
+    "met8WinsFullHp": true
+  }
+}

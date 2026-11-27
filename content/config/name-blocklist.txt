@@ -1,0 +1,4 @@
+# Tu cam cho ten dao (GAME_RULES 6.5). Moi dong mot tu/cum; so khop sau NFC + chu thuong + bo khoang trang.
+# Giao vien/PM bo sung truoc pilot. Dong bat dau bang # la chu thich.
+admin
+giaovien

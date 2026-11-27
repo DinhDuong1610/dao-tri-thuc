@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1.0",
+  "status": "pm-approved-2026-11-28",
+  "docs": "docs/design/GAME_RULES.md#7",
+  "score": { "perFirstTry": 10, "perAfterRetry": 6, "perBaseHp": 1, "winBonus": 20 },
+  "normalized": { "workshopLevel": 0, "layoutId": "standard" },
+  "durationMinutes": { "min": 5, "max": 45, "default": 20 },
+  "autoFinalizeOnClose": true,
+  "badgeTiers": ["gold", "silver", "bronze"],
+  "rankingMethod": "standardCompetition",
+  "topRequiresPositiveScore": true
+}
