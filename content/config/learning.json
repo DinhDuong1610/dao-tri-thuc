@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1-draft-1",
+  "status": "draft-pending-pm-approval",
+  "docs": "docs/design/GAME_RULES.md#2",
+  "defaults": {
+    "passThreshold": 6,
+    "requirementCount": 8,
+    "waveGroupSizes": [3, 3, 2],
+    "mandatoryRequirementIds": []
+  },
+  "equivalentRetryLimit": 1,
+  "minVariantsPerRequirement": 2,
+  "showCorrectAnswerOnWrong": true,
+  "attemptAbandonHours": 12,
+  "shortAnswerDefaults": {
+    "trimEdges": true,
+    "ignoreCase": false,
+    "collapseSpaces": false,
+    "unicodeNormalization": "NFC"
+  }
+}

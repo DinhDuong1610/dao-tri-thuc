@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1-draft-1",
+  "status": "draft-pending-pm-approval",
+  "docs": "docs/design/GAME_RULES.md#5",
+  "firstTimeRewards": { "learning": 80, "combat": 20 },
+  "practice": { "materialsPerPass": 10, "dailyCap": 30, "combatReward": 0 },
+  "contestRankBonus": [30, 20, 10],
+  "contestCompletionWhenAlreadyRewarded": "practice",
+  "regradeClawback": false,
+  "classTimezoneDefault": "Asia/Ho_Chi_Minh",
+  "walletMin": 0
+}
