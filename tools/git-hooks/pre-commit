@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Kiểm NỘI DUNG SẼ COMMIT (index), không phải file trên đĩa:
+#  - mọi file/thư mục dưới unity/Assets có .meta trong index và không có .meta mồ côi
+#  - không file > 5 MB ngoài LFS; không chuỗi giống credential thật; không file sinh tự động
+set -uo pipefail
+fail=0
+in_index() { git cat-file -e ":$1" 2>/dev/null; }
+dir_in_index() { [ -n "$(git ls-files --cached -- "$1/" | head -n1)" ]; }
+
+# 1. file sinh tự động / gói gốc
+while IFS= read -r -d '' f; do
+  case "$f" in
+    unity/Library/*|unity/Temp/*|unity/Logs/*|unity/UserSettings/*|*/bin/*|*/obj/*|*.unitypackage)
+      echo "✗ File sinh tự động/gói gốc: $f"; fail=1 ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+# 2. .meta hai chiều trên toàn bộ cây index dưới unity/Assets (cả thư mục)
+while IFS= read -r -d '' f; do
+  case "$f" in
+    *.meta)
+      src="${f%.meta}"
+      in_index "$src" || dir_in_index "$src" || { echo "✗ .meta mồ côi: $f"; fail=1; } ;;
+    *)
+      in_index "$f.meta" || { echo "✗ Thiếu .meta trong index: $f (python tools/unity/gen-meta.py)"; fail=1; }
+      d="$(dirname "$f")"
+      while [ "$d" != "unity/Assets" ] && [ "$d" != "." ]; do
+        in_index "$d.meta" || { echo "✗ Thiếu .meta thư mục: $d.meta"; fail=1; break; }
+        d="$(dirname "$d")"
+      done ;;
+  esac
+done < <(git ls-files --cached -z -- 'unity/Assets/*')
+
+# 3. kích thước + credential trên blob đã stage (bỏ qua file LFS)
+pattern='(-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|ghp_[A-Za-z0-9]{36}|gho_[A-Za-z0-9]{36}|sbp_[a-f0-9]{40})'
+while IFS= read -r -d '' f; do
+  if git check-attr --cached filter -- "$f" | grep -q "filter: lfs$"; then continue; fi
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  [ "$size" -gt 5242880 ] && { echo "✗ File > 5 MB không qua LFS: $f"; fail=1; }
+  if git show ":$f" 2>/dev/null | grep -qE "$pattern"; then
+    echo "✗ Có chuỗi giống khóa/token thật: $f"; fail=1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+[ "$fail" -eq 0 ] || { echo "Commit bị chặn bởi tools/git-hooks/pre-commit"; exit 1; }

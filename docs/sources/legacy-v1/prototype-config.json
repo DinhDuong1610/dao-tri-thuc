@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "prototype-0.1-draft",
+  "status": "development-fixture-not-approved-for-pilot",
+  "provenance": {
+    "v03Examples": ["learning", "pvp", "economyExamples"],
+    "devProposed": ["pve.initialReinforcements", "pve.equivalentRetryLimit", "pve.targetTieBreak", "pvp.correctAttackOrHealBlock"],
+    "note": "Chỉ là bộ thử số học và luật. Thưởng PvP, luyện tập và thưởng hạng contest cập nhật 11/11/2026 theo DEC-034, DEC-035 (PM-confirmed). Thông số PvE ở DEC-026; không phải cấu hình runtime hoàn chỉnh."
+  },
+  "learning": {
+    "requirementCount": 8,
+    "passThreshold": 6,
+    "mandatoryRequirementIds": [],
+    "waveGroupSizes": [3, 3, 2],
+    "reinforcementPerRequirement": 2,
+    "learningMaterialReward": 80,
+    "combatMaterialReward": 20
+  },
+  "pve": {
+    "initialReinforcements": 6,
+    "equivalentRetryLimit": 1,
+    "targetTieBreak": ["pathProgressDescending", "distanceAscending", "spawnIdAscending"]
+  },
+  "economyExamples": {
+    "workshopBuildCost": 60,
+    "learningOnlyBalanceAfterWorkshop": 20,
+    "maxMissionMaterials": 100,
+    "practiceMaterialsPerPass": 10,
+    "practiceDailyCap": 30,
+    "contestRankBonus": [30, 20, 10]
+  },
+  "pvp": {
+    "rosterSize": 3,
+    "rosterBudget": 10,
+    "maxHp": 100,
+    "maxRounds": 5,
+    "wrongAnswerBlock": 4,
+    "correctAttackOrHealBlock": 0,
+    "defendCounterDamage": 8,
+    "reconnectGraceSeconds": 60,
+    "winMaterials": 10,
+    "drawOrLossMaterials": 3,
+    "weeklyMaterialCap": 30,
+    "maxRewardedMatchesPerPairPerWeek": 2,
+    "units": [
+      {"id": "guardian", "name": "Hộ vệ", "cost": 4, "attack": 4, "block": 12, "heal": 0},
+      {"id": "shooter", "name": "Xạ thủ", "cost": 3, "attack": 16, "block": 4, "heal": 0},
+      {"id": "medic", "name": "Y sĩ", "cost": 3, "attack": 4, "block": 4, "heal": 16},
+      {"id": "scout", "name": "Trinh sát", "cost": 2, "attack": 12, "block": 2, "heal": 0},
+      {"id": "mage", "name": "Pháp sư", "cost": 4, "attack": 20, "block": 0, "heal": 4}
+    ],
+    "rosterExamples": [
+      {"unitIds": ["guardian", "shooter", "medic"], "cost": 10, "attack": 24, "block": 20, "heal": 16},
+      {"unitIds": ["guardian", "scout", "mage"], "cost": 10, "attack": 36, "block": 14, "heal": 4}
+    ],
+    "roundExamples": [
+      {"aAction": "attack", "aCorrect": true, "bAction": "defend", "bCorrect": true, "aStartHp": 100, "bStartHp": 100, "aEndHp": 92, "bEndHp": 96},
+      {"aAction": "attack", "aCorrect": true, "bAction": "attack", "bCorrect": true, "aStartHp": 100, "bStartHp": 100, "aEndHp": 76, "bEndHp": 76},
+      {"aAction": "attack", "aCorrect": true, "bAction": "heal", "bCorrect": false, "aStartHp": 100, "bStartHp": 100, "aEndHp": 100, "bEndHp": 80},
+      {"aAction": "heal", "aCorrect": true, "bAction": "attack", "bCorrect": true, "aStartHp": 90, "bStartHp": 100, "aEndHp": 76, "bEndHp": 100},
+      {"aAction": "defend", "aCorrect": true, "bAction": "defend", "bCorrect": true, "aStartHp": 50, "bStartHp": 50, "aEndHp": 50, "bEndHp": 50},
+      {"aAction": "attack", "aCorrect": true, "bAction": "attack", "bCorrect": true, "aStartHp": 10, "bStartHp": 10, "aEndHp": 0, "bEndHp": 0}
+    ]
+  }
+}

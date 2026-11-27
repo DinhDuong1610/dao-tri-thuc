@@ -1,0 +1,452 @@
+ĐẢO TRI THỨC
+Ôn tập kiến thức kết hợp xây đảo và chiến đấu
+Đảo Tri Thức là trò chơi học tập dành cho học sinh tiểu học và trung học cơ sở học Scratch, Python và AI. Mỗi học sinh sở hữu một hòn đảo có diện tích cố định, hoàn thành câu hỏi để phát triển căn cứ và bố trí đội quân chống quái xâm lược. Giáo viên tổ chức lộ trình, kiểm soát câu hỏi và theo dõi những kiến thức học sinh còn cần ôn.
+Hình 1. Định hướng mỹ thuật cho một đảo cá nhân có căn cứ và tuyến phòng thủ.
+Báo cáo mô tả trải nghiệm, quy tắc vận hành và phạm vi bản thử nghiệm 0.1. Các trị số về quân, phần thưởng, thời gian và ngưỡng đạt là cấu hình đề xuất để thử với học sinh, chưa phải kết quả đã kiểm chứng. Hình ảnh là minh họa ý tưởng; luật trong phần nội dung là căn cứ khi hình chưa thể hiện đầy đủ chức năng.
+Mục lục
+1  Mục tiêu và người sử dụng3
+2  Vòng chơi và thuật ngữ sử dụng4
+3  Quản lý lớp và tổ chức lộ trình5
+4  Ngân hàng câu hỏi và đánh giá kiến thức6
+5  Nhiệm vụ phòng thủ đảo trong PvE7
+6  Quân phòng thủ và phản hồi học tập8
+7  Phần thưởng và ví dụ tính tiến độ9
+8  Đảo cá nhân và chức năng công trình10
+9  Xây dựng và nâng cấp làng11
+10  Bố trí làng và ví dụ phát triển12
+11  Phát triển quân và cân bằng kinh tế13
+12  PvP giao hữu và chọn đội hình14
+13  Lượt đấu và câu hỏi trong PvP15
+14  Thông số đội hình PvP đề xuất16
+15  Luật PvP và xử lý kết nối17
+16  Thưởng PvP và bảo đảm công bằng18
+17  Tổ chức hệ thống và quản lý dữ liệu19
+18  Phạm vi bản thử nghiệm20
+19  Kế hoạch thử nghiệm tại lớp21
+20  Nghiệm thu và quyết định thiết kế tiếp theo22
+21  Cơ sở tham khảo và giới hạn của đề xuất23
+1  Mục tiêu và người sử dụng
+Sản phẩm giải quyết nhu cầu ôn lại kiến thức sau giờ học và giúp giáo viên xác định nội dung cần hướng dẫn thêm. Thế giới game tạo mục tiêu dễ nhận biết: học sinh muốn củng cố đội quân, bảo vệ đảo và xây dựng căn cứ của mình. Việc học được đánh giá qua câu trả lời và khả năng giải quyết câu mới, không suy ra chỉ từ cấp đảo hoặc số trận thắng.
+Người sử dụng
+Hoạt động chính
+Giá trị cần kiểm chứng
+Học sinh trong lớp
+Làm nhiệm vụ theo bài giảng, xây đảo, đánh quái, thách đấu.
+Muốn ôn tập và hiểu kiến thức tốt hơn.
+Học sinh độc lập
+Học theo lộ trình chung, phát triển cùng một hệ thống đảo và quân.
+Có trải nghiệm đầy đủ khi chưa có mã lớp.
+Giáo viên
+Duyệt thành viên, giao mốc, quản lý đề và đọc báo cáo.
+Giảm theo dõi thủ công, nhận ra kỹ năng cần ôn.
+Trung tâm
+Tổ chức thử nghiệm, duyệt nội dung và hỗ trợ tài khoản.
+Vận hành được với công sức và hạ tầng phù hợp.
+Nguyên tắc thiết kế
+Mỗi tài khoản có một đảo cá nhân; không có cơ chế nhận đảo thứ hai hoặc chiếm đất của bạn. Nhiệm vụ đánh chặn dùng bản đồ màn chơi, kết thúc sẽ quay về đảo đang sở hữu. Học sinh được chọn vị trí công trình trong các ô cho phép trên khu đất cố định.
+PvE là nhiệm vụ người chơi chống quái do hệ thống điều khiển và là vòng chơi chính để gắn nội dung học. PvP là thách đấu giữa hai học sinh nhằm tạo tương tác, không bắt buộc để hoàn thành lộ trình. Không cướp vật liệu, xóa nhà hay làm mất cấp nâng cấp khi thua.
+Bản thử nghiệm dùng ba dạng câu hỏi có đáp án xác định. Bài viết chương trình tiếp tục được giao và chấm trên hệ thống chuyên dụng của trung tâm. Trò chơi không yêu cầu học sinh lập trình robot hoặc tự viết chiến thuật bằng mã nguồn.
+Thiết kế cho cấp tiểu học và trung học cơ sở
+Giáo viên phân nhóm theo trình độ thực tế. Giao diện dùng câu ngắn, nút lớn, ít thao tác và giải thích bằng ví dụ. Câu hỏi nâng cao có thể yêu cầu đọc mã, dự đoán đầu ra hoặc phát hiện lỗi. Tốc độ bấm không được chuyển trực tiếp thành sát thương hay điểm thưởng.
+2  Vòng chơi và thuật ngữ sử dụng
+Một phiên chơi điển hình bắt đầu từ đảo cá nhân. Học sinh mở danh sách nhiệm vụ, xem nội dung đang học và phần thưởng, chuẩn bị đội quân, trả lời câu hỏi giữa các đợt quái rồi nhận kết quả. Vật liệu được dùng tại đảo; điểm tiếp viện được dùng ngay trong lượt chiến đấu.
+Thuật ngữ
+Ý nghĩa trong sản phẩm
+Khóa học
+Một lộ trình theo môn và trình độ, gồm nhiều mốc kiến thức.
+Mốc học tập
+Đơn vị có mục tiêu kiến thức, điều kiện mở và ngưỡng hoàn thành.
+Nhiệm vụ
+Hoạt động được giao trong mốc, gắn một bộ yêu cầu kiến thức với màn PvE.
+Yêu cầu kiến thức
+Một mục cần đạt trong bộ đề; câu gốc và câu tương đương cùng thuộc mục này.
+Lượt nhiệm vụ
+Một lần bắt đầu hoặc tiếp tục màn chiến đấu. Chơi lại tạo lượt mới, không tạo quyền nhận lại vật liệu.
+Điểm tiếp viện
+Điểm tạm thời để triển khai hoặc nâng cấp quân trong lượt PvE hiện tại.
+Vật liệu
+Tài nguyên lâu dài để xây dựng, nâng cấp và trang trí đảo.
+Ngân sách đội hình
+Giới hạn chi phí chọn quân trước PvP; không phải vật liệu hoặc điểm tiếp viện.
+Một ví dụ xuyên suốt
+Mốc “Phép toán Python” giao nhiệm vụ bảo vệ bờ biển với tám yêu cầu kiến thức và ba đợt quái. Học sinh nhận điểm tiếp viện ban đầu, chọn các vị trí đặt quân, sau đó trả lời nhóm câu hỏi trước mỗi đợt. Câu đúng cho thêm điểm để củng cố đội hình; câu sai được giải thích và kiểm tra lại.
+Ví dụ minh họa quy định đạt ít nhất sáu trong tám yêu cầu để nhận 80 vật liệu, vượt ba đợt quái nhận thêm 20. Hai điều kiện có sổ ghi nhận riêng. Học sinh đạt kiến thức nhưng thua trận vẫn giữ 80 vật liệu và được chơi lại để giành phần còn thiếu. Thắng trận nhưng chưa đủ sáu yêu cầu thì chỉ nhận phần chiến đấu, còn mốc học tập vẫn cần hoàn thiện.
+Sau nhiệm vụ, học sinh dùng vật liệu nâng doanh trại hoặc công trình phòng thủ trên cùng hòn đảo. Nếu muốn tương tác với bạn, các em mở đấu trường PvP; hoạt động này dùng luật theo lượt và không làm thay đổi trạng thái trận PvE.
+3  Quản lý lớp và tổ chức lộ trình
+Luồng giáo viên gồm tạo lớp, thêm học sinh, tạo hoặc chọn khóa học, chia mốc, nhập câu hỏi, kiểm tra thử, giao nhiệm vụ và xem tiến độ. Mã lớp chỉ tạo yêu cầu tham gia; giáo viên phải duyệt hoặc chủ động thêm đúng tài khoản từ danh sách. Chỉ thành viên đã duyệt được vào không gian riêng của lớp.
+Hình 2. Minh họa quản lý lộ trình và cấu hình một mốc học tập.
+Cách chia khóa học và giao bài
+Giáo viên tạo chủ đề theo kiến thức đã dạy, chẳng hạn biến, phép toán và điều kiện. Mỗi mốc nêu mục tiêu, nhóm trình độ, tài liệu ngắn, điều kiện mở, hạn làm và cách gia hạn. Có thể giao cho cả lớp, nhóm hoặc một học sinh. Giáo viên được chọn mở mốc theo ngày hoặc yêu cầu hoàn thành mốc trước.
+Trước khi công bố, giáo viên xem thử như học sinh, kiểm tra nội dung, đáp án, phản hồi và tổng thưởng. Bộ đề chỉ được giao khi có đủ câu gốc, câu kiểm tra lại và quy tắc chấm. Bài đang làm giữ cấu hình tại thời điểm giao, trừ khi giáo viên chủ động áp dụng một điều chỉnh có ghi lịch sử.
+Học sinh độc lập được dùng lộ trình chung do người phụ trách nội dung duyệt. Khi vào lớp, tiến độ chung vẫn được giữ; mốc riêng của lớp được theo dõi theo lần giao và không tự cấp lại phần thưởng chỉ vì đổi lớp.
+4  Ngân hàng câu hỏi và đánh giá kiến thức
+Thông tin cần có
+Cách sử dụng
+Đề và dạng câu
+Trắc nghiệm một đáp án, đúng hoặc sai, trả lời ngắn.
+Đáp án và cách chấm
+Đáp án chuẩn, các cách viết hợp lệ, quy định khoảng trắng và chữ hoa.
+Lời giải thích
+Nêu nguyên nhân, ví dụ ngắn hoặc bước tính; tránh chỉ thông báo đúng sai.
+Nhãn nội dung
+Môn, chủ đề, kỹ năng, trình độ và độ khó để chọn đúng nhóm học sinh.
+Nhóm câu tương đương
+Câu gốc và các biến thể cùng mục tiêu, có mã yêu cầu chung.
+Trạng thái và phiên bản
+Bản nháp, đã duyệt, ngừng dùng; lưu người sửa và thời điểm sửa.
+Quy tắc chấm
+Trắc nghiệm và đúng sai được so với đáp án đã duyệt. Câu trả lời ngắn dùng danh sách đáp án hợp lệ hoặc quy tắc xác định do giáo viên chọn. Ví dụ print(3 * 2) có kết quả 6. Chỉ bỏ khoảng trắng đầu cuối hoặc không phân biệt hoa thường khi điều đó không thay đổi ý nghĩa; câu liên quan Python phải tôn trọng quy tắc của ngôn ngữ.
+Ngưỡng hoàn thành và câu tương đương
+Mỗi yêu cầu kiến thức có một mã duy nhất trong nhiệm vụ. Trả lời đúng câu gốc hoặc đạt câu tương đương sẽ đánh dấu cùng một yêu cầu là đã đạt. Với ngưỡng sáu trên tám, hệ thống đếm sáu mã yêu cầu khác nhau, không đếm số lần bấm đúng. Giáo viên có thể bắt buộc một kỹ năng trọng tâm dù tổng số câu đã đủ ngưỡng; điều kiện này phải hiển thị trước khi bắt đầu.
+Sau khi sai, học sinh xem giải thích và được thử một câu tương đương trong chặng hiện tại. Nếu vẫn chưa đạt, các em có thể tiếp tục với lực lượng đang có và ôn lại sau trận. Số lần kiểm tra lại mỗi chặng là cấu hình để thử nghiệm, không ép học sinh mắc kẹt trong một chuỗi làm lại vô hạn.
+Đề lỗi và thay đổi đáp án
+Đề đã có lượt làm phải giữ phiên bản cũ. Nếu sửa đáp án, giáo viên xác định phạm vi chấm lại, hệ thống tính lại yêu cầu đạt và đối chiếu phần thưởng. Điều chỉnh được thông báo cho học sinh. Không âm thầm thu hồi công trình đã xây do lỗi ra đề; phần thưởng thiếu được bổ sung, phần trùng được ngăn từ sổ giao dịch.
+Báo cáo tách đúng lần đầu, đúng sau sửa và chưa đạt. Hoàn thành mốc là trạng thái phục vụ tiến độ, không phải kết luận học sinh đã thành thạo tất cả kỹ năng trong mốc.
+5  Nhiệm vụ phòng thủ đảo trong PvE
+Bối cảnh nhiệm vụ là chống quân đoàn xâm lược. Bản đầu tổ chức theo màn: học sinh chủ động bắt đầu, không bị quái tấn công bất ngờ khi offline. Màn bảo vệ đảo sử dụng bố trí phòng thủ hợp lệ đã lưu; màn đánh chặn có đường đi và vị trí đặt quân riêng, nhưng không tạo thêm đảo sở hữu.
+Hình 3. Câu hỏi có phản hồi đúng và điểm tiếp viện trong màn phòng thủ đang tạm dừng.
+Trình tự chơi
+Trước trận, học sinh xem số đợt quái, mục tiêu bảo vệ và điều kiện thưởng. Các em chọn quân đã mở, nhận điểm tiếp viện ban đầu và đặt quân vào các ô hợp lệ. Hệ thống đưa nhóm câu hỏi đầu tiên; sau phản hồi, học sinh dùng điểm vừa nhận để bổ sung đội hình và bấm bắt đầu đợt.
+Trong đợt, quái di chuyển theo đường có sẵn, quân tự tấn công khi vào tầm. Sau khi xử lý hết quái, trận dừng để chuyển sang nhóm câu hỏi và lượt chuẩn bị tiếp theo. Khi mục tiêu bảo vệ hết máu, trận kết thúc; học sinh vẫn được mở phần ôn tập để hoàn thiện các yêu cầu còn lại của bộ đề.
+Ví dụ tám yêu cầu có thể được chia thành ba nhóm 3, 3 và 2 trước ba đợt. Trong nhóm, giải thích và câu kiểm tra lại được xử lý trước khi học sinh tiếp tục. Thời lượng chặng cần điều chỉnh theo độ dài câu hỏi, thay vì ép mọi câu vào cùng một đồng hồ đếm ngược.
+6  Quân phòng thủ và phản hồi học tập
+Loại quân PvE
+Vai trò
+Lựa chọn bố trí
+Xạ thủ
+Đánh một mục tiêu trong tầm.
+Phù hợp nơi nhìn được đoạn đường dài.
+Pháo thủ
+Sát thương lên một nhóm quái gần nhau.
+Phù hợp khúc cua hoặc nơi quái tập trung.
+Pháp sư băng
+Làm chậm trong thời gian hữu hạn.
+Đặt trước vùng có nhiều quân gây sát thương.
+Quân có tầm đánh, tốc độ đánh, sát thương và khả năng riêng. Để dễ quan sát, bản đầu dùng ô đặt cố định và một tuyến đường; không cho đặt công trình chặn kín đường. Khi có nhiều quái trong tầm, quân ưu tiên quái đã tiến gần mục tiêu bảo vệ nhất, rồi đến quái gần vị trí quân nếu bằng nhau. Đây là luật đề xuất cần hiển thị trong hướng dẫn.
+Quái lọt tới mục tiêu gây mất máu theo loại quái rồi được loại khỏi đường. Xạ thủ cơ bản xử lý mục tiêu đơn, pháo xử lý nhóm, băng kéo dài thời gian quái chịu hỏa lực. Một màn đầu chỉ giới thiệu ít loại quái; boss và hiệu ứng phức tạp được bổ sung sau khi vòng chơi cơ bản rõ ràng.
+Phản hồi và cơ hội sửa sai
+Khi đúng, hệ thống đánh dấu đáp án, giải thích ngắn, tăng số yêu cầu đạt và cấp điểm tiếp viện. Khi sai, hệ thống chỉ rõ kiến thức liên quan, giữ lực lượng đã có và mở câu tương đương. Ví dụ đáp án 32 cho print(3 * 2) được giải thích bằng phép nhân 3 × 2 = 6. Đọc lời giải hoặc chọn lại đáp án vừa công bố không xác nhận hiểu bài.
+Trả lời đúng sau khi sửa vẫn cấp phần tiếp viện chưa nhận của yêu cầu đó. Nếu tiếp tục sai, học sinh đi tiếp với đội hình hiện có; nội dung được lưu để ôn sau. Hệ thống không trừ quân, vật liệu hoặc công trình vì trả lời sai. Hoạt ảnh xác nhận ngắn, âm thanh có thể tắt và không che phần giải thích.
+Nâng cấp trong trận và nâng cấp lâu dài
+Nâng cấp bằng tiếp viện chỉ tồn tại trong lượt PvE hiện tại. Nâng cấp bằng vật liệu tại đảo là phát triển lâu dài. Khi bắt đầu lượt mới, máu mục tiêu, vị trí triển khai và tiếp viện được tạo lại theo cấu hình màn; cấp quân lâu dài đã mở được giữ. Khi khôi phục một lượt đang dở, hệ thống giữ trạng thái đã lưu, không đặt lại như lượt mới.
+7  Phần thưởng và ví dụ tính tiến độ
+Khoản
+Thời điểm ghi nhận
+Quy tắc
+Tiếp viện trong lượt
+Lúc một yêu cầu được trả lời đạt trong lượt đó.
+Cấp một lần cho yêu cầu; không tích lũy ra ngoài trận.
+Vật liệu học tập
+Khi đạt ngưỡng kiến thức của nhiệm vụ.
+Nhận một lần theo nhiệm vụ được thưởng.
+Vật liệu chiến đấu
+Lần đầu đạt mục tiêu chiến đấu quy định.
+Nhận riêng với thưởng học tập.
+Bản thiết kế
+Khi đạt điều kiện mở đã thông báo.
+Mở quyền xây hoặc dùng; vẫn cần vật liệu nếu có chi phí.
+Ví dụ minh họa: tám yêu cầu, ngưỡng sáu; mỗi yêu cầu đạt cho 2 tiếp viện trong lượt; thưởng học tập 80 vật liệu và thưởng vượt hết ba đợt 20 vật liệu. Giá trị này chỉ để giải thích cách tính, không phải mặc định chung. Giáo viên dùng cấu hình thưởng mẫu đã được trung tâm duyệt, tránh tự cân bằng kinh tế cho từng bộ đề.
+Tình huống
+Trạng thái và phần thưởng
+Đúng năm yêu cầu, sửa được một
+Đạt 6/8; nhận 80 vật liệu học tập một lần.
+Đạt 6/8 nhưng thua đợt cuối
+Giữ 80; còn thiếu mục tiêu chiến đấu để nhận 20.
+Sau đó chơi lại và thắng
+Nhận thêm 20, tổng vật liệu của nhiệm vụ là 100.
+Thắng nhưng mới đạt 5/8
+Nhận 20 chiến đấu; tiếp tục ôn để đạt ngưỡng nhận 80.
+Làm lại nhiệm vụ đã nhận đủ
+Được luyện và thử chiến thuật; không sinh thêm vật liệu từ cùng điều kiện.
+Làm lại không xóa kết quả học
+Tiến độ kiến thức đã đạt được giữ giữa các lượt của cùng nhiệm vụ. Khi chơi lại màn, phần triển khai quân được tạo mới; câu mới cùng kỹ năng có thể cấp tiếp viện cho lượt mới, nhưng không tạo quyền nhận lại vật liệu. Hệ thống phân biệt tiếp tục lượt đang dở với chủ động chơi một lượt mới.
+Mốc có xác nhận tại lớp phải công bố rõ yêu cầu và phần mở khóa liên quan. Mô hình cơ sở tách thưởng học tập với thưởng chiến đấu; xác nhận có giám sát được ghi riêng, không tự phát sinh một khoản thưởng bổ sung. Lộ trình độc lập có câu kiểm tra lại thay thế để người học ngoài trung tâm vẫn phát triển được đảo cơ bản.
+8  Đảo cá nhân và chức năng công trình
+Hòn đảo là căn cứ lâu dài của mỗi học sinh. Người chơi xây, nâng cấp và di chuyển công trình trong khu đất cố định. Bản đồ có nhà chính, khu công trình, tuyến phòng thủ và vị trí đặt quân; đất xây dựng không mở sang đảo mới. Các tiểu cảnh xa trên hình chỉ là phông nền.
+Công trình
+Công dụng trong nhiệm vụ
+Liên hệ với hoạt động khác
+Nhà chính
+Mục tiêu bảo vệ; thể hiện cấp phát triển và điều kiện mở công trình.
+Mở màn và giới hạn nâng cấp theo tiến độ.
+Doanh trại
+Mở loại quân và quản lý cấp quân PvE.
+PvP cho chọn quân trong danh sách được phép của chế độ.
+Xưởng nâng cấp
+Nâng quân hoặc công trình bằng vật liệu.
+Xem rõ cấp hiện tại, tác dụng, chi phí và điều kiện.
+Kho
+Hiển thị số dư vật liệu và lịch sử nhận hoặc sử dụng.
+Bản đầu không dùng giới hạn kho gây mất phần thưởng.
+Vị trí phòng thủ
+Đặt hoặc đổi quân để tạo bố trí phòng thủ hợp lệ.
+Dùng cho nhiệm vụ bảo vệ đảo.
+Cổng đấu trường
+Mở chọn bạn và chuẩn bị trận PvP.
+Dẫn tới màn giao hữu, không tạo đảo thứ hai.
+Cách xây và nâng cấp
+Học sinh chọn công trình, xem các ô đặt hợp lệ, chi phí và hiệu quả rồi xác nhận. Máy chủ trừ vật liệu và ghi công trình trong cùng một lần xử lý; bấm lặp không xây trùng. Di chuyển công trình trong ô hợp lệ không mất phí. Công trình lớn không chiếm đường quái hoặc che vị trí cần thao tác.
+Ví dụ một bản thiết kế mở doanh trại cấp tiếp theo; học sinh vẫn cần đủ vật liệu để nâng. Màn xác nhận phải nói rõ thay đổi như mở pháo thủ hoặc tăng chỉ số PvE. Đồ trang trí tạo lựa chọn thẩm mỹ nhưng không cộng sức mạnh chiến đấu. Vườn là trang trí trong bản đầu, chưa có thu hoạch tự động theo giờ.
+Không có cướp tài nguyên, phá nhà vĩnh viễn, mất cấp hoặc chờ nâng cấp kéo dài trong bản thử nghiệm. Quái chỉ xuất hiện khi người chơi mở nhiệm vụ. Điều này giúp học sinh có thể nghỉ chơi mà không lo căn cứ bị mất thành quả.
+9  Xây dựng và nâng cấp làng
+Làng là khu xây dựng trên hòn đảo cá nhân. Người chơi dùng vật liệu kiếm từ nhiệm vụ để đặt công trình, mở quân, nâng cấp khả năng PvE và trang trí. Mỗi thay đổi được lưu lâu dài. Trận chiến chỉ sử dụng một bản bố trí đã lưu; kết thúc nhiệm vụ không làm biến mất nhà, quân đã mở hoặc cấp nâng của làng.
+Trạng thái làng khi bắt đầu
+Học sinh được cấp nhà chính, doanh trại cơ bản và kho, đồng thời có quân xạ thủ cùng định mức triển khai ban đầu đủ để chơi nhiệm vụ đầu tiên. Những thành phần khởi đầu này không yêu cầu trả vật liệu hoặc hoàn thành trận trước đó. Các ô còn trống dành cho công trình mở sau và đồ trang trí. Khu đất, bờ đảo và tuyến quái không mở rộng khi tăng cấp.
+Luồng xây một công trình mới
+Học sinh bấm Xây dựng để mở danh mục, chọn công trình và xem công dụng, điều kiện mở, chi phí cùng diện tích cần đặt. Công trình chưa mở vẫn có thể xem điều kiện, nhưng chưa được xác nhận xây. Bản thiết kế mở quyền xây; vật liệu là khoản phải chi khi xây, hai điều kiện được thể hiện riêng.
+Khi chọn công trình đã đủ điều kiện, hệ thống hiện bản xem trước trên đảo. Ô hợp lệ được đánh dấu xanh; ô trùng nhà, nằm ngoài đất, trên đường quái hoặc bệ quân được đánh dấu đỏ kèm lý do. Người chơi chọn vị trí, có thể hủy mà không mất vật liệu, hoặc bấm Xác nhận để hoàn tất. Trong bản đầu, xây dựng hoàn thành ngay sau khi hệ thống xác nhận, không có thời gian chờ theo giờ thực.
+Trạng thái
+Phản hồi trên giao diện
+Chưa mở công trình
+Hiện mốc hoặc bản thiết kế cần đạt và nút xem nhiệm vụ liên quan.
+Đã mở nhưng thiếu vật liệu
+Hiện số đang có, giá cần trả và số còn thiếu; chưa trừ tài nguyên.
+Đủ vật liệu nhưng ô không hợp lệ
+Nêu lý do và cho chọn vị trí khác; không ghi công trình.
+Đủ mọi điều kiện
+Hiện tổng giá và số dư sau xây trước bước xác nhận.
+Xây thành công
+Công trình xuất hiện, số dư cập nhật và có giao dịch trong lịch sử.
+Nâng cấp công trình và quân
+Bấm vào công trình mở bảng chức năng gồm cấp hiện tại, tác dụng đang có, tác dụng ở cấp tiếp theo, chi phí và điều kiện nâng. Nhà chính xác định giới hạn cấp; doanh trại mở danh sách loại quân; xưởng cải thiện chỉ số PvE của quân hoặc công trình đã mở. Màn nâng cấp phải ghi cụ thể thay đổi, chẳng hạn mở Pháo thủ hoặc tăng sát thương, thay vì chỉ đổi hình thức ngôi nhà.
+Nâng cấp được xác nhận như xây mới và không tự thực hiện khi đủ vật liệu. Nếu đang có trận, cấp mới chỉ áp dụng từ lượt mới; trận hiện tại và lượt khôi phục giữ cấu hình đã chốt lúc bắt đầu. PvP vẫn dùng chỉ số chuẩn hóa của chế độ, không lấy cấp nâng của làng để cộng thêm.
+10  Bố trí làng và ví dụ phát triển
+Di chuyển công trình trong khu đất cố định
+Học sinh chọn Chỉnh bố trí, chọn một công trình rồi chuyển đến ô hợp lệ. Hệ thống cho xem trước nhưng chỉ cập nhật khi bấm Lưu bố trí. Hủy thay đổi đưa làng về bản đã lưu. Di chuyển không tốn vật liệu và không làm mất cấp nâng. Đường quái, cổng vào và mục tiêu bảo vệ không được kéo sang vị trí làm hỏng tuyến đường.
+Những công trình cần thiết như nhà chính, doanh trại và kho không được xóa trong bản đầu. Công trình phụ và đồ trang trí có thể cất vào danh sách đồ đã sở hữu để bố trí lại sau; cất không hoàn vật liệu và đặt lại món đã sở hữu không trả thêm giá mua. Chưa có mua bán công trình hoặc tháo nhà để nhận lại tài nguyên.
+Bố trí làng được dùng trong chiến đấu như thế nào
+Các nhà quản lý quân, nâng cấp và kho nằm trong khu xây dựng; quân tác chiến được đặt ở bệ phòng thủ. Bản lưu ghi vị trí công trình, quân được chọn và vị trí ưu tiên triển khai. Khi mở nhiệm vụ bảo vệ đảo, hệ thống dùng bố trí hợp lệ này làm gợi ý và cấp định mức ban đầu của màn. Học sinh vẫn phải triển khai trong số quân và điểm tiếp viện cho phép; việc xây thêm nhà không tự sinh một đội quân miễn phí không giới hạn.
+Trong lượt nhiệm vụ, bố trí và nâng quân bằng tiếp viện chỉ áp dụng cho trận đó. Sau trận, học sinh có thể chủ động lưu cách sắp xếp phù hợp làm bố trí ưu tiên, nhưng không lưu tiếp viện dư hay cấp nâng tạm thời vào làng. Với màn đánh chặn, bản đồ nhiệm vụ có các bệ riêng và lấy danh sách quân đã mở từ làng; bản đồ đó không trở thành đất sở hữu.
+Ví dụ từ nhiệm vụ đầu đến công trình đầu tiên
+Bước
+Thao tác và thay đổi
+1  Khởi đầu
+Có nhà chính, doanh trại, kho và xạ thủ cơ bản để bắt đầu học và chơi.
+2  Hoàn thành phần học
+Đạt ngưỡng nhiệm vụ, nhận 80 vật liệu và bản thiết kế xưởng nếu mốc đã quy định.
+3  Chọn xây xưởng
+Xem giá minh họa 60 vật liệu, chọn ô hợp lệ và xác nhận; còn 20 vật liệu.
+4  Sử dụng xưởng
+Xem các gói nâng PvE đã mở. Xưởng không tự nâng quân và không tự tạo vật liệu.
+5  Chơi tiếp và phát triển
+Nhận phần thưởng chưa có hoặc nhiệm vụ mới, tích lũy để tự chọn lần nâng tiếp theo.
+Các con số trong ví dụ chỉ minh họa một lần xây, cùng khoản thưởng học tập ở phần trước; cần thử giá để học sinh có công trình mới sau một số nhiệm vụ phù hợp. Bản đầu không có thu hoạch theo giờ, công trình tự sinh tiền, phạt bỏ đăng nhập hoặc mất nhà khi thua. Nhịp phát triển do nhiệm vụ học tập và lựa chọn sử dụng vật liệu quyết định.
+11  Phát triển quân và cân bằng kinh tế
+Hai lớp phát triển
+Ở PvE, công trình và quân nâng cấp có tác dụng lâu dài để vượt nhiệm vụ khó hơn. Độ khó tăng theo tiến độ, giới thiệu thêm kiểu quái và nhu cầu phối hợp quân. Trận PvP bản đầu chuẩn hóa chỉ số và ngân sách để người cày nhiều không có lợi thế quyết định. Tất cả quân trong danh sách giao hữu cơ bản đều được dùng thử, kể cả khi chưa mở tại đảo.
+Như vậy đảo đóng góp trực tiếp vào PvE và thể hiện thành quả cá nhân. Trong PvP, người chơi thể hiện cách chọn đội hình và hiểu kiến thức; cấp đảo và vật liệu không được đổi thành sát thương. Trang phục có thể giữ để nhận diện nhưng không thay đổi luật. Hai chế độ cần hiển thị rõ để học sinh hiểu vì sao chỉ số quân khác nhau.
+Nguồn thu và nơi sử dụng vật liệu
+Nguồn hoặc khoản sử dụng
+Quy tắc bản đầu
+Nhiệm vụ học tập
+Thưởng một lần theo điều kiện; nhiệm vụ bổ sung có ngân sách tuần.
+Hoàn thành chiến đấu
+Thưởng lần đầu hoặc mốc thành tích đã định; không thưởng lặp vô hạn.
+PvP giao hữu
+Thưởng nhỏ trong ngân sách riêng; điều kiện cụ thể ở mục PvP.
+Xây và nâng cấp
+Giá được đặt theo số nhiệm vụ cần hoàn thành; có xem trước tác dụng.
+Trang trí
+Lựa chọn dùng vật liệu; không làm giảm quyền học hoặc tham gia cơ bản.
+Chuyển nhượng và mua vật liệu
+Không chuyển vật liệu giữa tài khoản; không mua bằng tiền thật trong thử nghiệm.
+Khi một nhiệm vụ đã nhận đủ thưởng, học sinh chuyển sang nhiệm vụ mới hoặc luyện lại không thưởng. Giới hạn tuần chỉ áp dụng cho phần thưởng bổ sung và PvP, không chặn việc học, sửa sai hoặc đọc giải thích. Tăng số lượt online không được xem là tiến bộ học tập.
+Theo dõi để điều chỉnh
+Trung tâm theo dõi thời gian cần để đủ vật liệu xây công trình đầu tiên, tỷ lệ học sinh bị thiếu vật liệu, các lựa chọn nâng cấp phổ biến và phần thưởng từ PvP so với học tập. Giá công trình, mức thưởng và nhịp mở quân được điều chỉnh sau thử nghiệm ngắn. Không công bố các con số cân bằng minh họa như trị số đã tối ưu.
+12  PvP giao hữu và chọn đội hình
+PvP trong bản 0.1 là trận đấu trực tiếp theo lượt giữa hai học sinh cùng online và đồng ý tham gia. Người chơi chọn bạn trong lớp, gửi lời mời, thống nhất chủ đề và vào phòng chuẩn bị. PvP bổ sung tương tác, không phải điều kiện bắt buộc để nhận phần thưởng học tập của lộ trình.
+Hình 4. Minh họa chọn ba robot trong cùng ngân sách trước một trận giao hữu.
+Chuẩn bị công bằng
+Hai bên dùng chỉ số chuẩn hóa, cùng danh sách quân và ngân sách. Ví dụ trên hình là ba robot trong 10 điểm: Hộ vệ 4, Xạ thủ 3 và Y sĩ 3. Điểm chọn quân không bị trừ khỏi tài khoản. Chi phí, số quân và đội hình mẫu là cấu hình thử nghiệm; cần có nhiều tổ hợp hợp lệ để việc chọn quân thực sự có ý nghĩa.
+Học sinh bố trí hàng trước và hàng sau, xem đội mình rồi khóa. Đội hình đối thủ được giữ kín đến lúc cả hai hoàn tất chuẩn bị. Đội hình đã khóa được giữ suốt trận; người chơi chọn lại hành động ở từng lượt. Vị trí các robot trong bản đầu phục vụ trình bày đội và nhận diện vai trò, chưa tạo hiệu ứng chặn đòn hoặc ưu tiên mục tiêu.
+Kết quả trận dùng một thanh máu chung cho đội. Cách chọn robot làm thay đổi sức mạnh tấn công, chặn đòn và hồi phục của cả đội theo bảng thông số đề xuất ở phần sau. Các nhãn hàng trong hình minh họa hướng phát triển sau; bản đầu chưa tính máu riêng từng robot hoặc hiệu ứng hàng trước và hàng sau.
+13  Lượt đấu và câu hỏi trong PvP
+Mỗi lượt gồm chọn kín hành động, khóa lựa chọn, trả lời câu hỏi riêng, chấm đồng thời, chạy hoạt ảnh và cập nhật trạng thái. Hai bên chỉ thấy kết quả hành động khi cả hai đã nộp hoặc hết thời gian. Người nộp trước chờ người còn lại; bấm nhanh không tăng sát thương.
+Hình 5. Minh họa hành động đã chọn và câu hỏi riêng trong một lượt PvP.
+Ba hành động cơ bản
+Học sinh chọn Tấn công để gây sát thương, Phòng thủ để giảm sát thương hoặc Hồi phục để lấy lại máu trong giới hạn tối đa. Trả lời đúng kích hoạt hành động đã khóa. Trả lời sai hoặc hết thời gian không kích hoạt hành động đó, nhưng đội vẫn có mức phòng thủ cơ bản. Luật chiến đấu không dùng điểm tiếp viện của PvE.
+Câu hỏi của hai bên được ghép theo cùng kỹ năng, trình độ và độ khó bằng các cặp đã duyệt. Không dùng hai bộ đề chênh lệch rõ rệt hoặc mặc định lấy câu dễ hơn chỉ vì học sinh khác tuổi. Nếu chưa có cặp phù hợp thì không mở trận tính thưởng theo chủ đề đó.
+Trong PvP không sửa câu và cấp lại hành động ngay trong cùng lượt vì điều đó kéo dài thời gian chờ và làm thay đổi kết quả đã công bố. Sau lượt có giải thích; sau trận có phần ôn bằng câu tương đương. Học sinh vẫn được sửa sai để học nhưng kết quả trận đã xác nhận được giữ, trừ trường hợp đề lỗi được xử lý riêng.
+14  Thông số đội hình PvP đề xuất
+Mỗi người chọn đúng ba robot khác nhau với tổng chi phí không quá 10 điểm. Các chỉ số PvP được chuẩn hóa cho cả hai bên. Đội hình làm thay đổi hiệu quả ba hành động bằng cách cộng đóng góp của từng robot; không dùng cấp nâng trên đảo để cộng thêm. Bảng sau là bộ số để kiểm thử, cần điều chỉnh sau khi học sinh chơi thử.
+Robot
+Chi phí
+Tấn công
+Chặn đòn
+Hồi phục
+Hộ vệ
+4
+4
+12
+0
+Xạ thủ
+3
+16
+4
+0
+Y sĩ
+3
+4
+4
+16
+Trinh sát
+2
+12
+2
+0
+Pháp sư
+4
+20
+0
+4
+Cách đọc chỉ số
+Chi phí chỉ dùng ở bước chọn đội, không bị tiêu hao mỗi lượt. Khi chọn Tấn công và trả lời đúng, đội gây sát thương bằng tổng cột Tấn công. Phòng thủ đúng dùng tổng Chặn đòn và phản lại 8 nếu bị tấn công. Hồi phục đúng dùng tổng Hồi phục, trong giới hạn máu tối đa. Nếu tổng hồi phục bằng 0 thì giao diện không cho chọn hành động hồi phục.
+Đội Hộ vệ, Xạ thủ và Y sĩ dùng đủ 10 điểm, có 24 tấn công, 20 chặn và 16 hồi phục. Đội Hộ vệ, Trinh sát và Pháp sư cũng dùng 10 điểm, có 36 tấn công, 14 chặn và 4 hồi phục. Người chơi thấy rõ đánh đổi giữa sức công và khả năng sống sót trước khi khóa đội hình.
+Vì sao chỉ dùng máu chung trong bản đầu
+Thanh máu chung giúp học sinh theo dõi ba lựa chọn hành động mà chưa cần chọn mục tiêu, xử lý robot bị hạ hoặc sắp lại hàng. Bố trí có vai trò chiến thuật đầy đủ trong PvE; PvP cơ bản tập trung vào phối hợp loại quân và chọn hành động. Hiệu ứng hàng trước, hàng sau là tính năng mở rộng cần bộ luật và thử cân bằng riêng.
+Các thông số này chưa chứng minh rằng mọi tổ hợp đều mạnh ngang nhau. Trước khi triển khai thưởng, nhóm cần thử các cặp đội hình, tìm chiến thuật thắng lặp, kiểm tra hành động nào hầu như không được chọn và điều chỉnh. Nếu chưa cân bằng được, chỉ mở giao hữu luyện tập trong phạm vi nhỏ.
+15  Luật PvP và xử lý kết nối
+Một bộ trị số minh họa để kiểm thử
+Mỗi đội bắt đầu với 100 máu và chơi tối đa năm lượt. Sức mạnh hành động lấy từ tổng thông số đội hình. Với đội mẫu Hộ vệ, Xạ thủ và Y sĩ: Tấn công đúng gây 24 sát thương; Phòng thủ đúng chặn 20 và phản lại 8 nếu bị tấn công; Hồi phục đúng lấy lại 16 máu. Trả lời sai chỉ chặn 4, không gây đòn phản hoặc hồi máu.
+Máy chủ giải quyết hai hành động cùng lúc: hồi máu trong giới hạn 100, tính đòn tấn công, trừ phần chặn rồi áp dụng phản đòn khi có điều kiện. Phản đòn không kích hoạt phản đòn tiếp. Sát thương sau chặn không âm. Ví dụ A tấn công đúng và B phòng thủ đúng thì B mất 4 máu, A mất 8. Nếu cả hai tấn công đúng, mỗi bên mất 24 máu.
+Đội hết máu thua; nếu cùng hết máu trong một lần xử lý thì hòa. Nếu hết năm lượt, so máu chung còn lại và bằng nhau thì hòa. Bộ luật thanh máu chung là phạm vi cơ bản; máu riêng từng robot và tác động vị trí cần một lần thử cân bằng riêng, không trộn hai cách tính trong cùng trận.
+Khi một bên chưa online hoặc mất kết nối
+Tình huống
+Cách xử lý dự kiến
+Bạn đang offline trước trận
+Có thể để lại lời mời; không bắt đầu trận hoặc tự kết luận bạn thua.
+Một bên mất mạng giữa lượt
+Tạm dừng tại trạng thái máy chủ đã xác nhận; giữ kín lựa chọn chưa công bố.
+Kết nối lại trong khoảng chờ
+Khôi phục cùng mã trận và lượt; không cấp lại thưởng hoặc cho sửa đáp án đã nộp.
+Quá khoảng chờ
+Ghi trận gián đoạn, không tính xếp hạng hoặc cấp thưởng thắng. Vẫn lưu phần học đã xác nhận.
+Thoát hoặc gián đoạn lặp nhiều
+Giới hạn tần suất mở trận theo cấu hình; giáo viên xem lịch sử trước khi can thiệp.
+Khoảng chờ ví dụ là 60 giây và chỉ dùng để thử độ ổn định; hạn trả lời câu hỏi được đặt riêng theo nhóm tuổi. Với lỗi hệ thống diện rộng, trận được ghi gián đoạn, không quy lỗi cho học sinh.
+Tấn công bản sao căn cứ khi bạn offline theo kiểu bất đồng bộ là phương án mở rộng sau bản 0.1. Phương án này cần luật công thủ, câu hỏi và phần thưởng riêng; không được mô tả như tính năng đã có trong cơ chế PvP theo lượt nêu trên.
+16  Thưởng PvP và bảo đảm công bằng
+Phần thưởng của giao hữu
+PvP có ngân sách riêng theo tuần do trung tâm cấu hình. Thưởng tham gia chỉ có khi trận hoàn tất và người chơi có ít nhất một câu đúng; thắng nhận thêm ít vật liệu. Trận hòa có thể nhận phần tham gia, không có thưởng thắng. Ví dụ kiểm thử dùng 5 vật liệu tham gia và thêm 2 khi thắng, tối đa ba trận có thưởng với cùng đối thủ trong tuần; các trận sau vẫn được chơi nhưng không sinh vật liệu.
+Ngân sách tổng phải đủ nhỏ để học sinh không cần PvP mới xây được công trình cốt lõi. Số trận thắng không dùng để xếp hạng học lực. Điểm mùa và xếp hạng công khai được để ngoài phạm vi bắt buộc của bản đầu; chỉ cân nhắc sau khi đánh giá công bằng và chuỗi thua.
+Học ở nhà và xác nhận hiểu bài
+Không thể bảo đảm bài làm tại nhà không có AI hoặc người khác trợ giúp. Hệ thống giảm lợi ích của việc lấy đáp án hàng loạt bằng giới hạn thưởng, câu tương đương và mốc xác nhận độc lập. Tốc độ làm bài hoặc đổi tab chỉ là thông tin cần xem xét, không tự động kết luận gian lận.
+Với lớp tại trung tâm, giáo viên có thể yêu cầu giải thích ngắn hoặc làm câu mới tại lớp cho một mốc quan trọng. Người chơi độc lập được dùng bài kiểm tra lại trong lộ trình chung và không bị yêu cầu có mặt tại trung tâm để mở toàn bộ công trình cơ bản. Báo cáo luôn phân biệt luyện tập có hỗ trợ và xác nhận có giám sát; hai hình thức không được quảng bá là có độ tin cậy giống nhau.
+Rủi ro
+Biện pháp trong bản đầu
+Nhường trận để lấy vật liệu
+Giới hạn tổng thưởng, số trận cùng cặp và không chuyển tài nguyên.
+Lặp yêu cầu nhận thưởng
+Mỗi điều kiện thưởng có mã; xác nhận và ghi giao dịch một lần.
+Bạn yếu liên tục thua
+Có PvE và ôn tập; PvP tự nguyện, cùng trình độ, không công khai nhóm thấp.
+Thiếu thời gian học tại nhà
+Nhiệm vụ chính có thể làm tại lớp, có gia hạn; không phạt mất chuỗi.
+Quấy rầy bằng lời mời
+Cho từ chối và chặn mời lặp; chỉ có biểu cảm mẫu, chưa có trò chuyện tự do.
+Giáo viên xem lịch sử câu trả lời và trận đấu để hỗ trợ học sinh. Mọi biện pháp hạn chế tài khoản cần có lý do và người phụ trách xem xét; không lấy kết quả một trận làm căn cứ nhận xét năng lực chung.
+17  Tổ chức hệ thống và quản lý dữ liệu
+Bản thử nghiệm là ứng dụng web trên máy tính, gồm giao diện học sinh và giáo viên. Giao diện học sinh hiển thị đảo, nhiệm vụ, chiến trường và đấu trường; giao diện giáo viên quản lý lớp, ngân hàng câu hỏi và báo cáo. Máy chủ là nơi xác nhận đáp án, tiến độ, trạng thái trận và giao dịch vật liệu.
+Nhóm dữ liệu
+Thông tin cần lưu
+Tài khoản và lớp
+Vai trò, thành viên đã duyệt, nhóm trình độ, quyền truy cập.
+Nội dung học
+Khóa học, mốc, lần giao, câu hỏi theo phiên bản, nhóm tương đương.
+Lượt trả lời
+Câu đã nhận, đáp án đã nộp, kết quả lần đầu, lần sửa, thời điểm xác nhận.
+Nhiệm vụ PvE
+Mã lượt, nhóm câu đã xử lý, đợt quái, quân và tiếp viện tại mốc lưu.
+Đảo và quân
+Ô đất, công trình, cấp nâng, quân đã mở và bố trí hợp lệ.
+Giao dịch thưởng
+Nguồn, điều kiện, số lượng, mã nhận một lần và thay đổi số dư.
+PvP
+Người chơi, chủ đề, đội hình, lượt, lựa chọn đã khóa và kết quả.
+Nguyên tắc xác nhận và khôi phục
+Giao diện không tự cộng vật liệu hoặc xác nhận thắng. Máy chủ kiểm tra điều kiện, ghi kết quả và trả trạng thái mới. Đáp án đúng không gửi cho học sinh trước khi chấm. Các lần bấm lại hoặc gửi lại cùng thao tác phải trả về kết quả đã ghi, không cộng tiền lần nữa. Lưu vật liệu và thay đổi công trình phải hoàn tất đồng bộ để không xảy ra trừ tiền nhưng chưa xây nhà.
+PvE lưu sau câu trả lời và tại đầu hoặc cuối đợt. Nếu mất mạng trong lúc quái đang chạy, khôi phục ở mốc chiến đấu gần nhất; các câu đã xác nhận vẫn được giữ và không cấp lại tiếp viện. Cần lưu các sự kiện câu hỏi sau mốc đó để dựng lại số dư đúng khi khôi phục. PvP lưu mỗi lượt ở máy chủ, không khôi phục dựa trên dữ liệu tự khai từ máy học sinh.
+Quyền xem và dữ liệu trẻ em
+Học sinh xem kết quả của mình, dùng biệt danh khi tương tác. Giáo viên chỉ xem lớp được phân công; quản trị viên quản lý tài khoản và nội dung theo quyền. Điểm, lời nhận xét và dấu hiệu cần hỗ trợ không công khai cho bạn học. Trung tâm thống nhất với phụ huynh mục đích, phạm vi thu thập, thời gian lưu và cách yêu cầu chỉnh sửa hoặc xóa dữ liệu trước thử nghiệm.
+18  Phạm vi bản thử nghiệm
+Bản thử nghiệm cần chạy trọn một vòng từ giao nội dung đến học, chiến đấu, nhận thưởng và xây công trình; đồng thời có một trận giao hữu giữa hai tài khoản. Không mở rộng mỹ thuật hoặc số màn trước khi các trạng thái hoàn thành và khôi phục hoạt động nhất quán.
+Nhóm chức năng
+Phải có để thử nghiệm
+Quản lý học tập
+Tài khoản theo vai trò, lớp và phê duyệt, lộ trình, mốc, ba dạng câu, đáp án và lời giải.
+PvE
+Một bản đồ mẫu, một tuyến đường, ba loại quân, ba đợt quái; câu hỏi giữa đợt, đúng sai và kiểm tra lại.
+Xây đảo
+Một đảo cố định, các ô xây, nhóm công trình cơ bản và nâng cấp có tác dụng PvE.
+Kinh tế
+Một loại vật liệu lâu dài; tiếp viện theo lượt; ngân sách thưởng và sổ giao dịch.
+PvP
+Mời và đồng ý, chỉ số chuẩn hóa, chọn quân, ba hành động, năm lượt, câu hỏi riêng và kết quả.
+Độ ổn định
+Tiếp tục lượt PvE, khôi phục lượt PvP, hết khoảng chờ, chống cộng thưởng lặp.
+Báo cáo
+Đúng đầu, đúng sau sửa, kỹ năng chưa đạt, trạng thái mốc, phần thưởng và xác nhận tại lớp.
+Các nội dung chưa triển khai trong bản đầu
+Chưa xây trình chạy Python hoặc Scratch, chấm chương trình, chat tự do, giao dịch vật liệu, thanh toán tiền thật, bang hội, xếp hạng mùa công khai, tấn công căn cứ bất đồng bộ hay hệ thống nhiều đảo. Boss đặc biệt, nhiều tuyến đường và tính máu riêng từng robot chỉ đưa vào khi vòng chơi cơ bản đã được thử.
+Trình tự triển khai theo phụ thuộc
+Bước một hoàn thiện tài khoản, nội dung, chấm và lưu tiến độ. Bước hai kết nối một màn PvE với tiếp viện và hai khoản thưởng. Bước ba đưa vật liệu vào xây và nâng cấp đảo. Bước bốn bổ sung PvP cơ bản, kết nối lại và giới hạn thưởng. Bước cuối chuẩn hóa báo cáo và chạy thử với giáo viên trước khi mời học sinh.
+Đây là thứ tự công việc, chưa phải cam kết thời hạn phát triển. Cần biết đội ngũ, số người dùng đồng thời và mức đồ họa mục tiêu để ước tính nhân lực, chi phí và hạ tầng. Không dùng thời gian thử nghiệm trong lớp làm thời gian xây toàn bộ sản phẩm.
+19  Kế hoạch thử nghiệm tại lớp
+Đề xuất thử trong một lớp, một môn và một chương học trong 4–6 tuần. Trước khi bắt đầu, trung tâm xác định số học sinh, thời lượng chơi trong buổi, người duyệt đề, người hỗ trợ lỗi và ngưỡng đánh giá. Việc thử không thay thế toàn bộ giờ học và bài thực hành lập trình.
+Giai đoạn
+Hoạt động
+Kết quả cần có
+Trước thử nghiệm
+Lấy mức kiến thức ban đầu, duyệt câu gốc và biến thể, tập huấn giáo viên.
+Dữ liệu nền và cấu hình dùng chung.
+Tuần 1
+Hướng dẫn làm nhiệm vụ, nhận thưởng và xây công trình đầu.
+Biết học sinh có tự hiểu thao tác hay không.
+Tuần 2–3
+Lặp nhiệm vụ theo tiến độ lớp; theo dõi câu sai và nhịp nâng cấp.
+Điều chỉnh độ dài câu, phần thưởng và độ khó.
+Tuần 3–4
+Mở giao hữu tự nguyện với cặp câu đã duyệt.
+Đánh giá mức vui, công bằng, chờ và gián đoạn.
+Tuần 4–6
+Kiểm tra bằng câu mới, hỏi phản hồi, tổng hợp công sức giáo viên.
+Quyết định tiếp tục, chỉnh cơ chế hoặc thu hẹp phạm vi.
+Cách đo hiệu quả
+Hiểu bài được đo bằng câu mới thực hiện độc lập, cùng mục tiêu và độ khó tương đương trước và sau; tách kết quả có giám sát với luyện ở nhà. Không dùng số vật liệu hoặc lượt đăng nhập thay cho kết quả kiến thức. Với một lớp nhỏ không có nhóm so sánh, báo cáo chỉ mô tả biến đổi quan sát được, chưa kết luận trò chơi là nguyên nhân duy nhất.
+Hứng thú được theo dõi bằng tỷ lệ học sinh hoàn thành nhiệm vụ từng tuần, tỷ lệ quay lại trong nhóm có cơ hội truy cập và câu hỏi ngắn về lý do muốn chơi hoặc bỏ chơi. Quan sát riêng học sinh yếu, học sinh ít thời gian online và những em không thích PvP.
+Công bằng PvP được xem qua số trận hoàn tất, tỷ lệ từ chối lời mời, chuỗi thua, mức chênh lệch đề và phản hồi của cả hai bên. Vận hành được đo bằng số phút giáo viên soạn, giao, chữa đề và xử lý tranh chấp. Sự cố cần ghi rõ mất mạng, sai đáp án, sai thưởng hoặc khó thao tác để tìm đúng nguyên nhân.
+Chỉ mở rộng khi dữ liệu cho thấy việc ôn tập được duy trì, học sinh đang gặp khó vẫn tham gia được và giáo viên có thể vận hành. Những ngưỡng cụ thể phải được trung tâm chốt trước khi thu kết quả, tránh chọn tiêu chí có lợi sau thử nghiệm.
+20  Nghiệm thu và quyết định thiết kế tiếp theo
+Nội dung kiểm tra
+Điều kiện quan sát được
+Lớp và quyền
+Tài khoản chưa duyệt không vào nhiệm vụ riêng; giáo viên chỉ xem lớp có quyền.
+Câu hỏi và sửa sai
+Một yêu cầu sai được giải thích, kiểm tra bằng biến thể và chỉ tính đạt một lần.
+Tách học và chiến đấu
+Đạt 6/8 nhưng thua vẫn nhận đúng phần học; thắng với 5/8 chưa hoàn thành mốc.
+Vật liệu và xây dựng
+Bấm lặp không cộng thưởng hoặc trừ chi phí hai lần; số dư khớp giao dịch.
+Tiếp viện
+Điểm dùng đúng trong lượt, không đổi sang vật liệu; lượt mới và khôi phục được phân biệt.
+PvP
+Hai bên cùng giới hạn; công bố đồng thời; kết quả và trường hợp hòa được tính theo luật.
+Kết nối
+Mất mạng không xóa kết quả đã xác nhận; quá hạn PvP ghi gián đoạn đúng quy tắc.
+Báo cáo
+Tách đúng đầu, sau sửa, chưa đạt và xác nhận có giám sát; không suy học lực từ thắng trận.
+Những quyết định cần xác nhận trước khi lập trình rộng
+Trung tâm chọn lớp và môn đầu tiên, số học sinh, thời lượng dùng game mỗi buổi và người phụ trách duyệt nội dung. Bộ câu hỏi phải có đủ biến thể cho sửa sai và các cặp tương đương dùng trong PvP, không chỉ đủ câu để hiển thị màn minh họa.
+Nhóm phát triển cần thử nhanh chi phí quân, điểm tiếp viện ban đầu, nhịp nhóm câu trước đợt quái và tỷ lệ thưởng học so với thưởng chiến đấu. Với PvP, dùng thanh máu chung và ba hành động để kiểm chứng trước; chỉ bổ sung hàng trước, hàng sau hoặc máu riêng khi có luật rõ và dữ liệu cho thấy học sinh hiểu được.
+Các phương án tấn công căn cứ offline, đấu xếp hạng và hiệu ứng boss được ghi trong danh sách mở rộng. Nếu lựa chọn chúng, cần viết lại luật và phạm vi tương ứng trước khi đưa vào tài liệu nghiệm thu; không triển khai song song hai cơ chế chiến đấu chưa thống nhất.
+21  Cơ sở tham khảo và giới hạn của đề xuất
+Prodigy cung cấp ví dụ về hoạt động luyện tập qua trò chơi và công cụ dành cho giáo viên [1]. CodeCombat là một tham khảo về trải nghiệm học lập trình trong game và không gian quản lý lớp [2]. Hai sản phẩm giúp tham khảo cách tổ chức, không chứng minh Đảo Tri Thức sẽ đạt cùng kết quả.
+Tổng hợp của Sailer và Homner ghi nhận các tác động tích cực lên kết quả nhận thức, động lực và hành vi trong các nghiên cứu được phân tích; độ ổn định và mức tác động khác nhau theo cách nghiên cứu [3]. Nghiên cứu của Almeida và cộng sự tổng hợp những tác dụng không mong muốn, trong đó có vấn đề liên quan điểm, cạnh tranh và bảng xếp hạng [4]. Vì vậy, hiệu quả cần được kiểm chứng trong đúng lớp và cách vận hành dự kiến.
+Tài liệu tham khảo
+[1] Prodigy Education. Prodigy for Educators.https://www.prodigygame.com/main-en/teachers
+[2] CodeCombat. Teacher Dashboard.https://codecombat.com/teachers
+[3] Sailer, M. và Homner, L. (2020). The Gamification of Learning: a Meta-analysis. Educational Psychology Review, 32, 77–112.https://doi.org/10.1007/s10648-019-09498-w
+[4] Almeida, C., Kalinowski, M., Uchoa, A. và Feijó, B. (2023). Negative Effects of Gamification in Education Software: Systematic Mapping and Practitioner Perceptions. Information and Software Technology, 156, 107142.https://doi.org/10.1016/j.infsof.2022.107142Bản tác giả: https://arxiv.org/abs/2305.08346
+Giới hạn của bản đề xuất
+Chưa có dữ liệu thực nghiệm về mức hiểu bài, mức hứng thú lâu dài hoặc cân bằng chiến đấu của thiết kế này. Mức thưởng, chi phí quân, số lượt, khoảng chờ và ngưỡng đạt trong báo cáo là ví dụ để xây mẫu thử. Chưa ước tính chi phí hoặc cam kết lịch phát triển khi chưa xác định nguồn lực.
+Các hình được tạo bằng AI hoặc là phác thảo giao diện, chưa phải ảnh chụp sản phẩm đã triển khai. Tên học sinh và số liệu trên hình là giả định. Các hình đội hình thể hiện hướng mỹ thuật; hiệu ứng hàng trước và hàng sau là phương án mở rộng cần kiểm thử, không tự phát sinh luật ngoài phần mô tả.

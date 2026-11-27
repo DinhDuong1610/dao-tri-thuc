@@ -1,0 +1,64 @@
+# Unity (project in unity/)
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/MemoryCaptures/
+unity/*.csproj
+unity/*.sln
+unity/*.user
+unity/*.pidb
+unity/*.pdb
+unity/*.mdb
+unity/*.opendb
+unity/*.VC.db
+unity/sysinfo.txt
+unity/.vsconfig
+unity/.vs/
+unity/.vscode/
+TestResults/
+
+# .NET sim
+sim/**/bin/
+sim/**/obj/
+
+# Backend / web
+backend/supabase/.branches/
+backend/supabase/.temp/
+web/node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Agent runtime files
+docs/ai/MERGE_LOCK.d/
+docs/ai/reports/*.out
+docs/ai/reports/*.log
+
+# Raw asset packs never live in the repo (see docs/art/ASSET_SOURCING.md)
+*.unitypackage
+asset-sources/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.tmp
+.idea/
+.vs/
+__pycache__/
+unity/.utmp/
+unity/[Rr]ecordings/
+*.blend1
+backend/supabase/.env*
+docs/ai/reports/*.log.err

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "synthetic-development-only",
+  "missionId": "demo-python-operators",
+  "contentVersionId": "demo-python-operators-v1",
+  "rewardScopeId": "demo-python-operators-original",
+  "note": "Nội dung tổng hợp để thử ba kiểu câu, nhóm 3/3/2 và biến thể. Chưa có giáo viên duyệt, chưa đủ tài liệu giảng dạy; không nhúng đáp án này vào build lớp học.",
+  "requirements": [
+    {
+      "id": "r01-multiply", "waveGroup": 1,
+      "original": {"id": "q01-v1", "kind": "shortAnswer", "prompt": "print(3 * 2) in ra giá trị nào?", "acceptedAnswers": ["6"], "trimEdges": true, "ignoreCase": false, "explanation": "Dấu * là phép nhân; 3 nhân 2 bằng 6."},
+      "equivalent": {"id": "q01e-v1", "kind": "shortAnswer", "prompt": "print(4 * 2) in ra giá trị nào?", "acceptedAnswers": ["8"], "trimEdges": true, "ignoreCase": false, "explanation": "4 nhân 2 bằng 8."}
+    },
+    {
+      "id": "r02-add", "waveGroup": 1,
+      "original": {"id": "q02-v1", "kind": "singleChoice", "prompt": "Kết quả của 3 + 4 là gì?", "options": [{"id": "a", "text": "7"}, {"id": "b", "text": "12"}, {"id": "c", "text": "34"}], "correctOptionId": "a", "explanation": "Dấu + cộng hai số; 3 cộng 4 bằng 7."},
+      "equivalent": {"id": "q02e-v1", "kind": "singleChoice", "prompt": "Kết quả của 5 + 3 là gì?", "options": [{"id": "a", "text": "15"}, {"id": "b", "text": "8"}, {"id": "c", "text": "53"}], "correctOptionId": "b", "explanation": "5 cộng 3 bằng 8."}
+    },
+    {
+      "id": "r03-subtract", "waveGroup": 1,
+      "original": {"id": "q03-v1", "kind": "trueFalse", "prompt": "9 - 4 bằng 5. Đúng hay sai?", "correctAnswer": true, "explanation": "9 trừ 4 còn 5."},
+      "equivalent": {"id": "q03e-v1", "kind": "trueFalse", "prompt": "8 - 3 bằng 4. Đúng hay sai?", "correctAnswer": false, "explanation": "8 trừ 3 bằng 5, không phải 4."}
+    },
+    {
+      "id": "r04-parentheses", "waveGroup": 2,
+      "original": {"id": "q04-v1", "kind": "shortAnswer", "prompt": "print((2 + 3) * 2) in ra giá trị nào?", "acceptedAnswers": ["10"], "trimEdges": true, "ignoreCase": false, "explanation": "Tính trong ngoặc trước: 2 + 3 = 5, rồi nhân 2 được 10."},
+      "equivalent": {"id": "q04e-v1", "kind": "shortAnswer", "prompt": "print((1 + 2) * 3) in ra giá trị nào?", "acceptedAnswers": ["9"], "trimEdges": true, "ignoreCase": false, "explanation": "1 + 2 = 3, rồi nhân 3 được 9."}
+    },
+    {
+      "id": "r05-precedence", "waveGroup": 2,
+      "original": {"id": "q05-v1", "kind": "shortAnswer", "prompt": "print(2 + 3 * 4) in ra giá trị nào?", "acceptedAnswers": ["14"], "trimEdges": true, "ignoreCase": false, "explanation": "Nhân trước cộng sau: 3 * 4 = 12, rồi cộng 2 bằng 14."},
+      "equivalent": {"id": "q05e-v1", "kind": "shortAnswer", "prompt": "print(3 + 2 * 5) in ra giá trị nào?", "acceptedAnswers": ["13"], "trimEdges": true, "ignoreCase": false, "explanation": "2 * 5 = 10, rồi cộng 3 bằng 13."}
+    },
+    {
+      "id": "r06-integer-division", "waveGroup": 2,
+      "original": {"id": "q06-v1", "kind": "shortAnswer", "prompt": "print(7 // 2) in ra giá trị nào?", "acceptedAnswers": ["3"], "trimEdges": true, "ignoreCase": false, "explanation": "Với hai số dương này, // lấy phần nguyên của thương; 7 // 2 bằng 3."},
+      "equivalent": {"id": "q06e-v1", "kind": "shortAnswer", "prompt": "print(9 // 2) in ra giá trị nào?", "acceptedAnswers": ["4"], "trimEdges": true, "ignoreCase": false, "explanation": "9 chia 2 được 4 dư 1; 9 // 2 bằng 4."}
+    },
+    {
+      "id": "r07-remainder", "waveGroup": 3,
+      "original": {"id": "q07-v1", "kind": "shortAnswer", "prompt": "print(7 % 3) in ra giá trị nào?", "acceptedAnswers": ["1"], "trimEdges": true, "ignoreCase": false, "explanation": "% lấy phần dư; 7 chia 3 dư 1."},
+      "equivalent": {"id": "q07e-v1", "kind": "shortAnswer", "prompt": "print(8 % 3) in ra giá trị nào?", "acceptedAnswers": ["2"], "trimEdges": true, "ignoreCase": false, "explanation": "8 chia 3 dư 2."}
+    },
+    {
+      "id": "r08-power", "waveGroup": 3,
+      "original": {"id": "q08-v1", "kind": "shortAnswer", "prompt": "print(2 ** 3) in ra giá trị nào?", "acceptedAnswers": ["8"], "trimEdges": true, "ignoreCase": false, "explanation": "** là lũy thừa; 2 mũ 3 bằng 2 * 2 * 2 = 8."},
+      "equivalent": {"id": "q08e-v1", "kind": "shortAnswer", "prompt": "print(3 ** 2) in ra giá trị nào?", "acceptedAnswers": ["9"], "trimEdges": true, "ignoreCase": false, "explanation": "3 mũ 2 bằng 3 * 3 = 9."}
+    }
+  ]
+}

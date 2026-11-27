@@ -1,0 +1,61 @@
+# Decisions
+
+Chỉ ghi quyết định **PM đã chốt** về sản phẩm, mang sang từ dự án cũ (mã gốc `DEC-xxx` giữ trong ngoặc để tra cứu ở [legacy-v1/decisions.md](../sources/legacy-v1/decisions.md)). Các đề xuất kỹ thuật cũ (Dev-proposed) **không** mang sang — sẽ quyết lại khi lập kế hoạch.
+
+Không bàn lại các mục dưới đây trừ khi PM yêu cầu.
+
+| Mã | Ngày | Quyết định |
+| --- | --- | --- |
+| D-01 | 10/11/2026 | Học sinh dùng game Unity; giáo viên dùng web; dữ liệu dùng chung qua máy chủ. (DEC-002) |
+| D-02 | 10/11/2026 | Chỉ dùng asset miễn phí, nguồn rõ ràng; kiểm tra giấy phép đúng bản tải. (DEC-003) |
+| D-03 | 11/11/2026 | Nền tảng học sinh: **Windows cài đặt**; chưa làm WebGL/điện thoại. (DEC-011) |
+| D-04 | 11/11/2026 | Lớp thử đầu: **Tin học (Python) THCS**. (DEC-012) |
+| D-05 | 11/11/2026 | Thử 1 lớp ~10 học sinh, phòng máy Windows, mạng ổn. (DEC-013) |
+| D-06 | 11/11/2026 | Backend: dịch vụ quản lý **có gói miễn phí** (DB + auth + realtime); PM tạo tài khoản, không phát sinh phí (cách cập nhật khu vực: xem P-19). Học sinh đăng nhập bằng tài khoản giáo viên cấp (tên + mật khẩu/PIN, không email). (DEC-014) |
+| D-07 | 11/11/2026 | Giai đoạn nội bộ, PM chịu trách nhiệm dữ liệu; cần chính sách + đồng ý trước khi mở rộng. (DEC-015) |
+| D-08 | 11/11/2026 | Thưởng lần đầu gắn với **bộ đề**; giao lại/đổi lớp không nhận lại. (DEC-017) |
+| D-09 | 11/11/2026 | PvP: đúng Attack/Heal không tự chặn; đúng Defend chặn theo đội, sai/timeout chặn 4. (DEC-018) |
+| D-10 | 11/11/2026 | PvP mất mạng: máy chủ dừng đồng hồ lượt; quá 60 giây ghi Interrupted. (DEC-019) |
+| D-11 | 11/11/2026 | PvP đề có đáp án lỗi → hủy trận, không thưởng/phạt/xếp hạng. (DEC-020) |
+| D-12 | 11/11/2026 | Dùng Git + repository riêng tư. (DEC-022) |
+| D-13 | 11/11/2026 | **Mỗi lớp một khu vực đại dương, mỗi học sinh một đảo**; game online, thấy đảo và hoạt động của bạn; mục tiêu thúc đẩy làm nhiều bài, xây nhiều hơn. (DEC-031) |
+| D-14 | 11/11/2026 | Hai loại: nhiệm vụ thường và **contest đặc biệt** (thưởng theo bậc, xếp hạng theo học + chiến đấu, không tốc độ). Tương tác đảo: chỉ thách đấu khi cả hai online; thăm đảo chỉ xem. Bảng xếp hạng hiện tên thật. Thứ tự: nối online thật trước, rồi contest và PvP. Web giáo viên tối thiểu. (DEC-032) |
+| D-15 | 11/11/2026 | Luyện tập: 10 vật liệu/lượt đạt, tối đa 30/ngày; lần đầu đạt = 100 (80 học + 20 chiến đấu). (DEC-034) |
+| D-16 | 11/11/2026 | Vận hành thử: giáo viên soạn, PM duyệt; 20–30 phút/buổi, chỉ trên lớp; contest mở/đóng tay; vắng làm bù không xếp hạng; top 3 thêm 30/20/10 + huy hiệu; PvP thắng 10, hòa/thua 3, trần 30/tuần, tối đa 2 trận có thưởng cùng bạn/tuần; bảng chính theo điểm xây dựng; mất mạng tạm dừng; chưa có tự học ngoài lớp; báo cáo tối thiểu + xuất Excel/CSV. (DEC-035) |
+| D-17 | 11/11/2026 | Điểm contest = 10×đạt ngay + 6×đạt sau sửa + máu Nhà chính (0–10) + 20 nếu thắng; contest dùng chỉ số chuẩn hóa; danh mục công trình mở rộng đủ 4–6 tuần (~1.200 vật liệu); huy hiệu top 3 không cộng sức mạnh. (DEC-036) |
+| D-18 | 11/11/2026 | Hình ảnh/UI phải **làm theo concept PM**; dùng gói free Asset Store cùng phong cách, chỉnh trên bản sao; **tạm hoãn PvP**; không mua gói trả phí; đổi render pipeline phải PM quyết. (DEC-037) |
+| D-19 | 11/11/2026 | Quy trình Git: nhánh chức năng từ `dev` → PR → merge `dev`; **không đụng `main`**. (DEC-038) |
+| D-20 | 12/11/2026 | Bản demo trông như sản phẩm thật: không nhãn "CHẾ ĐỘ THỬ"/mock/mã task trên UI; bạn cùng lớp giả lập dùng tên hư cấu. (DEC-046) |
+| D-21 | 28/11/2026 | **Khởi động lại dự án** trong `dao-tri-thuc/`, chỉ giữ context; kế hoạch, kiến trúc, code làm lại từ đầu. |
+| D-22 | 28/11/2026 | **Đội agent**: 2 Claude (Opus 5.5 medium) quản lý, lập kế hoạch, quyết định, giao việc, commit, duyệt; 3 Codex (`gpt-6.1-sol` medium) code chính, viết test, chạy test; 1 Gemini (`neon`) model 3D + UX/UI. Chi tiết: [ROLES.md](ROLES.md). |
+| D-23 | 28/11/2026 | **Nguồn asset**: ưu tiên gói miễn phí trên itch.io và Unity Asset Store, tìm kiếm rộng để không bỏ sót; Claude dùng tài khoản PM để thêm/tải. Gemini được dùng Blender để sửa model có sẵn (đổi màu, animation); tự dựng model chỉ khi thật cần (tốn token). |
+
+## Đề xuất của CL-1 (Proposed)
+
+Mục có `[PM]` cần PM xác nhận ở gate G0a; mục còn lại CL-1 áp dụng ngay và có thể đổi nếu spike cho thấy cần.
+
+| Mã | Đề xuất | Lý do ngắn | Duyệt |
+| --- | --- | --- | --- |
+| P-01 | Unity **6000.0.85f1 LTS** (đã cài) | LTS, dự án làm lại không cần giữ 2022.3 | CL-1 |
+| P-02 | Render **URP**, fallback Built-in | Gói stylized mới và Unity 6 ưu tiên URP; toon + post nhẹ | `[PM]` (D-18) |
+| P-03 | UI game bằng **UI Toolkit** (UXML/USS) | File text: agent viết/review/merge được; tách GM-1 (giao diện) và CX-3 (logic) qua Hợp đồng UI | CL-1 |
+| P-04 | Backend **Supabase Free**, 2 project (dev, pilot) | Transaction + unique cho thưởng, auth, web dùng thẳng; không phí | `[PM]` (D-06: PM tạo tài khoản) |
+| P-05 | Web giáo viên: React + Vite + TS + Tailwind + shadcn/ui, host tĩnh miễn phí | Đơn giản, đủ cho web tối thiểu | CL-1 |
+| P-06 | Lõi C# thuần + `sim/`: 2 thư viện `netstandard2.1`/C# 9 (soi gương asmdef) + test `net8.0` | Codex test song song không mở Unity; vi phạm C# 9 lỗi ngay ở sim | CL-1 |
+| P-07 | Xác thực trận cho pilot: **C+** — seed server cấp, server tính tiếp viện, kiểm lệnh + giới hạn, lưu log lệnh, audit bằng sim C#; phương án A (sim TS chạy lại) sau pilot | Thưởng chiến đấu 20/100, lớp có giám sát; tránh 2 bản sim | `[PM]` Q-23 (C+ chỉ giữ một phần bất biến #6) |
+| P-08 | Worker (Codex/Gemini) **không commit**; CL-2 review + commit + merge; một worktree/nhánh mỗi task; bảng điều phối chỉ CL-1 ghi | Tránh xung đột, mọi thay đổi đều được duyệt | CL-1 |
+| P-09 | Mua/tải asset theo **đợt**: GM-1 lập shortlist → PM duyệt cả đợt một lần → CL-1 thao tác trên tài khoản PM | Đáp ứng D-23 mà vẫn có xác nhận của chủ tài khoản | `[PM]` |
+| P-10 | Git LFS cho file nhị phân; chỉ commit asset đang dùng; gói gốc ngoài repo | Quota LFS Free 1 GB | CL-1 |
+| P-11 | Tối đa 2 worktree Unity cùng lúc (script chặn); task không cần Unity dùng worktree `--code-only` | R-01 | CL-1 |
+| P-12 | Bảng chuỗi UI: file JSON `vi.json` tự quản (không dùng gói Unity Localization) | Chỉ một ngôn ngữ; đơn giản, agent sửa được | CL-1 |
+| P-13 | Giáo viên đăng nhập web bằng email + mật khẩu (Supabase Auth); học sinh username + PIN | Giáo viên là người lớn, cần khôi phục mật khẩu | CL-1 |
+| P-14 | License asset: nhận CC0, CC-BY (ghi công ở màn Credits), Unity Asset Store Standard EULA (repo phải riêng tư/nội bộ), Fab Standard, itch.io cho phép thương mại. **Loại** NC/cá nhân/chỉ giáo dục, ND, SA, GPL, Fab "UE-Only", CGTrader "Editorial", không rõ | Tránh rủi ro khi mở rộng/thương mại hóa sau pilot | CL-1 |
+| P-15 | Tính năng hoãn (PvP, boss, mở khóa bản thiết kế) **ẩn hẳn** trong 0.1, không hiện "Sắp có" | D-20: demo như sản phẩm thật | CL-1 (PM đổi được ở Q-09) |
+| P-16 | Giữ **nâng quân tạm trong trận** (chi tiếp viện, tối đa cấp 3, reset mỗi lượt), tách khỏi nâng công trình lâu dài | REQ-007 và PROJECT_BRIEF mục 5.1 | CL-1 |
+| P-17 | Web giáo viên 0.1 = tối thiểu (lớp, tài khoản, nhập file đề, giao, contest, báo cáo, xuất); khóa học/mốc, ngân hàng câu, duyệt đề trên web để sau 0.1 | D-14 "web tối thiểu" | CL-1 (Q-16) |
+| P-18 | Backend dev chạy trên project Supabase cloud + GitHub Actions; không dùng Docker local mặc định | Đĩa C: không đủ cho WSL/Docker | CL-1 |
+| P-19 | Khu vực lớp cập nhật bằng polling 3–5 s + `last_seen`; realtime WebSocket để sau | 10 học sinh; tránh thư viện Realtime C# khó với Unity | CL-1 |
+| P-20 | CI GitHub Actions (sim, backend, web), checkout `lfs: false`; hook pre-commit dự án | Kiểm tự động, giảm tải reviewer | CL-1 |
+| P-21 | File điều phối (`docs/ai/**`, `docs/plan/**`) CL-1 commit thẳng lên `dev`; còn lại qua PR | Worktree mới luôn thấy spec/bảng mới nhất | CL-1 |
+| P-22 | Lane: CX-1 Core (M2) rồi Web (M5); CX-2 Backend; CX-3 Client bắt đầu sớm trên mock theo API_CONTRACT | Cân tải; CX-2 không gánh cả backend lẫn web | CL-1 |
+| P-23 | Build Windows **Mono** (không IL2CPP) | IL2CPP cần VS C++ workload nhiều GB trên C: | CL-1 |
