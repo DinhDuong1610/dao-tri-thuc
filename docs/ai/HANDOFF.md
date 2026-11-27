@@ -1,5 +1,24 @@
 # Handoff
 
+## 28/11/2026 — CL-1: T-005 merge; giao T-201 + T-004a
+
+**Đã làm**
+- Review T-005 (CX-1): chạy lại build/test/format ngoài sandbox (11/11), sửa thiếu shim `IsExternalInit` ở Application → PR #3 merge `10e7d6b`.
+- Sửa `gen-meta.py` crash trên console cp1252 → PR #4 `7abc524`.
+- Giao song song: **T-201** → CX-1 (`../dtt-wt/T-201-content-format`), **T-004a** → CX-3 (`../dtt-wt/T-004a-unity-skeleton`). Cả hai chạy nền trong phiên CL-1.
+
+**Bài học vòng thử**
+- Sandbox Codex không restore NuGet qua TLS (NU1301) → worker tự tải gói bằng Python vào `obj/`; reviewer phải chạy lại lệnh gốc ngoài sandbox.
+
+**Bước tiếp**
+- Review T-201, T-004a khi xong; T-004a xong → T-004b (cần D ≥ 25 GB, sau A-01 ngày 29/11). Sau T-201 → T-211 (CX-1).
+
+**Lệnh chạy lại nếu phiên đóng**
+```bash
+tools/agents/codex-task.sh 1 ../dtt-wt/T-201-content-format docs/ai/tasks/T-201.md ../dtt-wt/T-201-content-format/docs/ai/reports/T-201.out
+tools/agents/codex-task.sh 3 ../dtt-wt/T-004a-unity-skeleton docs/ai/tasks/T-004a.md ../dtt-wt/T-004a-unity-skeleton/docs/ai/reports/T-004a.out
+```
+
 ## 28/11/2026 — CL-1: merge PR #1, #2; giao T-005
 
 **Đã làm**
