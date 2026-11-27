@@ -131,6 +131,10 @@ def write_meta(p: Path) -> Path:
 
 
 def main(argv=None) -> int:
+    # Console Windows (cp1252) không in được "✗"/tiếng Việt → ép UTF-8, thay ký tự lỗi thay vì crash.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Sinh .meta cho file/thư mục mới dưới unity/Assets")
     ap.add_argument("--dry-run", action="store_true", help="chỉ in danh sách, không ghi")
     ap.add_argument("paths", nargs="+")
