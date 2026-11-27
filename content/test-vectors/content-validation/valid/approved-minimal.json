@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "code": "py-multiply",
+  "rewardScopeId": "py-multiply",
+  "title": "Luyện phép nhân",
+  "subject": "python",
+  "grade": 7,
+  "version": 1,
+  "passThreshold": 1,
+  "waveGroupSizes": [
+    1
+  ],
+  "mandatoryRequirementCodes": [
+    "r01-multiply"
+  ],
+  "status": "approved",
+  "requirements": [
+    {
+      "code": "r01-multiply",
+      "title": "Phép nhân",
+      "waveGroup": 1,
+      "order": 1,
+      "questions": [
+        {
+          "code": "q01",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(3 * 2)",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "explanation": "Phép nhân: 3 * 2 cho kết quả 6."
+        },
+        {
+          "code": "q01v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(4 * 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Phép nhân: 4 * 2 cho kết quả 8."
+        },
+        {
+          "code": "q01v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 11. Đúng hay sai?",
+          "codeBlock": "print(5 * 2)",
+          "correctAnswer": false,
+          "explanation": "Phép nhân: 5 * 2 cho kết quả 10."
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approvedBy": "PM",
+    "approvedAt": "2026-12-01"
+  }
+}

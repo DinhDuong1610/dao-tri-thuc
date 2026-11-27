@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "code": "py-operators",
+  "rewardScopeId": "py-operators",
+  "title": "Toán tử Python",
+  "subject": "python",
+  "grade": 7,
+  "version": 1,
+  "passThreshold": 6,
+  "waveGroupSizes": [
+    3,
+    3,
+    2
+  ],
+  "mandatoryRequirementCodes": [
+    "unknown"
+  ],
+  "status": "synthetic",
+  "requirements": [
+    {
+      "code": "r01-multiply",
+      "title": "Phép nhân",
+      "waveGroup": 1,
+      "order": 1,
+      "questions": [
+        {
+          "code": "q01",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(3 * 2)",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "6",
+          "explanation": "Phép nhân: 3 * 2 cho kết quả 6."
+        },
+        {
+          "code": "q01v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(4 * 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Phép nhân: 4 * 2 cho kết quả 8."
+        },
+        {
+          "code": "q01v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 10. Đúng hay sai?",
+          "codeBlock": "print(5 * 2)",
+          "correctAnswer": true,
+          "explanation": "Phép nhân: 5 * 2 cho kết quả 10."
+        }
+      ]
+    },
+    {
+      "code": "r02-add",
+      "title": "Phép cộng",
+      "waveGroup": 1,
+      "order": 2,
+      "questions": [
+        {
+          "code": "q02",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(3 + 2)",
+          "acceptedAnswers": [
+            "5"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "5",
+          "explanation": "Phép cộng: 3 + 2 cho kết quả 5."
+        },
+        {
+          "code": "q02v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(4 + 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "6"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Phép cộng: 4 + 2 cho kết quả 6."
+        },
+        {
+          "code": "q02v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 7. Đúng hay sai?",
+          "codeBlock": "print(5 + 2)",
+          "correctAnswer": true,
+          "explanation": "Phép cộng: 5 + 2 cho kết quả 7."
+        }
+      ]
+    },
+    {
+      "code": "r03-subtract",
+      "title": "Phép trừ",
+      "waveGroup": 1,
+      "order": 3,
+      "questions": [
+        {
+          "code": "q03",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(7 - 2)",
+          "acceptedAnswers": [
+            "5"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "5",
+          "explanation": "Phép trừ: 7 - 2 cho kết quả 5."
+        },
+        {
+          "code": "q03v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(8 - 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "6"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Phép trừ: 8 - 2 cho kết quả 6."
+        },
+        {
+          "code": "q03v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 7. Đúng hay sai?",
+          "codeBlock": "print(9 - 2)",
+          "correctAnswer": true,
+          "explanation": "Phép trừ: 9 - 2 cho kết quả 7."
+        }
+      ]
+    },
+    {
+      "code": "r04-divide",
+      "title": "Phép chia",
+      "waveGroup": 2,
+      "order": 4,
+      "questions": [
+        {
+          "code": "q04",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(8 / 2)",
+          "acceptedAnswers": [
+            "4.0"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "4.0",
+          "explanation": "Phép chia: 8 / 2 cho kết quả 4.0."
+        },
+        {
+          "code": "q04v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(10 / 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "5.0"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Phép chia: 10 / 2 cho kết quả 5.0."
+        },
+        {
+          "code": "q04v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 6.0. Đúng hay sai?",
+          "codeBlock": "print(12 / 2)",
+          "correctAnswer": true,
+          "explanation": "Phép chia: 12 / 2 cho kết quả 6.0."
+        }
+      ]
+    },
+    {
+      "code": "r05-floor-divide",
+      "title": "Chia lấy phần nguyên",
+      "waveGroup": 2,
+      "order": 5,
+      "questions": [
+        {
+          "code": "q05",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(7 // 2)",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "3",
+          "explanation": "Chia lấy phần nguyên: 7 // 2 cho kết quả 3."
+        },
+        {
+          "code": "q05v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(9 // 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "4"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Chia lấy phần nguyên: 9 // 2 cho kết quả 4."
+        },
+        {
+          "code": "q05v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 5. Đúng hay sai?",
+          "codeBlock": "print(11 // 2)",
+          "correctAnswer": true,
+          "explanation": "Chia lấy phần nguyên: 11 // 2 cho kết quả 5."
+        }
+      ]
+    },
+    {
+      "code": "r06-remainder",
+      "title": "Chia lấy phần dư",
+      "waveGroup": 2,
+      "order": 6,
+      "questions": [
+        {
+          "code": "q06",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(7 % 3)",
+          "acceptedAnswers": [
+            "1"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "1",
+          "explanation": "Chia lấy phần dư: 7 % 3 cho kết quả 1."
+        },
+        {
+          "code": "q06v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(8 % 3)",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Chia lấy phần dư: 8 % 3 cho kết quả 2."
+        },
+        {
+          "code": "q06v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 1. Đúng hay sai?",
+          "codeBlock": "print(10 % 3)",
+          "correctAnswer": true,
+          "explanation": "Chia lấy phần dư: 10 % 3 cho kết quả 1."
+        }
+      ]
+    },
+    {
+      "code": "r07-power",
+      "title": "Lũy thừa",
+      "waveGroup": 3,
+      "order": 7,
+      "questions": [
+        {
+          "code": "q07",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(2 ** 3)",
+          "acceptedAnswers": [
+            "8"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "8",
+          "explanation": "Lũy thừa: 2 ** 3 cho kết quả 8."
+        },
+        {
+          "code": "q07v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(3 ** 2)",
+          "options": [
+            {
+              "id": "a",
+              "text": "9"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Lũy thừa: 3 ** 2 cho kết quả 9."
+        },
+        {
+          "code": "q07v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 16. Đúng hay sai?",
+          "codeBlock": "print(2 ** 4)",
+          "correctAnswer": true,
+          "explanation": "Lũy thừa: 2 ** 4 cho kết quả 16."
+        }
+      ]
+    },
+    {
+      "code": "r08-precedence",
+      "title": "Thứ tự phép tính",
+      "waveGroup": 3,
+      "order": 8,
+      "questions": [
+        {
+          "code": "q08",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "print(2 + 3 * 4)",
+          "acceptedAnswers": [
+            "14"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "14",
+          "explanation": "Thực hiện phép nhân trước: 3 nhân 4 bằng 12, rồi cộng 2 được 14."
+        },
+        {
+          "code": "q08v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "print(3 + 2 * 5)",
+          "options": [
+            {
+              "id": "a",
+              "text": "13"
+            },
+            {
+              "id": "b",
+              "text": "42"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Thứ tự phép tính: 3 + 2 * 5 cho kết quả 13."
+        },
+        {
+          "code": "q08v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 10. Đúng hay sai?",
+          "codeBlock": "print(4 + 2 * 3)",
+          "correctAnswer": true,
+          "explanation": "Thứ tự phép tính: 4 + 2 * 3 cho kết quả 10."
+        }
+      ]
+    }
+  ]
+}

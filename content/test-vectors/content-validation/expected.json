@@ -1,0 +1,87 @@
+{
+  "SCHEMA-1.json": [
+    "SCHEMA"
+  ],
+  "SCHEMA-2.json": [
+    "SCHEMA"
+  ],
+  "SCHEMA-3.json": [
+    "SCHEMA"
+  ],
+  "SCHEMA-4.json": [
+    "SCHEMA"
+  ],
+  "NOT_NFC-1.json": [
+    "NOT_NFC"
+  ],
+  "NOT_NFC-2.json": [
+    "NOT_NFC"
+  ],
+  "DUPLICATE_CODE-1.json": [
+    "DUPLICATE_CODE"
+  ],
+  "DUPLICATE_CODE-2.json": [
+    "DUPLICATE_CODE"
+  ],
+  "ORIGINAL_COUNT-1.json": [
+    "ORIGINAL_COUNT"
+  ],
+  "ORIGINAL_COUNT-2.json": [
+    "ORIGINAL_COUNT"
+  ],
+  "TOO_FEW_VARIANTS-1.json": [
+    "TOO_FEW_VARIANTS"
+  ],
+  "WAVE_GROUP_SIZE-1.json": [
+    "WAVE_GROUP_SIZE"
+  ],
+  "WAVE_GROUP_SIZE-2.json": [
+    "WAVE_GROUP_SIZE"
+  ],
+  "THRESHOLD_RANGE-1.json": [
+    "THRESHOLD_RANGE"
+  ],
+  "THRESHOLD_RANGE-2.json": [
+    "THRESHOLD_RANGE"
+  ],
+  "MANDATORY_UNKNOWN-1.json": [
+    "MANDATORY_UNKNOWN"
+  ],
+  "OPTION_COUNT-1.json": [
+    "OPTION_COUNT"
+  ],
+  "OPTION_COUNT-2.json": [
+    "OPTION_COUNT",
+    "OPTION_ID"
+  ],
+  "OPTION_ID-1.json": [
+    "OPTION_ID"
+  ],
+  "OPTION_ID-2.json": [
+    "OPTION_ID"
+  ],
+  "CORRECT_OPTION-1.json": [
+    "CORRECT_OPTION"
+  ],
+  "DUPLICATE_OPTION_TEXT-1.json": [
+    "DUPLICATE_OPTION_TEXT"
+  ],
+  "EMPTY_ACCEPTED-1.json": [
+    "EMPTY_ACCEPTED"
+  ],
+  "EMPTY_ACCEPTED-2.json": [
+    "EMPTY_ACCEPTED"
+  ],
+  "EMPTY_EXPLANATION-1.json": [
+    "EMPTY_EXPLANATION"
+  ],
+  "ORDER-1.json": [
+    "ORDER"
+  ],
+  "ORDER-2.json": [
+    "ORDER"
+  ],
+  "APPROVAL_MISSING-1.json": [
+    "APPROVAL_MISSING"
+  ]
+}
