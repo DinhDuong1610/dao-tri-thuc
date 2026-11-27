@@ -1,5 +1,23 @@
 # Handoff
 
+## 28/11/2026 — CL-1: merge PR #1, #2; giao T-005
+
+**Đã làm**
+- Merge squash vào `dev`: PR #1 (T-010 GAME_RULES v0.1 + config, T-011 DATA_MODEL/API_CONTRACT) → `a0a62f1`; PR #2 (T-013 gen-meta + run-tests, CL-1 làm thay CL-2) → `c44a68a`. Xóa nhánh + worktree T-013.
+- Giao **T-005** cho CX-1: worktree `../dtt-wt/T-005-sim-harness` (`--code-only`), `codex-task.sh 1` **chạy nền trong phiên CL-1** (đóng phiên = tiến trình chết → chạy lại lệnh dưới).
+
+**Tiến trình đang chạy**
+- Codex CX-1, T-005 → `../dtt-wt/T-005-sim-harness/docs/ai/reports/T-005.out` (+ `.log`).
+
+**Bước tiếp**
+- T-005 xong → review (CL-1 nếu CL-2 vắng) → merge → giao T-201 (CX-1) và T-004a (CX-3) song song; T-211 sau T-201.
+- PM 29/11: dọn đĩa (A-01); A-02 đăng nhập Gemini CLI.
+
+**Lệnh**
+```bash
+tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md ../dtt-wt/T-005-sim-harness/docs/ai/reports/T-005.out
+```
+
 ## 28/11/2026 (khuya) — CL-1: spec T-201, T-211; báo cáo đĩa
 
 **Đã làm**
