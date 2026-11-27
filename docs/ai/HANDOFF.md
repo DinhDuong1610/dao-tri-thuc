@@ -9,7 +9,7 @@
 
 **Đang chặn**
 - T-013 (CL-2) chưa bắt đầu → T-005, T-004a, T-201, T-211 chờ. PR #1 chờ CL-2 review.
-- PM: A-01 dọn đĩa; A-02 đăng nhập Gemini CLI.
+- PM: A-01 dọn đĩa dời sang 29/11 (đã prune image, chưa nén vhdx — D: vẫn 15.4 GB); A-02 đăng nhập Gemini CLI.
 
 **Lệnh tiếp**
 ```bash

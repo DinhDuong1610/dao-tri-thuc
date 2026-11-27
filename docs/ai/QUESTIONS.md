@@ -19,7 +19,7 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 
 | # | Việc | Khi nào |
 | --- | --- | --- |
-| A-01 | Chọn mục xóa/dời trong danh sách kiểm kê đĩa (T-001) | Trước T-004b (cần D ≥ 25 GB) |
+| A-01 | Dọn đĩa theo `docs/ai/reports/T-001-disk.md`: `docker builder prune` → thoát Docker → `wsl --shutdown` → `Optimize-VHD`; Temp + Gradle cache ở C: | PM hẹn **29/11**; trước T-004b (cần D ≥ 25 GB) |
 | A-02 | Đăng nhập lại Gemini CLI (`gemini` tương tác một lần) để headless chạy được | Trước T-101a |
 | A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
 | A-04 | Chốt ngày pilot (Q-15) | Trước M3 |

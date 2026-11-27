@@ -6,7 +6,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | InProgress | Báo cáo `docs/ai/reports/T-001-disk.md` xong 28/11; chờ PM chọn mục (A-01) |
+| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | Báo cáo xong; PM dời việc dọn sang **29/11** (dự án khác đang chạy Docker). Đã `docker image prune -a` (~6.4 GB trong vhdx, chưa nén). Còn: `docker builder prune`, nén vhdx, Temp + Gradle (C:). Chỉ chặn T-004b |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-013 | `gen-meta.py` + `run-tests.ps1` | CL-2 | `dtt-wt/T-013-unity-tools` | `tools/unity/**` | Ready | Spec `docs/ai/tasks/T-013.md`; làm ngay |
 | T-010 | GAME_RULES chính thức + `content/config/*.json` | CL-1 | – | `docs/design/**`, `content/config/**` | Review | PM duyệt 28/11 (P-28); chờ CL-2 review + merge PR #1 |
