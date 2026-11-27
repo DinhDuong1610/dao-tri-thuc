@@ -30,6 +30,7 @@ Skill nằm ở `.agents/skills/` (Codex, Gemini tự phát hiện; Claude đọ
 
 ## 4. Quy tắc bắt buộc
 - Tiếng Việt khi trao đổi và trong tài liệu; code, tên định danh, commit message tiếng Anh.
+- Mọi file text ghi **UTF-8** (`.cs` có BOM theo `.editorconfig`). Không sinh file qua pipe/console PowerShell (cp1252 biến chữ có dấu thành `?`); sinh bằng Python với `encoding="utf-8"` hoặc ghi file trực tiếp. Tạo xong file có tiếng Việt → kiểm không còn `?` giữa chữ.
 - Chỉ làm trong **worktree và vùng file** của task. Không sửa `docs/ai/TASKS.md`, `HANDOFF.md`, `DECISIONS.md`, `docs/plan/*` trừ khi bạn là CL-1.
 - **Codex và Gemini không commit, không push.** Kết thúc bằng báo cáo `docs/ai/reports/T-xxx.md` (mẫu trong `docs/ai/TASK_TEMPLATE.md`).
 - Quy tắc trên **thay** mục "Trước khi dừng" trong hướng dẫn chung (`~/.ai-shared/GLOBAL.md`, `~/.codex*/AGENTS.md`, `~/.gemini/GEMINI.md`) đối với worker: không sửa `docs/ai/TASKS.md`/`HANDOFF.md`, chỉ viết báo cáo.

@@ -51,6 +51,8 @@ trap 'rm -f "$prompt_file"' EXIT
 to_win() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
 
 log="${out_file%.*}.log"
+# Windows console mặc định cp1252: Python/PowerShell của worker ghi chữ có dấu thành '?' (gặp ở T-201).
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 set +e
 CODEX_HOME="$home" timeout "$limit_seconds" codex exec \
   -m "$model" -c model_reasoning_effort="$effort" \
