@@ -6,13 +6,13 @@
 # --skip-trust: worktree trong dtt-wt/ chưa được trust thì auto_edit bị hạ về default và mọi edit bị từ chối.
 # auto_edit: Gemini sửa file; lệnh shell cần duyệt → headless bị từ chối (chủ ý).
 # Việc cần Blender/Unity/xem nhiều ảnh: PM mở phiên Gemini tương tác trong worktree (docs/ai/WORKFLOW.md).
-# Model mặc định "neon" theo PM; nếu CLI không liệt kê model đó, script dừng (không treo ở trang đăng nhập).
+# Model headless mặc định gemini-2.5-pro (P-26); `neon` chỉ dùng trong Antigravity tương tác. Model không có trong CLI → script dừng (không treo ở trang đăng nhập).
 set -euo pipefail
 
 workdir="${1:?worktree}"
 task_file="${2:?task.md}"
 out_file="${3:?file kết quả}"
-model="${GEMINI_MODEL:-neon}"
+model="${GEMINI_MODEL:-gemini-2.5-pro}"
 limit_seconds="${GEMINI_TIMEOUT:-3600}"
 
 git -C "$workdir" rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "Không phải git worktree: $workdir" >&2; exit 2; }

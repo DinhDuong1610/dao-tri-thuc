@@ -2,17 +2,27 @@
 
 CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (ví dụ "Q-02 đồng ý, Q-07 hiển thị 100"); CL-1 ghi kết quả vào DECISIONS. Mục tiêu: trả lời trong 24 giờ. Im lặng không được coi là đồng ý.
 
-## G0a — cần ngày đầu tiên
+## G0a — đã trả lời 28/11/2026
 
-| # | Câu hỏi | Khuyến nghị CL-1 |
+| # | Trả lời PM | Ghi vào |
 | --- | --- | --- |
-| Q-01 | **Đĩa**: D: còn ~16 GB, C: ~7.5 GB. Dọn `Library/Builds/.validation-run` của dự án cũ chỉ được ~1.2 GB. Cho phép CL-1 kiểm kê toàn ổ (chỉ đọc) rồi trình danh sách để PM chọn xóa/dời? | Đồng ý; mục tiêu D ≥ 25 GB, C ≥ 10 GB |
-| Q-02 | Dùng **URP** (P-02)? | URP |
-| Q-03 | Dùng **Supabase Free** (P-04), PM tạo 2 project dev + pilot khi tới S-01? | Supabase |
-| Q-04 | Model Gemini **`neon`** chạy ở đâu? Gemini CLI 0.71.1 chỉ liệt kê `gemini-2.5-pro`, `gemini-3.5-flash`, `gemini-3.1-flash-lite` và hỏi đăng nhập lại khi gọi `-m neon`. Nếu `neon` thuộc Antigravity: GM-1 làm theo phiên tương tác; headless dùng model nào? | PM kiểm; đăng nhập lại Gemini CLI |
-| Q-05 | Repo GitHub riêng tư mới (`dao-tri-thuc`) hay dùng lại `island-of-knowledge`? | Repo mới, riêng tư |
-| Q-06 | Đồng ý thu thập asset theo **đợt** (P-09): PM duyệt mỗi đợt một lần bằng câu "Duyệt BATCH-xx: … Đồng ý chấp nhận EULA và tải về", sau đó CL-1 tự thao tác trên tài khoản Asset Store/itch.io/Fab/Mixamo? | Đồng ý |
-| Q-15 | Ngày dự kiến bắt đầu pilot (lưu ý thi học kỳ I, Tết 06/02/2027; ước tính 10–12 tuần trước pilot) | Sau Tết 2027 |
+| Q-01 | Đồng ý CL-1 kiểm kê đĩa (chỉ đọc), trình danh sách để PM chọn xóa/dời | T-001 |
+| Q-02 | URP | P-02 Accepted |
+| Q-03 | Supabase Free, PM tạo 2 project khi tới S-01 | P-04 Accepted |
+| Q-04 | `neon` chạy trong Antigravity tương tác; headless dùng `gemini-2.5-pro` | P-26 |
+| Q-05 | Dùng repo riêng tư `DinhDuong1610/dao-tri-thuc` (PM đã tạo), push `dev` | P-25 |
+| Q-06 | Đồng ý duyệt asset theo đợt | P-09 Accepted |
+| Q-15 | **Chưa chốt** — kế hoạch theo tuần tương đối | P-27 |
+| Q-23 | C+ cho pilot, A sau pilot | P-07 Accepted |
+
+## Việc PM còn phải làm (không phải câu hỏi)
+
+| # | Việc | Khi nào |
+| --- | --- | --- |
+| A-01 | Chọn mục xóa/dời trong danh sách kiểm kê đĩa (T-001) | Trước T-004b (cần D ≥ 25 GB) |
+| A-02 | Đăng nhập lại Gemini CLI (`gemini` tương tác một lần) để headless chạy được | Trước T-101a |
+| A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
+| A-04 | Chốt ngày pilot (Q-15) | Trước M3 |
 
 ## Trước M3–M5
 

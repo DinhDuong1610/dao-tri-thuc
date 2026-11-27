@@ -37,14 +37,14 @@ Mục có `[PM]` cần PM xác nhận ở gate G0a; mục còn lại CL-1 áp d�
 | Mã | Đề xuất | Lý do ngắn | Duyệt |
 | --- | --- | --- | --- |
 | P-01 | Unity **6000.0.85f1 LTS** (đã cài) | LTS, dự án làm lại không cần giữ 2022.3 | CL-1 |
-| P-02 | Render **URP**, fallback Built-in | Gói stylized mới và Unity 6 ưu tiên URP; toon + post nhẹ | `[PM]` (D-18) |
+| P-02 | Render **URP**, fallback Built-in | Gói stylized mới và Unity 6 ưu tiên URP; toon + post nhẹ | **PM Accepted 28/11 (Q-02)** |
 | P-03 | UI game bằng **UI Toolkit** (UXML/USS) | File text: agent viết/review/merge được; tách GM-1 (giao diện) và CX-3 (logic) qua Hợp đồng UI | CL-1 |
-| P-04 | Backend **Supabase Free**, 2 project (dev, pilot) | Transaction + unique cho thưởng, auth, web dùng thẳng; không phí | `[PM]` (D-06: PM tạo tài khoản) |
+| P-04 | Backend **Supabase Free**, 2 project (dev, pilot) | Transaction + unique cho thưởng, auth, web dùng thẳng; không phí | **PM Accepted 28/11 (Q-03)** |
 | P-05 | Web giáo viên: React + Vite + TS + Tailwind + shadcn/ui, host tĩnh miễn phí | Đơn giản, đủ cho web tối thiểu | CL-1 |
-| P-06 | Lõi C# thuần + `sim/`: 2 thư viện `netstandard2.1`/C# 9 (soi gương asmdef) + test `net8.0` | Codex test song song không mở Unity; vi phạm C# 9 lỗi ngay ở sim | CL-1 |
-| P-07 | Xác thực trận cho pilot: **C+** — seed server cấp, server tính tiếp viện, kiểm lệnh + giới hạn, lưu log lệnh, audit bằng sim C#; phương án A (sim TS chạy lại) sau pilot | Thưởng chiến đấu 20/100, lớp có giám sát; tránh 2 bản sim | `[PM]` Q-23 (C+ chỉ giữ một phần bất biến #6) |
+| P-06 | Lõi C# thuần + `sim/`: 2 thư viện `netstandard2.1`/C# 9 (soi gương asmdef) + test `net10.0` (xem P-24) | Codex test song song không mở Unity; vi phạm C# 9 lỗi ngay ở sim | CL-1 |
+| P-07 | Xác thực trận cho pilot: **C+** — seed server cấp, server tính tiếp viện, kiểm lệnh + giới hạn, lưu log lệnh, audit bằng sim C#; phương án A (sim TS chạy lại) sau pilot | Thưởng chiến đấu 20/100, lớp có giám sát; tránh 2 bản sim | **PM Accepted 28/11 (Q-23)**: C+ cho pilot, A sau pilot |
 | P-08 | Worker (Codex/Gemini) **không commit**; CL-2 review + commit + merge; một worktree/nhánh mỗi task; bảng điều phối chỉ CL-1 ghi | Tránh xung đột, mọi thay đổi đều được duyệt | CL-1 |
-| P-09 | Mua/tải asset theo **đợt**: GM-1 lập shortlist → PM duyệt cả đợt một lần → CL-1 thao tác trên tài khoản PM | Đáp ứng D-23 mà vẫn có xác nhận của chủ tài khoản | `[PM]` |
+| P-09 | Mua/tải asset theo **đợt**: GM-1 lập shortlist → PM duyệt cả đợt một lần → CL-1 thao tác trên tài khoản PM | Đáp ứng D-23 mà vẫn có xác nhận của chủ tài khoản | **PM Accepted 28/11 (Q-06)** |
 | P-10 | Git LFS cho file nhị phân; chỉ commit asset đang dùng; gói gốc ngoài repo | Quota LFS Free 1 GB | CL-1 |
 | P-11 | Tối đa 2 worktree Unity cùng lúc (script chặn); task không cần Unity dùng worktree `--code-only` | R-01 | CL-1 |
 | P-12 | Bảng chuỗi UI: file JSON `vi.json` tự quản (không dùng gói Unity Localization) | Chỉ một ngôn ngữ; đơn giản, agent sửa được | CL-1 |
@@ -59,3 +59,7 @@ Mục có `[PM]` cần PM xác nhận ở gate G0a; mục còn lại CL-1 áp d�
 | P-21 | File điều phối (`docs/ai/**`, `docs/plan/**`) CL-1 commit thẳng lên `dev`; còn lại qua PR | Worktree mới luôn thấy spec/bảng mới nhất | CL-1 |
 | P-22 | Lane: CX-1 Core (M2) rồi Web (M5); CX-2 Backend; CX-3 Client bắt đầu sớm trên mock theo API_CONTRACT | Cân tải; CX-2 không gánh cả backend lẫn web | CL-1 |
 | P-23 | Build Windows **Mono** (không IL2CPP) | IL2CPP cần VS C++ workload nhiều GB trên C: | CL-1 |
+| P-24 | Project test/tool `sim/` nhắm **`net10.0`** (thay `net8.0`) | Máy chỉ có .NET SDK/runtime 10.0; không tốn thêm đĩa C: cho runtime 8; thư viện vẫn `netstandard2.1`/C# 9 | CL-1 (28/11) |
+| P-25 | Remote `origin` = `github.com/DinhDuong1610/dao-tri-thuc` (riêng tư, PM tạo); chỉ push `dev` và nhánh task; `main` PM tự tạo | Q-05 | **PM Accepted 28/11** |
+| P-26 | GM-1: việc nhiều vòng (Blender, xem ảnh, UI) chạy trong **Antigravity tương tác** do PM mở (model `neon`); headless `gemini-task.sh` dùng `gemini-2.5-pro` sau khi PM đăng nhập lại Gemini CLI | Q-04 | **PM Accepted 28/11** |
+| P-27 | Chưa chốt ngày pilot (Q-15): kế hoạch tính theo tuần tương đối từ G0a (W1 = 30/11/2026); tránh thi HK I và Tết 06/02/2027 khi PM chốt | Q-15 | PM 28/11: chưa chốt |

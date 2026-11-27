@@ -6,25 +6,30 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| G0a | PM trả lời Q-01…Q-06, Q-15 | PM | – | – | Blocked | Chờ PM |
-| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | Chờ Q-01 |
-| T-002 | Git + GitHub | CL-1 | – | root | InProgress | Nhánh `dev` có commit đầu 28/11 (chưa tạo `main` — để PM); remote chờ Q-05 |
-| T-003 | Script agent | CL-1 | – | `tools/agents/**` | Review | `bash -n` + hook đã thử; chạy thật ở vòng thử đầu tiên |
+| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | InProgress | Q-01 đồng ý; danh sách ở `docs/ai/reports/T-001-disk.md`, chờ PM chọn (A-01) |
+| T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
+| T-013 | `gen-meta.py` + `run-tests.ps1` | CL-2 | `dtt-wt/T-013-unity-tools` | `tools/unity/**` | Ready | Spec `docs/ai/tasks/T-013.md`; làm ngay |
+| T-010 | GAME_RULES chính thức + `content/config/*.json` | CL-1 | – | `docs/design/**`, `content/config/**` | Ready | G0a xong; PM trả lời "duyệt" |
+| T-011 | DATA_MODEL + API_CONTRACT bản nháp | CL-1 + CX-2 | – | `docs/tech/**` | Ready | Song song T-010 |
+| T-005 | Khung `sim/` | CX-1 | `dtt-wt/T-005-sim-harness` (`--code-only`) | xem spec | Ready | Spec `docs/ai/tasks/T-005.md`; giao khi T-013 merge |
+| T-004a | Khung Unity viết tay (URP) | CX-3 | `dtt-wt/T-004a-unity-skeleton` | `unity/**` trừ vùng T-005 | Ready | Spec `docs/ai/tasks/T-004a.md`; giao khi T-005 merge |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
 
 | Thứ tự | Agent | Task | Còn chờ |
 | --- | --- | --- | --- |
 | 1 | CL-2 | T-013 `gen-meta.py` + `run-tests.ps1` | – (làm ngay) |
-| 2 | CL-1 | T-010 GAME_RULES, T-011 hợp đồng API/dữ liệu | G0a |
-| 3 | CX-1 | T-005 `sim/` (`--code-only`) | T-013 |
-| 4 | CX-3 | T-004a khung Unity → CL-2 T-004b | T-005, T-013, Q-02 |
-| 5 | CL-2 | T-012 CI | Q-05 (remote) |
-| 6 | CX-2 | S-01 Supabase dev + CI backend | Q-03 (PM tạo project), Q-05, T-012 |
-| 7 | GM-1 | T-101a rà soát asset môi trường | Q-04 (model Gemini) |
+| 2 | CL-1 | T-010 GAME_RULES, T-011 hợp đồng API/dữ liệu | – |
+| 3 | CX-1 | T-005 `sim/` (`--code-only`) | T-013 merge |
+| 4 | CX-3 | T-004a khung Unity → CL-2 T-004b | T-005, T-013; T-004b cần D ≥ 25 GB (A-01) |
+| 5 | CL-2 | T-012 CI | – (remote đã có) |
+| 6 | CX-2 | S-01 Supabase dev + CI backend | A-03 (PM tạo project), T-012 |
+| 7 | GM-1 | T-101a rà soát asset môi trường | A-02 (đăng nhập Gemini CLI) hoặc phiên Antigravity |
 
 ## Done
 
 | ID | Việc | Ngày |
 | --- | --- | --- |
+| G0a | PM trả lời Q-01…Q-06, Q-23 (Q-15 chưa chốt → P-27) | 28/11/2026 |
+| T-002 | Git + GitHub: `dev` + remote `origin` (P-25) | 28/11/2026 |
 | – | Bộ cấu hình agent, context, plan, skill ban đầu (rà soát 2 vòng: 5 + 3 reviewer, gồm Codex thật) | 28/11/2026 |

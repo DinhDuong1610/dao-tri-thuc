@@ -2,7 +2,7 @@
 
 # Dành riêng cho Gemini — GM-1 Art/UX
 
-Model: `neon` (PM chỉ định; xem `docs/ai/ROLES.md` mục 4 nếu CLI không nhận). Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
+Model: `neon` khi chạy trong Antigravity; headless (`tools/agents/gemini-task.sh`) dùng `gemini-2.5-pro` (P-26). Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
 
 ## Bạn sở hữu
 - `docs/art/**` (ART_BIBLE, ASSET_SOURCING, BLENDER_PIPELINE, ASSET_REGISTER.csv, research, licenses)

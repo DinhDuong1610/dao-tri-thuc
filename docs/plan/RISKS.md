@@ -12,7 +12,7 @@ Thang: Xác suất (C/T/Th = Cao/Trung bình/Thấp) × Ảnh hưởng. CL-1 xem
 | R-06 | Gian lận kết quả trận (C+ chưa chạy lại toàn bộ sim ở server) | Th | T | Thưởng chiến đấu chỉ 20/100; giám sát lớp; log lệnh + audit sau buổi; phương án A sau pilot | CL-1 |
 | R-07 | Xung đột merge scene/prefab/`.meta` giữa agent | C | T | Một chủ mỗi scene/prefab; UXML text; UnityYAMLMerge; `gen-meta.py` + hook | CL-2 |
 | R-08 | Agent hết hạn mức / chi phí token tăng | C | T | 3 hồ sơ Codex; worktree giữ trạng thái; spec ngắn đủ ý; Gemini ưu tiên script hơn phiên dài | CL-1 |
-| R-09 | Model Gemini `neon` chưa chạy được ở Gemini CLI | T | T | PM xác nhận ở G0a; dự phòng phiên tương tác Antigravity | PM / CL-1 |
+| R-09 | Model Gemini `neon` chưa chạy được ở Gemini CLI | T | T | P-26: GM-1 chạy Antigravity tương tác, headless `gemini-2.5-pro`; còn chờ PM đăng nhập lại Gemini CLI | PM / CL-1 |
 | R-10 | **PM là điểm nghẽn duy nhất** (câu hỏi, asset, gate, nội dung, tài khoản) | C | C | Gom câu hỏi theo lô, mục tiêu trả lời trong 24 giờ; khuyến nghị kèm mỗi câu; làm tiếp phần không phụ thuộc | CL-1 |
 | R-11 | License asset không rõ hoặc đổi sau khi tải | Th | C | Chụp/trích license lúc tải; loại NC/ND/SA/GPL/không rõ (P-14) | GM-1 / CL-1 |
 | R-12 | Nội dung đề thật đến muộn hoặc có lỗi đáp án | T | C | T-601 sớm; QA đáp án T-608; chấm lại có lịch sử ở server | PM / CL-1 |

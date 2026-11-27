@@ -10,7 +10,7 @@ description: Viết và test lõi C# thuần của Đảo Tri Thức (Domain/App
 
 ## Nơi viết
 - Nguồn: `unity/Assets/_Project/Scripts/Domain/**`, `.../Application/**`, `.../Infrastructure/Mock/**` (nếu task ghi).
-- `sim/Domain/DaoTriThuc.Domain.csproj` và `sim/Application/DaoTriThuc.Application.csproj` (`EnableDefaultCompileItems=false`) **link** nguồn từ thư mục Unity (không copy), `netstandard2.1`, `LangVersion 9.0`; test ở `sim/Tests/` (`net8.0`, NUnit).
+- `sim/Domain/DaoTriThuc.Domain.csproj` và `sim/Application/DaoTriThuc.Application.csproj` (`EnableDefaultCompileItems=false`) **link** nguồn từ thư mục Unity (không copy), `netstandard2.1`, `LangVersion 9.0`; test ở `sim/Tests/` (`net10.0`, NUnit — máy chỉ có .NET 10, P-24).
 - Worktree `--code-only`; không mở Unity, không tạo `Library/`.
 - **Mỗi file/thư mục mới dưới `unity/Assets`** → `python tools/unity/gen-meta.py <path>` ngay (hook pre-commit sẽ chặn nếu thiếu).
 

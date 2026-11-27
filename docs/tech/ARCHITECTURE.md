@@ -34,7 +34,7 @@ Trạng thái: **đề xuất của CL-1, 28/11/2026, đã qua rà soát vòng 1
 | Cập nhật khu vực | **Polling REST 3–5 s** (hoạt động, xếp hạng) + cột `last_seen` cho online. Realtime WebSocket chỉ khi cần sau pilot | 10 học sinh; tránh phụ thuộc thư viện Realtime C# (System.Reactive, IL2CPP link.xml) | P-19 |
 | Client HTTP | `UnityWebRequest` sau interface `IBackendClient` | | Đề xuất |
 | Web giáo viên | React + Vite + TS strict + Tailwind + shadcn/ui + supabase-js; host tĩnh miễn phí | | P-05 |
-| Test C# ngoài Unity | `sim/`: 2 thư viện **`netstandard2.1`, `LangVersion 9.0`**, `ImplicitUsings disable` (soi gương 2 asmdef) + test NUnit `net8.0` | Tránh code chạy ở .NET 8 nhưng Unity (C# 9, .NET Standard 2.1) không biên dịch | P-06 |
+| Test C# ngoài Unity | `sim/`: 2 thư viện **`netstandard2.1`, `LangVersion 9.0`**, `ImplicitUsings disable` (soi gương 2 asmdef) + test NUnit `net10.0` (P-24) | Tránh code chạy ở .NET 10 nhưng Unity (C# 9, .NET Standard 2.1) không biên dịch | P-06 |
 | Build | Windows x64, **Mono** (IL2CPP cần VS C++ workload nhiều GB trên C:). Phát hành: zip + shortcut hoặc Inno Setup (chốt ở T-606) | | P-23 |
 | CI | GitHub Actions: `dotnet build/test/format sim`, backend tests, web lint/test; `actions/checkout` với `lfs: false` (giữ quota băng thông) | | P-20 |
 
@@ -55,8 +55,8 @@ dao-tri-thuc/
     Domain/DaoTriThuc.Domain.csproj            netstandard2.1, C# 9, EnableDefaultCompileItems=false,
                                                Compile Include="../../unity/Assets/_Project/Scripts/Domain/**/*.cs"
     Application/DaoTriThuc.Application.csproj  như trên, → Domain (ProjectReference một chiều)
-    Tests/DaoTriThuc.Tests.csproj              net8.0, NUnit
-    BalanceRunner/BalanceRunner.csproj         net8.0
+    Tests/DaoTriThuc.Tests.csproj              net10.0, NUnit
+    BalanceRunner/BalanceRunner.csproj         net10.0
     DaoTriThuc.Sim.sln                         (mỗi project một thư mục → không chung obj/)
   backend/supabase/{migrations,functions,tests,seed}
   web/                         web giáo viên

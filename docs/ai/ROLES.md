@@ -11,9 +11,11 @@ Cập nhật 28/11/2026. Quy trình phối hợp chi tiết: [WORKFLOW.md](WORKF
 | **CX-1** | Codex CLI, `CODEX_HOME=~/.codex` | `gpt-6.1-sol`, reasoning medium | Code chính: domain C# (nội dung, tiến trình câu hỏi, PvE sim, kinh tế/đảo preview, contest) + test; từ M5: web giáo viên | Core → Web |
 | **CX-2** | Codex CLI, `CODEX_HOME=~/.codex-2` | `gpt-6.1-sol`, reasoning medium | Backend Supabase (SQL, RLS, RPC, Edge Functions TS: chấm, thưởng, contest) + test | Backend |
 | **CX-3** | Codex CLI, `CODEX_HOME=~/.codex-3` | `gpt-6.1-sol`, reasoning medium | Unity client: presentation, gắn UI với logic, mạng, PlayMode test, build | Client |
-| **GM-1 Art/UX** | Gemini (Gemini CLI hoặc Antigravity) | `neon` (do PM chỉ định; xem mục 4) | Art direction, tuyển chọn và xử lý asset, Blender, thiết kế UX, viết UI (UXML/USS), mockup | Art/UX |
+| **GM-1 Art/UX** | Gemini (Gemini CLI hoặc Antigravity) | `neon` trong Antigravity tương tác; headless `gemini-2.5-pro` (P-26) | Art direction, tuyển chọn và xử lý asset, Blender, thiết kế UX, viết UI (UXML/USS), mockup | Art/UX |
 
 Lane là **mặc định**, không phải tường cứng: CL-1 được giao chéo khi một lane rảnh hoặc hết hạn mức, nhưng phải ghi rõ vùng file sở hữu trong task.
+
+**Subagent Codex trong dự án** (`.codex/agents/*.toml`, Codex tự nạp khi chạy trong repo): `cx_core`, `cx_backend`, `cx_client`, `cx_web` (vai theo lane), `cx_tester` (chỉ viết test, không sửa code sản phẩm), `cx_explorer` (chỉ đọc). Worker được gọi subagent trong phạm vi task của mình; mọi ràng buộc của task (vùng file, không commit) áp dụng cho subagent.
 
 ## 2. Quyền hạn
 
@@ -64,7 +66,7 @@ Lane là **mặc định**, không phải tường cứng: CL-1 được giao ch
 
 | Việc | Ai làm | Trạng thái |
 | --- | --- | --- |
-| Model Gemini `neon`: `gemini --list-models` hiện chỉ có `gemini-2.5-pro`, `gemini-3.5-flash`, `gemini-3.1-flash-lite`. Chạy `gemini -m neon` thì CLI mở trang đăng nhập. Cần PM xác nhận `neon` chạy ở đâu (Antigravity hay Gemini CLI) và đăng nhập lại Gemini CLI. | PM | Chưa xong |
+| Model Gemini `neon`: `gemini --list-models` hiện chỉ có `gemini-2.5-pro`, `gemini-3.5-flash`, `gemini-3.1-flash-lite`. Chạy `gemini -m neon` thì CLI mở trang đăng nhập. Cần PM xác nhận `neon` chạy ở đâu (Antigravity hay Gemini CLI) và đăng nhập lại Gemini CLI. | PM | Đã chốt P-26 (28/11): `neon` = Antigravity tương tác; PM còn phải đăng nhập lại Gemini CLI cho headless |
 | Codex 3 hồ sơ đã đăng nhập, model `gpt-6.1-sol` + medium trong `config.toml` | CL-1 | Đã thấy cấu hình 28/11 |
 | Claude hồ sơ 2 (`~/.claude-acc2`) đặt Opus 5.5 medium | CL-1 | Đã thấy cấu hình 28/11 |
 | Unity 6000.0.85f1 tại `D:/6000.0.85f1/Editor/Unity.exe` | CL-1 | Đã thấy |

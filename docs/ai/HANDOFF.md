@@ -1,5 +1,27 @@
 # Handoff
 
+## 28/11/2026 (chiều) — CL-1: chốt G0a, spec vòng thử, remote
+
+**Đã làm**
+- PM trả lời G0a: Q-01 kiểm kê đĩa, Q-02 URP, Q-03 Supabase, Q-04 Antigravity/`gemini-2.5-pro`, Q-05 repo `DinhDuong1610/dao-tri-thuc`, Q-06 asset theo đợt, Q-23 C+. Q-15 (ngày pilot) **chưa chốt** → P-27. Ghi P-02/04/07/09 Accepted, thêm P-24…P-27.
+- P-24: máy chỉ có .NET 10 → test/tool `sim/` nhắm `net10.0` (sửa ARCHITECTURE, BACKLOG, skill core).
+- `gemini-task.sh` mặc định `gemini-2.5-pro`; GEMINI.md, ROLES, RISKS R-09 cập nhật.
+- Commit `.codex/agents/*.toml` (6 subagent Codex), ghi trong ROLES §1.
+- Spec: `docs/ai/tasks/T-013.md` (CL-2), `T-005.md` (CX-1), `T-004a.md` (CX-3).
+- Kiểm kê đĩa chỉ đọc (đang chạy) → `docs/ai/reports/T-001-disk.md`.
+- Thêm remote `origin`, push `dev`.
+
+**Còn lại / bước tiếp**
+- CL-2: làm T-013 ngay (`tools/agents/new-worktree.sh T-013 unity-tools feat --code-only`).
+- CL-1: T-010 GAME_RULES + T-011 API_CONTRACT; sau khi T-013 merge → giao T-005 cho CX-1.
+- PM: A-01 chọn mục dọn đĩa; A-02 đăng nhập lại Gemini CLI; A-03 tạo Supabase khi tới S-01; A-04 chốt ngày pilot.
+
+**Lệnh**
+```bash
+tools/agents/new-worktree.sh T-005 sim-harness feat --code-only
+tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md ../dtt-wt/T-005-sim-harness/docs/ai/reports/T-005.out
+```
+
 ## 28/11/2026 — CL-1: bộ cấu hình + kế hoạch ban đầu
 
 **Đã làm**
