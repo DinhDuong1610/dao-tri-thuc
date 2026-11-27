@@ -8,8 +8,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | --- | --- | --- | --- | --- | --- | --- |
 | T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | Báo cáo xong; PM dời việc dọn sang **29/11** (dự án khác đang chạy Docker). Đã `docker image prune -a` (~6.4 GB trong vhdx, chưa nén). Còn: `docker builder prune`, nén vhdx, Temp + Gradle (C:). Chỉ chặn T-004b |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
-| T-201 | Định dạng bộ đề (schema, validator, model C#) | CX-1 | `dtt-wt/T-201-content-format` (`--code-only`) | xem spec | InProgress | Lần 1 dừng do lỗi Windows 1223 (schema/validator/vector đạt); lần 2 làm phần C# + test + báo cáo |
-| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Spec `docs/ai/tasks/T-211.md`; giao sau T-201 hoặc song song nếu CX-1 rảnh |
+| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
 
@@ -27,6 +26,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Ngày |
 | --- | --- | --- |
+| T-201 | Định dạng bộ đề: schema, validator, model C# (PR #6; CX-1 lần 1 + CL-1 hoàn tất, khôi phục dấu tiếng Việt) | 28/11/2026 |
 | T-004a | Khung Unity URP viết tay (CX-3) | 28/11/2026 |
 | T-004b | Bootstrap batchmode, sửa asmdef test, dời PanelSettings, smoke build (PR #5, CL-1) | 28/11/2026 |
 | T-005 | Khung `sim/` + RNG tất định (PR #3; review thêm shim Application) | 28/11/2026 |

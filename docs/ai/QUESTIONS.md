@@ -23,6 +23,7 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 | A-02 | Đăng nhập lại Gemini CLI (`gemini` tương tác một lần) để headless chạy được | Trước T-101a |
 | A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
 | A-04 | Chốt ngày pilot (Q-15) | Trước M3 |
+| A-05 | Ngồi ở máy khi CL-1 giao việc cho Codex hồ sơ 1 (CX-1) và bấm **Yes** ở hộp thoại UAC của Codex sandbox (lỗi 1223 nếu bỏ qua) | Trước T-211 |
 
 ## G0b — đã trả lời 28/11/2026
 

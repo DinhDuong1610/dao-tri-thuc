@@ -23,3 +23,5 @@ Thang: Xác suất (C/T/Th = Cao/Trung bình/Thấp) × Ảnh hưởng. CL-1 xem
 | R-17 | Không có quyền cài đặt / antivirus chặn bản build ở phòng máy | T | T | Bản zip chạy không cần cài; thử trên máy trường ở T-606 | PM / CX-3 |
 | R-18 | Lịch trường (thi học kỳ I tháng 12–1, Tết 06/02/2027) lệch ước tính 10–12 tuần | C | T | Chốt Q-15 ở G0a; lùi pilot sang sau Tết nếu cần | PM / CL-1 |
 | R-19 | Unity batchmode cần license kích hoạt; không chạy được trong sandbox | T | Th | CL-2/CI chạy; Unity Hub đăng nhập sẵn | CL-2 |
+| R-20 | Codex Windows sandbox `elevated` cần UAC để chạy setup helper; không ai bấm → lỗi 1223, worker dừng (T-201 hai lần) | C | C | PM bấm "Yes" khi giao việc lần đầu mỗi hồ sơ (A-05); CL-1 không tự bấm, không tự hạ sandbox; dự phòng: CL-1 làm thay | PM / CL-1 |
+| R-21 | Worker ghi file qua console cp1252 làm mất dấu tiếng Việt, test vẫn pass | C | T | `PYTHONUTF8` trong `codex-task.sh` (PR #7), quy tắc AGENTS.md, test chặn `?` giữa chữ; reviewer luôn soát chữ | CL-1/CL-2 |

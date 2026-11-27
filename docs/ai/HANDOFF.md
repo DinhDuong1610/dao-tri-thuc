@@ -1,5 +1,26 @@
 # Handoff
 
+## 28/11/2026 — CL-1: T-004a/b, T-201 merge; vòng thử đầu tiên gần xong
+
+**Đã merge vào `dev`**
+- PR #5 T-004a (CX-3) + T-004b (CL-1): project Unity URP mở sạch, smoke build chạy, EditMode/PlayMode pass. Sửa asmdef test trùng tham chiếu; PanelSettings → `UI/PanelSettings/GamePanelSettings.asset`.
+- PR #6 T-201: CX-1 làm schema/validator/vector rồi dừng (lỗi 1223 hai lần); CL-1 làm model C# + test, **khôi phục dấu tiếng Việt** bị worker ghi thành `?`.
+- PR #7: `codex-task.sh` ép UTF-8; AGENTS.md thêm quy tắc mã hóa.
+- Trạng thái `dev` `e31480e`: `dotnet test` 20/20, `python -m unittest discover tools/content/tests` 21/21, `tools/unity/tests` 11/11.
+
+**Đang chặn**
+- **A-05**: Codex hồ sơ 1 cần PM bấm UAC (sandbox `elevated`) → chặn T-211. Hồ sơ 3 (CX-3) chạy được.
+- A-01 dọn đĩa (29/11), A-02 đăng nhập Gemini CLI, A-03 Supabase.
+
+**Bước tiếp**
+- T-211 (CX-1) khi PM có mặt để duyệt UAC. Song song có thể giao CX-3: T-410 (build pipeline) hoặc T-401 sau T-211; CL-1 viết spec T-012 (CI) — remote đã có.
+
+**Lệnh**
+```bash
+tools/agents/new-worktree.sh T-211 backend-ports feat --code-only
+tools/agents/codex-task.sh 1 ../dtt-wt/T-211-backend-ports docs/ai/tasks/T-211.md ../dtt-wt/T-211-backend-ports/docs/ai/reports/T-211.out
+```
+
 ## 28/11/2026 — CL-1: T-005 merge; giao T-201 + T-004a
 
 **Đã làm**
