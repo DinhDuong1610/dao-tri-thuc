@@ -37,11 +37,18 @@ Lưu ý: `%APPDATA%` (Roaming) của máy này nằm trên D: (`D:\AppData\Roami
 
 ## Lệnh tham khảo (PM tự chạy sau khi chọn — CL-1 không xóa)
 
-Dọn Docker (D1), khi Docker Desktop đang chạy:
+Dọn Docker (D1) — **an toàn cho container đang chạy/đã dừng và volume**. `docker system df` lúc quét: 25 image (29.4 GB dọn được), 12 container (7 đang chạy), 20 volume, build cache 16.5 GB dọn được. **Không** dùng `docker system prune -a` (xóa container đã dừng), `--volumes` (xóa dữ liệu) hay "Purge data".
 ```powershell
-docker system prune -a --volumes
+docker builder prune
 ```
-Sau đó tắt Docker Desktop, chạy `wsl --shutdown`, rồi nén ổ ảo bằng Docker Desktop (Troubleshoot › Clean / Purge data) hoặc `Optimize-VHD` (cần Hyper-V).
+```powershell
+docker image prune -a
+```
+Dọn xong file `.vhdx` **không tự nhỏ lại** → phải nén. Bước này **dừng tạm mọi container** (làm lúc không cần dự án Docker nào): thoát Docker Desktop, rồi chạy `wsl --shutdown`, sau đó (PowerShell quyền Administrator, cần Hyper-V):
+```powershell
+Optimize-VHD -Path "D:\DOCKER-BUILD\DockerDesktopWSL\disk\docker_data.vhdx" -Mode Full
+```
+Mở lại Docker Desktop, kiểm tra container cần thiết đã chạy lại (container không có restart policy phải bật tay).
 
 Dọn cache (C1, C2, D7) — đóng mọi ứng dụng trước:
 ```powershell
