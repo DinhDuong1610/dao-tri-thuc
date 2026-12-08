@@ -25,7 +25,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Ngày |
 | --- | --- | --- |
-| T-001 | Dọn đĩa: D 6.3 → 27.1 GB, C 12.4 → 13.6 GB (trim + nén vhdx còn tùy chọn) | 09/12/2026 |
+| T-001 | Dọn đĩa: D 6.3 → 44.6 GB, C 12.4 → 13.3 GB (gồm trim vhdx Docker 54 → 36.4 GB) | 09/12/2026 |
 | T-201 | Định dạng bộ đề: schema, validator, model C# (PR #6; CX-1 lần 1 + CL-1 hoàn tất, khôi phục dấu tiếng Việt) | 28/11/2026 |
 | T-004a | Khung Unity URP viết tay (CX-3) | 28/11/2026 |
 | T-004b | Bootstrap batchmode, sửa asmdef test, dời PanelSettings, smoke build (PR #5, CL-1) | 28/11/2026 |

@@ -61,3 +61,9 @@ Lệnh: xem câu trả lời CL-1 ngày 09/12 trong phiên chat (PM tự chạy)
 | C6 `C:/Windows/Temp` | Bỏ qua: cần quyền Admin |
 
 **Sau dọn: C: 13.6 GB, D: 27.1 GB** (đạt mục tiêu D ≥ 25 GB, C ≥ 10 GB). T-001 Done; còn tùy chọn trim + nén vhdx (~25–30 GB).
+
+## Trim + nén vhdx 09/12/2026 (PM duyệt)
+
+- `docker run --rm --privileged --pid=host --entrypoint nsenter redis:7-alpine -t 1 -m -u -n -i -- fstrim -av` → trim `/mnt/docker-desktop-disk`. vhdx (sparse) **54.0 → 36.4 GB** ngay sau trim; `Optimize-VHD -Mode Full` (UAC) không cắt thêm.
+- **Kết quả cuối: D: 44.6 GB, C: 13.3 GB trống.** Docker giữ nguyên 18 image, 12 container, 21 volume.
+- **Lỗi lặp lại của máy (không do dọn đĩa):** mỗi lần Docker Desktop 4.52 tắt, file socket AF_UNIX (`%LOCALAPPDATA%/Docker/run/dockerInference`, `userAnalyticsOtlpHttp.sock`, `%LOCALAPPDATA%/docker-secrets-engine/engine.sock`) bị kẹt ("The file cannot be accessed by the system") → lần bật sau Docker báo "An unexpected error occurred". Cách xử lý: tắt Docker, đổi tên 2 thư mục đó (vd `run.stale-<ngày>`) rồi bật lại. Máy đã có các thư mục `run.broken-2026-11-17`, `run.stale-20261122`, `run.stale-20261205-0433` từ những lần trước.

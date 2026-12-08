@@ -8,6 +8,8 @@
 - D: **6.3 GB** trống (28/11: 15.4) — dưới ngưỡng 10 GB của `new-worktree.sh` cho worktree Unity. Docker vhdx 57.4 GB (chưa nén, A-01 chưa làm); thêm `D:/IT/TRAINING/UNITY/game-bon-wt` 5.7 GB + `game-bon` 3.1 GB (dự án khác của PM, từ 29/11). C: 12.4 GB (đạt ≥ 10).
 - Gemini CLI: vẫn đòi đăng nhập (A-02). Codex hồ sơ 1: có auth, UAC chưa thử lại (A-05). `gh` đăng nhập `DinhDuong1610` (repo, workflow). Supabase: chưa có project (A-03).
 
+**Cập nhật cuối ngày 09/12:** T-001 Done — D: 44.6 GB, C: 13.3 GB. CX-3/GM-1 hết bị chặn vì đĩa. Docker Desktop trên máy hay kẹt socket khi tắt (xem T-001-disk.md).
+
 **Chặn theo lane**
 - CX-1: A-05 (UAC). Việc sẵn: S-03 (đường găng), T-211.
 - CX-2: A-03 + T-012. Việc sẵn: S-01.
