@@ -1,5 +1,18 @@
 # Handoff
 
+## 09/12/2026 (tối) — CL-1: kiểm kết nối agent, áp quyết định D-24
+
+**Kết nối (đã thử thật)**
+- Codex hồ sơ 1/2/3 + `gpt-6.2-sol` medium: chạy lệnh shell trong sandbox `workspace-write` → `SHELL_OK` (32/19/16 s), không còn lỗi UAC 1223.
+- `codex-task.sh`: tự chuyển hồ sơ khi hết hạn mức; thử bằng `CODEX_BIN` giả: 1 hết → chạy 2; 1 đang nghỉ → bỏ qua; cả 3 hết → mã 75.
+- Antigravity: tạo Project `dao-tri-thuc` (nhánh dev), hội thoại "Blender MCP Connection Test", Gemini 4 Neon Medium → `GM1_PING_OK`: đọc đúng vai trò GM-1, Blender MCP 12 công cụ, scene Blender 5.3.0 (3 object mặc định). Cảnh báo addon MCP v2.0 giao thức 16 < 19 (A-06). Repo không bị sửa.
+
+**Quyết định mới:** D-24 (PM: vai trò, model, 3D tự dựng bằng Blender MCP), P-31 (Codex sol2 + tự chuyển hồ sơ), P-32 (GM-1 qua Antigravity, mỗi task một Project trỏ worktree), P-33 (model dựng bằng script, chưa dùng công cụ sinh AI — Q-27), P-34 (ngân sách hiệu năng 3D khởi điểm).
+
+**Bước tiếp**
+- CL-1 lập lại kế hoạch M1 thành **giai đoạn 3D** (thay T-101…T-108 thu thập asset): style frame → bộ model mẫu (1 đảo, 1 công trình, 1 robot, 1 quái) → spike hiệu năng S-06 → sản xuất hàng loạt. Song song UX-UI (T-109, T-110).
+- PM: Q-27 (công cụ sinh AI/tải asset), Q-28 (cấu hình máy), A-06 (cập nhật addon Blender MCP), A-03 (Supabase).
+
 ## 09/12/2026 — CL-1: rà soát lại kế hoạch + trạng thái máy
 
 **Không có thay đổi từ 28/11** (dev `4ab1c7b`, không worktree, không PR mở). Test trên dev: `dotnet test` 20/20, `tools/content/tests` OK, `tools/unity/tests` OK.

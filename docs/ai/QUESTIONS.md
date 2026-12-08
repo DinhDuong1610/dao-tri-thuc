@@ -19,11 +19,13 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 
 | # | Việc | Khi nào |
 | --- | --- | --- |
-| A-01 | Dọn đĩa theo `docs/ai/reports/T-001-disk.md`: `docker builder prune` → thoát Docker → `wsl --shutdown` → `Optimize-VHD`; Temp + Gradle cache ở C: | PM hẹn **29/11**; trước T-004b (cần D ≥ 25 GB) |
-| A-02 | Đăng nhập lại Gemini CLI (`gemini` tương tác một lần) để headless chạy được | Trước T-101a |
+| A-01 | ~~Dọn đĩa~~ — D: 44,6 GB, C: 13,3 GB | Xong 09/12 |
+| A-02 | ~~Đăng nhập Gemini CLI~~ — không cần: GM-1 chạy trong Antigravity (P-32) | Xong 09/12 |
 | A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
 | A-04 | Chốt ngày pilot (Q-15) | Trước M3 |
-| A-05 | Ngồi ở máy khi CL-1 giao việc cho Codex hồ sơ 1 (CX-1) và bấm **Yes** ở hộp thoại UAC của Codex sandbox (lỗi 1223 nếu bỏ qua) | Trước T-211 |
+| A-05 | ~~UAC Codex hồ sơ 1~~ — 09/12 cả 3 hồ sơ chạy shell trong sandbox không cần UAC | Xong 09/12 |
+| A-06 | Cập nhật addon Blender MCP trong Blender 5.3 (đang v2.0, giao thức 16; Antigravity mong đợi 19 — vẫn chạy nhưng có cảnh báo) | Trước giai đoạn dựng 3D |
+| A-07 | Mở Antigravity + Blender khi CL-1 giao việc cho GM-1 (computer-use cần cửa sổ đang mở) | Mỗi task GM-1 |
 
 ## G0b — đã trả lời 28/11/2026
 
@@ -32,6 +34,13 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 | Q-24 | Duyệt GAME_RULES v0.1 (kèm mặc định Q-07, Q-08, Q-10, Q-11, Q-17, Q-21, Q-22) | P-28 |
 | Q-25 | Một chiến trường `standard`; bỏ anh hùng, phong cách đảo | P-29 |
 | Q-26 | Attempt bỏ dở 12 giờ tự đóng; quá hạn vẫn làm, ghi "trễ" | P-30 |
+
+## Mới 09/12/2026
+
+| # | Câu hỏi | Khuyến nghị CL-1 |
+| --- | --- | --- |
+| Q-27 | Blender MCP có `generate_3d`, `generate_image`, `search_assets`, `import_asset` (dịch vụ ngoài). Có cho GM-1 dùng không? Model/ảnh sinh bằng AI hoặc tải về phải có license dùng thương mại/giáo dục rõ ràng (D-02) | Chưa dùng; dựng bằng script là chính. Nếu PM muốn dùng: PM cho biết dịch vụ nào và điều khoản, CL-1 kiểm trước |
+| Q-28 | Cấu hình máy của anh/chị (CPU, GPU, RAM) để đặt mốc "chạy mượt" cho ngân sách 3D P-34; máy phòng máy (Q-13) vẫn cần | PM gửi |
 
 ## Trước M3–M5
 

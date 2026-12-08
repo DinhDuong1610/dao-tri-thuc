@@ -53,16 +53,17 @@ Backlog → Ready → Assigned → InProgress → Review → (ChangesRequested �
 tools/agents/codex-task.sh <1|2|3> ../dtt-wt/T-xxx-slug docs/ai/tasks/T-xxx.md ../dtt-wt/T-xxx-slug/docs/ai/reports/T-xxx.out
 ```
 
-- Hồ sơ 1/2/3 = CX-1/CX-2/CX-3. Sandbox `workspace-write` trong worktree, **có mạng** (restore NuGet/npm), được ghi `~/.nuget`, `~/.dotnet`. Plugin trình duyệt/điều khiển máy và MCP `node_repl`, `unityMCP` bị tắt cho phiên worker.
+- Model `gpt-6.2-sol` medium (P-31). Hồ sơ 1/2/3 = CX-1/CX-2/CX-3 (hồ sơ ưu tiên). Sandbox `workspace-write` trong worktree, **có mạng** (restore NuGet/npm), được ghi `~/.nuget`, `~/.dotnet`. Plugin trình duyệt/điều khiển máy và MCP `node_repl`, `unityMCP` bị tắt cho phiên worker.
 - Lệnh ngoài sandbox: **Unity batchmode** → CL-2 chạy khi review và dán kết quả; **Supabase test** → CI chạy trên PR, CL-2 đọc kết quả (`gh pr checks`). Không chạy Codex với `danger-full-access` khi PM chưa duyệt.
 - Claude chạy lệnh ở chế độ nền và nhận thông báo khi xong (tiến trình nền chết nếu phiên Claude đóng → ghi worktree đang chạy vào HANDOFF).
-- Mã 75 = hồ sơ hết hạn mức: **không tự đổi hồ sơ**; CL-1 báo PM, chờ, hoặc giao lại theo lane. Mã 124 = timeout.
+- Hết hạn mức: script **tự chuyển** sang hồ sơ kế tiếp (1→2→3→1) trong cùng worktree, đánh dấu hồ sơ hết hạn mức 5 giờ (P-31). Mã 75 = cả 3 hồ sơ đều hết → báo PM. Mã 124 = timeout.
 - PM theo dõi bằng `tools/agents/ai-status.ps1` trong terminal riêng (không tốn token).
 
 ### Gemini
 
-- **Headless** (tài liệu, UXML/USS, script Blender): `tools/agents/gemini-task.sh <worktree> <task.md> <out>` — `--skip-trust`, `auto_edit`, kiểm model tồn tại trước khi chạy, timeout 1 giờ.
-- **Tương tác** (PM mở Gemini CLI/Antigravity trong worktree) cho Blender, xem ảnh, nhiều vòng. Câu mở đầu: `Đọc GEMINI.md rồi làm docs/ai/tasks/T-xxx.md`.
+- **Mặc định: Antigravity** (P-32) — PM mở Antigravity + Blender; CL-1 dùng computer-use: Workspace › Create Project › chọn worktree `../dtt-wt/T-xxx-slug` → New Conversation (model Gemini 4 Neon Medium) → gửi `[CL-1 Lead -> GM-1] Đọc GEMINI.md rồi làm docs/ai/tasks/T-xxx.md`. Không giao trong Project trỏ vào checkout `dev` (trừ việc chỉ đọc).
+- Kết quả: GM-1 viết báo cáo `docs/ai/reports/T-xxx.md` + ảnh trong worktree; CL-1 đọc file, không dựa vào lời tóm tắt trong chat.
+- Dự phòng: `tools/agents/gemini-task.sh` (headless, cần đăng nhập Gemini CLI).
 
 ### Claude-2
 
