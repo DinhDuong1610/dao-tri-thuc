@@ -1,5 +1,22 @@
 # Handoff
 
+## 09/12/2026 — CL-1: rà soát lại kế hoạch + trạng thái máy
+
+**Không có thay đổi từ 28/11** (dev `4ab1c7b`, không worktree, không PR mở). Test trên dev: `dotnet test` 20/20, `tools/content/tests` OK, `tools/unity/tests` OK.
+
+**Máy (09/12)**
+- D: **6.3 GB** trống (28/11: 15.4) — dưới ngưỡng 10 GB của `new-worktree.sh` cho worktree Unity. Docker vhdx 57.4 GB (chưa nén, A-01 chưa làm); thêm `D:/IT/TRAINING/UNITY/game-bon-wt` 5.7 GB + `game-bon` 3.1 GB (dự án khác của PM, từ 29/11). C: 12.4 GB (đạt ≥ 10).
+- Gemini CLI: vẫn đòi đăng nhập (A-02). Codex hồ sơ 1: có auth, UAC chưa thử lại (A-05). `gh` đăng nhập `DinhDuong1610` (repo, workflow). Supabase: chưa có project (A-03).
+
+**Chặn theo lane**
+- CX-1: A-05 (UAC). Việc sẵn: S-03 (đường găng), T-211.
+- CX-2: A-03 + T-012. Việc sẵn: S-01.
+- CX-3: **đĩa D:** (mọi task Unity). Việc sẵn: T-410, T-006.
+- GM-1: A-02 hoặc phiên Antigravity; S-04 cần thêm đĩa.
+- CL-1 làm được ngay: T-012 (CI), T-014 (ACCEPTANCE).
+
+**Tiến độ so với ROADMAP:** M0 dự kiến 5–6 ngày, đã 12 ngày lịch (chờ PM 11 ngày). Pilot chưa chốt (P-27); 10–12 tuần + 20% từ nay → khoảng cuối 02–03/2027, sau Tết.
+
 ## 28/11/2026 — CL-1: T-004a/b, T-201 merge; vòng thử đầu tiên gần xong
 
 **Đã merge vào `dev`**

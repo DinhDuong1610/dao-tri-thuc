@@ -6,7 +6,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | Báo cáo xong; PM dời việc dọn sang **29/11** (dự án khác đang chạy Docker). Đã `docker image prune -a` (~6.4 GB trong vhdx, chưa nén). Còn: `docker builder prune`, nén vhdx, Temp + Gradle (C:). Chỉ chặn T-004b |
+| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | 09/12: D: còn 6.3 GB (vhdx 57.4 GB chưa nén; dự án game-bon 8.8 GB). Chặn mọi worktree Unity (CX-3, GM-1). Hướng dẫn: `docs/ai/reports/T-001-disk.md` |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
