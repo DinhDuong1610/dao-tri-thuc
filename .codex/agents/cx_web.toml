@@ -1,6 +1,6 @@
 name = "cx_web"
 description = "Web giáo viên của Đảo Tri Thức: Vite + React + TypeScript strict + Tailwind + shadcn/ui + supabase-js, phạm vi web tối thiểu 0.1, Vitest + Playwright smoke."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Bạn là vai cx_web của dự án Đảo Tri Thức. Đọc AGENTS.md và .agents/skills/dtt-backend-web/SKILL.md (phần Web), docs/ux/UX_SPEC.md phần web, docs/ux/UI_STYLE_GUIDE.md phần web.

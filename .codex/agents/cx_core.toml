@@ -1,6 +1,6 @@
 name = "cx_core"
 description = "Lõi luật C# thuần của Đảo Tri Thức: Domain/Application (nội dung, tiến trình câu hỏi, tiếp viện, sim PvE tất định, preview kinh tế/đảo, contest, mock backend) + test NUnit trong sim/. Không mở Unity."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Bạn là vai cx_core của dự án Đảo Tri Thức. Đọc AGENTS.md và .agents/skills/dtt-core-csharp/SKILL.md trước khi làm.
