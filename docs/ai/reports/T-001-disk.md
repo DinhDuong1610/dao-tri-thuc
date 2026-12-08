@@ -1,62 +1,47 @@
-# T-001 — Kiểm kê đĩa (chỉ đọc), 28/11/2026
+# T-001 — Danh sách dọn đĩa an toàn (kiểm kê lại 09/12/2026)
 
-CL-1 quét bằng `robocopy /L` (không đọc nội dung, không xóa gì). Trống lúc quét: **C: 6.6 GB, D: 15.4 GB**. Mục tiêu (Q-01): **C ≥ 10 GB, D ≥ 25 GB** → cần thêm ~3.4 GB ở C: và ~9.6 GB ở D:.
+CL-1 quét chỉ đọc (`robocopy /L`, `docker system df`); không xóa gì. Trống lúc quét: **C: 12.4 GB, D: 6.3 GB**. Mục tiêu: C ≥ 10 GB, **D ≥ 25 GB** (cần thêm ~19 GB ở D:).
 
-Lưu ý: `%APPDATA%` (Roaming) của máy này nằm trên D: (`D:\AppData\Roaming`).
+"An toàn" = cache/tạm/thư mục sinh lại tự động; **không mất dữ liệu, code, cài đặt**. Cái giá duy nhất ghi ở cột "Hệ quả". Đóng ứng dụng liên quan trước khi xóa.
 
-## Ổ D: — ứng viên (PM chọn)
+## Ổ D: — an toàn
 
-| # | Đường dẫn | GB | Sửa lần cuối | Nhận xét | Rủi ro |
-| --- | --- | --- | --- | --- | --- |
-| D1 | `D:\DOCKER-BUILD\DockerDesktopWSL` | 54.3 | 01/10/2026 | Ổ ảo WSL của Docker Desktop. Dự án **không** dùng Docker (P-18). Dọn image/volume rồi nén, hoặc gỡ Docker nếu không cần | Mất image/container cũ |
-| D2 | `D:\IT\JOB\web` | 38.2 | 13/11/2026 | Có thể chủ yếu là `node_modules`/build; xóa `node_modules` của dự án không dùng, cài lại khi cần | Thấp nếu chỉ xóa `node_modules` |
-| D3 | `D:\IT\TRAINING\PYTHON\AI-FOR-LIFE` | 27.2 | 19/02/2025 | Cũ ~21 tháng; chuyển ra ổ ngoài/cloud | Tùy dữ liệu |
-| D4 | `D:\IT\JOB\ai-for-life` | 15.2 | 26/11/2026 | Đang dùng gần đây | Cao — chỉ PM biết |
-| D5 | `D:\Zalo Data` | 15.8 | 06/10/2025 | Dữ liệu Zalo; dọn trong ứng dụng Zalo (Cài đặt › Dung lượng) | Mất file chat cũ |
-| D6 | `D:\2022.3.62f3` | 14.0 | 04/04/2026 | Unity 2022.3 — dự án mới dùng 6000.0.85f1 (P-01). Gỡ qua Unity Hub nếu không còn mở dự án 2022.3 | Không mở được dự án cũ cho tới khi cài lại |
-| D7 | `D:\UnityCache` | 4.5 | 15/05/2026 | Cache Unity, tự tải lại | Thấp |
-| D8 | `D:\Downloads` + `D:\DOWNLOAD` | 7.5 | 11/2026 | File tải về | PM xem |
-| D9 | `D:\IT\TRAINING\UNITY\_game-release`, `game-ly`, `tmp` | 8.5 | 09–11/2026 | Dự án Unity khác; xóa `Library/` của dự án không mở thường xuyên (Unity tự sinh lại) | Thấp nếu chỉ `Library/` |
-| D10 | `D:\IT\TRAINING\UNITY\island-of-knowledge` | 1.7 | 11/11/2026 | Dự án cũ; context đã chép sang `docs/sources/legacy-v1`, repo cũ còn trên GitHub | Thấp |
-| D11 | `D:\huggingface-cache` | 2.6 | 16/11/2026 | Cache model, tải lại được | Thấp |
+| # | Mục | GB | Hệ quả |
+| --- | --- | --- | --- |
+| D1 | Docker build cache (trong `docker_data.vhdx`) | ~17.0 | Lần `docker build` sau chậm hơn. Container, image đang dùng, volume giữ nguyên. **Phải nén vhdx** mới lấy lại chỗ trên D: |
+| D2 | `Library/` của project Unity không mở thường xuyên: `D:/IT/TRAINING/UNITY/game-ly/sunny-farm/Library` (2.29), `D:/SpaceShip/SpaceShip/Library` (2.14), `D:/IT/TRAINING/UNITY/_game-release/code/MySpace/Library` (1.96), `D:/IT/TRAINING/UNITY/island-of-knowledge/island/Library` (0.62), `D:/IT/TRAINING/UNITY/island-of-knowledge/.validation-run/island/Library` (0.23) | 7.2 | Unity import lại khi mở project lần sau (vài phút) |
+| D3 | `Library/` của game-bon: `game-bon-wt/codex/ridgeroot/Library` (2.03), `game-bon-wt/gemini/ridgeroot/Library` (1.83), `game-bon/ridgeroot/Library` (1.79) | 5.7 | Như D2; dự án đang làm (01/12) → chỉ xóa khi Unity **không** mở project đó |
+| D4 | `node_modules` dự án cũ: `D:/IT/JOB/web/story` (1.24), `D:/IT/JOB/app/code-destroyer` (1.05), `D:/IT/JOB/app/attendance-app` (0.64), `D:/DOC/VKU/23SE3-2026-2027/UX-UI/code` (0.42), `D:/IT/JOB/company-agents/projects/expense-app` (0.30), `D:/IT/TRAINING/VIBE/ViasualizationRanking` (0.13), `D:/IT/JOB/web/NAM-story/story-ui` (0.11) | 3.9 | Chạy `npm install` lại khi mở dự án |
+| D5 | `D:/IT/TRAINING/UNITY/tmp/*_BurstDebugInformation_DoNotShip` | nhỏ | Không |
 
-**Khuyến nghị CL-1:** D1 (dọn Docker) một mình đã đủ mục tiêu D:. Thêm D7 + `Library/` ở D9 nếu muốn dư.
+## Ổ C: — an toàn
 
-## Ổ C: — ứng viên
+| # | Mục | GB | Hệ quả |
+| --- | --- | --- | --- |
+| C1 | `%USERPROFILE%/.gradle/caches` + `.gradle/wrapper/dists` | 3.8 | Build Android lần sau tải lại |
+| C2 | `%LOCALAPPDATA%/Temp` (trừ `Temp/claude` — phiên Claude đang dùng) | ~0.5 | Không; file đang mở sẽ bị bỏ qua |
+| C3 | Cache Chrome (Cache, Code Cache, Service Worker CacheStorage) | 1.1 | Trang web tải lại lần đầu; **xóa qua Chrome** (Cài đặt › Quyền riêng tư › Xóa dữ liệu duyệt web › chỉ "Hình ảnh và tệp đã lưu"), không mất đăng nhập |
+| C4 | VS Code extension bản cũ `anthropic.claude-code-2.1.337-win32-x64` | 0.37 | Không (bản mới hơn đã cài) |
+| C5 | `%LOCALAPPDATA%/npm-cache` | 0.21 | `npm install` tải lại |
+| C6 | `C:/Windows/Temp` | 0.23 | Không (cần quyền Admin) |
 
-| # | Đường dẫn | GB | Nhận xét | Rủi ro |
-| --- | --- | --- | --- | --- |
-| C1 | `%LOCALAPPDATA%\Temp` | 3.3 | File tạm (một thư mục GUID 2 GB từ 26/11) | Thấp; đóng ứng dụng trước |
-| C2 | `%USERPROFILE%\.gradle` | 4.9 | Cache Gradle (Android), tải lại được | Thấp |
-| C3 | `%LOCALAPPDATA%\Google\Chrome` | 6.4 | Chỉ xóa cache trong Chrome (Cài đặt › Xóa dữ liệu duyệt web › Ảnh và tệp đã lưu) | Thấp nếu chỉ cache |
-| C4 | `%USERPROFILE%\.vscode` | 6.2 | Extension VS Code; gỡ extension không dùng | Thấp |
-| C5 | `%LOCALAPPDATA%\Programs\Python` | 5.4 | Có thể nhiều bản Python; giữ 3.14 (dự án dùng) | Trung bình |
-| C6 | `npm-cache` 1.1, `uv` 1.8, `.cache` 1.2 | 4.1 | Cache, tải lại được | Thấp |
+## Không nằm trong danh sách an toàn (PM tự quyết)
 
-**Khuyến nghị CL-1:** C1 + C2 (~8 GB) đủ mục tiêu C:. Giữ `ms-playwright` (web test cần ở M5).
+| Mục | GB | Lý do |
+| --- | --- | --- |
+| `%LOCALAPPDATA%/Programs/Python/Python311` | 5.38 | Có TensorFlow — dự án AI khác có thể dùng |
+| `.venv` của `vku-chatbox` (`D:/IT/JOB/web`, `D:/IT/JOB/ai-for-life`) | 4.0 | Dự án đang làm; cài lại cần đúng phiên bản gói |
+| `node_modules` dự án đang làm (`tutor_bridge`, frontend `ai-for-life`) | ~1.5 | Đang dùng gần đây |
+| `D:/huggingface-cache` | 2.63 | Model AI tải lại rất lâu |
+| `D:/AppData/Roaming/Code/User/workspaceStorage` | 1.78 | Trạng thái/lịch sử từng workspace VS Code |
+| `D:/tb-tmp` | 1.50 | Không rõ ứng dụng, có file mới hôm nay |
+| `%USERPROFILE%/.cache/codex-runtimes` | 1.49 | Runtime Codex đang dùng |
+| `D:/IT/TRAINING/UNITY/tmp` (apk, zip, profiler) | 1.76 | File build của PM |
+| `D:/SpaceShip.zip`, `D:/Zalo Data`, `D:/2022.3.62f3` | 1.1 / 15.8 / 14.0 | Dữ liệu / phần mềm của PM |
 
-## Lệnh tham khảo (PM tự chạy sau khi chọn — CL-1 không xóa)
+## Tổng
 
-Dọn Docker (D1) — **an toàn cho container đang chạy/đã dừng và volume**. `docker system df` lúc quét: 25 image (29.4 GB dọn được), 12 container (7 đang chạy), 20 volume, build cache 16.5 GB dọn được. **Không** dùng `docker system prune -a` (xóa container đã dừng), `--volumes` (xóa dữ liệu) hay "Purge data".
-```powershell
-docker builder prune
-```
-```powershell
-docker image prune -a
-```
-Dọn xong file `.vhdx` **không tự nhỏ lại** → phải nén. Bước này **dừng tạm mọi container** (làm lúc không cần dự án Docker nào): thoát Docker Desktop, rồi chạy `wsl --shutdown`, sau đó (PowerShell quyền Administrator, cần Hyper-V):
-```powershell
-Optimize-VHD -Path "D:\DOCKER-BUILD\DockerDesktopWSL\disk\docker_data.vhdx" -Mode Full
-```
-Mở lại Docker Desktop, kiểm tra container cần thiết đã chạy lại (container không có restart policy phải bật tay).
+- **D: an toàn ≈ 33.8 GB** (D1 17.0 + D2 7.2 + D3 5.7 + D4 3.9) → D: ~40 GB trống. Chỉ D1 + D2 (24.2 GB) đã đạt mục tiêu.
+- **C: an toàn ≈ 6.2 GB** → C: ~18.6 GB trống.
 
-Dọn cache (C1, C2, D7) — đóng mọi ứng dụng trước:
-```powershell
-Remove-Item "$env:LOCALAPPDATA\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
-```
-```powershell
-Remove-Item "$env:USERPROFILE\.gradle\caches" -Recurse -Force
-```
-
-## Trạng thái
-Chờ PM chọn mục (A-01). Sau khi PM dọn, CL-1 đo lại và cập nhật T-001.
+Lệnh: xem câu trả lời CL-1 ngày 09/12 trong phiên chat (PM tự chạy).
