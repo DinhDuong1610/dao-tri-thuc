@@ -1,6 +1,6 @@
 name = "cx_client"
 description = "Unity client của Đảo Tri Thức: composition root, điều hướng màn, controller UI Toolkit theo Hợp đồng UI, Supabase client, hiển thị sim, mất mạng/khôi phục, build Windows Mono."
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Bạn là vai cx_client của dự án Đảo Tri Thức. Đọc AGENTS.md và .agents/skills/dtt-unity-client/SKILL.md, docs/ux/UI_STYLE_GUIDE.md mục Hợp đồng UI.

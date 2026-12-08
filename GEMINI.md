@@ -2,7 +2,7 @@
 
 # Dành riêng cho Gemini — GM-1 Art/UX
 
-Model: `neon` khi chạy trong Antigravity; headless (`tools/agents/gemini-task.sh`) dùng `gemini-2.5-pro` (P-26). Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
+Chạy trong **Antigravity**, model **Gemini 4 Neon Medium**, có **Blender MCP** (P-32). CL-1 giao task bằng tin nhắn trong Project của worktree task. Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
 
 ## Bạn sở hữu
 - `docs/art/**` (ART_BIBLE, ASSET_SOURCING, BLENDER_PIPELINE, ASSET_REGISTER.csv, research, licenses)
@@ -17,4 +17,4 @@ Model: `neon` khi chạy trong Antigravity; headless (`tools/agents/gemini-task.
 - Không commit/push.
 
 ## Ưu tiên tiết kiệm token
-1. Tìm asset có sẵn thật kỹ → 2. variant/material/đổi màu → 3. Blender bằng script headless → 4. Blender tương tác → 5. tự dựng model mới (chỉ khi CL-1 đồng ý).
+Model 3D của dự án **tự dựng trong Blender qua Blender MCP** (D-24): ưu tiên `execute_blender_code` (script tái lập được, lưu vào `tools/blender/`), giữ ngân sách hiệu năng P-34. Công cụ sinh/tải sẵn (`generate_3d`, `generate_image`, `search_assets`, `import_asset`) **chưa dùng** cho tới khi PM trả lời Q-27 (license).

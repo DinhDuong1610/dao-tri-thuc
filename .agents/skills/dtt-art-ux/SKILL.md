@@ -21,7 +21,7 @@ description: Vai GM-1 Art/UX của Đảo Tri Thức — tìm và chấm asset m
 - Cập nhật `docs/art/ASSET_REGISTER.csv` đúng trạng thái thật.
 
 ## Blender
-Script headless trong `tools/blender/` (xem BLENDER_PIPELINE). Tự dựng model mới chỉ khi CL-1 đồng ý trong task.
+Dựng model qua **Blender MCP** trong Antigravity (D-24): viết bằng `execute_blender_code`, lưu script vào `tools/blender/` để dựng lại được; xuất FBX/GLB vào `unity/Assets/_Project/Art/Models/**` theo BLENDER_PIPELINE. Giữ ngân sách P-34 và ghi số tam giác, số material, kích thước texture vào báo cáo. `generate_3d`/`generate_image`/`search_assets`/`import_asset`: không dùng cho tới khi PM trả lời Q-27.
 
 ## UI Toolkit
 - UXML một file mỗi màn theo mã màn (`SCR-xxx.uxml`), USS dùng token `--color-*`, `--space-*`… trong `tokens.uss`.

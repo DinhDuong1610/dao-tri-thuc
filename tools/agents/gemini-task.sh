@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Giao một task chỉ sửa file cho Gemini (GM-1) chạy headless.
+# DỰ PHÒNG (P-32): GM-1 mặc định chạy trong Antigravity. Script này giao task chỉ sửa file cho Gemini CLI headless.
 #
 #   tools/agents/gemini-task.sh <worktree> <task.md> <file kết quả>
 #
