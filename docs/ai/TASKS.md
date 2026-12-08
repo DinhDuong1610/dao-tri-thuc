@@ -6,7 +6,6 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | Kiểm kê đĩa, dời cache | PM + CL-1 | – | ngoài repo | Blocked | 09/12: D: còn 6.3 GB (vhdx 57.4 GB chưa nén; dự án game-bon 8.8 GB). Chặn mọi worktree Unity (CX-3, GM-1). Hướng dẫn: `docs/ai/reports/T-001-disk.md` |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
@@ -26,6 +25,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 
 | ID | Việc | Ngày |
 | --- | --- | --- |
+| T-001 | Dọn đĩa: D 6.3 → 27.1 GB, C 12.4 → 13.6 GB (trim + nén vhdx còn tùy chọn) | 09/12/2026 |
 | T-201 | Định dạng bộ đề: schema, validator, model C# (PR #6; CX-1 lần 1 + CL-1 hoàn tất, khôi phục dấu tiếng Việt) | 28/11/2026 |
 | T-004a | Khung Unity URP viết tay (CX-3) | 28/11/2026 |
 | T-004b | Bootstrap batchmode, sửa asmdef test, dời PanelSettings, smoke build (PR #5, CL-1) | 28/11/2026 |

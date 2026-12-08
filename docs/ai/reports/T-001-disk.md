@@ -45,3 +45,19 @@ CL-1 quét chỉ đọc (`robocopy /L`, `docker system df`); không xóa gì. Tr
 - **C: an toàn ≈ 6.2 GB** → C: ~18.6 GB trống.
 
 Lệnh: xem câu trả lời CL-1 ngày 09/12 trong phiên chat (PM tự chạy).
+
+## Kết quả dọn 09/12/2026 (PM duyệt, PM + CL-1 thực hiện)
+
+| Mục | Kết quả |
+| --- | --- |
+| D1 Docker build cache | `docker builder prune` xong (build cache còn dọn được: 0 B; image 35.7 → 20.1 GB trong vhdx). `Optimize-VHD -Mode Full` (UAC) OK nhưng **vhdx vẫn 54.0 GB** — khối trống trong ext4 chưa được trim. Cần `fstrim` trong VM Docker rồi nén lại (chờ PM duyệt) |
+| D2, D4 | PM xóa; CL-1 xóa nốt `attendance-app/node_modules` (đường dẫn dài, dùng `\?\`) |
+| D3 `Library` game-bon ×3 | CL-1 xóa (+5.75 GB; Unity tắt, không lockfile) |
+| C2 Temp | CL-1 xóa (+0.53 GB; 45 mục đang khóa giữ nguyên; giữ `Temp/claude`) |
+| C5 npm-cache | CL-1 xóa |
+| C1 Gradle cache | **Hoãn**: 8 tiến trình Java/Gradle đang chạy (dự án Java trong VS Code) — xóa khi đóng dự án đó |
+| C3 Chrome cache | Hoãn: Chrome đang mở — PM xóa qua cài đặt Chrome |
+| C4 extension cũ Claude Code | Giữ: `claude.exe` bản cũ đang chạy |
+| C6 `C:/Windows/Temp` | Bỏ qua: cần quyền Admin |
+
+**Sau dọn: C: 13.6 GB, D: 27.1 GB** (đạt mục tiêu D ≥ 25 GB, C ≥ 10 GB). T-001 Done; còn tùy chọn trim + nén vhdx (~25–30 GB).
