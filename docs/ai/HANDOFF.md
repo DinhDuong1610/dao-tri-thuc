@@ -1,5 +1,12 @@
 # Handoff
 
+## 09/12/2026 (khuya) — CL-1: giao việc GM-1 bằng lệnh (P-35)
+
+- Antigravity có CLI `agentapi` (`~/.gemini/antigravity/bin/agentapi.bat` → `language_server.exe agentapi`), cần `ANTIGRAVITY_LS_ADDRESS`/`ANTIGRAVITY_CSRF_TOKEN` (đọc từ `~/.gemini/antigravity/daemon/hub_*.json` của tiến trình đang sống) và `ANTIGRAVITY_PROJECT_ID`. Model id: `gemini-4-neon-medium`.
+- `tools/agents/agy-task.sh` (register-last/prepare/run/send/status). Worktree cố định `../dtt-wt/GM1-slot` (Unity) ↔ Project `c1cd0345-…` (đăng ký trong `.git/agy-projects`).
+- Thử trọn vòng T-AGY0: DONE sau ~30 s, đúng worktree/nhánh, báo cáo UTF-8 đúng dấu, chỉ tạo file được phép. Đã dọn (slot về `art/GM1-slot`).
+- Bước tiếp: lập kế hoạch giai đoạn 3D + UX-UI; PM: Q-27, Q-28, A-06.
+
 ## 09/12/2026 (tối) — CL-1: kiểm kết nối agent, áp quyết định D-24
 
 **Kết nối (đã thử thật)**

@@ -61,7 +61,11 @@ tools/agents/codex-task.sh <1|2|3> ../dtt-wt/T-xxx-slug docs/ai/tasks/T-xxx.md .
 
 ### Gemini
 
-- **Mặc định: Antigravity** (P-32) — PM mở Antigravity + Blender; CL-1 dùng computer-use: Workspace › Create Project › chọn worktree `../dtt-wt/T-xxx-slug` → New Conversation (model Gemini 4 Neon Medium) → gửi `[CL-1 Lead -> GM-1] Đọc GEMINI.md rồi làm docs/ai/tasks/T-xxx.md`. Không giao trong Project trỏ vào checkout `dev` (trừ việc chỉ đọc).
+- **Mặc định: Antigravity qua lệnh `agentapi`** (P-35) — không điều khiển màn hình. PM chỉ cần mở Antigravity + Blender.
+  - Worktree cố định của GM-1: `../dtt-wt/GM1-slot` (worktree Unity), gắn **một** Project Antigravity (tạo một lần, `agy-task.sh register-last`).
+  - Mỗi task: commit spec lên `dev` → `tools/agents/agy-task.sh prepare ../dtt-wt/GM1-slot T-xxx` → `tools/agents/agy-task.sh run ../dtt-wt/GM1-slot T-xxx` (chạy nền; Gemini 4 Neon Medium; chờ file `docs/ai/reports/T-xxx.done`: `DONE` → mã 0, `BLOCKED …` → mã 3).
+  - Sửa sau review: `tools/agents/agy-task.sh send <conversationId> "…"` (id in ra khi `run`, lưu ở `<git-common-dir>/agy-conversations`).
+  - Merge xong: dọn worktree về sạch (commit đã vào PR) rồi `prepare` task sau. Không xóa worktree này.
 - Kết quả: GM-1 viết báo cáo `docs/ai/reports/T-xxx.md` + ảnh trong worktree; CL-1 đọc file, không dựa vào lời tóm tắt trong chat.
 - Dự phòng: `tools/agents/gemini-task.sh` (headless, cần đăng nhập Gemini CLI).
 

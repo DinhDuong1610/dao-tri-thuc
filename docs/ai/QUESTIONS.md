@@ -24,8 +24,8 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 | A-03 | Tạo 2 project Supabase Free (dev, pilot), gửi URL + anon key cho CL-1 qua `.env` cục bộ (không chat khóa `service_role`) | Khi tới S-01 |
 | A-04 | Chốt ngày pilot (Q-15) | Trước M3 |
 | A-05 | ~~UAC Codex hồ sơ 1~~ — 09/12 cả 3 hồ sơ chạy shell trong sandbox không cần UAC | Xong 09/12 |
-| A-06 | Cập nhật addon Blender MCP trong Blender 5.3 (đang v2.0, giao thức 16; Antigravity mong đợi 19 — vẫn chạy nhưng có cảnh báo) | Trước giai đoạn dựng 3D |
-| A-07 | Mở Antigravity + Blender khi CL-1 giao việc cho GM-1 (computer-use cần cửa sổ đang mở) | Mỗi task GM-1 |
+| A-06 | Cập nhật addon Blender MCP (đang v2.0, giao thức 16; cần 19 — vẫn chạy qua đường dự phòng). Lệnh addon tự gợi ý: `uvx mcp-for-blender install-addon`, rồi khởi động lại Blender hoặc tắt/bật addon "Interface: MCP for Blender" và Start MCP Server | Trước giai đoạn dựng 3D |
+| A-07 | Giữ Antigravity + Blender mở khi CL-1 giao việc GM-1 (`agy-task.sh` dùng dịch vụ nền của Antigravity; không cần thao tác màn hình) | Mỗi task GM-1 |
 
 ## G0b — đã trả lời 28/11/2026
 
