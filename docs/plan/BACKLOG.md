@@ -28,29 +28,63 @@ Cập nhật 28/11/2026 (sau rà soát vòng 1). Khi task được chọn, CL-1 
 | T-014 | Khung `docs/plan/ACCEPTANCE.md` (ca kiểm từ bất biến, luồng chính) | CL-2 soạn, CL-1 commit (P-21) | T-010 | `docs/plan/ACCEPTANCE.md` | Dùng làm tiêu chí G2 | S |
 | G0b | Trình gate G0b (cuối M0) | CL-1 | các mục trên | `docs/**` | PM chốt | S |
 
-## M1 — Art & UX (GM-1; CL-1 thu thập) (≈ 2–3 tuần, song song M2/M3)
+## M1 — Giai đoạn 3D + UX-UI (GM-1 qua Antigravity + Blender MCP; CX-3 phía Unity) (≈ 5 tuần, song song M2/M3/M4)
+
+Viết lại 09/12/2026 theo D-24 (model 3D tự dựng bằng Blender MCP) và P-34 rev 2 (ngân sách theo máy PM: Intel Iris Xe). Thay toàn bộ nhánh "thu thập gói asset" cũ (T-101a/b, T-102…T-106c, T-107). UI kit, font, âm thanh vẫn lấy nguồn miễn phí (D-23) trong T-101c. GM-1 làm tuần tự trong `dtt-wt/GM1-slot` (`agy-task.sh`); CX-3 làm phần Unity song song.
+
+**Quy tắc chung cho mọi task model**: dựng bằng script Blender (`tools/blender/models/<nhóm>/<asset>.py`, chạy lại ra đúng model), xuất FBX theo BLENDER_PIPELINE §5 vào `unity/Assets/_Project/Art/Models/<Nhóm>/`, ảnh render 3 góc + ảnh cạnh concept trong `docs/ai/reports/T-xxx/`, báo cáo ghi số tam giác/material/texture từng model so với P-34.
+
+### 3D-0 Nền tảng (≈ 3 ngày)
 
 | ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-101b | Rà soát asset: **nhân vật (robot, quái) + animation** (gồm Mixamo) | GM-1 | – | `docs/art/research/**` | ≥ 15 ứng viên; bảng clip có/thiếu | M |
-| T-101c | Rà soát: **UI kit, icon, font, shader (toon/nước/outline), VFX, âm thanh** | GM-1 | – | `docs/art/research/**` | ≥ 10 ứng viên mỗi nhóm | M |
-| T-102 | 2–3 phương án **bộ** đồng nhất + ảnh ghép cạnh concept (phiên tương tác, trình duyệt không đăng nhập tài khoản PM); chấm rubric cấp bộ; GAP-xx; dòng `researched` (id tạm `C-*`) vào register | GM-1 | T-101a–c | `docs/art/research/**`, `docs/art/shortlists/BATCH-01.md`, `docs/art/ASSET_REGISTER.csv` (chỉ thêm dòng) | Khuyến nghị 1 phương án | M |
-| T-103 | CL-1 soát BATCH-01, cấp id `A-xxx`, trình PM; PM duyệt | CL-1 + PM | T-102 | `docs/art/shortlists/BATCH-01.md`, register | Câu duyệt đúng mẫu trong chat | S |
-| T-104 | Thu thập BATCH-01 bằng tài khoản PM + nhập vào Unity tích hợp (an toàn) | CL-1 | T-103, T-001, T-004b | `dtt-asset-sources/`, `unity/Assets/ThirdParty/**`, `docs/art/licenses/**` | `acquired`/`imported`; license lưu | M |
-| T-105 | Cắt gọn gói (xóa file không dùng), chuyển material URP, sửa lỗi hồng; tạo scene `Dev/ArtCheck` + Import Preset | GM-1 (phiên tương tác, worktree Unity) | T-104 | `unity/Assets/ThirdParty/**` (chỉ xóa), `_Project/Art/{Materials,Presets}/**`, `Scenes/Dev/ArtCheck.unity` | Console sạch; dung lượng LFS ghi trong báo cáo | S |
-| T-106a | Chuẩn hóa **đảo + môi trường** (tỉ lệ, pivot, material dự án, bảng màu) | GM-1 | T-105 | `_Project/Art/{Models,Prefabs}/Environment/**` | ArtCheck đạt; ảnh | M |
-| T-106b | Chuẩn hóa **công trình theo cấp** (Nhà chính, Doanh trại, Kho, Xưởng, trang trí…) | GM-1 | T-105 | `_Project/Art/**/Buildings/**` | ArtCheck đạt | M |
-| T-106c | Chuẩn hóa **robot 3 vai + 3 cấp nâng trong trận** + **quái 3 loại**, animation + socket `muzzle` + event hit | GM-1 | T-105 | `_Project/Art/**/Characters/**` | Clip đủ theo ART_BIBLE | M |
-| T-107 | Blender: đổi màu/ghép/animation còn thiếu (script headless) | GM-1 | T-106c | `tools/blender/**`, `_Project/Art/Models/**` | Script chạy lại được; FBX nhập đúng | M |
-| T-108 | Beauty shot: dựng lại concept 02 + 03 (ánh sáng, post, camera) | GM-1 | T-106a–c | `Scenes/Dev/Beauty.unity` | Điểm ArtCheck ≥ 8/10; **G1** | M |
-| T-115 | Trình PM gate G1 | CL-1 | T-108, T-109, T-110a | – | PM chốt | S |
-| T-109 | UI sprite kit (SVG → PNG @2x script), `tokens.uss`, `components.uss`, FontAsset tiếng Việt (static + fallback) | GM-1 | T-004b (song song T-101) | `_Project/UI/**`, `tools/ui/**` | `UiContractTests`, `FontAsset.HasCharacters` pass | M |
-| T-110a | UXML: SCR-MISSIONS, SCR-MISSION-PREVIEW, SCR-PVE, PNL-UNIT-UPGRADE, SCR-RESULT + Components (MissionHud, AnswerOption, UnitCard, MissionCard) | GM-1 | T-109 | `_Project/UI/UXML/{SCR-MISSIONS,SCR-MISSION-PREVIEW,SCR-PVE,PNL-UNIT-UPGRADE,SCR-RESULT}.uxml`, `_Project/UI/UXML/Components/{MissionHud,AnswerOption,UnitCard,MissionCard}.uxml` | Ảnh 5 độ phân giải; `UiContractTests` pass | M |
-| T-110b | UXML các màn còn lại theo UX_SPEC (SCR-BOOT, SCR-LOGIN, OVL-ISLAND-NAME, OVL-TUTORIAL, SCR-REGION, SCR-VISIT, SCR-ISLAND, PNL-BUILD, PNL-UPGRADE, SCR-CONTEST, OVL-SETTINGS, OVL-CREDITS, OVL-REWARD, OVL-*) | GM-1 | T-109 | `_Project/UI/UXML/<các ID trên>.uxml`, `UXML/Components/**` (trừ vùng T-110a) | Như trên | M |
-| T-116 | Công cụ Editor chụp chân dung quân/avatar/nút khối đá thành sprite 256² | GM-1 | T-106c | `unity/Assets/_Project/Editor/Portrait/**` | Sprite xuất đúng nền trong | S |
-| T-111 | VFX (đạn, trúng, nổ, xây xong, thưởng) + âm thanh (SFX, nhạc) | GM-1 | T-106c | `_Project/Art/VFX/**`, `_Project/Audio/**` | Register cập nhật | M |
-| T-117 | Thiết kế nội dung hướng dẫn lần đầu (kịch bản, chuỗi `vi.json`) | GM-1 | T-110a | `docs/ux/TUTORIAL.md`, `Data/Localization/vi.json` | CL-1 duyệt | S |
-| S-05 | Kiểm mạng phòng máy tới Supabase (HTTPS/443) bằng build thử | CX-3 + PM | S-02 | – | Kết quả từ máy thật | S |
+| T-120 | **Style kit + công cụ**: bảng màu thành texture palette (`T_Palette_Main.png`) + thư viện material Blender dùng chung; scene xem trước Blender đúng ánh sáng/camera ART_BIBLE §5–7; script chung `tools/blender/lib/` (tạo khối bo tròn, gán palette, kiểm ngân sách, xuất FBX); **1 model thử** (Nhà dân `house`) + ảnh cạnh concept 03; cập nhật ART_BIBLE §1–2, §8–9 và BLENDER_PIPELINE theo D-24/P-34 | GM-1 | T-004b | `tools/blender/**`, `docs/art/**`, `unity/Assets/_Project/Art/Models/Buildings/SM_Bld_House*` | Chạy lại script ra cùng model; ảnh 3 góc; tris trong ngân sách; PM xem ảnh nhà thử | M |
+| T-118 | **Đường nhập art trong Unity**: `AssetPostprocessor` theo thư mục (scale 1, material dùng palette dự án, Generic rig cho nhân vật, nhận `_LOD0/_LOD1`), material URP stylized dùng chung (`M_Palette_Main`), scene `Scenes/Dev/ArtCheck.unity` (ánh sáng + camera + lưới 2 m + đo tris/batches), script batchmode chụp ArtCheck | CX-3 | T-004b | `unity/Assets/_Project/Editor/Art/**`, `_Project/Art/Materials/**`, `Scenes/Dev/ArtCheck.unity`, `tools/unity/capture*` | FBX của T-120 vào Unity không cần chỉnh tay; ảnh ArtCheck tự sinh bằng batchmode | M |
+
+### 3D-1 Bộ mẫu chuẩn (golden set) (≈ 1 tuần) → gate G1a
+
+| ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-121 | **Đảo chuẩn**: khối đảo nhiều tầng (biển → cát → vách đá → cỏ) theo lưới 16×10 ô 2 m của `island.json`, đường quái + 5 bệ quân theo layout `standard` của `combat.json`, cổng quái, thác nước | GM-1 | T-120 | `tools/blender/models/environment/**`, `Art/Models/Environment/**` | Đường/bệ khớp tọa độ config (sai lệch ≤ 0,2 m); ảnh từ camera game | M |
+| T-122 | **3 công trình khởi đầu**: Nhà chính cấp 2, Doanh trại cấp 1, Kho cấp 1 (đúng footprint `island.json`) | GM-1 | T-120 | `tools/blender/models/buildings/**`, `Art/Models/Buildings/**` | Footprint đúng ô; ảnh cạnh concept 03 | M |
+| T-123 | **Robot gốc + Xạ thủ**: thân chibi, rig Generic, socket `muzzle`/`head`/`back`, clip `Idle`/`Attack`/`Hit`/`Die` (keyframe bằng script), màu nhấn vai trò | GM-1 | T-120 | `tools/blender/models/characters/**`, `Art/Models/Characters/Robot*` | Clip đúng ART_BIBLE §4; `OnHitFrame` ghi số khung | M |
+| T-124 | **Quái thường**: rig + `Walk`/`Hit`/`Die` | GM-1 | T-123 | như trên, `Art/Models/Characters/Monster*` | như trên | S |
+| S-06 | **Spike hiệu năng**: scene đảo chuẩn + 3 công trình + 5 robot + 13 quái + cây/đá rải dày, URP + post theo ART_BIBLE §7; đo fps/tris/batches/VRAM ở 1920×1080 và 1280×720, High/Low, trên máy PM (Iris Xe) | CX-3 (+CL-1 đo) | T-118, T-121…T-124 | `unity/Assets/_Project/Sandbox/Perf/**`, `tools/build/**` | Bảng số đo; CL-1 chốt lại P-34 (rev 3) | S |
+| G1a | **PM duyệt bộ mẫu**: ảnh beauty từ Unity cạnh concept 02/03 + bảng hiệu năng | PM | S-06 | – | PM "duyệt bộ mẫu" hoặc góp ý (≤ 2 vòng) | – |
+
+### 3D-2 Sản xuất (≈ 2–3 tuần, sau G1a)
+
+| ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-125 | Bộ môi trường: cọ ×2, cây tán tròn ×2, thông, bụi hoa ×3, đá ×3, cỏ, hàng rào, đèn cột, cờ banner sách, ruộng rau, đảo xa + mây (LOD cho cây) | GM-1 | G1a | `models/environment/**`, `Art/Models/Environment/**` | Ngân sách P-34; instancing được | M |
+| T-126 | Công trình còn lại + cấp: Nhà chính 3/4, Xưởng 1–3, Doanh trại 2/3, Kho 2/3, Bến thuyền (+thuyền), Tháp canh, Nhà dân, Pha lê, Cây trang trí, Thùng hàng — cấp bằng mảnh ghép thêm, không dựng lại | GM-1 | G1a | `models/buildings/**` | Đủ 10 loại × mọi cấp trong `island.json` | L → tách T-126a/b khi giao |
+| T-127 | Robot Pháo thủ + Pháp sư băng (phụ kiện vai trò trên khung chung) + phụ kiện Lv3 (ăng-ten/vai giáp/hào quang) cho 3 vai; material variant Lv2 | GM-1 | G1a | `models/characters/**` | 3 vai × 3 mức nhìn; dùng chung clip robot gốc | M |
+| T-128 | Quái nhanh + quái trâu (giáp) — cùng khung quái thường, khác tỉ lệ/phụ kiện | GM-1 | G1a | `models/characters/**` | Clip dùng chung | S |
+| T-129 | Đạn & đạo cụ trận: mũi tên, đạn pháo, mảnh băng, bệ quân (5), cổng quái phát sáng, huy hiệu/cúp vàng-bạc-đồng trên đảo | GM-1 | G1a | `models/props/**` | Ngân sách đạo cụ | S |
+| T-130 | Bản đồ khu vực: đảo thu nhỏ (LOD thấp, 3–4 biến thể hình dáng) cho 16 vị trí + biển rộng | GM-1 | T-121 | `models/region/**` | 16 đảo cùng lúc trong ngân sách High | S |
+
+### 3D-3 Lắp vào game (≈ 1 tuần) → gate G1
+
+| ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-131 | Prefab + LOD group + collider + thiết lập Quality High/Low cho mọi model; nối Animator robot/quái | CX-3 | T-125…T-130 | `_Project/Art/Prefabs/**`, `Settings/**` | ArtCheck đạt; Low ≥ 30 fps 720p | M |
+| T-116 | Công cụ Editor chụp chân dung quân/avatar/nút khối đá thành sprite 256² | GM-1 → CX-3 nếu cần C# | T-131 | `unity/Assets/_Project/Editor/Portrait/**` | Sprite nền trong | S |
+| T-111 | VFX (bắn, trúng, nổ, xây xong, thưởng) bằng particle URP + âm thanh (nguồn miễn phí D-23) | GM-1 | T-131 | `_Project/Art/VFX/**`, `_Project/Audio/**` | Register cập nhật | M |
+| T-108 | Beauty shot: dựng lại concept 02 + 03 trong Unity bằng model dự án | GM-1 (+CX-3 chạy batchmode) | T-131 | `Scenes/Dev/Beauty.unity` | ArtCheck ≥ 8/10; **G1** | M |
+| T-115 | Trình PM gate G1 | CL-1 | T-108, T-110a | – | PM chốt | S |
+
+### UX-UI (xen kẽ với 3D trong hàng đợi GM-1)
+
+| ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-101c | Nguồn miễn phí cho **font tiếng Việt, icon, âm thanh** (không còn tìm gói model) | GM-1 | – | `docs/art/research/**` | ≥ 3 ứng viên mỗi nhóm, license rõ | S |
+| T-109 | UI sprite kit (SVG → PNG @2x script), `tokens.uss`, `components.uss`, FontAsset tiếng Việt (static + fallback) | GM-1 | T-101c | `_Project/UI/**`, `tools/ui/**` | `UiContractTests`, `FontAsset.HasCharacters` pass | M |
+| T-110a | UXML: SCR-MISSIONS, SCR-MISSION-PREVIEW, SCR-PVE, PNL-UNIT-UPGRADE, SCR-RESULT + Components | GM-1 | T-109 | `_Project/UI/UXML/**` | 3 màn mẫu PM duyệt (G1) | M |
+| T-110b | UXML các màn còn lại theo UX_SPEC | GM-1 | T-110a | như trên | Đủ màn | M |
+| T-117 | Kịch bản hướng dẫn lần đầu + chuỗi `vi.json` | GM-1 | T-110a | `docs/ux/TUTORIAL.md`, `Data/Localization/vi.json` | CL-1 duyệt | S |
+| S-05 | Kiểm mạng phòng máy tới Supabase bằng build thử | CX-3 + PM | S-02 | – | Kết quả máy thật | S |
+
+**Thứ tự hàng đợi GM-1 đề xuất:** T-120 → T-121 → T-122 → T-123 → T-124 → (chờ S-06/G1a: T-101c → T-109) → T-125…T-130 → T-110a → T-110b → T-111 → T-108 → T-117. CX-3: T-118 (ngay) → S-06 → T-131.
 
 ## M2 — Lõi C# (CX-1) (≈ 2 tuần)
 

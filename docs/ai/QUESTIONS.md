@@ -40,7 +40,7 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 | # | Câu hỏi | Khuyến nghị CL-1 |
 | --- | --- | --- |
 | Q-27 | Blender MCP có `generate_3d`, `generate_image`, `search_assets`, `import_asset` (dịch vụ ngoài). Có cho GM-1 dùng không? Model/ảnh sinh bằng AI hoặc tải về phải có license dùng thương mại/giáo dục rõ ràng (D-02) | Chưa dùng; dựng bằng script là chính. Nếu PM muốn dùng: PM cho biết dịch vụ nào và điều khoản, CL-1 kiểm trước |
-| Q-28 | Cấu hình máy của anh/chị (CPU, GPU, RAM) để đặt mốc "chạy mượt" cho ngân sách 3D P-34; máy phòng máy (Q-13) vẫn cần | PM gửi |
+| Q-28 | ~~Cấu hình máy PM~~ — CL-1 đọc được: Intel Iris Xe, i5-1340P, 16 GB, 1920×1200 → P-34 rev 2 | Xong 09/12 |
 
 ## Trước M3–M5
 

@@ -7,6 +7,8 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
+| T-120 | Style kit 3D + công cụ Blender + Nhà dân thử | GM-1 (Antigravity) | `dtt-wt/GM1-slot` nhánh `art/T-120` | xem spec | InProgress | Giao 09/12 bằng `agy-task.sh run` |
+| T-118 | Đường nhập art Unity + ArtCheck | CX-3 | `dtt-wt/T-118-art-import` | xem spec | InProgress | Giao 09/12, Codex hồ sơ 3 |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
