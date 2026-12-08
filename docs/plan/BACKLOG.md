@@ -34,7 +34,17 @@ Viết lại 09/12/2026 theo D-24 (model 3D tự dựng bằng Blender MCP) và 
 
 **Quy tắc chung cho mọi task model**: dựng bằng script Blender (`tools/blender/models/<nhóm>/<asset>.py`, chạy lại ra đúng model), xuất FBX theo BLENDER_PIPELINE §5 vào `unity/Assets/_Project/Art/Models/<Nhóm>/`, ảnh render 3 góc + ảnh cạnh concept trong `docs/ai/reports/T-xxx/`, báo cáo ghi số tam giác/material/texture từng model so với P-34.
 
-### 3D-0 Nền tảng (≈ 3 ngày)
+### 3D-C Concept & duyệt toàn bộ (D-25) (≈ 1–2 tuần, **trước mọi task dựng model**) → gate GC
+
+| ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-140 | **Phỏng vấn PM** (tương tác trong Antigravity, minh họa bằng ảnh A/B/C) → `docs/art/CONCEPT_BRIEF.md` + style prompt chuẩn | GM-1 + PM | – | `docs/art/CONCEPT_BRIEF.md`, `docs/art/concepts/brief/**` | PM nói "chốt brief" | M |
+| T-141 | **Ảnh concept mọi asset 3D** theo lô (KEY+ENV → BLD → CHR → PROP/FX) + `docs/art/CONCEPT_BOARD.md` | GM-1 | T-140 | `docs/art/concepts/3d/**`, `CONCEPT_BOARD.md` | PM duyệt từng lô | L |
+| T-142 | **Ảnh giao diện mọi màn** (game + web + UI-KIT) theo lô | GM-1 | T-140, T-141 lô 1 | `docs/art/concepts/ui/**`, `CONCEPT_BOARD.md` (UI), `tools/ui/mockup/**` | PM duyệt từng lô | L |
+| T-143 | Chép quyết định đã duyệt vào ART_BIBLE, UI_STYLE_GUIDE, UX_SPEC; khóa CONCEPT_BOARD | CL-1 (+GM-1) | GC | `docs/art/**`, `docs/ux/**` | Tài liệu khớp ảnh đã duyệt | S |
+| GC | **PM duyệt toàn bộ concept** (mọi dòng CONCEPT_BOARD = `đã duyệt`) | PM | T-141, T-142 | – | Mở 3D-1 | – |
+
+### 3D-0 Nền tảng (≈ 3 ngày) — T-120/T-118 đã làm 09/12, review sau GC
 
 | ID | Việc | Lane | Phụ thuộc | Vùng file | Tiêu chí hoàn thành | Cỡ |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -84,7 +94,7 @@ Viết lại 09/12/2026 theo D-24 (model 3D tự dựng bằng Blender MCP) và 
 | T-117 | Kịch bản hướng dẫn lần đầu + chuỗi `vi.json` | GM-1 | T-110a | `docs/ux/TUTORIAL.md`, `Data/Localization/vi.json` | CL-1 duyệt | S |
 | S-05 | Kiểm mạng phòng máy tới Supabase bằng build thử | CX-3 + PM | S-02 | – | Kết quả máy thật | S |
 
-**Thứ tự hàng đợi GM-1 đề xuất:** T-120 → T-121 → T-122 → T-123 → T-124 → (chờ S-06/G1a: T-101c → T-109) → T-125…T-130 → T-110a → T-110b → T-111 → T-108 → T-117. CX-3: T-118 (ngay) → S-06 → T-131.
+**Thứ tự hàng đợi GM-1 đề xuất (sửa 09/12 theo D-25):** T-140 → T-141 (lô 1–4) ↔ T-142 (lô 1–3) → GC → T-143 → T-121 → T-122 → T-123 → T-124 → (chờ S-06/G1a: T-101c → T-109) → T-125…T-130 → T-110a → T-110b → T-111 → T-108 → T-117. CX-3: T-118 (ngay) → S-06 → T-131.
 
 ## M2 — Lõi C# (CX-1) (≈ 2 tuần)
 

@@ -15,7 +15,7 @@ G0a ─▶ M0 Nền móng ──┬─▶ M2 Lõi C# (CX-1) ──▶ M5 Web (CX
   (ngày 1)           ├─▶ M3 Backend (CX-2) ────────────────────────────┐  │
                      ├─▶ M4 Client (CX-3, trên mock từ sớm) ─────────────┼──┴─▶ M6 Nội dung & hoàn thiện ─▶ M7 ─▶ Pilot
                      └─▶ M1 3D + UX-UI (GM-1 Blender MCP, CX-3 Unity) ───┘
-Gate:  G0a (ngày 1) · G0b (cuối M0) · G1a (bộ mẫu 3D) · G1 (cuối M1) · G2 (cuối M4) · G3 (cuối M7)
+Gate:  G0a (ngày 1) · G0b (cuối M0) · GC (duyệt concept) · G1a (bộ mẫu 3D) · G1 (cuối M1) · G2 (cuối M4) · G3 (cuối M7)
 ```
 
 | Mốc | Mục tiêu | Lane chính | Kiểm chứng | Ước tính |
@@ -36,6 +36,7 @@ Gate:  G0a (ngày 1) · G0b (cuối M0) · G1a (bộ mẫu 3D) · G1 (cuối M1)
 | --- | --- | --- |
 | **G0a** ngày 1 | PM trả lời Q-01…Q-06 (đĩa, URP, Supabase, Gemini `neon`, repo, duyệt asset theo đợt) + Q-15 | PM |
 | **G0b** cuối M0 | Mỗi agent hoàn thành ≥ 1 task qua đủ quy trình; CI xanh; spike S-01…S-04 có kết luận; GAME_RULES được PM duyệt; đĩa đạt T-001 | PM (CL-1 trình) |
+| **GC** sau 3D-C | PM duyệt ảnh concept của **toàn bộ** asset 3D và màn UI (CONCEPT_BOARD) — chưa dựng model nào trước gate này (D-25) | PM |
 | **G1a** sau 3D-1 | Bộ mẫu (đảo, 3 công trình, robot Xạ thủ, quái) trong Unity cạnh concept + bảng hiệu năng S-06 trên máy PM | PM |
 | **G1** cuối M1 | Beauty shot ≥ 8/10 ArtCheck đặt cạnh concept; bộ model 3D đủ danh mục; 3 màn UI mẫu PM duyệt | PM |
 | **G2** cuối M4 | Build Windows chạy luồng chính trên backend dev; ca G2 của ACCEPTANCE đạt; không lỗi chặn | PM |

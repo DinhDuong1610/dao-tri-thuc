@@ -1,5 +1,11 @@
 # Handoff
 
+## 09/12/2026 (khuya) — CL-1: D-25 concept trước, dựng sau; giao T-140
+
+- PM: Gemini phỏng vấn lấy yêu cầu → ảnh concept toàn bộ asset 3D + UI → PM duyệt hết (gate **GC**) → mới dựng model. Thêm 3D-C (T-140, T-141, T-142, T-143, GC) vào BACKLOG/ROADMAP.
+- T-120 (Gemini) xong: style kit + Nhà dân 5.688 tam giác — sạch nhưng đơn giản hơn concept nhiều; **cất trong `git stash` của GM1-slot** ("T-120 work…"), review sau GC. T-118 (Codex) xong, nằm trong `dtt-wt/T-118-art-import`, review sau GC.
+- Đang chạy nền: `agy-task.sh run ../dtt-wt/GM1-slot T-140` (tương tác với PM, timeout 24 h).
+
 ## 09/12/2026 (khuya) — CL-1: kế hoạch giai đoạn 3D, giao T-120 + T-118
 
 - BACKLOG M1 viết lại: 3D-0 (T-120 GM-1, T-118 CX-3) → 3D-1 bộ mẫu (T-121…T-124, S-06 đo hiệu năng) → **G1a** → 3D-2 sản xuất (T-125…T-130) → 3D-3 lắp vào game (T-131, T-116, T-111, T-108) → G1; UX-UI (T-101c, T-109, T-110a/b, T-117) xen kẽ. ROADMAP thêm G1a.

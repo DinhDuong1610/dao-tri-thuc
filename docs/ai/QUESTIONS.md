@@ -39,7 +39,7 @@ CL-1 gom từ báo cáo và rà soát. Trả lời ngắn trong chat là đủ (
 
 | # | Câu hỏi | Khuyến nghị CL-1 |
 | --- | --- | --- |
-| Q-27 | Blender MCP có `generate_3d`, `generate_image`, `search_assets`, `import_asset` (dịch vụ ngoài). Có cho GM-1 dùng không? Model/ảnh sinh bằng AI hoặc tải về phải có license dùng thương mại/giáo dục rõ ràng (D-02) | Chưa dùng; dựng bằng script là chính. Nếu PM muốn dùng: PM cho biết dịch vụ nào và điều khoản, CL-1 kiểm trước |
+| Q-27 | Công cụ sinh/tải của Blender MCP — **một phần đã trả lời (D-25):** `generate_image` được dùng cho ảnh concept/tham khảo (không vào game). `generate_3d`, `search_assets`, `import_asset` (model/asset vào game): vẫn chưa dùng, chờ PM nếu muốn | Giữ: model vào game dựng bằng script |
 | Q-28 | ~~Cấu hình máy PM~~ — CL-1 đọc được: Intel Iris Xe, i5-1340P, 16 GB, 1920×1200 → P-34 rev 2 | Xong 09/12 |
 
 ## Trước M3–M5
