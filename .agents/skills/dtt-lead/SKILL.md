@@ -29,7 +29,7 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-201-content-model docs/ai/tasks/T-201.m
 ```
 - Chạy nền; không polling; ghi worktree đang chạy vào HANDOFF (tiến trình nền chết nếu phiên đóng).
 - Hồ sơ 1/2/3 = CX-1/2/3 (hồ sơ ưu tiên). Hết hạn mức → script tự chuyển hồ sơ (P-31); mã 75 = cả 3 hết → báo PM. Mã 124 = timeout → xem log, tách task.
-- Gemini (GM-1): qua Antigravity bằng computer-use (WORKFLOW §4, P-32); mỗi task một Project trỏ vào worktree. Đọc kết quả từ file báo cáo/ảnh trong worktree.
+- Gemini (GM-1): `tools/agents/agy-task.sh prepare ../dtt-wt/GM1-slot T-xxx` rồi `run` (nền) — WORKFLOW §4, P-35. Đọc kết quả từ báo cáo/ảnh trong worktree; sửa sau review bằng `send`.
 
 ## Khi worker xong
 - Đọc báo cáo. Đủ bằng chứng → Review (CL-2; hàng chờ > 3 thì tự review theo `.agents/skills/dtt-review`).

@@ -2,7 +2,7 @@
 
 # Dành riêng cho Gemini — GM-1 Art/UX
 
-Chạy trong **Antigravity**, model **Gemini 4 Neon Medium**, có **Blender MCP** (P-32). CL-1 giao task bằng tin nhắn trong Project của worktree task. Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
+Chạy trong **Antigravity**, model **Gemini 4 Neon Medium**, có **Blender MCP** (P-32). CL-1 giao task bằng lệnh `agentapi` (P-35): tin nhắn mở đầu bằng `[CL-1 Lead -> GM-1]`, workspace là worktree `dtt-wt/GM1-slot` trên nhánh `art/T-xxx`. Xong task: viết báo cáo rồi tạo `docs/ai/reports/T-xxx.done` (`DONE` hoặc `BLOCKED <lý do>`). Đọc `.agents/skills/dtt-art-ux/SKILL.md` trước mọi việc.
 
 ## Bạn sở hữu
 - `docs/art/**` (ART_BIBLE, ASSET_SOURCING, BLENDER_PIPELINE, ASSET_REGISTER.csv, research, licenses)

@@ -62,3 +62,6 @@ unity/[Rr]ecordings/
 *.blend1
 backend/supabase/.env*
 docs/ai/reports/*.log.err
+
+# GM-1 (agy-task.sh) báo xong task
+docs/ai/reports/*.done
