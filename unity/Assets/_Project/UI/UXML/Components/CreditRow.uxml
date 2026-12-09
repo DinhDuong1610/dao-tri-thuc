@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-credit-row" class="c-credit-row">
+        <ui:VisualElement class="c-credit-row__header">
+            <ui:Label name="lbl-credit-title" text="Baloo 2 Font Family" class="c-credit-row__title" />
+            <ui:Label name="lbl-credit-license" text="OFL 1.1" class="c-pill-info c-credit-row__license" />
+        </ui:VisualElement>
+        <ui:VisualElement class="c-credit-row__meta">
+            <ui:Label name="lbl-credit-author" text="Tác giả: Ek Type" class="t-caption c-credit-row__author" />
+            <ui:Label name="lbl-credit-modified" text="Đã chỉnh sửa" class="t-caption c-credit-row__modified u-hidden" />
+        </ui:VisualElement>
+        <ui:Label name="lbl-credit-url" text="https://fonts.google.com/specimen/Baloo+2" class="t-caption c-credit-row__url" />
+    </ui:VisualElement>
+</ui:UXML>

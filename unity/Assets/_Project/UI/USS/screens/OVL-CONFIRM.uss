@@ -1,0 +1,32 @@
+/* ============================================================================
+ * OVL-CONFIRM — Generic confirmation & session-elsewhere modal (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-confirm__card {
+    width: 480px;
+    max-width: 92%;
+    flex-direction: column;
+    padding: 28px 32px 34px 32px;
+}
+
+.ovl-confirm__title {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-3);
+}
+
+.ovl-confirm__body {
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}
+
+.ovl-confirm__actions {
+    width: 100%;
+}
+
+.ovl-confirm__btn {
+    min-width: 132px;
+}
+
+.ovl-confirm__btn-primary {
+    min-width: 164px;
+}

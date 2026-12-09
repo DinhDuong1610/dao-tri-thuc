@@ -1,0 +1,72 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-SETTINGS.uss" />
+
+    <ui:VisualElement name="root-ovl-settings" class="c-modal-scrim ovl-settings">
+        <ui:VisualElement class="c-panel ovl-settings__card">
+            <ui:VisualElement class="c-panel__header ovl-settings__header">
+                <ui:Label text="CÀI ĐẶT" class="c-panel__title ovl-settings__title" />
+                <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                    <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ovl-settings__columns">
+                <ui:VisualElement class="ovl-settings__col ovl-settings__col--left">
+                    <ui:VisualElement class="ovl-settings__group">
+                        <ui:Label text="Âm thanh" class="t-h2 ovl-settings__group-title" />
+
+                        <ui:VisualElement class="ovl-settings__row">
+                            <ui:Toggle name="tgl-music" label="Nhạc nền" value="true" class="ovl-settings__toggle" />
+                            <ui:Slider name="sld-music" low-value="0" high-value="100" value="75" class="ovl-settings__slider" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="ovl-settings__row">
+                            <ui:Toggle name="tgl-sfx" label="Hiệu ứng" value="true" class="ovl-settings__toggle" />
+                            <ui:Slider name="sld-sfx" low-value="0" high-value="100" value="85" class="ovl-settings__slider" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="ovl-settings__group">
+                        <ui:Label text="Hỗ trợ &amp; Hướng dẫn" class="t-h2 ovl-settings__group-title" />
+                        <ui:Toggle name="tgl-reduce-motion" label="Giảm hiệu ứng chuyển động" value="false" class="ovl-settings__toggle-full" />
+
+                        <ui:VisualElement class="ovl-settings__btn-row">
+                            <ui:Button name="btn-replay-tutorial" class="c-btn c-btn--secondary ovl-settings__half-btn">
+                                <ui:Label text="Xem hướng dẫn" picking-mode="Ignore" />
+                            </ui:Button>
+                            <ui:Button name="btn-credits" class="c-btn c-btn--ghost ovl-settings__half-btn">
+                                <ui:Label text="Ghi công" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="ovl-settings__col">
+                    <ui:VisualElement class="ovl-settings__group">
+                        <ui:Label text="Đồ họa &amp; Màn hình" class="t-h2 ovl-settings__group-title" />
+                        <ui:DropdownField name="dd-quality" label="Chất lượng" choices="Thấp,Vừa,Cao" index="1" class="ovl-settings__dropdown" />
+                        <ui:DropdownField name="dd-resolution" label="Độ phân giải" choices="1280×720,1366×768,1440×900,1920×1080" index="0" class="ovl-settings__dropdown" />
+                        <ui:DropdownField name="dd-window-mode" label="Chế độ cửa sổ" choices="Toàn màn hình,Cửa sổ không viền,Cửa sổ" index="1" class="ovl-settings__dropdown" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="ovl-settings__group">
+                        <ui:Label text="Tài khoản" class="t-h2 ovl-settings__group-title" />
+                        <ui:Label name="lbl-account" text="Nguyễn Minh An (an.nm7a1)" class="t-body ovl-settings__account" />
+                        <ui:VisualElement class="ovl-settings__btn-row">
+                            <ui:Button name="btn-logout" class="c-btn c-btn--secondary ovl-settings__half-btn">
+                                <ui:Label text="Đăng xuất" picking-mode="Ignore" />
+                            </ui:Button>
+                            <ui:Button name="btn-quit" class="c-btn c-btn--ghost ovl-settings__half-btn ovl-settings__quit-btn">
+                                <ui:VisualElement class="c-btn__icon c-icon ic-exit" picking-mode="Ignore" />
+                                <ui:Label text="Thoát game" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

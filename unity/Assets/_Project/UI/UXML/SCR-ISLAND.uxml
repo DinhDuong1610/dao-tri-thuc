@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-ISLAND.uss" />
+    <ui:Template name="Hud" src="project://database/Assets/_Project/UI/UXML/Components/Hud.uxml" />
+
+    <ui:VisualElement name="root-scr-island" class="u-full-screen scr-island" picking-mode="Ignore">
+        <ui:VisualElement class="scr-island__topbar" picking-mode="Ignore">
+            <ui:VisualElement class="c-panel--hud scr-island__profile">
+                <ui:VisualElement name="img-avatar" class="scr-island__avatar c-icon ic-star" picking-mode="Ignore" />
+                <ui:VisualElement class="scr-island__profile-info">
+                    <ui:Label name="lbl-island-name" text="Đảo của An" class="scr-island__name" />
+                    <ui:VisualElement class="scr-island__level-row">
+                        <ui:Label name="lbl-island-level" text="Cấp 4 · 320/400 điểm" class="t-caption scr-island__level-text" />
+                    </ui:VisualElement>
+                    <ui:ProgressBar name="bar-island-level" value="80" low-value="0" high-value="100" title="" class="c-progress-bar scr-island__level-bar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Instance template="Hud" class="scr-island__hud" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panel-layout-mode" class="c-panel--hud scr-island__layout-bar u-hidden">
+            <ui:VisualElement class="scr-island__layout-info">
+                <ui:Label text="CHẾ ĐỘ BỐ TRÍ" class="scr-island__layout-title" />
+                <ui:Label text="Kéo công trình để sắp xếp. Cất đồ trang trí không hoàn vật liệu." class="t-caption scr-island__layout-note" />
+            </ui:VisualElement>
+            <ui:VisualElement class="scr-island__layout-actions">
+                <ui:Button name="btn-store-item" class="c-btn c-btn--ghost scr-island__layout-btn">
+                    <ui:Label text="Cất đồ" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-cancel-layout" class="c-btn c-btn--secondary scr-island__layout-btn">
+                    <ui:Label text="HỦY" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-save-layout" class="c-btn c-btn--primary scr-island__layout-btn">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-check" picking-mode="Ignore" />
+                    <ui:Label text="LƯU BỐ TRÍ" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-island__spacer" picking-mode="Ignore" />
+
+        <ui:VisualElement class="scr-island__bottom-menu" picking-mode="Ignore">
+            <ui:Button name="btn-menu-build" class="c-btn c-btn--menu scr-island__menu-btn">
+                <ui:VisualElement class="c-btn--menu__icon c-icon ic-build" picking-mode="Ignore" />
+                <ui:Label text="Xây dựng" class="scr-island__menu-label" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:Button name="btn-menu-missions" class="c-btn c-btn--menu scr-island__menu-btn">
+                <ui:VisualElement class="c-btn--menu__icon c-icon ic-mission" picking-mode="Ignore" />
+                <ui:Label text="Nhiệm vụ" class="scr-island__menu-label" picking-mode="Ignore" />
+                <ui:Label name="lbl-missions-badge" text="3" class="c-btn__badge" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:Button name="btn-menu-contest" class="c-btn c-btn--menu scr-island__menu-btn">
+                <ui:VisualElement class="c-btn--menu__icon c-icon ic-trophy" picking-mode="Ignore" />
+                <ui:Label text="Contest" class="scr-island__menu-label" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

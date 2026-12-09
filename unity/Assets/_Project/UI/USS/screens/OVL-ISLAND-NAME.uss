@@ -1,0 +1,65 @@
+/* ============================================================================
+ * OVL-ISLAND-NAME — First-time island naming modal (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-island-name__card {
+    width: 480px;
+    max-width: 92%;
+    flex-direction: column;
+    padding: 28px 32px 34px 32px;
+}
+
+.ovl-island-name__header {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.ovl-island-name__title {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-2);
+}
+
+.ovl-island-name__desc {
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+.ovl-island-name__field {
+    flex-direction: column;
+    margin-bottom: var(--space-4);
+}
+
+.ovl-island-name__label {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.ovl-island-name__input {
+    margin: 0;
+    margin-bottom: var(--space-2);
+}
+
+.ovl-island-name__input .unity-base-text-field__input {
+    min-height: 44px;
+}
+
+.ovl-island-name__hint {
+    color: var(--color-text-muted);
+}
+
+.ovl-island-name__error {
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background-color: var(--color-error-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-error-border);
+    color: var(--color-text);
+    font-size: var(--font-size-caption);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+}
+
+.ovl-island-name__submit {
+    width: 100%;
+}

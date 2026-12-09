@@ -1,0 +1,148 @@
+/* ============================================================================
+ * SCR-ISLAND — Student island HUD, layout mode bar & bottom menu (1280x720 ref)
+ * ============================================================================ */
+
+.scr-island {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-3);
+}
+
+.scr-island__topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.scr-island__profile {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    min-width: 260px;
+    max-width: 340px;
+    margin-right: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-island__hud {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+/* Hide combat-only chips and duplicate brand inside embedded shared Hud */
+.scr-island__hud #chip-wave,
+.scr-island__hud #chip-base,
+.scr-island__hud #chip-reinforce,
+.scr-island__hud .c-hud__brand {
+    display: none;
+}
+
+.scr-island__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-md);
+    border-color: var(--color-panel-border-gold);
+    margin-right: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-island__profile-info {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.scr-island__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text);
+}
+
+.scr-island__level-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+
+.scr-island__level-text {
+    color: var(--color-text-accent);
+}
+
+.scr-island__level-bar {
+    height: 12px;
+    min-width: 140px;
+}
+
+.scr-island__level-bar .unity-progress-bar__container {
+    min-height: 12px;
+    height: 12px;
+}
+
+.scr-island__level-bar .unity-progress-bar__title-container {
+    display: none;
+}
+
+.scr-island__layout-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-self: center;
+    padding: var(--space-2) var(--space-4);
+    margin-top: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.scr-island__layout-info {
+    flex-direction: column;
+    margin-right: var(--space-3);
+}
+
+.scr-island__layout-title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text-accent);
+}
+
+.scr-island__layout-note {
+    color: var(--color-text-muted);
+}
+
+.scr-island__layout-actions {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-island__layout-btn {
+    height: 40px;
+    margin-left: var(--space-2);
+    font-size: var(--font-size-button-sm);
+}
+
+.scr-island__layout-btn Label {
+    font-size: var(--font-size-button-sm);
+}
+
+.scr-island__spacer {
+    flex-grow: 1;
+}
+
+.scr-island__bottom-menu {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.scr-island__menu-btn {
+    margin-right: var(--space-3);
+}
+
+.scr-island__menu-label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-button-sm);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}

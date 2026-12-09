@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-CONFIRM.uss" />
+
+    <ui:VisualElement name="root-ovl-confirm" class="c-modal-scrim ovl-confirm">
+        <ui:VisualElement class="c-panel c-modal ovl-confirm__card">
+            <ui:Label name="lbl-confirm-title" text="THOÁT NHIỆM VỤ?" class="c-panel__title ovl-confirm__title" />
+            <ui:Label name="lbl-confirm-body" text="Thoát nhiệm vụ? Câu đã nộp được giữ, em có thể quay lại tiếp tục." class="t-body ovl-confirm__body" />
+
+            <ui:VisualElement class="c-modal__actions ovl-confirm__actions">
+                <ui:Button name="btn-cancel" class="c-btn c-btn--secondary ovl-confirm__btn">
+                    <ui:Label text="HỦY" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-confirm" class="c-btn c-btn--primary ovl-confirm__btn-primary">
+                    <ui:Label text="ĐỒNG Ý" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

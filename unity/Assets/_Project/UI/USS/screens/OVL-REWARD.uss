@@ -1,0 +1,53 @@
+/* ============================================================================
+ * OVL-REWARD — Server-confirmed reward / contest medal modal (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-reward__card {
+    width: 420px;
+    max-width: 92%;
+    padding: 24px 32px 32px 32px;
+    overflow: hidden;
+}
+
+.ovl-reward__hero {
+    width: 184px;
+    height: 184px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-2);
+    flex-shrink: 0;
+}
+
+.ovl-reward__sunburst {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 184px;
+    height: 184px;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/reward-sunburst.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ovl-reward__icon {
+    width: 96px;
+    height: 96px;
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.ovl-reward__amount {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-1);
+}
+
+.ovl-reward__title {
+    -unity-text-align: middle-center;
+}
+
+.ovl-reward__detail {
+    margin-bottom: var(--space-4);
+}
+
+.ovl-reward__ok {
+    min-width: 200px;
+}

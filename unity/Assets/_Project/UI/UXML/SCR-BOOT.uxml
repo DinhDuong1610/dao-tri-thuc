@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-BOOT.uss" />
+
+    <ui:VisualElement name="root-scr-boot" class="u-full-screen scr-boot">
+        <ui:VisualElement class="c-panel scr-boot__card">
+            <ui:VisualElement class="scr-boot__brand">
+                <ui:Label text="ĐẢO TRI THỨC" class="t-display scr-boot__logo" />
+                <ui:Label text="Ôn tập Python · Xây dựng và bảo vệ đảo" class="t-body-lg scr-boot__subtitle" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-boot__progress-area">
+                <ui:ProgressBar name="bar-loading" value="65" low-value="0" high-value="100" title="" class="c-progress-bar scr-boot__bar" />
+                <ui:Label name="lbl-status" text="Đang kiểm tra kết nối máy chủ…" class="t-body scr-boot__status" />
+            </ui:VisualElement>
+
+            <ui:Button name="btn-retry" class="c-btn c-btn--primary scr-boot__retry u-hidden">
+                <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                <ui:Label text="THỬ LẠI" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-UPGRADE.uss" />
+
+    <ui:VisualElement name="panel-upgrade" class="c-panel c-panel--right pnl-upgrade">
+        <ui:VisualElement class="c-panel__header pnl-upgrade__header">
+            <ui:Label text="NÂNG CẤP CÔNG TRÌNH" class="t-h2 pnl-upgrade__title" />
+            <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-upgrade__preview-box">
+            <ui:VisualElement name="img-building" class="pnl-upgrade__image c-icon ic-build" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:Label name="lbl-building-name" text="Xưởng máy" class="t-h1 pnl-upgrade__name" />
+
+        <ui:VisualElement class="pnl-upgrade__levels">
+            <ui:Label name="lbl-level-current" text="Cấp 1" class="c-pill-info pnl-upgrade__level-pill" />
+            <ui:Label text="→" class="t-h2 pnl-upgrade__arrow" picking-mode="Ignore" />
+            <ui:Label name="lbl-level-next" text="Cấp 2" class="c-badge--ready pnl-upgrade__level-pill" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-upgrade__effect-box">
+            <ui:Label text="Tác dụng khi nâng cấp:" class="t-caption pnl-upgrade__box-heading" />
+            <ui:Label name="lbl-effect" text="+15% vật liệu thưởng từ nhiệm vụ và tăng độ bền phòng thủ." class="t-body pnl-upgrade__effect-text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-upgrade__cost-box">
+            <ui:VisualElement class="pnl-upgrade__cost-row">
+                <ui:VisualElement class="c-icon ic-material pnl-upgrade__cost-icon" picking-mode="Ignore" />
+                <ui:Label name="lbl-cost" text="Chi phí: 100 vật liệu" class="t-body pnl-upgrade__cost-text" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-balance-after" text="Còn lại sau nâng cấp: 60 vật liệu" class="t-caption pnl-upgrade__balance" />
+        </ui:VisualElement>
+
+        <ui:Button name="btn-upgrade" class="c-btn c-btn--primary c-btn--primary-lg pnl-upgrade__btn">
+            <ui:VisualElement class="c-btn__icon c-icon ic-upgrade" picking-mode="Ignore" />
+            <ui:Label text="NÂNG CẤP" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Label name="lbl-blocked-reason" text="" class="c-btn__reason pnl-upgrade__reason u-hidden" />
+    </ui:VisualElement>
+</ui:UXML>

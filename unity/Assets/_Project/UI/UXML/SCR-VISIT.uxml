@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-VISIT.uss" />
+
+    <ui:VisualElement name="root-scr-visit" class="u-full-screen scr-visit" picking-mode="Ignore">
+        <ui:VisualElement class="scr-visit__topbar" picking-mode="Ignore">
+            <ui:Button name="btn-back" class="c-btn c-btn--secondary scr-visit__btn-back">
+                <ui:VisualElement class="c-btn__icon c-icon ic-back" picking-mode="Ignore" />
+                <ui:Label text="VỀ BẢN ĐỒ" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:VisualElement class="c-status-pill scr-visit__banner">
+                <ui:VisualElement class="c-status-pill__icon c-icon ic-info" picking-mode="Ignore" />
+                <ui:Label name="lbl-visit-banner" text="Em đang xem đảo của Trần Gia Huy" class="c-status-pill__label" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-visit__top-spacer" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-visit__body" picking-mode="Ignore">
+            <ui:VisualElement class="scr-visit__stage-spacer" picking-mode="Ignore" />
+
+            <ui:VisualElement class="c-panel scr-visit__info-card">
+                <ui:Label name="lbl-owner-name" text="Trần Gia Huy · Đảo Rồng" class="t-h2 scr-visit__owner" />
+
+                <ui:VisualElement class="scr-visit__stats">
+                    <ui:VisualElement class="scr-visit__stat-box">
+                        <ui:Label text="Xếp hạng lớp" class="t-caption scr-visit__stat-label" />
+                        <ui:Label name="lbl-rank" text="Hạng 1 · 420 điểm" class="t-body-lg scr-visit__stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="scr-visit__stat-box">
+                        <ui:Label text="Thành tích công khai" class="t-caption scr-visit__stat-label" />
+                        <ui:Label name="lbl-completed" text="8 nhiệm vụ · 2 contest" class="t-body-lg scr-visit__stat-value" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Label text="Huy hiệu đã đạt" class="t-caption scr-visit__badges-heading" />
+                <ui:ScrollView name="list-badges" mode="Horizontal" class="scr-visit__badges">
+                    <ui:VisualElement class="scr-visit__badge-chip">
+                        <ui:VisualElement class="c-icon ic-trophy scr-visit__badge-icon" picking-mode="Ignore" />
+                        <ui:Label text="Hạng 1 Contest" class="t-caption scr-visit__badge-text" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="scr-visit__badge-chip">
+                        <ui:VisualElement class="c-icon ic-star scr-visit__badge-icon" picking-mode="Ignore" />
+                        <ui:Label text="Chuyên cần" class="t-caption scr-visit__badge-text" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

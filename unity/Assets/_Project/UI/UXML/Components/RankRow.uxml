@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-rank-row" class="c-rank-row">
+        <ui:Label name="lbl-rank" text="Hạng 1" class="c-rank-row__rank c-medal--gold" />
+        <ui:VisualElement name="img-avatar" class="c-rank-row__avatar c-icon ic-star" picking-mode="Ignore" />
+        <ui:VisualElement class="c-rank-row__info">
+            <ui:Label name="lbl-name" text="Trần Gia Huy" class="c-rank-row__name" />
+            <ui:VisualElement class="c-rank-row__sub">
+                <ui:Label name="lbl-island" text="Đảo Rồng" class="c-rank-row__island" />
+                <ui:VisualElement name="img-online" class="c-rank-row__online c-rank-row__online-dot" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="lbl-score" text="420 điểm" class="c-rank-row__score" />
+    </ui:VisualElement>
+</ui:UXML>

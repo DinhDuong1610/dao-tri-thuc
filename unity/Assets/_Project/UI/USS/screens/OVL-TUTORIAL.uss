@@ -1,0 +1,71 @@
+/* ============================================================================
+ * OVL-TUTORIAL — 5-step onboarding coach-mark overlay (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-tutorial {
+    background-color: var(--color-scrim);
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--space-6);
+}
+
+.ovl-tutorial__spotlight {
+    position: absolute;
+    left: 24%;
+    top: 18%;
+    width: 320px;
+    height: 180px;
+    border-width: var(--border-thick);
+    border-color: var(--color-highlight);
+    border-radius: var(--radius-lg);
+}
+
+.ovl-tutorial__card {
+    width: 540px;
+    max-width: 92%;
+    flex-direction: column;
+    padding: 24px 30px 30px 30px;
+}
+
+.ovl-tutorial__top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.ovl-tutorial__step-index {
+    flex-shrink: 0;
+}
+
+.ovl-tutorial__skip {
+    height: 36px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+}
+
+.ovl-tutorial__title {
+    margin-bottom: var(--space-2);
+}
+
+.ovl-tutorial__body {
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+}
+
+.ovl-tutorial__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.ovl-tutorial__next {
+    min-width: 170px;
+}
+
+.ovl-tutorial__next-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: var(--space-2);
+    -unity-background-image-tint-color: var(--color-on-primary);
+}

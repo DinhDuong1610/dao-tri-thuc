@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-TOAST.uss" />
+    <ui:Template name="Toast" src="project://database/Assets/_Project/UI/UXML/Components/Toast.uxml" />
+
+    <ui:VisualElement name="root-ovl-toast" class="u-full-screen ovl-toast" picking-mode="Ignore">
+        <ui:ScrollView name="list-toasts" mode="Vertical" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" class="ovl-toast__list" picking-mode="Ignore">
+            <ui:Instance template="Toast" class="ovl-toast__item" picking-mode="Ignore" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

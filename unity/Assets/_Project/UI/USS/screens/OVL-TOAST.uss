@@ -1,0 +1,21 @@
+/* ============================================================================
+ * OVL-TOAST — Top-center non-blocking toast stack (max 2 visible, 1280x720 ref)
+ * ============================================================================ */
+
+.ovl-toast {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: var(--space-4);
+}
+
+.ovl-toast__list {
+    width: 520px;
+    max-width: 90%;
+    max-height: 140px;
+}
+
+.ovl-toast__item {
+    margin-bottom: var(--space-2);
+    align-self: center;
+}

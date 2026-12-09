@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-toast" class="c-toast c-toast--success" picking-mode="Ignore">
+        <ui:VisualElement name="img-icon" class="c-toast__icon c-icon ic-check" picking-mode="Ignore" />
+        <ui:Label name="lbl-message" text="Đã xây Kho chứa thành công!" class="c-toast__message" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

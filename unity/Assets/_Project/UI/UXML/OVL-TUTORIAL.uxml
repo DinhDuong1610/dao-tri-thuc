@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-TUTORIAL.uss" />
+
+    <ui:VisualElement name="root-ovl-tutorial" class="u-full-screen ovl-tutorial">
+        <ui:VisualElement name="img-spotlight" class="ovl-tutorial__spotlight" picking-mode="Ignore" />
+
+        <ui:VisualElement class="c-panel ovl-tutorial__card">
+            <ui:VisualElement class="ovl-tutorial__top">
+                <ui:Label name="lbl-step-index" text="Bước 1 / 5" class="c-pill-info ovl-tutorial__step-index" />
+                <ui:Button name="btn-skip" text="Bỏ qua" class="c-btn c-btn--ghost ovl-tutorial__skip" />
+            </ui:VisualElement>
+
+            <ui:Label name="lbl-step-title" text="Đây là vùng biển của lớp em" class="t-h1 ovl-tutorial__title" />
+            <ui:Label name="lbl-step-body" text="Mỗi bạn trong lớp có một hòn đảo riêng. Em có thể bấm vào đảo của mình để xây dựng hoặc ghé thăm đảo của bạn bè." class="t-body ovl-tutorial__body" />
+
+            <ui:VisualElement class="ovl-tutorial__actions">
+                <ui:Button name="btn-next" class="c-btn c-btn--primary ovl-tutorial__next">
+                    <ui:Label text="TIẾP THEO" picking-mode="Ignore" />
+                    <ui:VisualElement class="c-icon ic-play ovl-tutorial__next-icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

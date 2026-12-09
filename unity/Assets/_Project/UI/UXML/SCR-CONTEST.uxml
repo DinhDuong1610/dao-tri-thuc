@@ -1,0 +1,62 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-CONTEST.uss" />
+    <ui:Template name="RankRow" src="project://database/Assets/_Project/UI/UXML/Components/RankRow.uxml" />
+
+    <ui:VisualElement name="root-scr-contest" class="u-full-screen scr-contest">
+        <ui:VisualElement class="c-panel--hud scr-contest__topbar">
+            <ui:VisualElement class="scr-contest__topbar-left">
+                <ui:Button name="btn-back" class="c-btn c-btn--secondary scr-contest__btn-back">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-back" picking-mode="Ignore" />
+                    <ui:Label text="QUAY LẠI" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="c-icon ic-trophy scr-contest__trophy" picking-mode="Ignore" />
+                <ui:Label name="lbl-contest-name" text="CONTEST LỚP 7A1: ĐẤU TRƯỜNG VÒNG LẶP PYTHON" class="t-h2 scr-contest__title" />
+            </ui:VisualElement>
+
+            <ui:Label name="lbl-contest-state" text="Đang mở" class="c-badge--ready scr-contest__state" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-contest__body">
+            <ui:VisualElement class="c-panel scr-contest__left">
+                <ui:Label text="THÔNG TIN &amp; CÁCH TÍNH ĐIỂM" class="t-h2 scr-contest__section-title" />
+
+                <ui:VisualElement class="scr-contest__timer-box">
+                    <ui:VisualElement class="scr-contest__timer-head">
+                        <ui:VisualElement class="c-icon ic-timer scr-contest__timer-icon" picking-mode="Ignore" />
+                        <ui:Label text="THỜI GIAN CÒN LẠI (ĐỒNG HỒ MÁY CHỦ)" class="t-caption scr-contest__timer-label" />
+                    </ui:VisualElement>
+                    <ui:Label name="lbl-time-left" text="14 : 32" class="t-display scr-contest__time-left" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="scr-contest__rule-box">
+                    <ui:Label text="CÔNG THỨC TÍNH ĐIỂM" class="t-caption scr-contest__rule-heading" />
+                    <ui:Label name="lbl-score-rule" text="10 × đạt ngay + 6 × đạt sau sửa + máu căn cứ (0–10) + 20 nếu thắng" class="t-body-lg scr-contest__rule-text" />
+                    <ui:Label text="Không tính điểm tốc độ — em cứ đọc kỹ đề và làm chắc chắn nhé!" class="t-caption scr-contest__rule-note" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="scr-contest__my-box">
+                    <ui:Label text="Lượt của em" class="t-caption scr-contest__my-heading" />
+                    <ui:Label name="lbl-my-score" text="Chưa nộp lượt · 1 lượt tính điểm" class="t-body-lg scr-contest__my-score" />
+                </ui:VisualElement>
+
+                <ui:Button name="btn-start-attempt" class="c-btn c-btn--primary c-btn--primary-lg scr-contest__start-btn">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                    <ui:Label text="BẮT ĐẦU LƯỢT" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="c-panel scr-contest__right">
+                <ui:Label text="BẢNG XẾP HẠNG CONTEST" class="t-h2 scr-contest__section-title" />
+                <ui:ScrollView name="list-contest-board" mode="Vertical" class="scr-contest__board">
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
