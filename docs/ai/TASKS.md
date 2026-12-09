@@ -15,6 +15,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-109 | UI kit nền: tokens/USS, 35 sprite @2x, 23 icon, 9 FontAsset tiếng Việt — xong (PR #27), EditMode 10/10 | GM-1 | — | docs/ai/tasks/T-109.md | Done | Font .asset qua LFS; mở khóa T-110a |
 | T-110a | UXML 5 màn mẫu + 5 Components + UiContractTests — xong (PR #28), EditMode 23/23, PM duyệt 10/12 | GM-1 | — | docs/ai/tasks/T-110a.md | Done | Phần UI của G1 đạt; T-143 ghi: font url(), slice-scale px, picking-mode chỉ trong UXML |
 | T-110b | UXML 16 màn/overlay còn lại + 8 Components — xong (PR #29), EditMode 47/47, PM duyệt 10/12 | GM-1 | — | docs/ai/tasks/T-110b.md | Done | Ảnh: docs/ai/reports/T-110b-shots |
+| T-117 | Kịch bản hướng dẫn lần đầu (TUTORIAL.md) + bảng chuỗi vi.json cho 21 màn + mã lỗi | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-117.md | InProgress | |
 | T-118 | Đường nhập art Unity + ArtCheck | CX-3 | `dtt-wt/T-118-art-import` | xem spec | Review (hoãn) | Codex xong 09/12; review cùng T-120 sau GC |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
