@@ -1,5 +1,13 @@
 # Handoff
 
+## 10/12/2026 — CL-1: cổng GC đạt; UI game xong phần UXML
+
+- **GC đạt**: PM duyệt Vòng 2 gọn T-141 (PR #24). Toàn bộ concept 3D + UI đã duyệt → được dựng model (D-25).
+- Song song trong lúc chờ GC (GM-1, không sinh ảnh): T-101c nguồn font/icon/âm thanh (PR #25), BATCH-03 PM duyệt + CL-1 tải 14 gói (PR #26); T-109 UI kit nền (PR #27, CL-1 sửa API TextCore, FontAsset qua LFS); T-110a 5 màn mẫu (PR #28) và T-110b 16 màn + 8 component (PR #29), PM duyệt cả 21 màn; T-117 TUTORIAL.md + vi.json 336 khóa (PR #30).
+- Bài học Unity 6.0 USS (ghi vào UI_STYLE_GUIDE ở T-143): `-unity-font-definition` không nhận `var()`; `-unity-slice-scale` cần `px`; `picking-mode` chỉ đặt trong UXML; Toggle cần `width/min-width` cho `.unity-toggle__input`. Chụp UXML trong Unity: PlayMode test tạm render vào RenderTexture (không commit).
+- Mở: API_CONTRACT chưa có endpoint lưu cờ đã xem hướng dẫn (CX-2).
+- **Tiếp theo**: T-143 (chốt tài liệu art/UI theo ảnh đã duyệt), mở stash T-120 + review T-118, rồi T-121…T-124.
+
 ## 09/12/2026 (đêm) — CL-1: T-140 xong, D-26, giao T-141 lô 1
 
 - T-140 DONE (~4,6 h phỏng vấn): `docs/art/CONCEPT_BRIEF.md` + 21 ảnh (đổi PNG → WebP, 27 MB → 2,4 MB), PR #10 đã merge.
