@@ -12,6 +12,7 @@
 #
 # "run": GM-1 làm task trong worktree, viết docs/ai/reports/<T-id>.md rồi tạo docs/ai/reports/<T-id>.done
 # chứa "DONE" hoặc "BLOCKED <lý do>". Script chờ file .done (AGY_TIMEOUT giây, mặc định 10800).
+#   AGY_NOTE="..." : ghi chú thêm vào cuối prompt (vd. lô nào của task).
 # Mã thoát: 0 DONE · 3 BLOCKED · 2 lỗi tham số/môi trường (Antigravity chưa mở…) · 124 hết giờ.
 # Model: AGY_MODEL (mặc định gemini-4-neon-medium, P-32). Bảng worktree→projectId: <git-common-dir>/agy-projects (cục bộ, không vào repo).
 set -euo pipefail
@@ -95,6 +96,8 @@ case "$cmd" in
     prompt="[CL-1 Lead -> GM-1] Task $tid. Workspace la worktree $wt_win (nhanh $branch).
 Doc GEMINI.md, .agents/skills/dtt-art-ux/SKILL.md, roi lam docs/ai/tasks/$tid.md. Chi sua file trong vung cua task. Khong git commit/push.
 Khi xong: viet bao cao docs/ai/reports/$tid.md theo docs/ai/TASK_TEMPLATE.md (anh dat trong docs/ai/reports/$tid/), sau cung tao file docs/ai/reports/$tid.done chi chua mot dong: DONE, hoac BLOCKED <ly do> neu khong lam tiep duoc."
+    [ -n "${AGY_NOTE:-}" ] && prompt="$prompt
+Ghi chu cua CL-1: $AGY_NOTE"
     out="$(AGY_PROJECT_ID="$pid" agentapi new-conversation --model="$model" --title="$tid" "$prompt")"
     cid="$(printf '%s' "$out" | python -c "import json,sys;print(json.load(sys.stdin)['response']['newConversation']['conversationId'])" 2>/dev/null)" \
       || die "agentapi lỗi: $out"
