@@ -9,7 +9,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-120 | Style kit 3D + công cụ Blender + Nhà dân thử | GM-1 | stash `T-120 work` (GM1-slot) | xem spec | Review (hoãn) | Xong 09/12 (5.688 tam giác); cất tạm theo D-25, review sau GC |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
-| T-141 | Concept asset 3D — lô 1 (KEY + ENV + bộ 3 quái) | GM-1 | `dtt-wt/GM1-slot` nhánh `art/T-141` | xem spec | InProgress | Vòng 1 tổng thể; PM duyệt trên CONCEPT_BOARD |
+| T-141 | Concept asset 3D — lô 1 duyệt V1 (PR #12, 3 điểm sửa); đang: sửa lô 1 + lô 2 (BLD) V1 | GM-1 | `dtt-wt/GM1-slot` nhánh `art/T-141` | xem spec | InProgress | Hạn mức ảnh ~20–25/ngày |
 | T-118 | Đường nhập art Unity + ArtCheck | CX-3 | `dtt-wt/T-118-art-import` | xem spec | Review (hoãn) | Codex xong 09/12; review cùng T-120 sau GC |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
