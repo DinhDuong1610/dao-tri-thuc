@@ -13,6 +13,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-142 | Concept UI — xong lô 1–3 (22 màn game + 9 web, PR #20–#23), PM duyệt | GM-1 | — | xem spec | Done | Gói UI đã lấy (BATCH-02) |
 | T-101c | Nguồn miễn phí font/icon/âm thanh — xong (PR #25); BATCH-03 PM duyệt, đã tải 14 gói (PR #26) | GM-1 | — | docs/ai/tasks/T-101c.md | Done | Mở khóa T-109 |
 | T-109 | UI kit nền: tokens/USS, 35 sprite @2x, 23 icon, 9 FontAsset tiếng Việt — xong (PR #27), EditMode 10/10 | GM-1 | — | docs/ai/tasks/T-109.md | Done | Font .asset qua LFS; mở khóa T-110a |
+| T-110a | UXML 5 màn mẫu (MISSIONS, PREVIEW, PVE, UNIT-UPGRADE, RESULT) + Components + UiContractTests | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-110a.md | InProgress | CL chạy EditMode + chụp màn |
 | T-118 | Đường nhập art Unity + ArtCheck | CX-3 | `dtt-wt/T-118-art-import` | xem spec | Review (hoãn) | Codex xong 09/12; review cùng T-120 sau GC |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
