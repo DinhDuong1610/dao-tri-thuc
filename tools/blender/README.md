@@ -13,7 +13,7 @@ Toàn bộ model 3D của dự án được dựng tái lập bằng script Pyth
 | `lib/mesh_utils.py` | `clear_scene`, `ensure_collection`, `set_smooth`, các khối mượt/bổ trợ (`make_box`, `make_cylinder`, `make_roof_prism`, `make_wedge`, `make_sphere`, `make_arch_door`), `join_objects` / `merge`. |
 | `lib/export_utils.py` | `BUDGETS` (P-34 rev 2), `stats(obj)`, `check_budget(obj, kind)`, `export_fbx(obj, path, kind)` (`path_mode="AUTO"`, `embed_textures=False` — không tạo `.fbm/`). |
 | `preview/preview.py` | Cảnh EEVEE chuẩn ART_BIBLE §5/§7 (FOV 32°, pitch 52°, yaw 45°, nắng chiều vàng ấm `#FFE8BC`, bóng xanh-tím mềm `#B8C6F0`/`#9EA8E4`, nền biển `#4FD6D2`), xuất 4 ảnh WebP 1920×1080 (`game_cam`, `front`, `34`, `top`). |
-| `models/buildings/house.py` | Dựng `SM_Bld_House.fbx` theo ngôn ngữ gạch B2 (1×1 ô ≤ 2×2 m, cao 4–5 m, 3–6k tam giác, 1 material). |
+| `models/buildings/house.py` | Script lịch sử (T-120/T-120b). **Bản gốc hiện tại của `SM_Bld_House` là file `.blend` tại `art/blender/buildings/SM_Bld_House.blend` (P-33 rev 2)** dựng trực tiếp qua Blender MCP. |
 
 ## Lệnh chạy nhanh
 
@@ -52,7 +52,7 @@ mod.main(out_path=repo / "unity/Assets/_Project/Art/Models/Buildings/SM_Bld_Hous
 ```
 
 ## Quy ước bắt buộc
-- Không commit file `.blend`; mọi model phải dựng lại được y hệt từ script headless `--factory-startup`.
+- Theo **P-33 rev 2**: bản gốc của model dựng trực tiếp qua Blender MCP được lưu dưới dạng `.blend` trong `art/blender/<nhóm>/` (LFS), ví dụ `art/blender/buildings/SM_Bld_House.blend`. Các script cũ trong `tools/blender/models/buildings/house.py` giữ làm lịch sử.
 - Mọi model tĩnh nhìn về `−Y`, `Z` lên, pivot `(0, 0, 0)` giữa đáy, áp transform trước khi xuất FBX.
 - FBX không nhúng texture (`path_mode="AUTO"`, `embed_textures=False`), tuyệt đối không tạo thư mục `*.fbm/`.
 - Gán màu bằng `paint(obj, token)` (UV giữa ô palette), không tạo thêm material mới cho từng màu.
