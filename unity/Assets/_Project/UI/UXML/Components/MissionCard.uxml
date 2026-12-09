@@ -1,0 +1,36 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-mission-card" class="c-panel c-mission-card">
+        <ui:VisualElement class="c-mission-card__header">
+            <ui:VisualElement class="c-mission-card__title-group">
+                <ui:Label name="lbl-title" text="Bài 3: Vòng lặp for trong Python" class="c-mission-card__title t-h2" />
+                <ui:VisualElement class="c-mission-card__meta">
+                    <ui:Label name="lbl-threshold" text="Đạt 6/8 yêu cầu · 3 đợt quái" class="t-caption c-mission-card__threshold" />
+                    <ui:Label name="lbl-deadline" text="Hạn: 18/12" class="t-caption c-mission-card__deadline" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="lbl-state" text="Sẵn sàng" class="c-mission-card__state c-badge--ready" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="c-mission-card__rewards">
+            <ui:VisualElement class="c-mission-card__reward-box">
+                <ui:Label text="Thưởng học" class="t-caption c-mission-card__reward-heading" />
+                <ui:Label name="lbl-reward-learn" text="+80 vật liệu · Chưa nhận" class="c-mission-card__reward-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="c-mission-card__reward-box">
+                <ui:Label text="Thưởng trận" class="t-caption c-mission-card__reward-heading" />
+                <ui:Label name="lbl-reward-combat" text="+40 vật liệu · Chưa nhận" class="c-mission-card__reward-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="c-mission-card__footer">
+            <ui:Label text="Luyện tập thêm: +10 vật liệu (còn 20/30 hôm nay)" class="t-caption c-mission-card__practice" />
+            <ui:Button name="btn-open" class="c-btn c-btn--primary c-mission-card__btn">
+                <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                <ui:Label text="BẮT ĐẦU" class="c-mission-card__btn-label" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

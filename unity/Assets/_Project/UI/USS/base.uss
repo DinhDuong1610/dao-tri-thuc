@@ -6,7 +6,7 @@
 /* --- Root & Default Typography --- */
 .unity-ui-document__root,
 VisualElement {
-    -unity-font-definition: var(--font-body-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
     color: var(--color-text);
     font-size: var(--font-size-body);
 }
@@ -24,7 +24,7 @@ Button {
     border-width: 0;
     background-color: var(--color-transparent);
     color: var(--color-text);
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     -unity-text-align: middle-center;
     transition-property: scale, opacity, background-color, border-color;
     transition-duration: var(--duration-fast);
@@ -52,7 +52,7 @@ Slider:focus,
     padding: var(--space-2) var(--space-3);
     color: var(--color-text);
     font-size: var(--font-size-body);
-    -unity-font-definition: var(--font-body-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
 }
 
 TextField:focus > .unity-base-text-field__input {
@@ -62,7 +62,7 @@ TextField:focus > .unity-base-text-field__input {
 
 /* --- Typography Classes (§3) --- */
 .t-display {
-    -unity-font-definition: var(--font-display-extrabold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-ExtraBold SDF.asset");
     font-size: var(--font-size-display);
     color: var(--color-text-accent);
     -unity-text-outline-width: 2px;
@@ -70,37 +70,37 @@ TextField:focus > .unity-base-text-field__input {
 }
 
 .t-h1 {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-h1);
     color: var(--color-text-accent);
 }
 
 .t-h2 {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-h2);
     color: var(--color-text);
 }
 
 .t-body-lg {
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-body-lg);
     color: var(--color-text);
 }
 
 .t-body {
-    -unity-font-definition: var(--font-body-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
 }
 
 .t-caption {
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-muted);
 }
 
 .t-code {
-    -unity-font-definition: var(--font-code-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/JetBrainsMono/JetBrainsMono-Regular SDF.asset");
     font-size: var(--font-size-code);
     color: var(--syntax-text);
 }
@@ -137,7 +137,7 @@ TextField:focus > .unity-base-text-field__input {
 }
 
 .u-no-pick {
-    picking-mode: ignore;
+    /* picking-mode is not a USS property; set picking-mode="Ignore" in UXML. */
 }
 
 .u-row {

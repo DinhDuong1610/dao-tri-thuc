@@ -1,0 +1,74 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-MISSION-PREVIEW.uss" />
+    <ui:Template name="UnitCard" src="project://database/Assets/_Project/UI/UXML/Components/UnitCard.uxml" />
+
+    <ui:VisualElement name="root-scr-mission-preview" class="u-full-screen scr-preview">
+        <ui:VisualElement class="c-panel scr-preview__card">
+            <ui:VisualElement class="c-panel__header scr-preview__header">
+                <ui:Label text="CHUẨN BỊ NHIỆM VỤ" class="c-panel__title" />
+                <ui:Label text="Python cơ bản" class="c-pill-info" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-preview__hero">
+                <ui:Label name="lbl-mission-title" text="Bài 3: Vòng lặp for trong Python" class="t-h2 scr-preview__mission-title" />
+                <ui:Label text="Trả lời câu hỏi để nhận tiếp viện, bố trí robot bảo vệ Nhà chính qua 3 đợt quái!" class="t-muted scr-preview__subtitle" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-preview__summary-row">
+                <ui:VisualElement class="scr-preview__summary-box">
+                    <ui:Label text="MỤC TIÊU HỌC TẬP" class="t-caption scr-preview__box-kicker" />
+                    <ui:Label name="lbl-goal" text="Đạt tối thiểu 6 / 8 yêu cầu Python" class="t-body-lg scr-preview__box-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="scr-preview__summary-box">
+                    <ui:Label text="TRẬN PHÒNG THỦ" class="t-caption scr-preview__box-kicker" />
+                    <ui:Label name="lbl-waves" text="3 đợt quái · 5 bệ đặt quân · Căn cứ 100 máu" class="t-body-lg scr-preview__box-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-preview__section">
+                <ui:Label text="Đội quân đã mở khóa cho lượt này:" class="t-body scr-preview__section-label" />
+                <ui:ScrollView name="list-units" mode="Horizontal" class="scr-preview__units-list">
+                    <ui:VisualElement class="scr-preview__units-row">
+                        <ui:Instance template="UnitCard" class="scr-preview__unit-slot" />
+                        <ui:Instance template="UnitCard" class="scr-preview__unit-slot" />
+                        <ui:Instance template="UnitCard" class="scr-preview__unit-slot" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-preview__section">
+                <ui:Label text="Phần thưởng dự kiến (tách riêng học và chiến đấu):" class="t-body scr-preview__section-label" />
+                <ui:VisualElement class="scr-preview__rewards-row">
+                    <ui:VisualElement class="scr-preview__reward-box scr-preview__reward-box--learn">
+                        <ui:VisualElement class="c-icon ic-material scr-preview__reward-icon" picking-mode="Ignore" />
+                        <ui:VisualElement class="scr-preview__reward-text">
+                            <ui:Label name="lbl-reward-learn" text="Thưởng học: +80 vật liệu" class="t-body-lg t-accent" />
+                            <ui:Label text="Nhận ngay khi đạt 6/8 yêu cầu (dù thắng hay thua trận)" class="t-caption" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="scr-preview__reward-box scr-preview__reward-box--combat">
+                        <ui:VisualElement class="c-icon ic-material scr-preview__reward-icon" picking-mode="Ignore" />
+                        <ui:VisualElement class="scr-preview__reward-text">
+                            <ui:Label name="lbl-reward-combat" text="Thưởng chiến đấu: +40 vật liệu" class="t-body-lg t-accent" />
+                            <ui:Label text="Nhận thêm khi bảo vệ thành công Nhà chính qua 3 đợt" class="t-caption" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-preview__actions">
+                <ui:Button name="btn-back" class="c-btn c-btn--ghost scr-preview__btn-back">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-back" picking-mode="Ignore" />
+                    <ui:Label text="QUAY LẠI" class="scr-preview__btn-back-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-start" class="c-btn c-btn--primary c-btn--primary-lg scr-preview__btn-start">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                    <ui:Label text="BẮT ĐẦU" class="scr-preview__btn-start-label" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

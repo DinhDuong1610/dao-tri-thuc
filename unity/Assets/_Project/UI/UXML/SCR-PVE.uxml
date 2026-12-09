@@ -1,0 +1,169 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-PVE.uss" />
+    <ui:Template name="MissionHud" src="project://database/Assets/_Project/UI/UXML/Components/MissionHud.uxml" />
+    <ui:Template name="UnitCard" src="project://database/Assets/_Project/UI/UXML/Components/UnitCard.uxml" />
+
+    <ui:VisualElement name="root-scr-pve" class="u-full-screen scr-pve" picking-mode="Ignore">
+        <!-- Top Mission HUD Bar -->
+        <ui:VisualElement class="c-panel--hud scr-pve__topbar">
+            <ui:VisualElement class="scr-pve__brand" picking-mode="Ignore">
+                <ui:Label text="ĐẢO TRI THỨC" class="scr-pve__brand-title" picking-mode="Ignore" />
+                <ui:Label text="Bảo vệ bờ biển · Vòng lặp Python" class="t-caption scr-pve__brand-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-pve__bars">
+                <ui:VisualElement class="c-chip--resource scr-pve__bar-chip">
+                    <ui:VisualElement class="c-chip__icon c-icon ic-wave" picking-mode="Ignore" />
+                    <ui:VisualElement class="scr-pve__bar-stack" picking-mode="Ignore">
+                        <ui:Label text="Đợt 2 / 3" class="scr-pve__bar-label" picking-mode="Ignore" />
+                        <ui:ProgressBar name="bar-wave-progress" low-value="0" high-value="3" value="2" title="" class="c-progress-bar c-progress-bar--primary scr-pve__progress" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="c-chip--resource scr-pve__bar-chip">
+                    <ui:VisualElement class="c-chip__icon c-icon ic-base" picking-mode="Ignore" />
+                    <ui:VisualElement class="scr-pve__bar-stack" picking-mode="Ignore">
+                        <ui:Label text="Căn cứ 80 / 100" class="scr-pve__bar-label" picking-mode="Ignore" />
+                        <ui:ProgressBar name="bar-base-hp" low-value="0" high-value="100" value="80" title="" class="c-progress-bar c-progress-bar--success scr-pve__progress" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="c-chip--resource scr-pve__stat-chip">
+                    <ui:VisualElement class="c-chip__icon c-icon ic-material" picking-mode="Ignore" />
+                    <ui:Label text="120" class="c-chip__value" picking-mode="Ignore" />
+                    <ui:Label text="vật liệu" class="c-chip__unit" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="c-chip--resource scr-pve__stat-chip">
+                    <ui:VisualElement class="c-chip__icon c-icon ic-reinforce" picking-mode="Ignore" />
+                    <ui:Label text="6" class="c-chip__value" picking-mode="Ignore" />
+                    <ui:Label text="tiếp viện" class="c-chip__unit" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="slot-mission-hud" class="scr-pve__mission-hud-slot">
+                <ui:Instance template="MissionHud" name="inst-mission-hud" class="c-mission-hud__instance" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Main Viewport + Right Question Panel -->
+        <ui:VisualElement class="scr-pve__body" picking-mode="Ignore">
+            <!-- Left Playfield Overlay (Status Pill, Wave Banner, Bottom Deploy Tray) -->
+            <ui:VisualElement class="scr-pve__stage" picking-mode="Ignore">
+                <ui:VisualElement class="scr-pve__stage-top" picking-mode="Ignore">
+                    <ui:VisualElement class="c-status-pill scr-pve__paused-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="c-status-pill__icon c-icon ic-pause" picking-mode="Ignore" />
+                        <ui:Label name="lbl-paused" text="TẠM DỪNG ĐỂ TRẢ LỜI" class="c-status-pill__label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="scr-pve__banner-host" picking-mode="Ignore">
+                    <ui:VisualElement class="c-wave-banner u-hidden" picking-mode="Ignore">
+                        <ui:Label name="lbl-wave-banner" text="ĐỢT 2" class="c-wave-banner__title" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Bottom Deploy Tray -->
+                <ui:VisualElement name="panel-deploy" class="scr-pve__deploy-wrap">
+                    <ui:VisualElement class="c-status-pill scr-pve__deploy-hint-pill" picking-mode="Ignore">
+                        <ui:VisualElement class="c-status-pill__icon c-icon ic-info" picking-mode="Ignore" />
+                        <ui:Label name="lbl-deploy-hint" text="Chọn quân rồi chọn ô để bố trí." class="t-caption scr-pve__deploy-hint-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="c-panel scr-pve__deploy-tray">
+                        <ui:VisualElement class="scr-pve__deploy-left">
+                            <ui:Label text="ĐỘI QUÂN CỦA EM" class="t-h2 scr-pve__deploy-title" />
+                            <ui:Label text="Tiếp viện chỉ dùng trong lượt chơi này." class="t-caption scr-pve__deploy-sub" />
+                            <ui:Button name="btn-start-wave" class="c-btn c-btn--secondary scr-pve__btn-wave">
+                                <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                                <ui:Label text="BẮT ĐẦU ĐỢT" class="scr-pve__btn-wave-label" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+
+                        <ui:ScrollView name="list-unit-cards" mode="Horizontal" class="scr-pve__unit-cards">
+                            <ui:VisualElement class="scr-pve__unit-cards-row">
+                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
+                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
+                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
+                            </ui:VisualElement>
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Right Question Panel (34% width, 360-440px) -->
+            <ui:VisualElement name="panel-question" class="c-panel c-panel--right scr-pve__question-panel">
+                <ui:VisualElement class="scr-pve__question-header">
+                    <ui:Label text="CÂU HỎI KIẾN THỨC" class="c-panel__title scr-pve__question-title" />
+                    <ui:VisualElement class="scr-pve__question-chips">
+                        <ui:Label name="lbl-question-meta" text="Python · Câu 3/8" class="c-pill-info scr-pve__meta-chip" />
+                        <ui:Label name="lbl-requirement-progress" text="Đạt 3/8 yêu cầu" class="c-badge--ready scr-pve__req-chip" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:ScrollView mode="Vertical" class="scr-pve__question-scroll">
+                    <ui:Label name="lbl-question-text" text="Đoạn lệnh sau in ra kết quả nào?" class="t-body-lg scr-pve__question-text" />
+
+                    <ui:VisualElement name="slot-code" class="c-code scr-pve__code-slot">
+                        <ui:Label text="1  tong = 0&#10;2  for i in range(1, 4):&#10;3      tong = tong + i&#10;4  print(tong)" class="c-code__text" />
+                    </ui:VisualElement>
+
+                    <!-- Multiple Choice Answers (each follows AnswerOption.uxml children) -->
+                    <ui:VisualElement class="scr-pve__answers">
+                        <ui:Button name="btn-answer-a" class="c-answer">
+                            <ui:Label name="lbl-letter" text="A" class="c-answer__letter" picking-mode="Ignore" />
+                            <ui:Label name="lbl-answer-text" text="3" class="c-answer__text" picking-mode="Ignore" />
+                            <ui:VisualElement name="img-answer-state" class="c-answer__state c-icon" picking-mode="Ignore" />
+                        </ui:Button>
+
+                        <ui:Button name="btn-answer-b" class="c-answer is-correct">
+                            <ui:Label name="lbl-letter" text="B" class="c-answer__letter" picking-mode="Ignore" />
+                            <ui:Label name="lbl-answer-text" text="6" class="c-answer__text" picking-mode="Ignore" />
+                            <ui:VisualElement name="img-answer-state" class="c-answer__state c-icon ic-check" picking-mode="Ignore" />
+                        </ui:Button>
+
+                        <ui:Button name="btn-answer-c" class="c-answer">
+                            <ui:Label name="lbl-letter" text="C" class="c-answer__letter" picking-mode="Ignore" />
+                            <ui:Label name="lbl-answer-text" text="10" class="c-answer__text" picking-mode="Ignore" />
+                            <ui:VisualElement name="img-answer-state" class="c-answer__state c-icon" picking-mode="Ignore" />
+                        </ui:Button>
+
+                        <ui:Button name="btn-answer-d" class="c-answer">
+                            <ui:Label name="lbl-letter" text="D" class="c-answer__letter" picking-mode="Ignore" />
+                            <ui:Label name="lbl-answer-text" text="12" class="c-answer__text" picking-mode="Ignore" />
+                            <ui:VisualElement name="img-answer-state" class="c-answer__state c-icon" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+
+                    <!-- Short Answer Input (shown for short-answer questions) -->
+                    <ui:TextField name="txt-short-answer" label="" value="" class="scr-pve__short-answer u-hidden" />
+
+                    <!-- Feedback Box -->
+                    <ui:VisualElement name="panel-feedback" class="c-feedback c-feedback--correct scr-pve__feedback">
+                        <ui:VisualElement name="img-feedback-icon" class="c-feedback__icon c-icon ic-check" picking-mode="Ignore" />
+                        <ui:VisualElement class="scr-pve__feedback-content">
+                            <ui:Label name="lbl-feedback-title" text="Chính xác! +2 tiếp viện" class="c-feedback__title" />
+                            <ui:Label name="lbl-feedback-body" text="range(1, 4) sinh ra 1, 2, 3 nên tổng là 1 + 2 + 3 = 6." class="c-feedback__body" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement class="scr-pve__question-footer">
+                    <ui:VisualElement class="scr-pve__footer-tip" picking-mode="Ignore">
+                        <ui:VisualElement class="c-icon ic-info scr-pve__tip-icon" picking-mode="Ignore" />
+                        <ui:Label text="Dùng tiếp viện để đặt hoặc nâng cấp quân." class="t-caption" picking-mode="Ignore" />
+                    </ui:VisualElement>
+
+                    <ui:Button name="btn-submit-answer" text="NỘP ĐÁP ÁN" class="c-btn c-btn--primary scr-pve__btn-action u-hidden" />
+                    <ui:Button name="btn-continue" class="c-btn c-btn--primary c-btn--primary-lg scr-pve__btn-action">
+                        <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                        <ui:Label text="TIẾP TỤC BỐ TRÍ" class="scr-pve__btn-continue-label" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

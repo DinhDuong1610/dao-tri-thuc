@@ -1,0 +1,92 @@
+/* ============================================================================
+ * SCR-MISSIONS — Layout Only (no new colors, no hardcoded hex)
+ * Edge-anchored responsive layout for 1920x1080, 1366x768, 1440x900, 1280x1024, 1280x720.
+ * ============================================================================ */
+
+.scr-missions {
+    flex-direction: column;
+    padding: var(--space-3);
+    background-color: var(--color-scrim);
+}
+
+.scr-missions__topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-missions__topbar-left {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 1;
+}
+
+.scr-missions__btn-back {
+    margin-right: var(--space-4);
+    flex-shrink: 0;
+}
+
+.scr-missions__title {
+    flex-shrink: 1;
+}
+
+.scr-missions__topbar-right {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.scr-missions__toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.scr-missions__tabs {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-missions__tab {
+    margin-right: var(--space-2);
+    min-width: 120px;
+}
+
+.scr-missions__hint {
+    -unity-text-align: middle-right;
+    flex-shrink: 1;
+}
+
+.scr-missions__content {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.scr-missions__empty {
+    margin-top: var(--space-7);
+    -unity-text-align: middle-center;
+    color: var(--color-text-muted);
+}
+
+.scr-missions__list {
+    flex-grow: 1;
+}
+
+.scr-missions__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-right: var(--space-2);
+}
+
+.scr-missions__card-slot {
+    width: 49%;
+    min-width: 380px;
+    margin-bottom: var(--space-3);
+}

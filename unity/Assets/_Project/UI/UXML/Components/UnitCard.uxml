@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-unit-card" class="c-unit-card">
+        <ui:VisualElement name="img-portrait" class="c-unit-card__portrait c-icon ic-build" picking-mode="Ignore" />
+        <ui:Label name="lbl-unit-name" text="Xạ thủ" class="c-unit-card__name" picking-mode="Ignore" />
+        <ui:VisualElement class="c-unit-card__cost-row" picking-mode="Ignore">
+            <ui:VisualElement class="c-unit-card__cost-icon c-icon ic-reinforce" picking-mode="Ignore" />
+            <ui:Label name="lbl-unit-cost" text="2 tiếp viện" class="c-unit-card__cost" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="lbl-unit-state" text="" class="c-unit-card__state u-hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,130 @@
+/* ============================================================================
+ * SCR-MISSION-PREVIEW — Layout Only (no new colors, no hardcoded hex)
+ * Centered preparation modal panel responsive across 5 target resolutions.
+ * ============================================================================ */
+
+.scr-preview {
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background-color: var(--color-scrim);
+}
+
+.scr-preview__card {
+    width: 78%;
+    min-width: 720px;
+    max-width: 960px;
+    max-height: 92%;
+    flex-direction: column;
+}
+
+.scr-preview__header {
+    padding-bottom: var(--space-2);
+    border-bottom-width: var(--border-thin);
+    border-bottom-color: var(--color-panel-border-light);
+}
+
+.scr-preview__hero {
+    flex-direction: column;
+    margin-bottom: var(--space-3);
+}
+
+.scr-preview__mission-title {
+    margin-bottom: var(--space-1);
+}
+
+.scr-preview__summary-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.scr-preview__summary-box {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    margin-right: var(--space-3);
+}
+
+.scr-preview__box-kicker {
+    color: var(--color-info);
+    margin-bottom: var(--space-1);
+}
+
+.scr-preview__section {
+    flex-direction: column;
+    margin-bottom: var(--space-4);
+}
+
+.scr-preview__section-label {
+    margin-bottom: var(--space-2);
+}
+
+.scr-preview__units-list {
+    height: 136px;
+}
+
+.scr-preview__units-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-preview__unit-slot {
+    margin-right: var(--space-3);
+}
+
+.scr-preview__rewards-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.scr-preview__reward-box {
+    flex-grow: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border-width: var(--border-thin);
+    border-radius: var(--radius-md);
+    margin-right: var(--space-3);
+}
+
+.scr-preview__reward-box--learn {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
+}
+
+.scr-preview__reward-box--combat {
+    background-color: var(--color-panel-inset);
+    border-color: var(--color-panel-border-gold);
+}
+
+.scr-preview__reward-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: var(--space-3);
+}
+
+.scr-preview__reward-text {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.scr-preview__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+}
+
+.scr-preview__btn-back {
+    min-width: 160px;
+}
+
+.scr-preview__btn-start {
+    min-width: 220px;
+}

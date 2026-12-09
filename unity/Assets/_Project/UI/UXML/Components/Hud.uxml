@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="root-hud" class="c-panel--hud c-hud">
+        <ui:VisualElement class="c-hud__left">
+            <ui:Button name="btn-back" class="c-btn c-btn--secondary c-hud__back">
+                <ui:VisualElement class="c-btn__icon c-icon ic-back" picking-mode="Ignore" />
+                <ui:Label text="VỀ ĐẢO" class="c-hud__back-label" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:VisualElement class="c-hud__brand" picking-mode="Ignore">
+                <ui:Label text="ĐẢO TRI THỨC" class="c-hud__brand-title" picking-mode="Ignore" />
+                <ui:Label text="Bảo vệ bờ biển · Vòng lặp Python" class="c-hud__brand-sub t-caption" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="c-hud__chips">
+            <ui:VisualElement name="chip-wave" class="c-chip--resource c-hud__chip">
+                <ui:VisualElement class="c-chip__icon c-icon ic-wave" picking-mode="Ignore" />
+                <ui:Label name="lbl-wave" text="Đợt 2 / 3" class="c-chip__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="chip-base" class="c-chip--resource c-hud__chip">
+                <ui:VisualElement class="c-chip__icon c-icon ic-base" picking-mode="Ignore" />
+                <ui:Label name="lbl-base-hp" text="Căn cứ 80 / 100" class="c-chip__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="chip-material" class="c-chip--resource c-hud__chip">
+                <ui:VisualElement class="c-chip__icon c-icon ic-material" picking-mode="Ignore" />
+                <ui:Label name="lbl-material" text="120 vật liệu" class="c-chip__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="chip-reinforce" class="c-chip--resource c-hud__chip">
+                <ui:VisualElement class="c-chip__icon c-icon ic-reinforce" picking-mode="Ignore" />
+                <ui:Label name="lbl-reinforce" text="6 tiếp viện" class="c-chip__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="c-hud__actions">
+            <ui:Button name="btn-sound" class="c-hud__icon-btn" tooltip="Âm thanh">
+                <ui:VisualElement class="c-icon ic-sound" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-settings" class="c-hud__icon-btn" tooltip="Cài đặt">
+                <ui:VisualElement class="c-icon ic-settings" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
