@@ -66,7 +66,7 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
 - **Đã kiểm trong Unity (CL-1, 10/12)**: đặt FBX đảo ở `(0,0,0)` → **Unity X = x mm/1000, Unity Z = y mm/1000, Unity Y = độ cao** (không lật trục; vd `SM_Env_Path_Standard` bounds x 0…26 m, z 4…16 m khớp `pathWaypointsMm` ± `pathCorridorMm/2`). Code gameplay dùng cùng công thức.
 - Mọi script môi trường đọc trực tiếp từ `content/config/island.json` và `content/config/combat.json` qua `tools/blender/models/environment/config_loader.py` (không chép cứng tọa độ).
 - Chuyển đổi hệ đo: mm `(x, y)` trong JSON → Blender `(x/1000, y/1000, 0)` m.
-- Gốc `(0, 0, 0)` = góc ngoài ô `[0, 0]` của lưới `16 × 10` ô (`32 × 20 m`), mặt cỏ chơi được phẳng tuyệt đối ở **`Z = 0`**, mực biển preview ở `Z = -3,0 m`.
+- Gốc `(0, 0, 0)` = góc ngoài ô `[0, 0]` của lưới `24 × 14` ô (`48 × 28 m`), mặt cỏ chơi được phẳng tuyệt đối ở **`Z = 0`**, mực biển preview ở `Z = -3,0 m`.
 - **`SM_Env_IslandBase`** (gộp chung 2 mesh `SM_Env_IslandBase_LOD0` + `SM_Env_IslandBase_LOD1` trong cùng 1 file `SM_Env_IslandBase.fbx` để Unity `ArtImportPostprocessor` tự dựng `LODGroup`) và **`SM_Env_Path_Standard`** xuất với **pivot tại gốc `(0, 0, 0)`** để đặt trong Unity ở `(0, 0, 0)` là khớp tuyệt đối lưới xây dựng và `pathWaypointsMm`.
 - **`SM_Env_Pedestal`** (2,0 × 2,0 × 0,45 m) xuất với **pivot giữa đáy**; Unity sinh 5 bản tại `slots[].posMm`. Slot material: `0 = M_Palette_Main`, `1 = M_Palette_Main_Emissive` (vòng viền cyan `select-glow`).
 - **`SM_Env_Gate`** (3,6 × 4,2 m) xuất với **pivot giữa đáy**, mặt chính hướng `−Y` chuẩn chung; khi đặt tại đầu đường `(0, 5000)` mm xoay `rot_z = +90°` trong Blender (tương ứng hướng vào trục `+X` của đảo).

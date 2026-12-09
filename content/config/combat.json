@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "configVersion": "0.1.0",
+  "configVersion": "0.2.0",
   "status": "rules-approved-values-pending-balance-T-206",
   "docs": "docs/design/GAME_RULES.md#3",
   "unitsNote": "Do dai mm, thoi gian ms (boi so tickMs), phan tram nguyen. Tri so quan/quai tu legacy DEC-026 rev 2; toc do quai, hoi chieu Bang va toa do layout la gia tri khoi dau, can bang o T-206.",
@@ -29,14 +29,14 @@
   "layouts": [
     {
       "id": "standard",
-      "pathWaypointsMm": [[0, 5000], [10000, 5000], [10000, 15000], [20000, 15000], [20000, 10000], [26000, 10000]],
+      "pathWaypointsMm": [[0, 7000], [15000, 7000], [15000, 21000], [31000, 21000], [31000, 15000], [42000, 15000]],
       "pathCorridorMm": 2000,
       "slots": [
-        { "id": 1, "posMm": [6000, 8000] },
-        { "id": 2, "posMm": [13000, 12000] },
-        { "id": 3, "posMm": [15000, 18000] },
-        { "id": 4, "posMm": [17000, 7000] },
-        { "id": 5, "posMm": [23000, 13000] }
+        { "id": 1, "posMm": [9000, 11000] },
+        { "id": 2, "posMm": [19000, 17000] },
+        { "id": 3, "posMm": [23000, 25000] },
+        { "id": 4, "posMm": [35000, 11000] },
+        { "id": 5, "posMm": [37000, 19000] }
       ]
     }
   ],

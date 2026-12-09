@@ -24,7 +24,7 @@ Ký hiệu: **[GĐ]** = giả định chưa đo, cần xác minh trên máy phò
 
 | Thành phần | Phong cách | Yêu cầu (rút từ ảnh duyệt `KEY-ISLAND`, `ENV-*`, `BLD-*`) |
 | --- | --- | --- |
-| Đảo pháo đài (`ENV-ISLAND`) | Địa hình **mượt stylized** + tường thành **gạch nhựa B2** | Đảo phẳng rộng tối đa cho lưới xây dựng **16×10 ô** (`32×20 m`, tổng khối đảo ~42×30 m): mặt cỏ xanh `#86C845`/`#4F9A2F`, viền cát `#F1DCA2`, vách đá ven bờ bo mượt + khe thác nhỏ (`ENV-SHORE`), tường thành đá xám `#9CA4A8` + tháp góc răng cưa bao chu vi. |
+| Đảo pháo đài (`ENV-ISLAND`) | Địa hình **mượt stylized** + tường thành **gạch nhựa B2** | Đảo phẳng rộng tối đa cho lưới xây dựng **24×14 ô** (`32×20 m`, tổng khối đảo ~42×30 m): mặt cỏ xanh `#86C845`/`#4F9A2F`, viền cát `#F1DCA2`, vách đá ven bờ bo mượt + khe thác nhỏ (`ENV-SHORE`), tường thành đá xám `#9CA4A8` + tháp góc răng cưa bao chu vi. |
 | Biển & nền xa | **Mượt stylized** | Biển xanh ngọc trong (`#4FD6D2` nông → `#1E8CC8` sâu) có bọt trắng `#F2FBFF` viền bờ; đảo đá nhỏ xa + mây trắng mềm (`ENV-DISTANT`) ở rìa khung để không lộ mép biển ở 5 độ phân giải. |
 | Đường đi & bệ quân (`ENV-PATH`, `ENV-PEDESTAL`, `ENV-GATE`) | **Gạch nhựa B2** | Layout `standard`: **1 tuyến đường đá duy nhất** lát phiến gạch vát cạnh từ cổng vòm đá xám (trái) tới Nhà chính (phải); đúng **5 bệ đặt quân** 2×2 m có vòng viền phát sáng cyan `#3FE0FF`. |
 | Thực vật & đá thiên nhiên (`ENV-KIT-NATURE`) | **Mượt hoàn toàn kiểu hoạt hình B2** | Cây cọ (`ENV-PALM`), cây tán tròn (`ENV-TREE`), thông (`ENV-PINE`), bụi hoa (`ENV-BUSH`), cụm đá ven bờ (`ENV-ROCK`) điêu khắc bo mượt, **không đế núm tròn, không đá/cây ghép khối** *(Ghi chú PM)*. Đặt gọn ở 4 góc/rìa đảo để không che công trình, đường đi hay ô đặt quân. |

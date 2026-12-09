@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "configVersion": "0.1.0",
-  "status": "pm-approved-2026-11-28",
+  "configVersion": "0.2.0",
+  "status": "pm-approved-2026-11-28; grid 24x14 pm-approved-2026-12-10",
   "docs": "docs/design/GAME_RULES.md#6",
-  "grid": { "cols": 16, "rows": 10, "cellMm": 2000 },
+  "grid": { "cols": 24, "rows": 14, "cellMm": 2000 },
   "buildingLevelCappedByTownHall": true,
   "name": {
     "minLength": 2,
@@ -13,7 +13,7 @@
     "teacherCanEdit": true
   },
   "starting": [
-    { "type": "town_hall", "level": 2, "cell": [13, 4], "rotation": 0 },
+    { "type": "town_hall", "level": 2, "cell": [21, 6], "rotation": 0 },
     { "type": "barracks", "level": 1, "cell": [0, 0], "rotation": 0 },
     { "type": "storage", "level": 1, "cell": [2, 7], "rotation": 0 }
   ],
