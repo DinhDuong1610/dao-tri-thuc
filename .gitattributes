@@ -68,3 +68,6 @@ LightingData.asset binary
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.dll filter=lfs diff=lfs merge=lfs -text
 *.obj filter=lfs diff=lfs merge=lfs -text
+
+# TextCore font assets carry large baked SDF atlases (~9 MB YAML each)
+unity/Assets/_Project/UI/Fonts/**/*.asset filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,1002 @@
+/* ============================================================================
+ * Dao Tri Thuc — UI Toolkit Components (.c-*) (T-109)
+ * Source of truth: docs/ux/UI_STYLE_GUIDE.md §5
+ * Rules:
+ *   - No hardcoded hex values (all colors via tokens.uss).
+ *   - All @2x 9-slice sprites use -unity-slice-scale: 0.5 and border-radius: 0.
+ *   - Controllers only toggle .is-* state classes and text; no inline styles.
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. Panel (.c-panel, .c-panel--hud, .c-panel--unit)
+ * ============================================================================ */
+.c-panel {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/panel-main.png");
+    -unity-slice-left: 68;
+    -unity-slice-right: 68;
+    -unity-slice-top: 60;
+    -unity-slice-bottom: 76;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    border-width: 0;
+    padding: 26px 30px 34px 30px;
+}
+
+.c-panel--right {
+    width: 34%;
+    min-width: 360px;
+    max-width: 440px;
+}
+
+.c-panel--hud {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/panel-hud.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 36;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    border-width: 0;
+    padding: var(--space-3) var(--space-4);
+}
+
+.c-panel--unit {
+    width: 320px;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/panel-main.png");
+    -unity-slice-left: 68;
+    -unity-slice-right: 68;
+    -unity-slice-top: 60;
+    -unity-slice-bottom: 76;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    border-width: 0;
+    padding: 22px 26px 30px 26px;
+}
+
+.c-panel__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.c-panel__title {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-h1);
+    color: var(--color-text-accent);
+}
+
+.c-panel__close {
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+}
+
+.c-panel__close:hover {
+    border-color: var(--color-highlight);
+    scale: 1.05;
+}
+
+/* ============================================================================
+ * 2. Buttons (.c-btn, --primary, --secondary, --ghost, --menu)
+ * ============================================================================ */
+.c-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-bottom: 4px;
+    border-radius: 0;
+    border-width: 0;
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-button);
+    -unity-slice-left: 32;
+    -unity-slice-right: 32;
+    -unity-slice-top: 28;
+    -unity-slice-bottom: 36;
+    -unity-slice-scale: 0.5;
+}
+
+.c-btn__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.c-btn__reason {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-caption);
+    -unity-font-definition: var(--font-body-medium);
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+/* --- Primary Button (gold 3D bevel) --- */
+.c-btn--primary {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-primary-normal.png");
+    color: var(--color-on-primary);
+}
+
+.c-btn--primary-lg {
+    height: 56px;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+}
+
+.c-btn--primary .c-btn__icon {
+    -unity-background-image-tint-color: var(--color-on-primary);
+}
+
+.c-btn--primary:hover {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-primary-hover.png");
+    scale: 1.02;
+}
+
+.c-btn--primary:active {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-primary-pressed.png");
+    padding-top: 3px;
+    padding-bottom: 1px;
+    scale: 1;
+}
+
+.c-btn--primary:disabled,
+.c-btn--primary.is-disabled {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-primary-disabled.png");
+    color: var(--color-disabled-text);
+    padding-top: 0;
+    padding-bottom: 0;
+    scale: 1;
+}
+
+.c-btn--primary:disabled .c-btn__icon,
+.c-btn--primary.is-disabled .c-btn__icon {
+    -unity-background-image-tint-color: var(--color-disabled-text);
+}
+
+/* --- Secondary Button (blue 3D bevel) --- */
+.c-btn--secondary {
+    height: 40px;
+    font-size: var(--font-size-button-sm);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-secondary-normal.png");
+    color: var(--color-on-secondary);
+}
+
+.c-btn--secondary .c-btn__icon {
+    -unity-background-image-tint-color: var(--color-on-secondary);
+}
+
+.c-btn--secondary:hover {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-secondary-hover.png");
+    scale: 1.02;
+}
+
+.c-btn--secondary:active {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-secondary-pressed.png");
+    padding-top: 3px;
+    padding-bottom: 1px;
+    scale: 1;
+}
+
+.c-btn--secondary:disabled,
+.c-btn--secondary.is-disabled {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-secondary-disabled.png");
+    color: var(--color-disabled-text);
+    padding-top: 0;
+    padding-bottom: 0;
+    scale: 1;
+}
+
+/* --- Ghost Button --- */
+.c-btn--ghost {
+    height: 40px;
+    font-size: var(--font-size-button-sm);
+    padding-bottom: 0;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-ghost-normal.png");
+    -unity-slice-left: 28;
+    -unity-slice-right: 28;
+    -unity-slice-top: 28;
+    -unity-slice-bottom: 28;
+    -unity-slice-scale: 0.5;
+    color: var(--color-text);
+}
+
+.c-btn--ghost:hover {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-ghost-hover.png");
+    scale: 1.02;
+}
+
+.c-btn--ghost:active {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-ghost-pressed.png");
+    scale: 1;
+}
+
+.c-btn--ghost:disabled,
+.c-btn--ghost.is-disabled {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-ghost-disabled.png");
+    color: var(--color-disabled-text);
+    scale: 1;
+}
+
+/* --- Pending State (shared across buttons) --- */
+.c-btn.is-pending {
+    opacity: 0.85;
+    scale: 1;
+}
+
+/* --- Island Menu Button (120x96 ref) --- */
+.c-btn--menu {
+    width: 120px;
+    height: 96px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-menu-normal.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 52;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-button-sm);
+}
+
+.c-btn--menu:hover {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-menu-hover.png");
+    scale: 1.03;
+}
+
+.c-btn--menu:active {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-menu-pressed.png");
+    padding-top: 11px;
+    scale: 1;
+}
+
+.c-btn--menu.is-selected {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-menu-selected.png");
+}
+
+.c-btn--menu:disabled,
+.c-btn--menu.is-disabled {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/btn-menu-disabled.png");
+    color: var(--color-disabled-text);
+    scale: 1;
+}
+
+.c-btn--menu__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-1);
+}
+
+.c-btn__badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 22px;
+    height: 22px;
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-error);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    -unity-text-align: middle-center;
+}
+
+/* ============================================================================
+ * 3. Resource Chip (.c-chip, .c-chip--resource)
+ * ============================================================================ */
+.c-chip,
+.c-chip--resource {
+    flex-direction: row;
+    align-items: center;
+    height: 36px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/chip-pill.png");
+    -unity-slice-left: 36;
+    -unity-slice-right: 36;
+    -unity-slice-top: 16;
+    -unity-slice-bottom: 16;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+}
+
+.c-chip__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.c-chip__value {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-accent);
+    margin-right: var(--space-1);
+}
+
+.c-chip__unit {
+    -unity-font-definition: var(--font-body-medium);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+}
+
+.c-chip__delta--pos {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    color: var(--color-success-border);
+    margin-left: var(--space-1);
+}
+
+.c-chip__delta--neg {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    color: var(--color-error-border);
+    margin-left: var(--space-1);
+}
+
+/* ============================================================================
+ * 4. Unit Card (.c-unit-card, 136x120 ref)
+ * ============================================================================ */
+.c-unit-card {
+    width: 136px;
+    height: 120px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-md);
+    border-color: var(--color-panel-border-gold);
+    border-radius: var(--radius-md);
+    transition-property: translate, border-color, opacity;
+    transition-duration: var(--duration-fast);
+}
+
+.c-unit-card:hover {
+    border-color: var(--color-highlight);
+}
+
+.c-unit-card.is-selected {
+    border-width: var(--border-thick);
+    border-color: var(--color-highlight);
+    translate: 0 -6px;
+}
+
+.c-unit-card.is-disabled {
+    opacity: 0.65;
+    border-color: var(--color-text-disabled);
+}
+
+.c-unit-card.is-locked {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-text-disabled);
+    opacity: 0.8;
+}
+
+.c-unit-card__portrait {
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.c-unit-card__name {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}
+
+.c-unit-card__cost {
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-caption);
+    color: var(--color-highlight);
+}
+
+.c-unit-card.is-disabled .c-unit-card__cost {
+    color: var(--color-error-border);
+}
+
+.c-unit-card__state {
+    -unity-font-definition: var(--font-body-medium);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+}
+
+/* ============================================================================
+ * 5. Answer Option (.c-answer)
+ * ============================================================================ */
+.c-answer {
+    flex-direction: row;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/answer-normal.png");
+    -unity-slice-left: 28;
+    -unity-slice-right: 28;
+    -unity-slice-top: 28;
+    -unity-slice-bottom: 28;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    border-width: 0;
+    -unity-text-align: middle-left;
+}
+
+.c-answer:hover {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/answer-selected.png");
+}
+
+.c-answer.is-selected {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/answer-selected.png");
+}
+
+.c-answer.is-pending {
+    opacity: 0.7;
+}
+
+.c-answer.is-selected.is-pending {
+    opacity: 1;
+}
+
+.c-answer.is-correct {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/answer-correct.png");
+}
+
+.c-answer.is-wrong {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/answer-wrong.png");
+}
+
+.c-answer__letter {
+    width: 40px;
+    height: 40px;
+    margin-right: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-answer-letter-bg);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body-lg);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.c-answer.is-selected .c-answer__letter {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.c-answer.is-correct .c-answer__letter {
+    background-color: var(--color-success);
+    color: var(--color-text);
+}
+
+.c-answer.is-wrong .c-answer__letter {
+    background-color: var(--color-error);
+    color: var(--color-text);
+}
+
+.c-answer__text {
+    flex-grow: 1;
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text);
+    white-space: normal;
+}
+
+.c-answer__state {
+    width: 24px;
+    height: 24px;
+    margin-left: var(--space-2);
+    flex-shrink: 0;
+}
+
+/* ============================================================================
+ * 6. Feedback Box (.c-feedback, --correct, --wrong, --info)
+ * ============================================================================ */
+.c-feedback {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: var(--space-3) var(--space-4);
+    border-width: var(--border-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-panel-inset);
+    border-color: var(--color-info);
+}
+
+.c-feedback--correct {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success-border);
+}
+
+.c-feedback--wrong {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-border);
+}
+
+.c-feedback--info {
+    background-color: var(--color-panel-inset);
+    border-color: var(--color-info);
+}
+
+.c-feedback__icon {
+    width: 32px;
+    height: 32px;
+    margin-right: var(--space-3);
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+}
+
+.c-feedback__title {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.c-feedback__body {
+    -unity-font-definition: var(--font-body-regular);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+    white-space: normal;
+}
+
+/* ============================================================================
+ * 7. Code Block (.c-code)
+ * ============================================================================ */
+.c-code {
+    background-color: var(--color-code-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+}
+
+.c-code__text {
+    -unity-font-definition: var(--font-code-regular);
+    font-size: var(--font-size-code);
+    color: var(--syntax-text);
+}
+
+.c-code__line-numbers {
+    -unity-font-definition: var(--font-code-regular);
+    font-size: var(--font-size-code);
+    color: var(--syntax-comment);
+    margin-right: var(--space-3);
+    -unity-text-align: upper-right;
+}
+
+/* ============================================================================
+ * 8. Toast (.c-toast, --info, --success, --error)
+ * ============================================================================ */
+.c-toast {
+    flex-direction: row;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-5);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/toast-info.png");
+    -unity-slice-left: 56;
+    -unity-slice-right: 56;
+    -unity-slice-top: 24;
+    -unity-slice-bottom: 24;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+}
+
+.c-toast--info {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/toast-info.png");
+}
+
+.c-toast--success {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/toast-success.png");
+}
+
+.c-toast--error {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/toast-error.png");
+}
+
+.c-toast__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.c-toast__message {
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+/* ============================================================================
+ * 9. Modal (.c-modal, .c-modal-scrim)
+ * ============================================================================ */
+.c-modal-scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-scrim);
+    align-items: center;
+    justify-content: center;
+}
+
+.c-modal {
+    width: 480px;
+    max-width: 90%;
+}
+
+.c-modal__actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-5);
+}
+
+/* ============================================================================
+ * 10. Tab (.c-tab)
+ * ============================================================================ */
+.c-tab {
+    height: 36px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-transparent);
+    color: var(--color-text-muted);
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-button-sm);
+    -unity-text-align: middle-center;
+}
+
+.c-tab:hover {
+    color: var(--color-text);
+    background-color: var(--color-panel-inset);
+}
+
+.c-tab.is-selected {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+}
+
+/* ============================================================================
+ * 11. Progress Bar (.c-progress)
+ * ============================================================================ */
+.c-progress {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-progress__track {
+    flex-grow: 1;
+    height: 12px;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-track.png");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 6;
+    -unity-slice-bottom: 6;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.c-progress__fill {
+    height: 100%;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-primary.png");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 6;
+    -unity-slice-bottom: 6;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+}
+
+.c-progress__fill--primary {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-primary.png");
+}
+
+.c-progress__fill--success {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-success.png");
+}
+
+.c-progress__fill--error {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-error.png");
+}
+
+.c-progress__label {
+    margin-left: var(--space-2);
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+    flex-shrink: 0;
+}
+
+/* ============================================================================
+ * 12. Rank Row (.c-rank-row)
+ * ============================================================================ */
+.c-rank-row {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    margin-bottom: var(--space-1);
+    border-radius: var(--radius-md);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-transparent);
+}
+
+.c-rank-row--self {
+    background-color: var(--color-rank-self-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-gold);
+}
+
+.c-rank-row__rank {
+    min-width: 56px;
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.c-rank-row__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.c-rank-row__name {
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.c-rank-row__island {
+    -unity-font-definition: var(--font-body-medium);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+}
+
+.c-rank-row__online {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-success);
+    margin-right: var(--space-1);
+}
+
+.c-rank-row__online.is-offline {
+    background-color: var(--color-text-disabled);
+}
+
+.c-rank-row__score {
+    margin-left: auto;
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text-accent);
+}
+
+.c-medal--gold { color: var(--color-medal-gold); }
+.c-medal--silver { color: var(--color-medal-silver); }
+.c-medal--bronze { color: var(--color-medal-bronze); }
+
+/* ============================================================================
+ * 13. Wave Banner (.c-wave-banner, --won, --lost)
+ * ============================================================================ */
+.c-wave-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-width: 420px;
+    min-height: 76px;
+    padding: var(--space-4) var(--space-6);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/banner-wave.png");
+    -unity-slice-left: 48;
+    -unity-slice-right: 48;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 52;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+    picking-mode: ignore;
+    transition-property: translate, opacity;
+    transition-duration: var(--duration-med);
+}
+
+.c-wave-banner--won {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/banner-wave-won.png");
+}
+
+.c-wave-banner--lost {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/banner-wave-lost.png");
+}
+
+.c-wave-banner__title {
+    -unity-font-definition: var(--font-display-extrabold);
+    font-size: var(--font-size-display);
+    color: var(--color-text-accent);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline-dark);
+}
+
+/* ============================================================================
+ * 14. Reward Popup (.c-reward)
+ * ============================================================================ */
+.c-reward {
+    width: 400px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.c-reward__sunburst {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: -40px;
+    background-image: url("project://database/Assets/_Project/UI/Sprites/reward-sunburst.png");
+    -unity-background-scale-mode: scale-to-fit;
+    picking-mode: ignore;
+}
+
+.c-reward__icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: var(--space-3);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.c-reward__amount {
+    -unity-font-definition: var(--font-display-extrabold);
+    font-size: var(--font-size-display);
+    color: var(--color-text-accent);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline-gold);
+}
+
+.c-reward__title {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-h2);
+    color: var(--color-text);
+    margin-top: var(--space-1);
+}
+
+.c-reward__detail {
+    -unity-font-definition: var(--font-body-regular);
+    font-size: var(--font-size-body);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-4);
+    -unity-text-align: middle-center;
+}
+
+/* ============================================================================
+ * 15. Island World Name Tag (.c-island-tag)
+ * ============================================================================ */
+.c-island-tag {
+    position: absolute;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-panel-bg-alpha);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-sm);
+    picking-mode: ignore;
+}
+
+.c-island-tag--self {
+    border-width: var(--border-md);
+    border-color: var(--color-panel-border-gold);
+}
+
+.c-island-tag__student {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.c-island-tag__island {
+    -unity-font-definition: var(--font-body-medium);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+}
+
+.c-island-tag__rank {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-accent);
+}
+
+/* ============================================================================
+ * 16. Status Pill (.c-status-pill)
+ * ============================================================================ */
+.c-status-pill {
+    flex-direction: row;
+    align-items: center;
+    height: 36px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    background-image: url("project://database/Assets/_Project/UI/Sprites/chip-pill.png");
+    -unity-slice-left: 36;
+    -unity-slice-right: 36;
+    -unity-slice-top: 16;
+    -unity-slice-bottom: 16;
+    -unity-slice-scale: 0.5;
+    border-radius: 0;
+}
+
+.c-status-pill__icon {
+    width: 20px;
+    height: 20px;
+    margin-right: var(--space-2);
+    -unity-background-image-tint-color: var(--color-info);
+}
+
+.c-status-pill__label {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+}
+
+/* ============================================================================
+ * 17. Temporary Badge Pill (e.g., "Chi trong luot nay" in PNL-UNIT-UPGRADE)
+ * ============================================================================ */
+.c-pill-info {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-info);
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-caption);
+    color: var(--color-info);
+}
+
+/* ============================================================================
+ * 18. White 64x64 Tintable Icons (.c-icon, .ic-*)
+ * ============================================================================ */
+.c-icon {
+    width: 24px;
+    height: 24px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--color-text);
+    flex-shrink: 0;
+}
+
+.ic-material  { background-image: url("project://database/Assets/_Project/UI/Icons/ic-material.png");  -unity-background-image-tint-color: var(--color-warning); }
+.ic-reinforce { background-image: url("project://database/Assets/_Project/UI/Icons/ic-reinforce.png"); -unity-background-image-tint-color: var(--color-highlight); }
+.ic-base      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-base.png");      -unity-background-image-tint-color: var(--color-info); }
+.ic-wave      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-wave.png");      -unity-background-image-tint-color: var(--color-primary); }
+.ic-star      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-star.png");      -unity-background-image-tint-color: var(--color-primary); }
+.ic-trophy    { background-image: url("project://database/Assets/_Project/UI/Icons/ic-trophy.png");    -unity-background-image-tint-color: var(--color-medal-gold); }
+.ic-lock      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-lock.png"); }
+.ic-check     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-check.png");     -unity-background-image-tint-color: var(--color-success-border); }
+.ic-cross     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-cross.png");     -unity-background-image-tint-color: var(--color-error-border); }
+.ic-info      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-info.png");      -unity-background-image-tint-color: var(--color-info); }
+.ic-pause     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-pause.png"); }
+.ic-sound     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-sound.png"); }
+.ic-sound-off { background-image: url("project://database/Assets/_Project/UI/Icons/ic-sound-off.png"); }
+.ic-settings  { background-image: url("project://database/Assets/_Project/UI/Icons/ic-settings.png"); }
+.ic-exit      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-exit.png"); }
+.ic-back      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-back.png"); }
+.ic-close     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-close.png"); }
+.ic-build     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-build.png"); }
+.ic-upgrade   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-upgrade.png"); }
+.ic-timer     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-timer.png"); }
+.ic-play      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-play.png"); }
+.ic-mission   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-mission.png"); }
+.ic-spinner   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-spinner.png"); }
