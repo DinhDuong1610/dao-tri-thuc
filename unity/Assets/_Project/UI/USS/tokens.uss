@@ -1,0 +1,114 @@
+/* ============================================================================
+ * Dao Tri Thuc — UI Toolkit Design Tokens (T-109)
+ * Source of truth: docs/ux/UI_STYLE_GUIDE.md §2-4
+ * Rule: Only CSS custom properties live here. No hex colors outside this file.
+ * ============================================================================ */
+
+:root {
+    /* --- Game Palette (§2, dark navy theme) --- */
+    --color-panel-bg: #13254A;
+    --color-panel-bg-alpha: rgba(19, 37, 74, 0.94);
+    --color-panel-bg-deep: #0B1A36;
+    --color-panel-inset: #1A3366;
+    --color-panel-border-gold: #E8B84A;
+    --color-panel-border-light: #5FA8E6;
+
+    --color-primary: #FFC83D;
+    --color-primary-edge: #C77A12;
+    --color-on-primary: #3A2203;
+
+    --color-secondary: #2F7BD8;
+    --color-secondary-edge: #1B4E96;
+    --color-on-secondary: #FFFFFF;
+
+    --color-success: #2FA84F;
+    --color-success-bg: #1F6B34;
+    --color-success-border: #5BD36B;
+
+    --color-error: #E04848;
+    --color-error-bg: #6B1F28;
+    --color-error-border: #FF7A7A;
+
+    --color-warning: #F5A623;
+    --color-info: #5FA8E6;
+    --color-highlight: #3FE0FF;
+
+    --color-text: #FFFFFF;
+    --color-text-muted: #B8C7E6;
+    --color-text-disabled: #7F93B8;
+    --color-disabled-bg: #2B3550;
+    --color-disabled-text: #9AA7C2;
+    --color-text-accent: #FFD54A;
+
+    --color-medal-gold: #FFC83D;
+    --color-medal-silver: #C9D3E0;
+    --color-medal-bronze: #D08A4E;
+
+    --color-scrim: rgba(5, 11, 24, 0.6);
+
+    /* --- Component-specific surface tokens (§5) --- */
+    --color-answer-letter-bg: #2A4A85;
+    --color-rank-self-bg: #1E3F7A;
+    --color-outline-gold: #3A2203;
+    --color-outline-dark: #0B1A36;
+    --color-transparent: rgba(0, 0, 0, 0);
+
+    /* --- Python Code Block & Syntax Tokens (§2) --- */
+    --color-code-bg: #0E1630;
+    --syntax-text: #E6EDF7;
+    --syntax-keyword: #C792EA;
+    --syntax-builtin: #E0A8FF;
+    --syntax-number: #F78C6C;
+    --syntax-string: #C3E88D;
+    --syntax-operator: #89DDFF;
+    --syntax-comment: #8A97B8;
+    --syntax-function: #82AAFF;
+
+    /* --- Typography: TextCore SDF FontAssets (§3) --- */
+    --font-display-semibold: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-SemiBold SDF.asset");
+    --font-display-bold: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    --font-display-extrabold: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-ExtraBold SDF.asset");
+
+    --font-body-regular: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
+    --font-body-medium: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
+    --font-body-semibold: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    --font-body-bold: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Bold SDF.asset");
+
+    --font-code-regular: url("project://database/Assets/_Project/UI/Fonts/JetBrainsMono/JetBrainsMono-Regular SDF.asset");
+    --font-code-bold: url("project://database/Assets/_Project/UI/Fonts/JetBrainsMono/JetBrainsMono-Bold SDF.asset");
+
+    /* --- Font Sizes at 1280x720 reference (§3) --- */
+    --font-size-display: 40px;
+    --font-size-h1: 28px;
+    --font-size-h2: 22px;
+    --font-size-button: 22px;
+    --font-size-button-sm: 16px;
+    --font-size-body-lg: 18px;
+    --font-size-body: 16px;
+    --font-size-caption: 13px;
+    --font-size-code: 17px;
+
+    /* --- Spacing scale, multiples of 4px (§4) --- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+
+    /* --- Border Radius (§4) --- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* --- Border Widths (§4) --- */
+    --border-thin: 1px;
+    --border-md: 2px;
+    --border-thick: 3px;
+
+    /* --- Motion Durations (§4) --- */
+    --duration-fast: 120ms;
+    --duration-med: 200ms;
+}

@@ -1,0 +1,197 @@
+/* ============================================================================
+ * Dao Tri Thuc — Base Reset, Typography Helpers, Focus Ring & Utilities (T-109)
+ * Requires: tokens.uss loaded first. No hardcoded hex values.
+ * ============================================================================ */
+
+/* --- Root & Default Typography --- */
+.unity-ui-document__root,
+VisualElement {
+    -unity-font-definition: var(--font-body-regular);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+}
+
+Label {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    white-space: normal;
+}
+
+Button {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: var(--color-transparent);
+    color: var(--color-text);
+    -unity-font-definition: var(--font-display-bold);
+    -unity-text-align: middle-center;
+    transition-property: scale, opacity, background-color, border-color;
+    transition-duration: var(--duration-fast);
+}
+
+/* --- Focus Ring (§4: 3px --color-highlight) --- */
+Button:focus,
+TextField:focus,
+Toggle:focus,
+DropdownField:focus,
+Slider:focus,
+.c-tab:focus,
+.c-answer:focus,
+.c-unit-card:focus {
+    border-width: var(--border-thick);
+    border-color: var(--color-highlight);
+}
+
+/* --- Text Inputs --- */
+.unity-base-text-field__input {
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    -unity-font-definition: var(--font-body-regular);
+}
+
+TextField:focus > .unity-base-text-field__input {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+}
+
+/* --- Typography Classes (§3) --- */
+.t-display {
+    -unity-font-definition: var(--font-display-extrabold);
+    font-size: var(--font-size-display);
+    color: var(--color-text-accent);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline-gold);
+}
+
+.t-h1 {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-h1);
+    color: var(--color-text-accent);
+}
+
+.t-h2 {
+    -unity-font-definition: var(--font-display-bold);
+    font-size: var(--font-size-h2);
+    color: var(--color-text);
+}
+
+.t-body-lg {
+    -unity-font-definition: var(--font-body-semibold);
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text);
+}
+
+.t-body {
+    -unity-font-definition: var(--font-body-regular);
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.t-caption {
+    -unity-font-definition: var(--font-body-medium);
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+}
+
+.t-code {
+    -unity-font-definition: var(--font-code-regular);
+    font-size: var(--font-size-code);
+    color: var(--syntax-text);
+}
+
+.t-accent {
+    color: var(--color-text-accent);
+}
+
+.t-muted {
+    color: var(--color-text-muted);
+}
+
+.t-disabled {
+    color: var(--color-text-disabled);
+}
+
+.t-outline-gold {
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline-gold);
+}
+
+.t-outline-dark {
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--color-outline-dark);
+}
+
+/* --- Layout & Visibility Utilities (.u-*) --- */
+.u-hidden {
+    display: none;
+}
+
+.u-invisible {
+    visibility: hidden;
+}
+
+.u-no-pick {
+    picking-mode: ignore;
+}
+
+.u-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.u-col {
+    flex-direction: column;
+}
+
+.u-center {
+    align-items: center;
+    justify-content: center;
+}
+
+.u-between {
+    justify-content: space-between;
+}
+
+.u-end {
+    justify-content: flex-end;
+}
+
+.u-grow {
+    flex-grow: 1;
+}
+
+.u-shrink-0 {
+    flex-shrink: 0;
+}
+
+.u-wrap {
+    flex-wrap: wrap;
+}
+
+.u-full-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.u-p-2 { padding: var(--space-2); }
+.u-p-3 { padding: var(--space-3); }
+.u-p-4 { padding: var(--space-4); }
+.u-p-5 { padding: var(--space-5); }
+
+.u-mt-2 { margin-top: var(--space-2); }
+.u-mt-3 { margin-top: var(--space-3); }
+.u-mt-4 { margin-top: var(--space-4); }
+.u-mb-2 { margin-bottom: var(--space-2); }
+.u-mb-3 { margin-bottom: var(--space-3); }
+.u-mb-4 { margin-bottom: var(--space-4); }
+.u-mr-2 { margin-right: var(--space-2); }
+.u-ml-2 { margin-left: var(--space-2); }
