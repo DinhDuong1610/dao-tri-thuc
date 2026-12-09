@@ -1,5 +1,13 @@
 # Handoff
 
+## 09/12/2026 (đêm) — CL-1: T-140 xong, D-26, giao T-141 lô 1
+
+- T-140 DONE (~4,6 h phỏng vấn): `docs/art/CONCEPT_BRIEF.md` + 21 ảnh (đổi PNG → WebP, 27 MB → 2,4 MB), PR #10 đã merge.
+- D-26: phong cách B2 (gạch nhựa lai stylized), robot/quái tỉ lệ Minifigure; UI game + VFX lấy gói miễn phí (shortlist); PM chấp nhận rủi ro nhãn hiệu → chỉ dùng nội bộ, không phát hành công khai khi còn dáng Minifigure.
+- T-141/T-142 có mục "Bổ sung sau T-140" (duyệt 2 vòng, shortlist VFX/UI).
+- Đang chạy nền: `agy-task.sh run ../dtt-wt/GM1-slot T-141` lô 1. Sau đó: T-142 lô 1 (shortlist UI + UI-KIT/SCR-ISLAND/PVE/REGION).
+- Vẫn hoãn tới GC: review T-120 (git stash trong GM1-slot) và T-118.
+
 ## 09/12/2026 (khuya) — CL-1: D-25 concept trước, dựng sau; giao T-140
 
 - PM: Gemini phỏng vấn lấy yêu cầu → ảnh concept toàn bộ asset 3D + UI → PM duyệt hết (gate **GC**) → mới dựng model. Thêm 3D-C (T-140, T-141, T-142, T-143, GC) vào BACKLOG/ROADMAP.
