@@ -29,6 +29,9 @@
     { "token": "path", "hex": "#D8C49C", "cell": [4, 2], "group": "brick-stone", "note": "Đường lát đá" },
     { "token": "path-light", "hex": "#EADAB8", "cell": [5, 2], "group": "brick-stone", "note": "Đường đá sáng" },
     { "token": "path-dark", "hex": "#B8A278", "cell": [6, 2], "group": "brick-stone", "note": "Đường đá tối" },
+    { "token": "cliff", "hex": "#9A876E", "cell": [7, 2], "group": "terrain-smooth", "note": "Vách đá đảo nâu-xám ấm (ENV-ISLAND)" },
+    { "token": "cliff-light", "hex": "#B5A186", "cell": [8, 2], "group": "terrain-smooth", "note": "Vách đá đảo sáng ấm" },
+    { "token": "cliff-dark", "hex": "#6E5E4B", "cell": [9, 2], "group": "terrain-smooth", "note": "Vách đá đảo bóng sâu ấm" },
 
     { "token": "wall", "hex": "#F0E2C4", "cell": [0, 3], "group": "brick-building", "note": "Tường gạch kem" },
     { "token": "wall-light", "hex": "#FAF1DC", "cell": [1, 3], "group": "brick-building", "note": "Tường kem sáng" },
