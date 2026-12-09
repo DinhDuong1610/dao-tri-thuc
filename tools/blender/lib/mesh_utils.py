@@ -282,8 +282,9 @@ def join_objects(
     pivot: str = "bottom_center",
     apply_transform: bool = True,
     material_name: str = "M_Palette_Main",
+    preserve_materials: bool = False,
 ) -> bpy.types.Object:
-    """Join mesh objects into one mesh, unify material, set pivot, and apply transform."""
+    """Join mesh objects into one mesh, unify or preserve materials, set pivot, and apply transform."""
     mesh_objs = [o for o in objs if o is not None and o.type == "MESH"]
     if not mesh_objs:
         raise ValueError("join_objects() received no MESH objects")
@@ -303,11 +304,12 @@ def join_objects(
     if apply_transform:
         bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-    mat = get_or_create_palette_material(material_name)
-    joined.data.materials.clear()
-    joined.data.materials.append(mat)
-    for poly in joined.data.polygons:
-        poly.material_index = 0
+    if not preserve_materials:
+        mat = get_or_create_palette_material(material_name)
+        joined.data.materials.clear()
+        joined.data.materials.append(mat)
+        for poly in joined.data.polygons:
+            poly.material_index = 0
 
     if pivot == "bottom_center":
         coords = [v.co for v in joined.data.vertices]

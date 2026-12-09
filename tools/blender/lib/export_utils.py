@@ -87,20 +87,23 @@ def check_budget(
 
 
 def export_fbx(
-    obj: bpy.types.Object,
+    obj: bpy.types.Object | list[bpy.types.Object],
     path: Path | str,
     kind: str = "static",
     budget_kind: Optional[str] = None,
 ) -> dict:
-    """Export object to Unity FBX following BLENDER_PIPELINE §5."""
+    """Export one or multiple objects (e.g. _LOD0 + _LOD1) to Unity FBX following BLENDER_PIPELINE §5."""
     out_path = Path(path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    info = check_budget(obj, budget_kind) if budget_kind else stats(obj)
+    objs = obj if isinstance(obj, (list, tuple)) else [obj]
+    primary = objs[0]
+    info = check_budget(primary, budget_kind) if budget_kind else stats(primary)
 
     bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = primary
 
     is_static = kind == "static"
     bpy.ops.export_scene.fbx(
@@ -127,8 +130,9 @@ def export_fbx(
     )
 
     dx, dy, dz = info["dims"]
+    names = ",".join(o.name for o in objs)
     print(
-        f"OK {out_path} tris={info['tris']} verts={info['verts']} "
+        f"OK {out_path} objs=[{names}] tris={info['tris']} verts={info['verts']} "
         f"mats={info['materials']} dims={dx:.3f},{dy:.3f},{dz:.3f}"
     )
     return info

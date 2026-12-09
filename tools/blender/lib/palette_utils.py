@@ -93,12 +93,60 @@ def get_or_create_palette_material(
     return mat
 
 
+def get_or_create_emissive_material(
+    name: str = "M_Palette_Main_Emissive",
+    emission_strength: float = 2.4,
+    texture_path: Optional[Path] = None,
+) -> bpy.types.Material:
+    """Return the shared emissive palette material using T_Palette_Main.png (e.g. select-glow)."""
+    tex_path = Path(texture_path) if texture_path else DEFAULT_PALETTE_PNG
+    if not tex_path.exists():
+        raise FileNotFoundError(
+            f"Palette texture not found at {tex_path}. Run tools/blender/palette/make_palette.py first."
+        )
+
+    mat = bpy.data.materials.get(name)
+    if mat is None:
+        mat = bpy.data.materials.new(name=name)
+
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (300, 0)
+
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (0, 0)
+    bsdf.inputs["Roughness"].default_value = 0.35
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.30
+    if "Emission Strength" in bsdf.inputs:
+        bsdf.inputs["Emission Strength"].default_value = float(emission_strength)
+
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.location = (-320, 0)
+    tex.interpolation = "Closest"
+    tex.extension = "CLIP"
+
+    img = bpy.data.images.load(str(tex_path.resolve()), check_existing=True)
+    img.colorspace_settings.name = "sRGB"
+    tex.image = img
+
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if "Emission Color" in bsdf.inputs:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
 def paint(
     target,
     token: str,
     face_indices: Optional[Iterable[int]] = None,
     palette_path: Optional[Path] = None,
     material_name: str = "M_Palette_Main",
+    emissive: bool = False,
 ) -> None:
     """Assign palette UV coordinates for an Object (all or selected faces) or BMesh faces."""
     uv = get_palette_uv(token, palette_path)
@@ -107,7 +155,11 @@ def paint(
         if target.type != "MESH":
             raise TypeError(f"paint() requires a MESH object, got {target.type}")
         mesh = target.data
-        mat = get_or_create_palette_material(material_name)
+        mat = (
+            get_or_create_emissive_material(material_name)
+            if emissive
+            else get_or_create_palette_material(material_name)
+        )
         if len(mesh.materials) == 0:
             mesh.materials.append(mat)
         else:

@@ -3,6 +3,7 @@
 from .palette_utils import (
     DEFAULT_PALETTE_JSON,
     DEFAULT_PALETTE_PNG,
+    get_or_create_emissive_material,
     get_or_create_palette_material,
     get_palette_uv,
     load_palette,
@@ -58,6 +59,7 @@ __all__ = [
     "clear_scene",
     "ensure_collection",
     "export_fbx",
+    "get_or_create_emissive_material",
     "get_or_create_palette_material",
     "get_palette_uv",
     "join_objects",
