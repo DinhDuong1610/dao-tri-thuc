@@ -11,7 +11,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 xong (lô 1–4, PR #12–#17), Vòng 2 gọn xong (PR #24); chờ PM duyệt (GC) | GM-1 | — | xem spec | Review | Gói VFX đã lấy (BATCH-01) |
 | T-142 | Concept UI — xong lô 1–3 (22 màn game + 9 web, PR #20–#23), PM duyệt | GM-1 | — | xem spec | Done | Gói UI đã lấy (BATCH-02) |
-| T-101c | Nguồn miễn phí font/icon/âm thanh — xong (PR #25), BATCH-03 14 gói chờ PM duyệt | GM-1 | — | docs/ai/tasks/T-101c.md | Review | CL-1 đã kiểm 14 link |
+| T-101c | Nguồn miễn phí font/icon/âm thanh — xong (PR #25); BATCH-03 PM duyệt, đã tải 14 gói (PR #26) | GM-1 | — | docs/ai/tasks/T-101c.md | Done | Mở khóa T-109 |
 | T-118 | Đường nhập art Unity + ArtCheck | CX-3 | `dtt-wt/T-118-art-import` | xem spec | Review (hoãn) | Codex xong 09/12; review cùng T-120 sau GC |
 | T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
 
