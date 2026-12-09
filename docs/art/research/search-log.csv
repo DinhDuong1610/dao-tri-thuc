@@ -1,1 +1,12 @@
 date,source,keyword,query_url,results_count,viewed_count,candidates,rejection_reason,zero_suitable
+
+2026-12-10,Google Fonts + GitHub,Baloo 2; Be Vietnam Pro; JetBrains Mono; Nunito; Lexend; Roboto Mono,https://fonts.google.com/specimen/Baloo+2,6,6,FNT-01..FNT-06 (6/6 vietnamese subset OK; SIL OFL 1.1),,no
+2026-12-10,Kenney.nl,game icons; board game icons,https://kenney.nl/assets/game-icons,3,3,ICO-01; ICO-02; ICO-03 (CC0 1.0; SVG+PNG),,no
+2026-12-10,Game-icons.net + GitHub,free svg game icons; phosphor icons,https://game-icons.net/,2,2,ICO-04 (CC-BY 3.0); ICO-05 (MIT),,no
+2026-12-10,Unity Asset Store,2d gui icons free casual flat,https://assetstore.unity.com/packages/2d/gui/icons,4,4,,3 links HTTP 404; 1 link redirected to paid asset $4.99,yes
+2026-12-10,Kenney.nl,interface sounds; ui audio; impact sounds; rpg audio; sci-fi sounds; music jingles; digital audio,https://kenney.nl/assets/interface-sounds,7,7,SFX-01; SFX-02; SFX-05; SFX-06; SFX-07; SFX-11; SFX-12 (CC0 1.0),,no
+2026-12-10,OpenGameArt,music town cheerful happy peaceful (CC0/CC-BY),https://opengameart.org/art-search-advanced?keys=happy+peaceful&field_art_type_tid[]=12,25,6,BGM-01..BGM-04,Rejected Cheerful 1 - Choro Bavario (CC-BY-SA 3.0 violates P-14),no
+2026-12-10,OpenGameArt,music battle defense (CC0/CC-BY),https://opengameart.org/art-search-advanced?keys=battle&field_art_type_tid[]=12,25,5,BGM-05..BGM-08,,no
+2026-12-10,OpenGameArt,sfx ui click button feedback (CC0/CC-BY),https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications,4,3,SFX-03; SFX-04,,no
+2026-12-10,OpenGameArt,sfx arrow swish cannon bang rpg magic (CC0/CC-BY),https://opengameart.org/art-search-advanced?keys=cannon&field_art_type_tid[]=13,25,6,SFX-08; SFX-09; SFX-10,,no
+2026-12-10,OpenGameArt,victory fanfare game over jingle (CC0/CC-BY),https://opengameart.org/art-search-advanced?keys=victory&field_art_type_tid[]=12,25,5,SFX-13; SFX-14; SFX-15,,no
