@@ -1,0 +1,147 @@
+{
+  "entries": [
+    {
+      "file": "Assets/_Project/UI/UXML/Components/Hud.uxml",
+      "elements": [
+        { "name": "chip-material", "type": "VisualElement" },
+        { "name": "lbl-material", "type": "Label" },
+        { "name": "chip-reinforce", "type": "VisualElement" },
+        { "name": "lbl-reinforce", "type": "Label" },
+        { "name": "chip-base", "type": "VisualElement" },
+        { "name": "lbl-base-hp", "type": "Label" },
+        { "name": "chip-wave", "type": "VisualElement" },
+        { "name": "lbl-wave", "type": "Label" },
+        { "name": "btn-sound", "type": "Button" },
+        { "name": "btn-settings", "type": "Button" },
+        { "name": "btn-back", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/MissionHud.uxml",
+      "elements": [
+        { "name": "btn-pause", "type": "Button" },
+        { "name": "btn-quit-mission", "type": "Button" },
+        { "name": "panel-pause-menu", "type": "VisualElement" },
+        { "name": "btn-resume", "type": "Button" },
+        { "name": "btn-pause-settings", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/AnswerOption.uxml",
+      "elements": [
+        { "name": "lbl-letter", "type": "Label" },
+        { "name": "lbl-answer-text", "type": "Label" },
+        { "name": "img-answer-state", "type": "VisualElement" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/UnitCard.uxml",
+      "elements": [
+        { "name": "img-portrait", "type": "VisualElement" },
+        { "name": "lbl-unit-name", "type": "Label" },
+        { "name": "lbl-unit-cost", "type": "Label" },
+        { "name": "lbl-unit-state", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/MissionCard.uxml",
+      "elements": [
+        { "name": "lbl-title", "type": "Label" },
+        { "name": "lbl-threshold", "type": "Label" },
+        { "name": "lbl-deadline", "type": "Label" },
+        { "name": "lbl-reward-learn", "type": "Label" },
+        { "name": "lbl-reward-combat", "type": "Label" },
+        { "name": "lbl-state", "type": "Label" },
+        { "name": "btn-open", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-MISSIONS.uxml",
+      "elements": [
+        { "name": "root-scr-missions", "type": "VisualElement" },
+        { "name": "tab-open", "type": "Button" },
+        { "name": "tab-done", "type": "Button" },
+        { "name": "list-missions", "type": "ScrollView" },
+        { "name": "lbl-empty", "type": "Label" },
+        { "name": "btn-back", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-MISSION-PREVIEW.uxml",
+      "elements": [
+        { "name": "root-scr-mission-preview", "type": "VisualElement" },
+        { "name": "lbl-mission-title", "type": "Label" },
+        { "name": "lbl-goal", "type": "Label" },
+        { "name": "lbl-waves", "type": "Label" },
+        { "name": "list-units", "type": "ScrollView" },
+        { "name": "lbl-reward-learn", "type": "Label" },
+        { "name": "lbl-reward-combat", "type": "Label" },
+        { "name": "btn-start", "type": "Button" },
+        { "name": "btn-back", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-PVE.uxml",
+      "elements": [
+        { "name": "root-scr-pve", "type": "VisualElement" },
+        { "name": "lbl-paused", "type": "Label" },
+        { "name": "panel-question", "type": "VisualElement" },
+        { "name": "lbl-question-meta", "type": "Label" },
+        { "name": "lbl-requirement-progress", "type": "Label" },
+        { "name": "lbl-question-text", "type": "Label" },
+        { "name": "slot-code", "type": "VisualElement" },
+        { "name": "btn-answer-a", "type": "Button" },
+        { "name": "btn-answer-b", "type": "Button" },
+        { "name": "btn-answer-c", "type": "Button" },
+        { "name": "btn-answer-d", "type": "Button" },
+        { "name": "txt-short-answer", "type": "TextField" },
+        { "name": "btn-submit-answer", "type": "Button" },
+        { "name": "panel-feedback", "type": "VisualElement" },
+        { "name": "img-feedback-icon", "type": "VisualElement" },
+        { "name": "lbl-feedback-title", "type": "Label" },
+        { "name": "lbl-feedback-body", "type": "Label" },
+        { "name": "btn-continue", "type": "Button" },
+        { "name": "panel-deploy", "type": "VisualElement" },
+        { "name": "list-unit-cards", "type": "ScrollView" },
+        { "name": "lbl-deploy-hint", "type": "Label" },
+        { "name": "btn-start-wave", "type": "Button" },
+        { "name": "bar-base-hp", "type": "ProgressBar" },
+        { "name": "bar-wave-progress", "type": "ProgressBar" },
+        { "name": "lbl-wave-banner", "type": "Label" },
+        { "name": "slot-mission-hud", "type": "VisualElement" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/PNL-UNIT-UPGRADE.uxml",
+      "elements": [
+        { "name": "panel-unit-upgrade", "type": "VisualElement" },
+        { "name": "img-unit-portrait", "type": "VisualElement" },
+        { "name": "lbl-unit-name", "type": "Label" },
+        { "name": "lbl-unit-level", "type": "Label" },
+        { "name": "lbl-unit-stats", "type": "Label" },
+        { "name": "lbl-upgrade-cost", "type": "Label" },
+        { "name": "lbl-temp-note", "type": "Label" },
+        { "name": "lbl-blocked-reason", "type": "Label" },
+        { "name": "btn-unit-upgrade", "type": "Button" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-RESULT.uxml",
+      "elements": [
+        { "name": "root-scr-result", "type": "VisualElement" },
+        { "name": "panel-learning", "type": "VisualElement" },
+        { "name": "lbl-learn-first", "type": "Label" },
+        { "name": "lbl-learn-fixed", "type": "Label" },
+        { "name": "lbl-learn-missed", "type": "Label" },
+        { "name": "lbl-learn-reward", "type": "Label" },
+        { "name": "panel-combat", "type": "VisualElement" },
+        { "name": "lbl-combat-outcome", "type": "Label" },
+        { "name": "lbl-combat-base-hp", "type": "Label" },
+        { "name": "lbl-combat-reward", "type": "Label" },
+        { "name": "btn-review", "type": "Button" },
+        { "name": "btn-home", "type": "Button" }
+      ]
+    }
+  ]
+}

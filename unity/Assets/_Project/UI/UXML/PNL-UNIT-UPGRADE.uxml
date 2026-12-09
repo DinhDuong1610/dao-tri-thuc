@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-UNIT-UPGRADE.uss" />
+
+    <ui:VisualElement name="panel-unit-upgrade" class="c-panel--unit pnl-unit-upgrade">
+        <ui:VisualElement class="c-panel__header pnl-unit-upgrade__header">
+            <ui:Label text="NÂNG QUÂN TẠM THỜI" class="t-h2 pnl-unit-upgrade__title" />
+            <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-unit-upgrade__identity">
+            <ui:VisualElement name="img-unit-portrait" class="pnl-unit-upgrade__portrait c-icon ic-build" picking-mode="Ignore" />
+            <ui:VisualElement class="pnl-unit-upgrade__meta">
+                <ui:Label name="lbl-unit-name" text="Xạ thủ" class="t-h2 pnl-unit-upgrade__name" />
+                <ui:Label name="lbl-unit-level" text="Cấp 1 / 3 ★☆☆" class="t-caption pnl-unit-upgrade__level" />
+                <ui:Label name="lbl-temp-note" text="Chỉ trong lượt này" class="c-pill-info pnl-unit-upgrade__temp-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-unit-upgrade__stats-box">
+            <ui:Label text="Chỉ số Cấp 1 → Cấp 2:" class="t-caption pnl-unit-upgrade__stats-heading" />
+            <ui:Label name="lbl-unit-stats" text="Sát thương: 12 → 18 (+50%)&#10;Tốc độ: 1.0 → 1.2 /giây&#10;Tầm bắn: 4.5 → 5.0 ô" class="t-body pnl-unit-upgrade__stats" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-unit-upgrade__cost-box">
+            <ui:VisualElement class="c-icon ic-reinforce pnl-unit-upgrade__cost-icon" picking-mode="Ignore" />
+            <ui:Label name="lbl-upgrade-cost" text="Chi phí: 2 tiếp viện (Còn 4)" class="t-body pnl-unit-upgrade__cost" />
+        </ui:VisualElement>
+
+        <ui:Button name="btn-unit-upgrade" class="c-btn c-btn--secondary pnl-unit-upgrade__btn">
+            <ui:VisualElement class="c-btn__icon c-icon ic-upgrade" picking-mode="Ignore" />
+            <ui:Label text="NÂNG QUÂN" class="pnl-unit-upgrade__btn-label" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Label name="lbl-blocked-reason" text="" class="c-btn__reason pnl-unit-upgrade__reason u-hidden" />
+    </ui:VisualElement>
+</ui:UXML>

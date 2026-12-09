@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-answer-option" class="c-answer__row" picking-mode="Ignore">
+        <ui:Label name="lbl-letter" text="A" class="c-answer__letter" picking-mode="Ignore" />
+        <ui:Label name="lbl-answer-text" text="Đáp án mẫu" class="c-answer__text" picking-mode="Ignore" />
+        <ui:VisualElement name="img-answer-state" class="c-answer__state c-icon" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

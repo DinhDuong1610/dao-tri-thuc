@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="root-mission-hud" class="c-mission-hud">
+        <ui:VisualElement class="c-mission-hud__bar">
+            <ui:Button name="btn-pause" class="c-hud__icon-btn" tooltip="Tạm dừng">
+                <ui:VisualElement class="c-icon ic-pause" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-quit-mission" class="c-hud__icon-btn c-hud__icon-btn--danger" tooltip="Thoát nhiệm vụ">
+                <ui:VisualElement class="c-icon ic-exit" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panel-pause-menu" class="c-panel c-mission-hud__pause-menu u-hidden">
+            <ui:Label text="TẠM DỪNG" class="c-panel__title c-mission-hud__pause-title" />
+            <ui:Label text="Bài em đã nộp được giữ nguyên." class="t-caption c-mission-hud__pause-note" />
+            <ui:Button name="btn-resume" text="TIẾP TỤC" class="c-btn c-btn--primary c-mission-hud__pause-btn" />
+            <ui:Button name="btn-pause-settings" text="CÀI ĐẶT" class="c-btn c-btn--secondary c-mission-hud__pause-btn" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

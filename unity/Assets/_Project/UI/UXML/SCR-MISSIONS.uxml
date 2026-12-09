@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-MISSIONS.uss" />
+    <ui:Template name="MissionCard" src="project://database/Assets/_Project/UI/UXML/Components/MissionCard.uxml" />
+
+    <ui:VisualElement name="root-scr-missions" class="u-full-screen scr-missions">
+        <ui:VisualElement class="c-panel--hud scr-missions__topbar">
+            <ui:VisualElement class="scr-missions__topbar-left">
+                <ui:Button name="btn-back" class="c-btn c-btn--secondary scr-missions__btn-back">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-back" picking-mode="Ignore" />
+                    <ui:Label text="VỀ ĐẢO" class="scr-missions__btn-back-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Label text="DANH SÁCH NHIỆM VỤ — LỚP 7A1" class="t-h1 scr-missions__title" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-missions__topbar-right">
+                <ui:VisualElement class="c-chip--resource">
+                    <ui:VisualElement class="c-chip__icon c-icon ic-material" picking-mode="Ignore" />
+                    <ui:Label text="160" class="c-chip__value" picking-mode="Ignore" />
+                    <ui:Label text="vật liệu" class="c-chip__unit" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-missions__toolbar">
+            <ui:VisualElement class="scr-missions__tabs">
+                <ui:Button name="tab-open" text="Đang mở (4)" class="c-tab is-selected scr-missions__tab" />
+                <ui:Button name="tab-done" text="Đã xong (2)" class="c-tab scr-missions__tab" />
+            </ui:VisualElement>
+            <ui:Label text="Hoàn thành câu hỏi và bảo vệ đảo để nhận trọn 2 phần thưởng." class="t-caption scr-missions__hint" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-missions__content">
+            <ui:Label name="lbl-empty" text="Chưa có nhiệm vụ nào. Thầy cô sẽ giao sớm!" class="t-body-lg scr-missions__empty u-hidden" />
+            <ui:ScrollView name="list-missions" mode="Vertical" class="scr-missions__list">
+                <ui:VisualElement class="scr-missions__grid">
+                    <ui:Instance template="MissionCard" class="scr-missions__card-slot" />
+                    <ui:Instance template="MissionCard" class="scr-missions__card-slot" />
+                    <ui:Instance template="MissionCard" class="scr-missions__card-slot" />
+                    <ui:Instance template="MissionCard" class="scr-missions__card-slot" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

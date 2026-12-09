@@ -16,7 +16,7 @@
     -unity-slice-right: 68;
     -unity-slice-top: 60;
     -unity-slice-bottom: 76;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     border-width: 0;
     padding: 26px 30px 34px 30px;
@@ -34,7 +34,7 @@
     -unity-slice-right: 40;
     -unity-slice-top: 36;
     -unity-slice-bottom: 44;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     border-width: 0;
     padding: var(--space-3) var(--space-4);
@@ -47,7 +47,7 @@
     -unity-slice-right: 68;
     -unity-slice-top: 60;
     -unity-slice-bottom: 76;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     border-width: 0;
     padding: 22px 26px 30px 26px;
@@ -61,7 +61,7 @@
 }
 
 .c-panel__title {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-h1);
     color: var(--color-text-accent);
 }
@@ -95,13 +95,13 @@
     padding-bottom: 4px;
     border-radius: 0;
     border-width: 0;
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-button);
     -unity-slice-left: 32;
     -unity-slice-right: 32;
     -unity-slice-top: 28;
     -unity-slice-bottom: 36;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
 }
 
 .c-btn__icon {
@@ -114,7 +114,7 @@
 .c-btn__reason {
     margin-top: var(--space-1);
     font-size: var(--font-size-caption);
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     color: var(--color-text-muted);
     -unity-text-align: middle-center;
 }
@@ -204,7 +204,7 @@
     -unity-slice-right: 28;
     -unity-slice-top: 28;
     -unity-slice-bottom: 28;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     color: var(--color-text);
 }
 
@@ -244,7 +244,7 @@
     -unity-slice-right: 44;
     -unity-slice-top: 44;
     -unity-slice-bottom: 52;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     color: var(--color-text);
     font-size: var(--font-size-button-sm);
@@ -289,7 +289,7 @@
     border-radius: var(--radius-pill);
     background-color: var(--color-error);
     color: var(--color-text);
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     -unity-text-align: middle-center;
 }
@@ -309,7 +309,7 @@
     -unity-slice-right: 36;
     -unity-slice-top: 16;
     -unity-slice-bottom: 16;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
 }
 
@@ -321,27 +321,27 @@
 }
 
 .c-chip__value {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body-lg);
     color: var(--color-text-accent);
     margin-right: var(--space-1);
 }
 
 .c-chip__unit {
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-muted);
 }
 
 .c-chip__delta--pos {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-success-border);
     margin-left: var(--space-1);
 }
 
 .c-chip__delta--neg {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-error-border);
     margin-left: var(--space-1);
@@ -393,14 +393,14 @@
 }
 
 .c-unit-card__name {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
     -unity-text-align: middle-center;
 }
 
 .c-unit-card__cost {
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-highlight);
 }
@@ -410,7 +410,7 @@
 }
 
 .c-unit-card__state {
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-muted);
 }
@@ -429,7 +429,7 @@
     -unity-slice-right: 28;
     -unity-slice-top: 28;
     -unity-slice-bottom: 28;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     border-width: 0;
     -unity-text-align: middle-left;
@@ -466,7 +466,7 @@
     border-radius: var(--radius-sm);
     background-color: var(--color-answer-letter-bg);
     color: var(--color-text);
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body-lg);
     -unity-text-align: middle-center;
     flex-shrink: 0;
@@ -489,7 +489,7 @@
 
 .c-answer__text {
     flex-grow: 1;
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-body-lg);
     color: var(--color-text);
     white-space: normal;
@@ -539,14 +539,14 @@
 }
 
 .c-feedback__title {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body-lg);
     color: var(--color-text);
     margin-bottom: var(--space-1);
 }
 
 .c-feedback__body {
-    -unity-font-definition: var(--font-body-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
     white-space: normal;
@@ -564,13 +564,13 @@
 }
 
 .c-code__text {
-    -unity-font-definition: var(--font-code-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/JetBrainsMono/JetBrainsMono-Regular SDF.asset");
     font-size: var(--font-size-code);
     color: var(--syntax-text);
 }
 
 .c-code__line-numbers {
-    -unity-font-definition: var(--font-code-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/JetBrainsMono/JetBrainsMono-Regular SDF.asset");
     font-size: var(--font-size-code);
     color: var(--syntax-comment);
     margin-right: var(--space-3);
@@ -590,7 +590,7 @@
     -unity-slice-right: 56;
     -unity-slice-top: 24;
     -unity-slice-bottom: 24;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
 }
 
@@ -614,7 +614,7 @@
 }
 
 .c-toast__message {
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
 }
@@ -655,7 +655,7 @@
     border-radius: var(--radius-md);
     background-color: var(--color-transparent);
     color: var(--color-text-muted);
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-button-sm);
     -unity-text-align: middle-center;
 }
@@ -686,7 +686,7 @@
     -unity-slice-right: 14;
     -unity-slice-top: 6;
     -unity-slice-bottom: 6;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
     overflow: hidden;
 }
@@ -698,7 +698,7 @@
     -unity-slice-right: 14;
     -unity-slice-top: 6;
     -unity-slice-bottom: 6;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
 }
 
@@ -716,7 +716,7 @@
 
 .c-progress__label {
     margin-left: var(--space-2);
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text);
     flex-shrink: 0;
@@ -746,7 +746,7 @@
 
 .c-rank-row__rank {
     min-width: 56px;
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
 }
@@ -760,13 +760,13 @@
 }
 
 .c-rank-row__name {
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
 }
 
 .c-rank-row__island {
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-muted);
 }
@@ -785,7 +785,7 @@
 
 .c-rank-row__score {
     margin-left: auto;
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body-lg);
     color: var(--color-text-accent);
 }
@@ -809,9 +809,8 @@
     -unity-slice-right: 48;
     -unity-slice-top: 44;
     -unity-slice-bottom: 52;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
-    picking-mode: ignore;
     transition-property: translate, opacity;
     transition-duration: var(--duration-med);
 }
@@ -825,7 +824,7 @@
 }
 
 .c-wave-banner__title {
-    -unity-font-definition: var(--font-display-extrabold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-ExtraBold SDF.asset");
     font-size: var(--font-size-display);
     color: var(--color-text-accent);
     -unity-text-outline-width: 2px;
@@ -849,7 +848,6 @@
     top: -40px;
     background-image: url("project://database/Assets/_Project/UI/Sprites/reward-sunburst.png");
     -unity-background-scale-mode: scale-to-fit;
-    picking-mode: ignore;
 }
 
 .c-reward__icon {
@@ -860,7 +858,7 @@
 }
 
 .c-reward__amount {
-    -unity-font-definition: var(--font-display-extrabold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-ExtraBold SDF.asset");
     font-size: var(--font-size-display);
     color: var(--color-text-accent);
     -unity-text-outline-width: 2px;
@@ -868,14 +866,14 @@
 }
 
 .c-reward__title {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-h2);
     color: var(--color-text);
     margin-top: var(--space-1);
 }
 
 .c-reward__detail {
-    -unity-font-definition: var(--font-body-regular);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text-muted);
     margin-top: var(--space-1);
@@ -895,7 +893,6 @@
     border-width: var(--border-thin);
     border-color: var(--color-panel-border-light);
     border-radius: var(--radius-sm);
-    picking-mode: ignore;
 }
 
 .c-island-tag--self {
@@ -904,19 +901,19 @@
 }
 
 .c-island-tag__student {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-body);
     color: var(--color-text);
 }
 
 .c-island-tag__island {
-    -unity-font-definition: var(--font-body-medium);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-muted);
 }
 
 .c-island-tag__rank {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text-accent);
 }
@@ -935,7 +932,7 @@
     -unity-slice-right: 36;
     -unity-slice-top: 16;
     -unity-slice-bottom: 16;
-    -unity-slice-scale: 0.5;
+    -unity-slice-scale: 0.5px;
     border-radius: 0;
 }
 
@@ -947,7 +944,7 @@
 }
 
 .c-status-pill__label {
-    -unity-font-definition: var(--font-display-bold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-text);
 }
@@ -957,11 +954,11 @@
  * ============================================================================ */
 .c-pill-info {
     padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-pill);
+    border-radius: 14px;
     background-color: var(--color-panel-inset);
     border-width: var(--border-thin);
     border-color: var(--color-info);
-    -unity-font-definition: var(--font-body-semibold);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-info);
 }
@@ -1000,3 +997,334 @@
 .ic-play      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-play.png"); }
 .ic-mission   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-mission.png"); }
 .ic-spinner   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-spinner.png"); }
+
+/* ============================================================================
+ * 19. Additions for T-110a Components & Unity ProgressBar (no hardcoded hex)
+ * ============================================================================ */
+
+/* Nested labels inside primary/secondary/ghost buttons inherit button text color */
+.c-btn--primary Label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-button);
+    color: var(--color-on-primary);
+}
+
+.c-btn--primary:disabled Label,
+.c-btn--primary.is-disabled Label {
+    color: var(--color-disabled-text);
+}
+
+.c-btn--secondary Label,
+.c-btn--ghost Label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-button-sm);
+    color: var(--color-on-secondary);
+}
+
+.c-btn--secondary:disabled Label,
+.c-btn--secondary.is-disabled Label,
+.c-btn--ghost:disabled Label,
+.c-btn--ghost.is-disabled Label {
+    color: var(--color-disabled-text);
+}
+
+/* Status Badges */
+.c-badge--ready {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 14px;
+    background-color: var(--color-success-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-success-border);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.c-badge--warning {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 14px;
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-warning);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text-accent);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.c-badge--locked {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 14px;
+    background-color: var(--color-disabled-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-text-disabled);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-disabled-text);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+/* Shared HUD Component (Hud.uxml) */
+.c-hud {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+}
+
+.c-hud__left {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.c-hud__back {
+    margin-right: var(--space-3);
+}
+
+.c-hud__brand {
+    flex-direction: column;
+}
+
+.c-hud__brand-title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-ExtraBold SDF.asset");
+    font-size: var(--font-size-h2);
+    color: var(--color-text-accent);
+}
+
+.c-hud__brand-sub {
+    margin-top: -2px;
+}
+
+.c-hud__chips {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.c-hud__chip {
+    margin-left: var(--space-2);
+    margin-right: var(--space-2);
+}
+
+.c-hud__actions {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.c-hud__icon-btn {
+    width: 40px;
+    height: 40px;
+    margin-left: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+}
+
+.c-hud__icon-btn:hover {
+    border-color: var(--color-highlight);
+    scale: 1.04;
+}
+
+.c-hud__icon-btn--danger {
+    border-color: var(--color-error-border);
+}
+
+/* Mission HUD Component (MissionHud.uxml) */
+.c-mission-hud {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-mission-hud__instance {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-mission-hud__bar {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-mission-hud__pause-menu {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 240px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.c-mission-hud__pause-title {
+    font-size: var(--font-size-h2);
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-1);
+}
+
+.c-mission-hud__pause-note {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-3);
+}
+
+.c-mission-hud__pause-btn {
+    margin-top: var(--space-2);
+}
+
+/* Answer Option Template Row (AnswerOption.uxml) */
+.c-answer__row {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+}
+
+/* Unit Card Cost Row (UnitCard.uxml) */
+.c-unit-card__cost-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.c-unit-card__cost-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: var(--space-1);
+}
+
+/* Mission Card Template (MissionCard.uxml) */
+.c-mission-card {
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 210px;
+}
+
+.c-mission-card__header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.c-mission-card__title-group {
+    flex-direction: column;
+    flex-grow: 1;
+    margin-right: var(--space-2);
+}
+
+.c-mission-card__title {
+    margin-bottom: var(--space-1);
+}
+
+.c-mission-card__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.c-mission-card__threshold {
+    margin-right: var(--space-3);
+}
+
+.c-mission-card__rewards {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.c-mission-card__reward-box {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    margin-right: var(--space-2);
+}
+
+.c-mission-card__reward-heading {
+    margin-bottom: var(--space-1);
+}
+
+.c-mission-card__reward-value {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text-accent);
+}
+
+.c-mission-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.c-mission-card__practice {
+    flex-grow: 1;
+    margin-right: var(--space-2);
+}
+
+.c-mission-card__btn {
+    min-width: 132px;
+    flex-shrink: 0;
+}
+
+/* UnityEngine.UIElements.ProgressBar Styled with 9-Slice Sprites */
+.c-progress-bar {
+    margin: 0;
+    padding: 0;
+    min-width: 120px;
+    height: 22px;
+}
+
+.c-progress-bar .unity-progress-bar__container {
+    min-height: 20px;
+    height: 20px;
+}
+
+.c-progress-bar .unity-progress-bar__background {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-track.png");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 6;
+    -unity-slice-bottom: 6;
+    -unity-slice-scale: 0.5px;
+    border-radius: 0;
+    border-width: 0;
+    background-color: var(--color-transparent);
+}
+
+.c-progress-bar .unity-progress-bar__progress {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-primary.png");
+    -unity-slice-left: 14;
+    -unity-slice-right: 14;
+    -unity-slice-top: 6;
+    -unity-slice-bottom: 6;
+    -unity-slice-scale: 0.5px;
+    border-radius: 0;
+    border-width: 0;
+    margin: 2px;
+}
+
+.c-progress-bar--success .unity-progress-bar__progress {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-success.png");
+}
+
+.c-progress-bar--error .unity-progress-bar__progress {
+    background-image: url("project://database/Assets/_Project/UI/Sprites/progress-fill-error.png");
+}
+
+.c-progress-bar .unity-progress-bar__title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--color-outline-dark);
+}

@@ -1,0 +1,108 @@
+/* ============================================================================
+ * PNL-UNIT-UPGRADE — Layout Only (no new colors, no hardcoded hex)
+ * Compact 320px floating panel anchored near selected deployed unit (§5).
+ * ============================================================================ */
+
+.pnl-unit-upgrade {
+    flex-direction: column;
+    width: 320px;
+}
+
+.pnl-unit-upgrade__header {
+    margin-bottom: var(--space-3);
+}
+
+.pnl-unit-upgrade__title {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-highlight);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.pnl-unit-upgrade .c-panel__close {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.pnl-unit-upgrade__identity {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.pnl-unit-upgrade__portrait {
+    width: 64px;
+    height: 64px;
+    margin-right: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.pnl-unit-upgrade__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+}
+
+.pnl-unit-upgrade__name {
+    margin-bottom: var(--space-1);
+}
+
+.pnl-unit-upgrade__level {
+    color: var(--color-text-accent);
+    margin-bottom: var(--space-1);
+}
+
+.pnl-unit-upgrade__stats-box {
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-3);
+}
+
+.pnl-unit-upgrade__stats-heading {
+    margin-bottom: var(--space-1);
+}
+
+.pnl-unit-upgrade__stats {
+    font-size: 14px;
+    white-space: pre;
+}
+
+.pnl-unit-upgrade__cost-box {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2) var(--space-2);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-3);
+}
+
+.pnl-unit-upgrade__cost-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-1);
+}
+
+.pnl-unit-upgrade__cost {
+    font-size: 14px;
+    color: var(--color-highlight);
+    white-space: nowrap;
+}
+
+.pnl-unit-upgrade__btn {
+    width: 100%;
+}
+
+.pnl-unit-upgrade__reason {
+    margin-top: var(--space-1);
+}
