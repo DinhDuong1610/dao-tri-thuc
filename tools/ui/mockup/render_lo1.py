@@ -368,19 +368,39 @@ def draw_outlined_text(draw, pos, text, font, fill, outline_col=(11, 26, 54), st
     draw.text(pos, text, font=font, fill=(*fill, 255), stroke_width=stroke_w, stroke_fill=(*outline_col, 255))
 
 
-def draw_progress_bar(canvas, box, ratio, fill_col, label=None):
+def fit_font(draw, text, family, max_w, max_h, start_size, min_size=11, weight=700):
+    """Measure text before drawing and shrink font size until it fits inside (max_w, max_h)."""
+    size = int(start_size)
+    while size >= min_size:
+        f = get_font(family, size, weight)
+        bb = draw.textbbox((0, 0), text, font=f)
+        if (bb[2] - bb[0]) <= max_w and (bb[3] - bb[1]) <= max_h:
+            return f, bb
+        size -= 1
+    f = get_font(family, min_size, weight)
+    return f, draw.textbbox((0, 0), text, font=f)
+
+
+def draw_progress_bar(canvas, box, ratio, fill_col, label=None, label_pos="auto"):
     x0, y0, x1, y1 = [int(v) for v in box]
-    h = y1 - y0
+    w, h = x1 - x0, y1 - y0
     r = h // 2
     d = ImageDraw.Draw(canvas)
     d.rounded_rectangle([x0, y0, x1, y1], radius=r, fill=(*C["panel_bg_deep"], 255), outline=(*C["border_light"], 190), width=2)
-    fw = max(h, int((x1 - x0 - 4) * max(0.0, min(1.0, ratio))))
+    fw = max(h, int((w - 4) * max(0.0, min(1.0, ratio))))
     d.rounded_rectangle([x0 + 2, y0 + 2, x0 + 2 + fw, y1 - 2], radius=max(2, r - 2), fill=(*fill_col, 255))
     if label:
-        f = get_font("body", max(14, h - 2), 700)
-        bb = d.textbbox((0, 0), label, font=f)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        d.text((x0 + (x1 - x0 - tw) // 2, y0 + (h - th) // 2 - bb[1]), label, font=f, fill=(255, 255, 255, 255))
+        mode = ("above" if h < 22 else "inside") if label_pos == "auto" else label_pos
+        if mode == "above":
+            f, bb = fit_font(d, label, "body", w, 20, 16, min_size=12, weight=600)
+            tw, th = bb[2] - bb[0], bb[3] - bb[1]
+            d.text((x1 - tw, y0 - th - 6 - bb[1]), label, font=f, fill=(*C["text_muted"], 255))
+        else:
+            f, bb = fit_font(d, label, "body", max(20, w - 24), max(10, h - 10), min(16, h - 8), min_size=11, weight=700)
+            tw, th = bb[2] - bb[0], bb[3] - bb[1]
+            tx = x0 + (w - tw) // 2
+            ty = y0 + (h - th) // 2 - bb[1]
+            d.text((tx, ty), label, font=f, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(*C["panel_bg_deep"], 255))
 
 
 def draw_code_block(canvas, box, lines, font_size=24):
@@ -560,10 +580,10 @@ def render_ui_kit():
     d.text((66, 790), "Cần thêm 40 vật liệu (lý do dưới nút khóa)", font=get_font("body", 14, 500), fill=(*C["text_muted"], 255))
 
     # Progress bars
-    d.text((60, 824), "Thanh tiến độ cấp đảo / yêu cầu / máu căn cứ:", font=get_font("body", 16, 600), fill=(*C["text_muted"], 255))
-    draw_progress_bar(canvas, (60, 852, 315, 878), 0.75, C["primary"], "Cấp 4 · 320/400")
-    draw_progress_bar(canvas, (335, 852, 596, 878), 0.75, C["success"], "Đạt 6/8 yêu cầu")
-    draw_progress_bar(canvas, (60, 890, 596, 916), 0.25, C["error"], "Căn cứ 25 / 100 (Nguy cấp)")
+    d.text((60, 822), "Thanh tiến độ cấp đảo / yêu cầu / máu căn cứ:", font=get_font("body", 16, 600), fill=(*C["text_muted"], 255))
+    draw_progress_bar(canvas, (60, 850, 315, 878), 0.75, C["primary"], "Cấp 4 · 320/400", label_pos="inside")
+    draw_progress_bar(canvas, (335, 850, 596, 878), 0.75, C["success"], "Đạt 6/8 yêu cầu", label_pos="inside")
+    draw_progress_bar(canvas, (60, 888, 596, 916), 0.25, C["error"], "Căn cứ 25 / 100 (Nguy cấp)", label_pos="inside")
 
     # Toast & Pill
     draw_chip(canvas, (60, 934, 596, 980), "Đã xây Xưởng máy cấp 1! (-100 vật liệu)", icon_fn=lambda dr, x, y: ic_check(dr, x, y, C["success_border"]), bg_col=(*C["panel_bg_deep"], 250), border_col=(*C["success_border"], 230), font_size=18)
@@ -684,9 +704,9 @@ def render_scr_island():
     av_im = AVATAR_ROBOT.resize((av_r * 2, av_r * 2), Image.Resampling.LANCZOS)
     canvas.paste(av_im, (av_cx - av_r, av_cy - av_r), av_mask)
 
-    d.text((142, 34), "Đảo của An", font=get_font("display", 30, 800), fill=(*C["text"], 255))
-    d.text((142, 72), "Cấp 4", font=get_font("display", 20, 750), fill=(*C["text_accent"], 255))
-    draw_progress_bar(canvas, (206, 74, 496, 100), 0.80, C["primary"], "320 / 400 điểm")
+    d.text((142, 32), "Đảo của An", font=get_font("display", 29, 800), fill=(*C["text"], 255))
+    d.text((142, 68), "Cấp 4", font=get_font("display", 19, 750), fill=(*C["text_accent"], 255))
+    draw_progress_bar(canvas, (142, 95, 496, 111), 0.80, C["primary"], "320 / 400 điểm", label_pos="above")
 
     # Back button next to profile
     draw_button(canvas, (538, 44, 706, 104), "BẢN ĐỒ", style="secondary", font_size=22, icon_fn=ic_back, radius=16)
