@@ -9,7 +9,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
 | T-120 | Style kit 3D + công cụ Blender + Nhà dân thử | GM-1 | stash `T-120 work` (GM1-slot) | xem spec | Review (hoãn) | Xong 09/12 (5.688 tam giác); cất tạm theo D-25, review sau GC |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
-| T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM duyệt 10/12 → cổng GC đạt** | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
+| T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24, PM duyệt 10/12); **chưa chốt toàn bộ ảnh 3D — GC chưa đạt**, làm tiếp ảnh theo PM | GM-1 | `dtt-wt/GM1-slot` | xem spec | InProgress | Gói VFX đã lấy (BATCH-01) |
 | T-142 | Concept UI — xong lô 1–3 (22 màn game + 9 web, PR #20–#23), PM duyệt | GM-1 | — | xem spec | Done | Gói UI đã lấy (BATCH-02) |
 | T-101c | Nguồn miễn phí font/icon/âm thanh — xong (PR #25); BATCH-03 PM duyệt, đã tải 14 gói (PR #26) | GM-1 | — | docs/ai/tasks/T-101c.md | Done | Mở khóa T-109 |
 | T-109 | UI kit nền: tokens/USS, 35 sprite @2x, 23 icon, 9 FontAsset tiếng Việt — xong (PR #27), EditMode 10/10 | GM-1 | — | docs/ai/tasks/T-109.md | Done | Font .asset qua LFS; mở khóa T-110a |
