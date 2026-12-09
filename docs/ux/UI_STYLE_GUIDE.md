@@ -11,10 +11,13 @@ Trạng thái: **bản nháp v0.1** (28/11/2026), chủ sở hữu GM-1. Màu l�
 ### Ghi chú khả thi UI Toolkit (Unity 6.0)
 - Không có gradient/box-shadow trong USS: gradient nút, bóng đổ, viền kép, tiêu đề/logo gradient đều là **sprite** trong `UI/Sprites`. USS chỉ giữ màu phẳng, bo góc, viền, text outline.
 - **Không kết hợp `border-radius` với nền 9-slice**: bo góc nằm sẵn trong sprite; phần tử dùng 9-slice đặt `border-radius: 0`.
-- Sprite xuất **@2x**, khai báo `-unity-slice-left/right/top/bottom` theo pixel @2x và `-unity-slice-scale: 0.5`, để nét ở 1080p.
+- Sprite xuất **@2x**, khai báo `-unity-slice-left/right/top/bottom` theo pixel @2x và `-unity-slice-scale: 0.5px` (Unity 6.0 bắt buộc đơn vị `px`, ghi `0.5` báo lỗi "Expected length"), để nét ở 1080p.
 - Text outline/shadow chỉ dùng với FontAsset **SDF** (§3).
 - Không có UI world-space trong 6.0: name tag, nhãn công trình, mũi tên nâng là phần tử screen-space trong `slot-world-labels`, controller đặt `style.translate` mỗi `LateUpdate` qua `RuntimePanelUtils.CameraTransformWorldToPanel`; ẩn (`display: none`) khi ngoài màn hoặc sau camera.
-- Click 3D (đặt quân, chọn công trình) phải kiểm `panel.Pick(screenPos)` trước; nếu trúng phần tử UI có `pickingMode = Position` thì bỏ qua raycast 3D (chống click xuyên). Phần tử trang trí đặt `picking-mode: ignore`.
+- Click 3D (đặt quân, chọn công trình) phải kiểm `panel.Pick(screenPos)` trước; nếu trúng phần tử UI có `pickingMode = Position` thì bỏ qua raycast 3D (chống click xuyên). Phần tử trang trí đặt `picking-mode="Ignore"` **trong UXML** (`picking-mode` không phải thuộc tính USS; viết trong USS chỉ sinh cảnh báo).
+- **Font qua USS**: `-unity-font-definition` **không nhận `var()`** trong Unity 6.0 (font im lặng về mặc định). Ghi thẳng `url("project://database/Assets/_Project/UI/Fonts/<Họ>/<Tên> SDF.asset")`; token `--font-*` trong `tokens.uss` chỉ là bảng tra để chép đường dẫn.
+- **Toggle**: phải đặt `width`/`min-width` (vd 22px) cho `.unity-toggle__input`, nếu không ô này co về rộng 0 và cắt mất `.unity-toggle__checkmark` (gặp ở OVL-SETTINGS, T-110b).
+- **Kiểm UI bằng ảnh thật**: chụp UXML trong Unity bằng PlayMode test tạm render `UIDocument` vào `RenderTexture` (PanelSettings clone có `targetTexture`), 1920×1080 và 1280×720; ảnh mắt thường/HTML mock không thay được bước này. Script chụp không commit.
 - Mọi chuỗi UI lấy từ `unity/Assets/_Project/Data/Localization/vi.json` (P-12); nội dung chuẩn hóa Unicode NFC trước khi gán.
 
 ## 2. Màu (game, theme tối duy nhất)
@@ -48,6 +51,11 @@ Trạng thái: **bản nháp v0.1** (28/11/2026), chủ sở hữu GM-1. Màu l�
 | `--color-disabled-text` | `#9AA7C2` | Chữ trên nút disabled (≈5.0:1 trên `#2B3550`) |
 | `--color-text-accent` | `#FFD54A` | Số tài nguyên nổi bật, tiêu đề vàng |
 | `--color-medal-gold/silver/bronze` | `#FFC83D` / `#C9D3E0` / `#D08A4E` | Huy hiệu top 3 (luôn kèm chữ "Hạng n") |
+| `--color-panel-bg-alpha` | `#13254A` alpha 0.94 | Panel nổi trên cảnh 3D |
+| `--color-answer-letter-bg` | `#2A4A85` | Ô chữ cái A/B/C/D của đáp án |
+| `--color-rank-self-bg` | `#1E3F7A` | Hàng "của em" trong bảng xếp hạng |
+| `--color-outline-gold` / `--color-outline-dark` | `#3A2203` / `#0B1A36` | Viền chữ tiêu đề vàng / trắng (§3) |
+| `--color-transparent` | alpha 0 | Bỏ nền mặc định của control Unity |
 | `--color-scrim` | `#050B18` alpha 0.6 | Nền mờ modal/reconnect |
 
 **Code block** (nền `--color-code-bg` `#0E1630`, viền `--color-panel-border-light`): `--syntax-text #E6EDF7`, `--syntax-keyword #C792EA` (def, if, for, return), `--syntax-builtin #E0A8FF` (print, len — như concept 02), `--syntax-number #F78C6C`, `--syntax-string #C3E88D`, `--syntax-operator #89DDFF`, `--syntax-comment #8A97B8` (nghiêng), `--syntax-function #82AAFF`. Tô màu bằng rich text `<color>` do controller sinh (tokenizer Python tối giản), không phụ thuộc USS.
@@ -76,6 +84,8 @@ Tương phản (tính theo WCAG): trắng trên `#13254A` ≈ 15:1; `#B8C7E6` tr
 | `--font-size-body` | 16 | 24 | Be Vietnam Pro 400 | Chữ thân, giải thích |
 | `--font-size-caption` | 13 | 20 | Be Vietnam Pro 500 | Chip, nhãn phụ (tối thiểu, không nhỏ hơn) |
 | `--font-size-code` | 17 | 26 | JetBrains Mono 400 | Khối code; line-height 1.5 |
+
+Token font (bảng tra, xem ghi chú `var()` ở §1): `--font-display-{semibold,bold,extrabold}` (Baloo 2), `--font-body-{regular,medium,semibold,bold}` (Be Vietnam Pro), `--font-code-{regular,bold}` (JetBrains Mono); `--font-size-button-sm` = 16 (nút phụ, ref 720p).
 
 Line-height thân 1.4. Không dùng `-unity-font-style: italic` cho tiếng Việt thân văn.
 
