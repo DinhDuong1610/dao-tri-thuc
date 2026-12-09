@@ -2,24 +2,25 @@
 
 Blender 5.3: `C:/Program Files/Blender Foundation/Blender 5.3/blender.exe`. Chuẩn đầu ra: [ART_BIBLE.md](ART_BIBLE.md) §4, §8–§10. Asset gốc lấy theo [ASSET_SOURCING.md](ASSET_SOURCING.md).
 
-## 1. Nguyên tắc dựng model 3D (D-24, P-33)
+## 1. Nguyên tắc dựng model 3D (D-24, P-33 rev 2)
 
-Toàn bộ model 3D của dự án **tự dựng bằng script Python trong Blender** (không tải gói asset 3D sẵn). Thứ tự ưu tiên thao tác:
+Toàn bộ model 3D của dự án **tự dựng trực tiếp trong cửa sổ Blender PM đang mở qua Blender MCP** (không tải gói asset 3D sẵn, không chỉ ghép hộp thô bằng script headless). Quy trình chuẩn:
 
-1. **Dựng model bằng script tái lập được (`tools/blender/models/**`)**: chạy được cả qua Blender MCP (`execute_blender_code`) và headless (`blender -b --factory-startup --python ...`), dùng chung thư viện `tools/blender/lib/` và palette `T_Palette_Main.png` (`M_Palette_Main`).
-2. **Biến thể nhẹ trong Unity**: đổi màu/emissive nâng cấp Lv2/Lv3, gắn phụ kiện socket, tween animation (bob, squash, lắc, scale-pop) khi không cần rig riêng.
-3. **Kiểm tra trực quan bằng Blender MCP (`look`) và `preview/preview.py`**: căn chỉnh hình khối bo tròn, tỉ lệ và màu sắc khớp ảnh concept trước khi xuất FBX.
+1. **Dựng trực tiếp trong Blender PM đang mở (`execute_blender_code`, `get_scene_info`, `look`)**: đặt ảnh concept đã chốt làm Reference Image, dựng camera khớp góc concept, tạo hình khối lớn trước rồi thêm chi tiết kiến trúc/bề mặt bằng mọi kỹ thuật Blender (bmesh, bevel, subdivision, array, curve, boolean…), dùng chung palette `T_Palette_Main.png` (`M_Palette_Main` và tối đa 1 material thứ 2 như `M_Palette_Main_Emissive` khi cần phát sáng).
+2. **Vòng so sánh bắt buộc**: sau mỗi giai đoạn, `look` từ camera tham chiếu, ghép ảnh cạnh concept (`compare_NN.webp`), ghi rõ 3–5 điểm còn khác và sửa liên tục (tối thiểu 4 vòng) tới khi đặt cạnh nhau nhận ra cùng một đối tượng.
+3. **Bản gốc `.blend` (LFS)**: lưu bản gốc còn tách bộ phận chỉnh được vào `art/blender/<nhóm>/<Tên>.blend` (LFS) rồi gộp/áp transform xuất FBX sang `unity/Assets/_Project/Art/Models/<Nhóm>/`.
+4. **Biến thể nhẹ trong Unity**: đổi màu/emissive nâng cấp Lv2/Lv3, gắn phụ kiện socket, tween animation (bob, squash, lắc, scale-pop) khi không cần rig riêng.
 
 ## 2. Bố cục thư mục
 
 | Đường dẫn | Nội dung | Vào git? |
 | --- | --- | --- |
-| `tools/blender/lib/` | Thư viện dựng khối bo cạnh, gán UV palette, đo stats, kiểm ngân sách P-34, xuất FBX | Có |
+| `art/blender/<nhóm>/` | File `.blend` bản gốc của model 3D (P-33 rev 2), giữ collection/bộ phận chỉnh sửa được | Có (LFS) |
+| `tools/blender/lib/` | Thư viện tiện ích palette, đo stats, kiểm ngân sách P-34, xuất FBX | Có |
 | `tools/blender/palette/` | `palette.json` + `make_palette.py` sinh `T_Palette_Main.png` tất định | Có |
-| `tools/blender/preview/` | `preview.py` dựng cảnh EEVEE đúng camera/ánh sáng ART_BIBLE §5/§7 và xuất 4 góc | Có |
-| `tools/blender/models/` | Script dựng từng model (`buildings/`, `props/`, `characters/`, `environment/`) | Có |
-| `tools/blender/README.md` | Hướng dẫn chạy nhanh (headless & MCP) | Có |
-| File `.blend` trung gian | Dựng lại hoàn toàn từ script | **Không commit** |
+| `tools/blender/preview/` | `preview.py` dựng cảnh EEVEE đúng camera/ánh sáng ART_BIBLE §5/§7 và xuất ảnh xem trước | Có |
+| `tools/blender/models/` | Script môi trường theo config JSON và script lịch sử (với model đã chuyển sang `.blend`, bản gốc nằm ở `art/blender/`) | Có |
+| `tools/blender/README.md` | Hướng dẫn quy trình dựng trực tiếp qua MCP, tiện ích palette/export và chạy script | Có |
 | `unity/Assets/_Project/Art/Models/<Nhóm>/` | FBX xuất cho Unity | Có (LFS) |
 | `unity/Assets/_Project/Art/Textures/` | `T_Palette_Main.png` và texture chi tiết | Có (LFS) |
 
@@ -97,11 +98,11 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
 - Retarget rig khác nhau bằng addon (Rokoko, Auto-Rig): cần cài thêm → **CL-1 duyệt**. Ghi nguồn clip vào register.
 - 30 fps; Root motion tắt (di chuyển bằng code).
 
-## 7. Blender MCP (công cụ chính qua Antigravity — P-32, P-35)
+## 7. Blender MCP (công cụ chính qua Antigravity — P-32, P-33 rev 2, P-35)
 
-- **Blender MCP** là công cụ chính của GM-1 trong Antigravity để dựng và kiểm tra model 3D trực tiếp trên Blender 5.3.
+- **Blender MCP** là công cụ chính của GM-1 trong Antigravity để dựng và tinh chỉnh model 3D **trực tiếp trong cửa sổ Blender 5.3 PM đang mở** (không dùng `blender --background` để dựng model chính).
 - Chỉ dùng các công cụ dựng/kiểm tra: `execute_blender_code`, `get_scene_info`, `look`, `get_addon_status`.
-- Mọi model phải lưu thành script Python tái lập được trong `tools/blender/models/` (P-33) và chạy lại được bằng headless `--factory-startup` cho CL-1/CL-2 review qua diff.
+- Quy trình dựng mỗi model: đặt Reference Image từ `docs/art/concepts/3d/`, dựng camera khớp góc concept, tinh chỉnh tối thiểu **4 vòng so sánh** (`compare_01..NN.webp` cạnh concept) cho tới khi hình khối/tỉ lệ/màu sắc/chi tiết khớp concept, sau đó lưu bản gốc `.blend` vào `art/blender/<nhóm>/<Tên>.blend` (LFS) và xuất FBX sang `unity/Assets/_Project/Art/Models/<Nhóm>/`.
 - **Chưa được dùng** các công cụ sinh AI hoặc tải asset ngoài (`generate_3d`, `generate_image`, `generate_gaussian_world`, `generate_video`, `search_assets`, `import_asset`) cho tới khi PM chốt license (Q-27).
 
 ## 8. Kiểm chứng trong Unity

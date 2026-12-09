@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_Palette_Main
     second: {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Palette_Main_Emissive
+    second: {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
