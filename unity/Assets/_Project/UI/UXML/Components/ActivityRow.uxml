@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-activity-row" class="c-activity-row">
+        <ui:VisualElement name="img-icon" class="c-activity-row__icon c-icon ic-star" picking-mode="Ignore" />
+        <ui:VisualElement class="c-activity-row__content">
+            <ui:Label name="lbl-text" text="Trần Gia Huy vừa nâng Nhà chính lên Cấp 4" class="c-activity-row__text" />
+            <ui:Label name="lbl-time" text="2 phút trước" class="c-activity-row__time t-caption" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,107 @@
+/* ============================================================================
+ * SCR-VISIT — Read-only friend island view (1280x720 ref)
+ * ============================================================================ */
+
+.scr-visit {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-3);
+}
+
+.scr-visit__topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.scr-visit__btn-back {
+    flex-shrink: 0;
+}
+
+.scr-visit__banner {
+    margin-left: var(--space-3);
+    margin-right: var(--space-3);
+}
+
+.scr-visit__top-spacer {
+    width: 120px;
+    flex-shrink: 1;
+}
+
+.scr-visit__body {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-grow: 1;
+}
+
+.scr-visit__stage-spacer {
+    flex-grow: 1;
+}
+
+.scr-visit__info-card {
+    width: 34%;
+    min-width: 360px;
+    max-width: 440px;
+    flex-direction: column;
+    padding: 24px 26px 28px 26px;
+}
+
+.scr-visit__owner {
+    color: var(--color-text-accent);
+    margin-bottom: var(--space-3);
+}
+
+.scr-visit__stats {
+    flex-direction: column;
+    margin-bottom: var(--space-3);
+}
+
+.scr-visit__stat-box {
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.scr-visit__stat-label {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.scr-visit__stat-value {
+    color: var(--color-text);
+}
+
+.scr-visit__badges-heading {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+}
+
+.scr-visit__badges {
+    min-height: 44px;
+    max-height: 56px;
+}
+
+.scr-visit__badge-chip {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    margin-right: var(--space-2);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-gold);
+    border-radius: 14px;
+}
+
+.scr-visit__badge-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-1);
+}
+
+.scr-visit__badge-text {
+    color: var(--color-text);
+}

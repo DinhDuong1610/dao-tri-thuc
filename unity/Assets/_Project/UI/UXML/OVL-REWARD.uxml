@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-REWARD.uss" />
+
+    <ui:VisualElement name="root-ovl-reward" class="c-modal-scrim ovl-reward">
+        <ui:VisualElement class="c-panel c-reward ovl-reward__card">
+            <ui:VisualElement class="ovl-reward__hero" picking-mode="Ignore">
+                <ui:VisualElement class="ovl-reward__sunburst" picking-mode="Ignore" />
+                <ui:VisualElement name="img-reward-icon" class="ovl-reward__icon ic-trophy" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-reward-amount" text="+120 vật liệu" class="c-reward__amount ovl-reward__amount" />
+            <ui:Label name="lbl-reward-title" text="Huy hiệu Vàng — Hạng 1 contest!" class="c-reward__title ovl-reward__title" />
+            <ui:Label name="lbl-reward-detail" text="Đấu trường Vòng lặp Python · Đã cộng vào kho đảo của em." class="c-reward__detail ovl-reward__detail" />
+            <ui:Button name="btn-reward-ok" class="c-btn c-btn--primary c-btn--primary-lg ovl-reward__ok">
+                <ui:Label text="TUYỆT!" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

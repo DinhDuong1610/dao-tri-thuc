@@ -1,0 +1,211 @@
+/* ============================================================================
+ * OVL-SETTINGS — Two-column settings modal, themed controls, no scroll at 720p
+ * ============================================================================ */
+
+.ovl-settings__card {
+    width: 920px;
+    max-width: 94%;
+    flex-direction: column;
+    padding: 24px 30px 30px 30px;
+}
+
+.ovl-settings__header {
+    margin-bottom: var(--space-3);
+}
+
+.ovl-settings__title {
+    margin-right: var(--space-2);
+}
+
+.ovl-settings__columns {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.ovl-settings__col {
+    flex-grow: 1.2;
+    flex-basis: 0;
+    flex-direction: column;
+}
+
+.ovl-settings__col--left {
+    flex-grow: 1;
+    margin-right: var(--space-4);
+}
+
+.ovl-settings__group {
+    flex-direction: column;
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.ovl-settings__group-title {
+    color: var(--color-text-accent);
+    font-size: var(--font-size-body-lg);
+    margin-bottom: var(--space-2);
+}
+
+.ovl-settings__row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+/* --- Toggle (dark navy + gold checked state) --- */
+.ovl-settings__toggle {
+    min-width: 140px;
+    margin: 0;
+    margin-right: var(--space-2);
+    align-items: center;
+}
+
+.ovl-settings__toggle .unity-toggle__label {
+    min-width: 96px;
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    margin-right: var(--space-2);
+}
+
+.ovl-settings__toggle-full {
+    margin: 0;
+    margin-bottom: var(--space-3);
+    align-items: center;
+}
+
+.ovl-settings__toggle-full .unity-toggle__label {
+    flex-grow: 1;
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    margin-right: var(--space-3);
+}
+
+.ovl-settings__card .unity-toggle__input {
+    flex-grow: 0;
+    flex-shrink: 0;
+    /* Unity 6.0 collapses the input to 0 width otherwise, clipping the checkmark. */
+    width: 22px;
+    min-width: 22px;
+}
+
+.ovl-settings__card .unity-toggle__checkmark {
+    width: 22px;
+    height: 22px;
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-md);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-sm);
+    -unity-background-image-tint-color: var(--color-on-primary);
+}
+
+.ovl-settings__card Toggle:checked .unity-toggle__checkmark {
+    background-color: var(--color-primary);
+    border-color: var(--color-panel-border-gold);
+}
+
+.ovl-settings__card Toggle:hover .unity-toggle__checkmark {
+    border-color: var(--color-highlight);
+}
+
+/* --- Slider (secondary track + primary dragger) --- */
+.ovl-settings__slider {
+    flex-grow: 1;
+    margin: 0;
+    min-height: 28px;
+}
+
+.ovl-settings__slider .unity-base-slider__tracker {
+    height: 8px;
+    margin-top: -4px;
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-secondary);
+    border-radius: var(--radius-pill);
+}
+
+.ovl-settings__slider .unity-base-slider__dragger {
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    background-color: var(--color-primary);
+    border-width: var(--border-md);
+    border-color: var(--color-on-primary);
+    border-radius: var(--radius-pill);
+}
+
+.ovl-settings__slider .unity-base-slider__dragger:hover {
+    background-color: var(--color-highlight);
+    scale: 1.08;
+}
+
+/* --- DropdownField (panel-inset + light border + readable text) --- */
+.ovl-settings__dropdown {
+    margin: 0;
+    margin-bottom: var(--space-2);
+    align-items: center;
+}
+
+.ovl-settings__dropdown .unity-base-field__label {
+    min-width: 124px;
+    width: 124px;
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+}
+
+.ovl-settings__dropdown .unity-base-popup-field__input {
+    min-height: 38px;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+}
+
+.ovl-settings__dropdown .unity-base-popup-field__input:hover {
+    border-color: var(--color-highlight);
+}
+
+.ovl-settings__dropdown .unity-base-popup-field__text {
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
+}
+
+.ovl-settings__dropdown .unity-base-popup-field__arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: var(--space-2);
+    -unity-background-image-tint-color: var(--color-text-accent);
+}
+
+.ovl-settings__account {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+}
+
+.ovl-settings__btn-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ovl-settings__half-btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 40px;
+    margin-right: var(--space-2);
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+}
+
+.ovl-settings__quit-btn {
+    margin-right: 0;
+    border-color: var(--color-error-border);
+}

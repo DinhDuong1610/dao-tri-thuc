@@ -1,0 +1,132 @@
+/* ============================================================================
+ * SCR-REGION — Class ocean map, shared HUD & right leaderboard panel (1280x720 ref)
+ * ============================================================================ */
+
+.scr-region {
+    flex-direction: column;
+    padding: var(--space-3);
+}
+
+.scr-region__tags {
+    overflow: hidden;
+}
+
+.scr-region__topbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-region__hud {
+    flex-grow: 1;
+}
+
+/* Hide combat-only chips and back button inside embedded shared Hud on root region map */
+.scr-region__hud #chip-wave,
+.scr-region__hud #chip-base,
+.scr-region__hud #chip-reinforce,
+.scr-region__hud #btn-back {
+    display: none;
+}
+
+.scr-region__body {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.scr-region__stage-col {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: var(--space-3);
+}
+
+.scr-region__contest-banner {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.scr-region__contest-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: var(--space-2);
+}
+
+.scr-region__contest-info {
+    flex-direction: column;
+    margin-right: var(--space-3);
+    flex-shrink: 1;
+}
+
+.scr-region__contest-name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text-accent);
+}
+
+.scr-region__contest-time {
+    color: var(--color-text-muted);
+}
+
+.scr-region__contest-btn {
+    height: 40px;
+    min-width: 132px;
+    font-size: var(--font-size-button-sm);
+    flex-shrink: 0;
+}
+
+.scr-region__contest-btn Label {
+    font-size: var(--font-size-button-sm);
+}
+
+.scr-region__panel {
+    width: 34%;
+    min-width: 360px;
+    max-width: 440px;
+    flex-direction: column;
+    padding: 24px 26px 28px 26px;
+    flex-shrink: 0;
+}
+
+.scr-region__panel-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2);
+}
+
+.scr-region__panel-title {
+    color: var(--color-text-accent);
+    margin-right: var(--space-2);
+}
+
+.scr-region__sync {
+    color: var(--color-text-muted);
+}
+
+.scr-region__tabs {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-bg-deep);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+}
+
+.scr-region__tab {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.scr-region__list {
+    flex-grow: 1;
+    min-height: 0;
+}

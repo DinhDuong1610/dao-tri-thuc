@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-REGION.uss" />
+    <ui:Template name="Hud" src="project://database/Assets/_Project/UI/UXML/Components/Hud.uxml" />
+    <ui:Template name="RankRow" src="project://database/Assets/_Project/UI/UXML/Components/RankRow.uxml" />
+    <ui:Template name="ActivityRow" src="project://database/Assets/_Project/UI/UXML/Components/ActivityRow.uxml" />
+
+    <ui:VisualElement name="root-scr-region" class="u-full-screen scr-region" picking-mode="Ignore">
+        <ui:VisualElement name="slot-island-tags" class="u-full-screen scr-region__tags" picking-mode="Ignore" />
+
+        <ui:VisualElement class="scr-region__topbar" picking-mode="Ignore">
+            <ui:Instance template="Hud" class="scr-region__hud" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="scr-region__body" picking-mode="Ignore">
+            <ui:VisualElement class="scr-region__stage-col" picking-mode="Ignore">
+                <ui:VisualElement name="panel-contest-banner" class="c-panel--hud scr-region__contest-banner">
+                    <ui:VisualElement class="c-icon ic-trophy scr-region__contest-icon" picking-mode="Ignore" />
+                    <ui:VisualElement class="scr-region__contest-info">
+                        <ui:Label name="lbl-contest-name" text="Contest: Đấu trường Vòng lặp Python" class="scr-region__contest-name" />
+                        <ui:Label name="lbl-contest-time" text="Còn lại 14:32 (đồng hồ máy chủ)" class="t-caption scr-region__contest-time" />
+                    </ui:VisualElement>
+                    <ui:Button name="btn-open-contest" class="c-btn c-btn--primary scr-region__contest-btn">
+                        <ui:Label text="VÀO CONTEST" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="c-panel c-panel--right scr-region__panel">
+                <ui:VisualElement class="scr-region__panel-header">
+                    <ui:Label text="KHU VỰC LỚP" class="t-h2 scr-region__panel-title" />
+                    <ui:Label name="lbl-sync-status" text="Cập nhật 3 giây trước" class="t-caption scr-region__sync" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="scr-region__tabs">
+                    <ui:Button name="tab-leaderboard" text="Bảng xếp hạng" class="c-tab is-selected scr-region__tab" />
+                    <ui:Button name="tab-activity" text="Hoạt động" class="c-tab scr-region__tab" />
+                </ui:VisualElement>
+
+                <ui:ScrollView name="list-leaderboard" mode="Vertical" class="scr-region__list">
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                    <ui:Instance template="RankRow" />
+                </ui:ScrollView>
+
+                <ui:ScrollView name="list-activity" mode="Vertical" class="scr-region__list u-hidden">
+                    <ui:Instance template="ActivityRow" />
+                    <ui:Instance template="ActivityRow" />
+                    <ui:Instance template="ActivityRow" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

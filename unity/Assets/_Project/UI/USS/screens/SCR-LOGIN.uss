@@ -1,0 +1,111 @@
+/* ============================================================================
+ * SCR-LOGIN — Student login screen (1280x720 ref)
+ * ============================================================================ */
+
+.scr-login {
+    background-color: var(--color-panel-bg-deep);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.scr-login__card {
+    width: 480px;
+    max-width: 92%;
+    flex-direction: column;
+    padding: 28px 34px 34px 34px;
+}
+
+.scr-login__header {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.scr-login__logo {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-1);
+}
+
+.scr-login__heading {
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}
+
+.scr-login__field {
+    flex-direction: column;
+    margin-bottom: var(--space-3);
+}
+
+.scr-login__label {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.scr-login__input {
+    margin: 0;
+}
+
+.scr-login__input .unity-base-text-field__input {
+    min-height: 44px;
+}
+
+.scr-login__password-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-login__password-input {
+    flex-grow: 1;
+    margin-right: var(--space-2);
+}
+
+.scr-login__toggle-pw {
+    min-width: 72px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.scr-login__error {
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-md);
+    background-color: var(--color-error-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-error-border);
+    color: var(--color-text);
+    font-size: var(--font-size-caption);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+}
+
+.scr-login__submit {
+    width: 100%;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.scr-login__footer {
+    flex-direction: column;
+    align-items: center;
+}
+
+.scr-login__help-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-2);
+}
+
+.scr-login__help-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-2);
+}
+
+.scr-login__help-text {
+    color: var(--color-text-muted);
+}
+
+.scr-login__version {
+    color: var(--color-text-disabled);
+}

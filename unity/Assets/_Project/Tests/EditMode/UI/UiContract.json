@@ -27,11 +27,24 @@
       ]
     },
     {
+      "file": "Assets/_Project/UI/UXML/Components/WorldLabels.uxml",
+      "elements": [
+        { "name": "slot-world-labels", "type": "VisualElement" }
+      ]
+    },
+    {
       "file": "Assets/_Project/UI/UXML/Components/AnswerOption.uxml",
       "elements": [
         { "name": "lbl-letter", "type": "Label" },
         { "name": "lbl-answer-text", "type": "Label" },
         { "name": "img-answer-state", "type": "VisualElement" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/BuildingLabel.uxml",
+      "elements": [
+        { "name": "lbl-building-name", "type": "Label" },
+        { "name": "img-upgrade-arrow", "type": "VisualElement" }
       ]
     },
     {
@@ -53,6 +66,167 @@
         { "name": "lbl-reward-combat", "type": "Label" },
         { "name": "lbl-state", "type": "Label" },
         { "name": "btn-open", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/CatalogItem.uxml",
+      "elements": [
+        { "name": "img-thumb", "type": "VisualElement" },
+        { "name": "lbl-name", "type": "Label" },
+        { "name": "lbl-cost", "type": "Label" },
+        { "name": "lbl-lock-reason", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/ActivityRow.uxml",
+      "elements": [
+        { "name": "img-icon", "type": "VisualElement" },
+        { "name": "lbl-text", "type": "Label" },
+        { "name": "lbl-time", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/IslandTag.uxml",
+      "elements": [
+        { "name": "lbl-student", "type": "Label" },
+        { "name": "lbl-island", "type": "Label" },
+        { "name": "lbl-rank", "type": "Label" },
+        { "name": "img-online", "type": "VisualElement" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/CreditRow.uxml",
+      "elements": [
+        { "name": "lbl-credit-title", "type": "Label" },
+        { "name": "lbl-credit-author", "type": "Label" },
+        { "name": "lbl-credit-url", "type": "Label" },
+        { "name": "lbl-credit-license", "type": "Label" },
+        { "name": "lbl-credit-modified", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/Toast.uxml",
+      "elements": [
+        { "name": "img-icon", "type": "VisualElement" },
+        { "name": "lbl-message", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/RankRow.uxml",
+      "elements": [
+        { "name": "lbl-rank", "type": "Label" },
+        { "name": "img-avatar", "type": "VisualElement" },
+        { "name": "lbl-name", "type": "Label" },
+        { "name": "lbl-island", "type": "Label" },
+        { "name": "img-online", "type": "VisualElement" },
+        { "name": "lbl-score", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-ISLAND-NAME.uxml",
+      "elements": [
+        { "name": "root-ovl-island-name", "type": "VisualElement" },
+        { "name": "txt-island-name", "type": "TextField" },
+        { "name": "lbl-name-hint", "type": "Label" },
+        { "name": "lbl-name-error", "type": "Label" },
+        { "name": "btn-save-name", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-BOOT.uxml",
+      "elements": [
+        { "name": "root-scr-boot", "type": "VisualElement" },
+        { "name": "bar-loading", "type": "ProgressBar" },
+        { "name": "lbl-status", "type": "Label" },
+        { "name": "btn-retry", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-LOGIN.uxml",
+      "elements": [
+        { "name": "root-scr-login", "type": "VisualElement" },
+        { "name": "txt-username", "type": "TextField" },
+        { "name": "txt-password", "type": "TextField" },
+        { "name": "btn-toggle-password", "type": "Button" },
+        { "name": "btn-login", "type": "Button" },
+        { "name": "lbl-error", "type": "Label" },
+        { "name": "lbl-version", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-TUTORIAL.uxml",
+      "elements": [
+        { "name": "root-ovl-tutorial", "type": "VisualElement" },
+        { "name": "img-spotlight", "type": "VisualElement" },
+        { "name": "lbl-step-title", "type": "Label" },
+        { "name": "lbl-step-body", "type": "Label" },
+        { "name": "lbl-step-index", "type": "Label" },
+        { "name": "btn-next", "type": "Button" },
+        { "name": "btn-skip", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-REGION.uxml",
+      "elements": [
+        { "name": "root-scr-region", "type": "VisualElement" },
+        { "name": "slot-island-tags", "type": "VisualElement" },
+        { "name": "tab-leaderboard", "type": "Button" },
+        { "name": "tab-activity", "type": "Button" },
+        { "name": "list-leaderboard", "type": "ScrollView" },
+        { "name": "list-activity", "type": "ScrollView" },
+        { "name": "panel-contest-banner", "type": "VisualElement" },
+        { "name": "lbl-contest-name", "type": "Label" },
+        { "name": "lbl-contest-time", "type": "Label" },
+        { "name": "btn-open-contest", "type": "Button" },
+        { "name": "lbl-sync-status", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-ISLAND.uxml",
+      "elements": [
+        { "name": "root-scr-island", "type": "VisualElement" },
+        { "name": "img-avatar", "type": "VisualElement" },
+        { "name": "lbl-island-name", "type": "Label" },
+        { "name": "bar-island-level", "type": "ProgressBar" },
+        { "name": "lbl-island-level", "type": "Label" },
+        { "name": "btn-menu-build", "type": "Button" },
+        { "name": "btn-menu-missions", "type": "Button" },
+        { "name": "lbl-missions-badge", "type": "Label" },
+        { "name": "btn-menu-contest", "type": "Button" },
+        { "name": "panel-layout-mode", "type": "VisualElement" },
+        { "name": "btn-save-layout", "type": "Button" },
+        { "name": "btn-cancel-layout", "type": "Button" },
+        { "name": "btn-store-item", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/PNL-BUILD.uxml",
+      "elements": [
+        { "name": "panel-build", "type": "VisualElement" },
+        { "name": "list-catalog", "type": "ScrollView" },
+        { "name": "lbl-preview-status", "type": "Label" },
+        { "name": "lbl-cost", "type": "Label" },
+        { "name": "lbl-balance-after", "type": "Label" },
+        { "name": "btn-rotate", "type": "Button" },
+        { "name": "btn-confirm-build", "type": "Button" },
+        { "name": "btn-cancel-build", "type": "Button" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/PNL-UPGRADE.uxml",
+      "elements": [
+        { "name": "panel-upgrade", "type": "VisualElement" },
+        { "name": "img-building", "type": "VisualElement" },
+        { "name": "lbl-building-name", "type": "Label" },
+        { "name": "lbl-level-current", "type": "Label" },
+        { "name": "lbl-level-next", "type": "Label" },
+        { "name": "lbl-effect", "type": "Label" },
+        { "name": "lbl-cost", "type": "Label" },
+        { "name": "lbl-balance-after", "type": "Label" },
+        { "name": "lbl-blocked-reason", "type": "Label" },
+        { "name": "btn-upgrade", "type": "Button" },
+        { "name": "btn-close", "type": "Button" }
       ]
     },
     {
@@ -127,6 +301,25 @@
       ]
     },
     {
+      "file": "Assets/_Project/UI/UXML/OVL-REWARD.uxml",
+      "elements": [
+        { "name": "root-ovl-reward", "type": "VisualElement" },
+        { "name": "img-reward-icon", "type": "VisualElement" },
+        { "name": "lbl-reward-amount", "type": "Label" },
+        { "name": "lbl-reward-title", "type": "Label" },
+        { "name": "lbl-reward-detail", "type": "Label" },
+        { "name": "btn-reward-ok", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-CREDITS.uxml",
+      "elements": [
+        { "name": "root-ovl-credits", "type": "VisualElement" },
+        { "name": "list-credits", "type": "ScrollView" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
       "file": "Assets/_Project/UI/UXML/SCR-RESULT.uxml",
       "elements": [
         { "name": "root-scr-result", "type": "VisualElement" },
@@ -141,6 +334,79 @@
         { "name": "lbl-combat-reward", "type": "Label" },
         { "name": "btn-review", "type": "Button" },
         { "name": "btn-home", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-CONTEST.uxml",
+      "elements": [
+        { "name": "root-scr-contest", "type": "VisualElement" },
+        { "name": "lbl-contest-name", "type": "Label" },
+        { "name": "lbl-contest-state", "type": "Label" },
+        { "name": "lbl-time-left", "type": "Label" },
+        { "name": "lbl-score-rule", "type": "Label" },
+        { "name": "list-contest-board", "type": "ScrollView" },
+        { "name": "lbl-my-score", "type": "Label" },
+        { "name": "btn-start-attempt", "type": "Button" },
+        { "name": "btn-back", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/SCR-VISIT.uxml",
+      "elements": [
+        { "name": "root-scr-visit", "type": "VisualElement" },
+        { "name": "lbl-visit-banner", "type": "Label" },
+        { "name": "lbl-owner-name", "type": "Label" },
+        { "name": "lbl-rank", "type": "Label" },
+        { "name": "list-badges", "type": "ScrollView" },
+        { "name": "lbl-completed", "type": "Label" },
+        { "name": "btn-back", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-SETTINGS.uxml",
+      "elements": [
+        { "name": "root-ovl-settings", "type": "VisualElement" },
+        { "name": "tgl-music", "type": "Toggle" },
+        { "name": "sld-music", "type": "Slider" },
+        { "name": "tgl-sfx", "type": "Toggle" },
+        { "name": "sld-sfx", "type": "Slider" },
+        { "name": "tgl-reduce-motion", "type": "Toggle" },
+        { "name": "dd-quality", "type": "DropdownField" },
+        { "name": "dd-resolution", "type": "DropdownField" },
+        { "name": "dd-window-mode", "type": "DropdownField" },
+        { "name": "btn-replay-tutorial", "type": "Button" },
+        { "name": "btn-credits", "type": "Button" },
+        { "name": "lbl-account", "type": "Label" },
+        { "name": "btn-logout", "type": "Button" },
+        { "name": "btn-quit", "type": "Button" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-RECONNECT.uxml",
+      "elements": [
+        { "name": "root-ovl-reconnect", "type": "VisualElement" },
+        { "name": "lbl-reconnect-title", "type": "Label" },
+        { "name": "lbl-reconnect-detail", "type": "Label" },
+        { "name": "btn-retry-now", "type": "Button" },
+        { "name": "btn-quit", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-CONFIRM.uxml",
+      "elements": [
+        { "name": "root-ovl-confirm", "type": "VisualElement" },
+        { "name": "lbl-confirm-title", "type": "Label" },
+        { "name": "lbl-confirm-body", "type": "Label" },
+        { "name": "btn-confirm", "type": "Button" },
+        { "name": "btn-cancel", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/OVL-TOAST.uxml",
+      "elements": [
+        { "name": "root-ovl-toast", "type": "VisualElement" },
+        { "name": "list-toasts", "type": "ScrollView" }
       ]
     }
   ]

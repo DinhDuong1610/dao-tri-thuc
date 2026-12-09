@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-building-label" class="c-building-label" picking-mode="Ignore">
+        <ui:Label name="lbl-building-name" text="Xưởng máy · Cấp 1" class="c-building-label__name" picking-mode="Ignore" />
+        <ui:VisualElement name="img-upgrade-arrow" class="c-building-label__arrow" picking-mode="Ignore">
+            <ui:VisualElement class="c-icon ic-upgrade c-building-label__arrow-icon" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

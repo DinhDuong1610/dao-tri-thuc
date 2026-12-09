@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-CREDITS.uss" />
+    <ui:Template name="CreditRow" src="project://database/Assets/_Project/UI/UXML/Components/CreditRow.uxml" />
+
+    <ui:VisualElement name="root-ovl-credits" class="c-modal-scrim ovl-credits">
+        <ui:VisualElement class="c-panel ovl-credits__card">
+            <ui:VisualElement class="c-panel__header ovl-credits__header">
+                <ui:Label text="GHI CÔNG TÀI NGUYÊN &amp; PHÔNG CHỮ" class="t-h1 ovl-credits__title" />
+                <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                    <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:Label text="Danh sách ghi công được tạo tự động từ sổ tài nguyên dự án (ASSET_REGISTER.csv) và các bộ phông chữ mã nguồn mở." class="t-caption ovl-credits__subtitle" />
+
+            <ui:ScrollView name="list-credits" mode="Vertical" class="ovl-credits__list">
+                <ui:Instance template="CreditRow" />
+                <ui:Instance template="CreditRow" />
+                <ui:Instance template="CreditRow" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

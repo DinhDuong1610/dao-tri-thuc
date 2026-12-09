@@ -1,0 +1,35 @@
+/* ============================================================================
+ * OVL-CREDITS — Scrollable third-party asset & font attribution modal (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-credits__card {
+    width: 680px;
+    max-width: 92%;
+    height: 560px;
+    max-height: 86%;
+    flex-direction: column;
+    padding: 24px 30px 30px 30px;
+}
+
+.ovl-credits__header {
+    margin-bottom: var(--space-2);
+    flex-shrink: 0;
+}
+
+.ovl-credits__title {
+    font-size: var(--font-size-h2);
+    color: var(--color-text-accent);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.ovl-credits__subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+    flex-shrink: 0;
+}
+
+.ovl-credits__list {
+    flex-grow: 1;
+    min-height: 0;
+}

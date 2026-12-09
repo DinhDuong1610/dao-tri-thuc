@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-catalog-item" class="c-catalog-item">
+        <ui:VisualElement name="img-thumb" class="c-catalog-item__thumb c-icon ic-build" picking-mode="Ignore" />
+        <ui:Label name="lbl-name" text="Kho chứa" class="c-catalog-item__name" picking-mode="Ignore" />
+        <ui:VisualElement class="c-catalog-item__cost-row" picking-mode="Ignore">
+            <ui:VisualElement class="c-icon ic-material c-catalog-item__cost-icon" picking-mode="Ignore" />
+            <ui:Label name="lbl-cost" text="80 vật liệu" class="c-catalog-item__cost" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="lbl-lock-reason" text="" class="c-catalog-item__lock-reason u-hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-RECONNECT.uss" />
+
+    <ui:VisualElement name="root-ovl-reconnect" class="c-modal-scrim ovl-reconnect">
+        <ui:VisualElement class="c-panel c-modal ovl-reconnect__card">
+            <ui:VisualElement class="c-icon ic-spinner ovl-reconnect__icon" picking-mode="Ignore" />
+            <ui:Label name="lbl-reconnect-title" text="ĐANG KẾT NỐI LẠI…" class="t-h1 ovl-reconnect__title" />
+            <ui:Label name="lbl-reconnect-detail" text="Mất kết nối. Đang kết nối lại… Bài em đã nộp vẫn được giữ." class="t-body ovl-reconnect__detail" />
+
+            <ui:VisualElement class="c-modal__actions ovl-reconnect__actions">
+                <ui:Button name="btn-quit" class="c-btn c-btn--ghost ovl-reconnect__btn">
+                    <ui:Label text="THOÁT" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btn-retry-now" class="c-btn c-btn--primary ovl-reconnect__btn-primary">
+                    <ui:Label text="THỬ NGAY" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

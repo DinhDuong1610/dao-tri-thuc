@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-ISLAND-NAME.uss" />
+
+    <ui:VisualElement name="root-ovl-island-name" class="c-modal-scrim ovl-island-name">
+        <ui:VisualElement class="c-panel c-modal ovl-island-name__card">
+            <ui:VisualElement class="ovl-island-name__header">
+                <ui:Label text="ĐẶT TÊN ĐẢO CỦA EM" class="c-panel__title ovl-island-name__title" />
+                <ui:Label text="Chào mừng em đến với vùng biển của lớp! Hãy chọn một cái tên thật đẹp cho hòn đảo đầu tiên nhé." class="t-body ovl-island-name__desc" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ovl-island-name__field">
+                <ui:Label text="Tên đảo" class="t-caption ovl-island-name__label" />
+                <ui:TextField name="txt-island-name" value="Đảo của An" max-length="24" class="ovl-island-name__input" />
+                <ui:Label name="lbl-name-hint" text="Dài 3–24 ký tự, hiển thị cùng tên của em trên bản đồ lớp." class="t-caption ovl-island-name__hint" />
+                <ui:Label name="lbl-name-error" text="Tên này chưa phù hợp. Em chọn tên khác nhé." class="ovl-island-name__error u-hidden" />
+            </ui:VisualElement>
+
+            <ui:Button name="btn-save-name" class="c-btn c-btn--primary c-btn--primary-lg ovl-island-name__submit">
+                <ui:VisualElement class="c-btn__icon c-icon ic-check" picking-mode="Ignore" />
+                <ui:Label text="LƯU TÊN ĐẢO" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

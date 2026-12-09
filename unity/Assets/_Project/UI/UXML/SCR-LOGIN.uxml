@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-LOGIN.uss" />
+
+    <ui:VisualElement name="root-scr-login" class="u-full-screen scr-login">
+        <ui:VisualElement class="c-panel scr-login__card">
+            <ui:VisualElement class="scr-login__header">
+                <ui:Label text="ĐẢO TRI THỨC" class="t-display scr-login__logo" />
+                <ui:Label text="ĐĂNG NHẬP TÀI KHOẢN HỌC SINH" class="t-h2 scr-login__heading" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-login__field">
+                <ui:Label text="Tên đăng nhập" class="t-caption scr-login__label" />
+                <ui:TextField name="txt-username" value="" placeholder-text="Nhập tên đăng nhập thầy cô cấp" max-length="32" class="scr-login__input" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="scr-login__field">
+                <ui:Label text="Mật khẩu / Mã PIN" class="t-caption scr-login__label" />
+                <ui:VisualElement class="scr-login__password-row">
+                    <ui:TextField name="txt-password" value="" password="true" placeholder-text="Nhập mật khẩu hoặc PIN" max-length="32" class="scr-login__input scr-login__password-input" />
+                    <ui:Button name="btn-toggle-password" text="Hiện" class="c-btn c-btn--ghost scr-login__toggle-pw" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Label name="lbl-error" text="Tên đăng nhập hoặc mật khẩu chưa đúng. Em kiểm tra lại nhé." class="scr-login__error u-hidden" />
+
+            <ui:Button name="btn-login" class="c-btn c-btn--primary c-btn--primary-lg scr-login__submit">
+                <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
+                <ui:Label text="VÀO ĐẢO" picking-mode="Ignore" />
+            </ui:Button>
+
+            <ui:VisualElement class="scr-login__footer">
+                <ui:VisualElement class="scr-login__help-row">
+                    <ui:VisualElement class="c-icon ic-info scr-login__help-icon" picking-mode="Ignore" />
+                    <ui:Label text="Quên mật khẩu? Em hỏi thầy cô để đặt lại nhé." class="t-caption scr-login__help-text" />
+                </ui:VisualElement>
+                <ui:Label name="lbl-version" text="Phiên bản 0.1.0" class="t-caption scr-login__version" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

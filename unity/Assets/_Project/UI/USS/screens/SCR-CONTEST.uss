@@ -1,0 +1,156 @@
+/* ============================================================================
+ * SCR-CONTEST — Contest overview, server timer, scoring formula & board (1280x720 ref)
+ * ============================================================================ */
+
+.scr-contest {
+    background-color: var(--color-panel-bg-deep);
+    flex-direction: column;
+    padding: var(--space-3);
+}
+
+.scr-contest__topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-contest__topbar-left {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 1;
+}
+
+.scr-contest__btn-back {
+    margin-right: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-contest__trophy {
+    width: 28px;
+    height: 28px;
+    margin-right: var(--space-2);
+}
+
+.scr-contest__title {
+    color: var(--color-text-accent);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.scr-contest__state {
+    flex-shrink: 0;
+}
+
+.scr-contest__body {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.scr-contest__left {
+    width: 44%;
+    min-width: 380px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 28px 30px 28px;
+    margin-right: var(--space-3);
+}
+
+.scr-contest__right {
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 24px 28px 30px 28px;
+    min-width: 0;
+}
+
+.scr-contest__section-title {
+    color: var(--color-text-accent);
+    margin-bottom: var(--space-3);
+    flex-shrink: 0;
+}
+
+.scr-contest__timer-box {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.scr-contest__timer-head {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+.scr-contest__timer-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-1);
+}
+
+.scr-contest__timer-label {
+    color: var(--color-text-muted);
+}
+
+.scr-contest__time-left {
+    -unity-text-align: middle-center;
+}
+
+.scr-contest__rule-box {
+    flex-direction: column;
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.scr-contest__rule-heading {
+    color: var(--color-highlight);
+    margin-bottom: var(--space-1);
+}
+
+.scr-contest__rule-text {
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+}
+
+.scr-contest__rule-note {
+    color: var(--color-success-border);
+}
+
+.scr-contest__my-box {
+    flex-direction: column;
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-gold);
+    border-radius: var(--radius-md);
+}
+
+.scr-contest__my-heading {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.scr-contest__my-score {
+    color: var(--color-text-accent);
+}
+
+.scr-contest__start-btn {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.scr-contest__board {
+    flex-grow: 1;
+    min-height: 0;
+}

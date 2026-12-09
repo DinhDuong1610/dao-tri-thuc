@@ -1,0 +1,66 @@
+/* ============================================================================
+ * SCR-BOOT — Startup & version/connection check (1280x720 ref)
+ * ============================================================================ */
+
+.scr-boot {
+    background-color: var(--color-panel-bg-deep);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+}
+
+.scr-boot__card {
+    width: 520px;
+    max-width: 92%;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 36px 38px 36px;
+}
+
+.scr-boot__brand {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-5);
+}
+
+.scr-boot__logo {
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-2);
+}
+
+.scr-boot__subtitle {
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+.scr-boot__progress-area {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: var(--space-3);
+}
+
+.scr-boot__bar {
+    width: 100%;
+    height: 16px;
+    margin-bottom: var(--space-3);
+}
+
+.scr-boot__bar .unity-progress-bar__container {
+    min-height: 16px;
+    height: 16px;
+}
+
+.scr-boot__bar .unity-progress-bar__title-container {
+    display: none;
+}
+
+.scr-boot__status {
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+.scr-boot__retry {
+    min-width: 180px;
+    margin-top: var(--space-2);
+}

@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-BUILD.uss" />
+    <ui:Template name="CatalogItem" src="project://database/Assets/_Project/UI/UXML/Components/CatalogItem.uxml" />
+
+    <ui:VisualElement name="panel-build" class="c-panel c-panel--right pnl-build">
+        <ui:VisualElement class="c-panel__header pnl-build__header">
+            <ui:Label text="XÂY DỰNG CÔNG TRÌNH" class="t-h2 pnl-build__title" />
+            <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:Label name="lbl-preview-status" text="Xem trước: Chọn ô trống trên đảo để đặt" class="c-pill-info pnl-build__preview-status" />
+
+        <ui:ScrollView name="list-catalog" mode="Vertical" class="pnl-build__catalog">
+            <ui:VisualElement class="pnl-build__grid">
+                <ui:Instance template="CatalogItem" class="pnl-build__item-slot" />
+                <ui:Instance template="CatalogItem" class="pnl-build__item-slot" />
+                <ui:Instance template="CatalogItem" class="pnl-build__item-slot" />
+                <ui:Instance template="CatalogItem" class="pnl-build__item-slot" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+
+        <ui:VisualElement class="pnl-build__cost-box">
+            <ui:VisualElement class="pnl-build__cost-row">
+                <ui:VisualElement class="c-icon ic-material pnl-build__cost-icon" picking-mode="Ignore" />
+                <ui:Label name="lbl-cost" text="Chi phí: 80 vật liệu" class="t-body pnl-build__cost" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-balance-after" text="Còn lại sau xây: 80 vật liệu" class="t-caption pnl-build__balance" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-build__actions">
+            <ui:Button name="btn-rotate" class="c-btn c-btn--secondary pnl-build__btn-sm">
+                <ui:Label text="XOAY" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-cancel-build" class="c-btn c-btn--ghost pnl-build__btn-sm">
+                <ui:Label text="HỦY" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-confirm-build" class="c-btn c-btn--primary pnl-build__btn-confirm">
+                <ui:VisualElement class="c-btn__icon c-icon ic-check" picking-mode="Ignore" />
+                <ui:Label text="XÁC NHẬN XÂY" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

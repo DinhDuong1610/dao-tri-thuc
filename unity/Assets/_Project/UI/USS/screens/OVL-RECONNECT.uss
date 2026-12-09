@@ -1,0 +1,41 @@
+/* ============================================================================
+ * OVL-RECONNECT — Network disconnect & checkpoint recovery modal (1280x720 ref)
+ * ============================================================================ */
+
+.ovl-reconnect__card {
+    width: 480px;
+    max-width: 92%;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 32px 34px 32px;
+}
+
+.ovl-reconnect__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-3);
+    -unity-background-image-tint-color: var(--color-warning);
+}
+
+.ovl-reconnect__title {
+    color: var(--color-text-accent);
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-2);
+}
+
+.ovl-reconnect__detail {
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+.ovl-reconnect__actions {
+    width: 100%;
+}
+
+.ovl-reconnect__btn {
+    min-width: 120px;
+}
+
+.ovl-reconnect__btn-primary {
+    min-width: 170px;
+}

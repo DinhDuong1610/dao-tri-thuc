@@ -1328,3 +1328,270 @@
     -unity-text-outline-width: 1px;
     -unity-text-outline-color: var(--color-outline-dark);
 }
+
+/* ============================================================================
+ * 20. Additions for T-110b Components (no hardcoded hex)
+ * ============================================================================ */
+
+/* World Labels Host (WorldLabels.uxml) */
+.c-world-labels {
+    overflow: hidden;
+}
+
+/* Building World Label (BuildingLabel.uxml) */
+.c-building-label {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-panel-bg-alpha);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-sm);
+}
+
+.c-building-label__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+}
+
+.c-building-label__arrow {
+    width: 22px;
+    height: 22px;
+    margin-left: var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-highlight);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.c-building-label__arrow-icon {
+    width: 14px;
+    height: 14px;
+    -unity-background-image-tint-color: var(--color-outline-dark);
+}
+
+/* Island Tag Layout Helpers (IslandTag.uxml) */
+.c-island-tag__top {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-island-tag__bottom {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-island-tag__online {
+    margin-left: var(--space-2);
+    margin-right: 0;
+}
+
+/* Build Catalog Item (CatalogItem.uxml) */
+.c-catalog-item {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    transition-property: border-color, opacity;
+    transition-duration: var(--duration-fast);
+}
+
+.c-catalog-item:hover {
+    border-color: var(--color-highlight);
+}
+
+.c-catalog-item.is-selected {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+}
+
+.c-catalog-item.is-locked {
+    background-color: var(--color-disabled-bg);
+    border-color: var(--color-text-disabled);
+    opacity: 0.8;
+}
+
+.c-catalog-item__thumb {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--space-1);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.c-catalog-item__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+    -unity-text-align: middle-center;
+}
+
+.c-catalog-item__cost-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--space-1);
+}
+
+.c-catalog-item__cost-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-1);
+}
+
+.c-catalog-item__cost {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text-accent);
+}
+
+.c-catalog-item__lock-reason {
+    margin-top: var(--space-1);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-error-border);
+    -unity-text-align: middle-center;
+}
+
+/* Activity Feed Row (ActivityRow.uxml) */
+.c-activity-row {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.c-activity-row__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-2);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.c-activity-row__content {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.c-activity-row__text {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Regular SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.c-activity-row__time {
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+}
+
+/* Credit Attribution Row (CreditRow.uxml) */
+.c-credit-row {
+    flex-direction: column;
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.c-credit-row__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+
+.c-credit-row__title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body-lg);
+    color: var(--color-text);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.c-credit-row__license {
+    flex-shrink: 0;
+}
+
+.c-credit-row__meta {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-1);
+}
+
+.c-credit-row__author {
+    color: var(--color-text-muted);
+    margin-right: var(--space-3);
+}
+
+.c-credit-row__modified {
+    color: var(--color-warning);
+}
+
+.c-credit-row__url {
+    color: var(--color-info);
+}
+
+/* Rank Row Inner Layout Helpers (RankRow.uxml) */
+.c-rank-row__info {
+    flex-direction: column;
+    flex-grow: 1;
+    margin-right: var(--space-2);
+    min-width: 0;
+}
+
+.c-rank-row__sub {
+    flex-direction: row;
+    align-items: center;
+}
+
+.c-rank-row__online-dot {
+    margin-left: var(--space-2);
+    margin-right: 0;
+}
+
+/* Unity DropdownField Popup Menu (mounted on panel root) */
+.unity-base-dropdown__container-outer {
+    background-color: var(--color-panel-bg);
+    border-width: var(--border-md);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.unity-base-dropdown__container-inner {
+    background-color: var(--color-panel-bg);
+}
+
+.unity-base-dropdown__item {
+    background-color: var(--color-panel-bg);
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-3);
+    min-height: 36px;
+}
+
+.unity-base-dropdown__item:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+}
+
+.unity-base-dropdown__label {
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-Medium SDF.asset");
+}
+
+.unity-base-dropdown__checkmark {
+    -unity-background-image-tint-color: var(--color-text-accent);
+}

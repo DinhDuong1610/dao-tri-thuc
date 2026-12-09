@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-island-tag" class="c-island-tag" picking-mode="Ignore">
+        <ui:VisualElement class="c-island-tag__top" picking-mode="Ignore">
+            <ui:Label name="lbl-rank" text="#2" class="c-island-tag__rank" picking-mode="Ignore" />
+            <ui:Label name="lbl-student" text="Nguyễn Minh An" class="c-island-tag__student" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="c-island-tag__bottom" picking-mode="Ignore">
+            <ui:Label name="lbl-island" text="Đảo của An" class="c-island-tag__island" picking-mode="Ignore" />
+            <ui:VisualElement name="img-online" class="c-rank-row__online c-island-tag__online" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
