@@ -7,7 +7,8 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | ID | Việc | Agent | Worktree | Vùng file | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- |
 | T-003 | Script agent | CL-1 | – | `tools/agents/**`, `.codex/agents/**` | Review | Chạy thật ở vòng thử đầu tiên |
-| T-120 | Style kit 3D + công cụ Blender + Nhà dân thử | GM-1 | stash `T-120 work` (GM1-slot) | xem spec | Review (hoãn) | Xong 09/12 (5.688 tam giác); cất tạm theo D-25, review sau GC |
+| T-120 | Style kit 3D + công cụ Blender + Nhà dân thử — lô đầu xong 09/12; **T-120b**: ART_BIBLE theo B2 (phần art T-143) + dựng lại Nhà dân B2 | GM-1 | `dtt-wt/GM1-slot` (art/T-120) | docs/ai/tasks/T-120b.md | InProgress | Review 10/12: công cụ giữ, Nhà dân lệch D-26 |
+| T-143 | Phần UI/UX: bài học USS Unity 6.0 + token thêm vào UI_STYLE_GUIDE, đối chiếu công thức contest | CL-1 | — | BACKLOG | InProgress | Phần art làm trong T-120b |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
 | T-142 | Concept UI — xong lô 1–3 (22 màn game + 9 web, PR #20–#23), PM duyệt | GM-1 | — | xem spec | Done | Gói UI đã lấy (BATCH-02) |
