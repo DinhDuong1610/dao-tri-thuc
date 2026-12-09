@@ -170,7 +170,7 @@ Review (làm nốt requirement chưa làm) → Result → Island
 ## 6. Đảo, xây và nâng
 
 ### 6.1 Khu đất
-- Lưới `island.grid` 16×10 ô, mỗi ô 2 m; một số ô bị chặn cố định (biển, đường quái, ô quân). Ô hợp lệ khai báo trong dữ liệu mẫu chiến trường/đảo.
+- Lưới `island.grid` **24×14 ô** (48×28 m; PM nới từ 16×10 ngày 10/12/2026, D-27), mỗi ô 2 m; một số ô bị chặn cố định (biển, đường quái, ô quân). Ô hợp lệ khai báo trong dữ liệu mẫu chiến trường/đảo.
 - Khởi đầu (miễn phí, không tính điểm xây dựng): Nhà chính cấp 2 (cố định cuối đường quái), Doanh trại cấp 1, Kho cấp 1.
 
 ### 6.2 Danh mục
