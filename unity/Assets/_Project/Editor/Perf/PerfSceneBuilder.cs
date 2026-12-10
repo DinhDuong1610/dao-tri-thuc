@@ -123,7 +123,8 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             float shadowDistance = farthestCorner * 1.1f;
             PerfSettings.GeneratePipelines(shadowDistance);
             camera.farClipPlane = Mathf.Max(200f, shadowDistance * 4f);
-            AddSea(root.transform, focus, camera.farClipPlane);
+            var sea = AddSea(root.transform, focus, camera.farClipPlane);
+            PerfShoreDistance.Bake(lodGroup, SeaLevel, sea.sharedMaterial);
             stage.Configure(camera, sun, post, highPost, lowPost, lodGroup, extraScatter, monsters, waypoints,
                 focus, corners, orbitOffsets, monsterSpeed);
             Debug.Log($"PerfIsland shadow distance: {shadowDistance:F2} m (orbit corner max {farthestCorner:F2} m).");
@@ -291,21 +292,25 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             return offsets;
         }
 
-        private static void AddSea(Transform parent, Vector3 center, float farClip)
+        public static MeshRenderer AddSea(Transform parent, Vector3 center, float farClip)
         {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(
+                "Assets/_Project/Art/Materials/M_Water_Sea.mat");
+            if (material == null)
+                throw new InvalidOperationException("PerfIsland sea material is missing.");
+
             var sea = GameObject.CreatePrimitive(PrimitiveType.Plane);
             sea.name = "Sea";
             sea.transform.SetParent(parent);
             sea.transform.position = new Vector3(center.x, SeaLevel, center.z);
-            sea.transform.localScale = new Vector3(farClip / 5f, 1f, farClip / 5f);
+            // Half extent covers the far clip plus the orbit camera's offset from center.
+            sea.transform.localScale = new Vector3(farClip / 2.5f, 1f, farClip / 2.5f);
             Object.DestroyImmediate(sea.GetComponent<Collider>());
             var renderer = sea.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(
-                "Assets/_Project/Scenes/Dev/M_ArtCheck_Sea.mat");
-            if (renderer.sharedMaterial == null)
-                throw new InvalidOperationException("ArtCheck sea material is missing.");
+            renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+            return renderer;
         }
 
         internal static GameObject Child(Transform parent, string name)
