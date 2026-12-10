@@ -20,7 +20,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-121d | Mặt cỏ nhiều sắc, mép cỏ/vách, tường thành cao dày + cổng vòm theo concept | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121d.md | Done | PR #44 sau 1 vòng sửa cỏ; LOD0 38,7k; PerfIsland High 1080p 116/45 |
 | T-133 | Shader nước stylized URP (sâu/nông, bọt viền bờ, gợn) + áp vào cảnh đo | CX-3 | `dtt-wt/T-133-water` | docs/ai/tasks/T-133.md | Done | PR #45 sau 1 vòng sửa (bỏ depth → SDF bờ); chi phí trong nhiễu đo |
 | S-06b | Camera `battle` gần (góc KEY-BATTLE) + `overview`; tìm nguyên nhân 1% thấp; đo lại 3 lượt trung vị; ảnh G1a-r2 | CX-3 | `dtt-wt/S-06b-perf` | docs/ai/tasks/S-06b.md | Done | PR #47; High 1080p battle trung vị 148,6/98,0 đạt P-34 rev 3; ảnh docs/ai/reports/G1a-r2/ |
-| T-125a | Bộ thực vật + đá (ENV-KIT-NATURE): cọ B, 2 cây tán tròn, thông, 2 bụi hoa, dương xỉ, 3 cụm đá, túm cỏ | GM-1 | — | docs/ai/tasks/T-125a.md | Review | PM duyệt 11/12; PR #46 chờ merge (GitHub trả 500 khi merge) |
+| T-125a | Bộ thực vật + đá (ENV-KIT-NATURE): cọ B, 2 cây tán tròn, thông, 2 bụi hoa, dương xỉ, 3 cụm đá, túm cỏ | GM-1 | — | docs/ai/tasks/T-125a.md | Done | PR #46 sau 2 vòng sửa, PM duyệt 11/12 |
 | T-125b | Đạo cụ trang trí (hàng rào + trụ, đèn cột, cờ sách, luống rau) + 2 đảo xa + 2 mây | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-125b.md | Assigned | |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
