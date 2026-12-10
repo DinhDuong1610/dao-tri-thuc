@@ -1,0 +1,41 @@
+{
+  "quality": "High",
+  "density": 1,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+  "ram": 16057,
+  "seconds": 30.01455950255102,
+  "frames": 2607,
+  "fpsAvg": 86.857846432109824,
+  "fps1Low": 41.618131103968238,
+  "frameMsAvg": 11.513064634657088,
+  "frameMsP50": 11.037500000000477,
+  "frameMsP95": 20.308307823130878,
+  "frameMsP99": 24.027989087300732,
+  "trisAvg": 704381.334867664,
+  "trisMax": 743166,
+  "batchesAvg": 362.879555044112,
+  "batchesMax": 387,
+  "setPassAvg": 27.45070962792482,
+  "setPassMax": 30,
+  "gfxMemMB": 94.906114746155211,
+  "systemMemMB": 432.50817360711545,
+  "cameraDistanceM": 108.120857,
+  "shadowDistanceM": 150.353546,
+  "islandScreenFill": 0.642021,
+  "postProfile": "PerfPostHigh",
+  "activePostOverrides": [
+    "Tonemapping",
+    "ColorAdjustments",
+    "Bloom",
+    "Vignette"
+  ],
+  "activeLodIsland": 0,
+  "skinnedRenderers": 18,
+  "renderers": 94,
+  "unavailableCounters": {}
+}
