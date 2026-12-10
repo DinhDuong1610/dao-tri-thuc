@@ -25,7 +25,7 @@
 ## 09/12/2026 (khuya) — CL-1: kế hoạch giai đoạn 3D, giao T-120 + T-118
 
 - BACKLOG M1 viết lại: 3D-0 (T-120 GM-1, T-118 CX-3) → 3D-1 bộ mẫu (T-121…T-124, S-06 đo hiệu năng) → **G1a** → 3D-2 sản xuất (T-125…T-130) → 3D-3 lắp vào game (T-131, T-116, T-111, T-108) → G1; UX-UI (T-101c, T-109, T-110a/b, T-117) xen kẽ. ROADMAP thêm G1a.
-- Máy PM: Intel Iris Xe, i5-1340P, 16 GB → P-34 rev 2 (High ≤ 500k tam giác, Low ≤ 250k; robot 6–12k, quái 4–8k…).
+- Máy PM: Intel Iris Xe, i5-1340P, 16 GB → P-34 rev 3 (10/12, theo S-06): tiêu chí FPS — High ≥ 60 TB & ≥ 45 1% thấp ở 1080p, Low ≥ 30 ở 720p; bóng phủ cả đảo (~150 m); trần bộ đếm gồm bóng High 900k/450 batch, Low 500k/300; ngân sách từng model giữ như rev 2.
 - Đang chạy nền (trong phiên CL-1): GM-1 T-120 (`agy-task.sh run ../dtt-wt/GM1-slot T-120`), CX-3 T-118 (`codex-task.sh 3 ../dtt-wt/T-118-art-import …`).
 - Review: T-120 FBX/PNG chưa có `.meta` → CL-1 nhập bằng Unity batchmode trước khi commit; dùng ArtCheck của T-118 để chụp/đo.
 

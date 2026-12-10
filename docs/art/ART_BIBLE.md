@@ -188,16 +188,16 @@ Mọi model tĩnh dùng chung **một material** `M_Palette_Main` trỏ vào `un
 
 ---
 
-## 9. Ngân sách hiệu năng (P-34 rev 2)
+## 9. Ngân sách hiệu năng (P-34 rev 3)
 
-Cấu hình chuẩn theo máy PM đo được (09/12/2026): **Intel Iris Xe** (GPU tích hợp), i5-1340P, RAM 16 GB, màn 1920×1200; và cấu hình Low cho máy phòng máy (Q-13). Chốt lại sau số đo thực tế S-06.
+Cấu hình chuẩn: máy PM **Intel Iris Xe** (GPU tích hợp), i5-1340P, RAM 16 GB, màn 1920×1200; cấu hình Low cho máy phòng máy (Q-13). **Đo bằng bản build** (`tools/build/run-perf.ps1`, cảnh `Sandbox/Perf/PerfIsland`), không đo trong Editor. Số đo S-06 (10/12/2026): High 1080p **113 fps** (1% thấp 54), Low 720p **343 fps** (1% thấp 233).
 
-| Mức chất lượng | Mục tiêu FPS | Tam giác hiển thị | Batch / ánh sáng / hậu kỳ |
+| Mức chất lượng | Mục tiêu FPS (tiêu chí chính) | Trần bộ đếm Unity (gồm pass bóng) | Bóng / hậu kỳ |
 | --- | --- | --- | --- |
-| **High** (máy PM) | 60 fps (chấp nhận ≥ 45 ở 1080p) | ≤ 500k | ≤ 250 batch (SRP Batcher + GPU instancing cây/đá); 1 directional + bóng 2 cascade ≤ 50 m; post theo mục 7 |
-| **Low** (phòng máy) | ≥ 30 fps ở 720p | ≤ 250k (LOD1) | Render scale 0.8; bỏ bloom/vignette |
+| **High** (máy PM) | ≥ 60 fps trung bình **và** ≥ 45 fps 1% thấp ở 1080p | ≤ 900k tam giác, ≤ 450 batch (SRP Batcher + GPU instancing) | 1 directional, bóng 2 cascade mềm, `shadowDistance` phủ cả đảo theo khung camera (~150 m); post theo mục 7 |
+| **Low** (phòng máy) | ≥ 30 fps ở 720p | ≤ 500k tam giác, ≤ 300 batch | Render scale 0.8; bóng 1 cascade cứng; bỏ bloom/vignette; LOD bias 0.6 |
 
-| Hạng mục model | Ngân sách (P-34 rev 2) |
+| Hạng mục model | Ngân sách (P-34 rev 3, giữ như rev 2) |
 | --- | --- |
 | Công trình thường | **3–12k tris** (Nhà dân 1×1: 3–6k tris, không LOD) |
 | Nhà chính | **≤ 18k tris** (có LOD1 ~50%) |
