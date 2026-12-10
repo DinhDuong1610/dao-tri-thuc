@@ -49,12 +49,7 @@ Toàn bộ model 3D của dự án **tự dựng trực tiếp trong cửa sổ 
 | `lib/export_utils.py` | Thống kê tris/verts/dims, kiểm ngân sách P-34 rev 2, xuất FBX không nhúng texture (`path_mode="AUTO"`) | `stats`, `check_budget`, `export_fbx` |
 | `preview/preview.py` | Cảnh EEVEE chuẩn ART_BIBLE §5/§7 (FOV 32°, pitch 52°, yaw 45°, nắng chiều + bóng xanh-tím), xuất 4 ảnh WebP 1920×1080 | `--fbx`, `--out`, `--prefix`, `render_previews` |
 | `models/buildings/house.py` | Dựng và xuất `SM_Bld_House.fbx` theo ngôn ngữ gạch B2 (1×1 ô ≤ 2×2 m, cao 3,2 m, 3–6k tris, 1 material) | `--out`, `--preview-dir`, `build_house` |
-| `models/environment/config_loader.py` | Đọc tọa độ lưới/công trình khởi đầu (`content/config/island.json`) và layout `standard` (`content/config/combat.json`) | `load_island_config`, `load_combat_layout`, `resolve_fbx_out` |
-| `models/environment/island_base.py` | Dựng và xuất 1 file `SM_Env_IslandBase.fbx` chứa cả `SM_Env_IslandBase_LOD0` (41,8k tris) và `SM_Env_IslandBase_LOD1` (14,3k tris, 34%): cỏ phẳng 32×20 m đồng màu, vách đá tầng nâu-xám ấm mượt có viền cỏ phủ, bãi cát, khe thác nước + hồ bọt, tường gạch B2 + 4 tháp góc | `--out <dir>`, `build_island_base` |
-| `models/environment/path_standard.py` | Dựng và xuất `SM_Env_Path_Standard.fbx` từ `pathWaypointsMm` & `pathCorridorMm`, nhô ≤ 0,05 m, 1 material | `--out <dir>`, `build_path_standard` |
-| `models/environment/pedestal.py` | Dựng và xuất `SM_Env_Pedestal.fbx` (2,0×2,0×0,45 m, 2 material: `M_Palette_Main` + `M_Palette_Main_Emissive`) | `--out <dir>`, `build_pedestal` |
-| `models/environment/gate.py` | Dựng và xuất `SM_Env_Gate.fbx` (3,6×4,2 m, vòm 2,0 m tối sâu, răng cưa, xích sắt, 1 material) | `--out <dir>`, `build_gate` |
-| `models/environment/assemble_island.py` | Lắp ráp preview đủ 4 model + 5 bệ + `SM_Bld_House` + hộp giả công trình khởi đầu, kiểm tự động chồng lấn/sai lệch tọa độ và render ảnh WebP | `--preview-dir`, `--no-render`, `assemble_and_render` |
+| `models/environment/*.py` | Script lịch sử (T-121). **Bản gốc hiện tại của bộ Đảo chuẩn 24×14 (6 FBX + `scatter_standard.json`) là file `.blend` tại `art/blender/environment/Island_Standard.blend` (T-121b, P-33 rev 2)** dựng trực tiếp qua Blender MCP. | — |
 
 Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả trong Blender MCP lẫn headless `--factory-startup`.
 
@@ -62,14 +57,15 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
 
 **Quy ước trong Blender**: model nhìn về **−Y**, **Z lên**, unit Metric, scale 1.0, pivot (0,0,0) ở giữa đáy.
 
-### 5.1. Quy ước tọa độ đảo chuẩn (`T-121`)
-- **Đã kiểm trong Unity (CL-1, 10/12)**: đặt FBX đảo ở `(0,0,0)` → **Unity X = x mm/1000, Unity Z = y mm/1000, Unity Y = độ cao** (không lật trục; vd `SM_Env_Path_Standard` bounds x 0…26 m, z 4…16 m khớp `pathWaypointsMm` ± `pathCorridorMm/2`). Code gameplay dùng cùng công thức.
-- Mọi script môi trường đọc trực tiếp từ `content/config/island.json` và `content/config/combat.json` qua `tools/blender/models/environment/config_loader.py` (không chép cứng tọa độ).
-- Chuyển đổi hệ đo: mm `(x, y)` trong JSON → Blender `(x/1000, y/1000, 0)` m.
+### 5.1. Quy ước tọa độ đảo chuẩn (`T-121` / `T-121b` — sân 24×14, P-33 rev 2)
+- **Đã kiểm trong Unity (CL-1, 10/12)**: đặt FBX đảo ở `(0,0,0)` → **Unity X = x mm/1000, Unity Z = y mm/1000, Unity Y = độ cao** (không lật trục). Code gameplay dùng cùng công thức.
+- **Bản gốc `.blend`, scatter & centerline JSON**: `art/blender/environment/Island_Standard.blend` (các collection tách bộ phận `T121b_IslandBase`, `T121b_Path`, `T121b_Gate`, `T121b_Pedestal`, `T121b_Nature`, `T121b_Studio`), `art/blender/environment/scatter_standard.json` (`[{model, posM:[x,y], rotDeg, scale}]` cho 20 `SM_Env_Palm` + 34 `SM_Env_Bush`), và `art/blender/environment/path_standard_centerline.json` (`{"pointsMm":[[x,y],...]}` lấy mẫu mỗi `0,5 m` cho đường quái uốn S mềm).
+- Chuyển đổi hệ đo: mm `(x, y)` trong `content/config/island.json` & `combat.json` → Blender `(x/1000, y/1000, 0)` m.
 - Gốc `(0, 0, 0)` = góc ngoài ô `[0, 0]` của lưới `24 × 14` ô (`48 × 28 m`), mặt cỏ chơi được phẳng tuyệt đối ở **`Z = 0`**, mực biển preview ở `Z = -3,0 m`.
-- **`SM_Env_IslandBase`** (gộp chung 2 mesh `SM_Env_IslandBase_LOD0` + `SM_Env_IslandBase_LOD1` trong cùng 1 file `SM_Env_IslandBase.fbx` để Unity `ArtImportPostprocessor` tự dựng `LODGroup`) và **`SM_Env_Path_Standard`** xuất với **pivot tại gốc `(0, 0, 0)`** để đặt trong Unity ở `(0, 0, 0)` là khớp tuyệt đối lưới xây dựng và `pathWaypointsMm`.
-- **`SM_Env_Pedestal`** (2,0 × 2,0 × 0,45 m) xuất với **pivot giữa đáy**; Unity sinh 5 bản tại `slots[].posMm`. Slot material: `0 = M_Palette_Main`, `1 = M_Palette_Main_Emissive` (vòng viền cyan `select-glow`).
-- **`SM_Env_Gate`** (3,6 × 4,2 m) xuất với **pivot giữa đáy**, mặt chính hướng `−Y` chuẩn chung; khi đặt tại đầu đường `(0, 5000)` mm xoay `rot_z = +90°` trong Blender (tương ứng hướng vào trục `+X` của đảo).
+- **`SM_Env_IslandBase`** (gộp chung 2 mesh `SM_Env_IslandBase_LOD0` + `SM_Env_IslandBase_LOD1` ~50% trong cùng 1 file `SM_Env_IslandBase.fbx` để Unity `ArtImportPostprocessor` tự dựng `LODGroup`) và **`SM_Env_Path_Standard`** (đường đá lát bo cong bán kính 2,1 m + quảng trường đá trước Nhà chính, nhô ≤ 0,046 m) xuất với **pivot tại gốc `(0, 0, 0)`**.
+- **`SM_Env_Pedestal`** (2,0 × 2,0 × 0,465 m) xuất với **pivot giữa đáy**; Unity sinh 5 bản tại `slots[].posMm`. Slot material: `0 = M_Palette_Main`, `1 = M_Palette_Main_Emissive` (vòng viền cyan `select-glow`).
+- **`SM_Env_Gate`** (lòng cổng 3,6 m, đầu quái có sừng cong cao 7,9 m) xuất với **pivot giữa đáy**, mặt chính hướng `−Y` chuẩn chung; đặt tại `(0, 7000)` mm xoay `rot_z = +90°` trong Blender (tương ứng hướng vào trục `+X` của đảo).
+- **`SM_Env_Palm`** và **`SM_Env_Bush`**: mượt stylized không đế núm, **pivot giữa đáy**, đặt theo `art/blender/environment/scatter_standard.json`.
 
 | Tùy chọn | Mesh tĩnh (`--kind static`) | Nhân vật (`--kind character`) |
 | --- | --- | --- |
