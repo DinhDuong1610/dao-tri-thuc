@@ -1,0 +1,13 @@
+{
+  "name": "DaoTriThuc.Sandbox.Perf.Editor",
+  "rootNamespace": "DaoTriThuc.Sandbox.Perf.Editor",
+  "references": [
+    "DaoTriThuc.Sandbox.Perf",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

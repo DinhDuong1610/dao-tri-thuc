@@ -19,6 +19,7 @@ unity/sysinfo.txt
 unity/.vsconfig
 unity/.vs/
 unity/.vscode/
+/Builds/
 TestResults/
 
 # .NET sim
