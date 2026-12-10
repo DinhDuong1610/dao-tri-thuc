@@ -1,0 +1,9 @@
+{
+  "name": "DaoTriThuc.Sandbox.Perf",
+  "rootNamespace": "DaoTriThuc.Sandbox.Perf",
+  "references": [
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "autoReferenced": false
+}
