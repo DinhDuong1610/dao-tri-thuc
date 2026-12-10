@@ -200,6 +200,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
         {
             var plant = PerfSceneBuilder.EnvironmentModel(entry.Model, parent, position, yaw);
             plant.transform.localScale = Vector3.one * entry.Scale;
+            UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(plant.transform);
         }
 
         private static void AddCollider(MeshFilter filter, List<MeshCollider> colliders)

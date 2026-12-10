@@ -49,7 +49,6 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             var lodGroup = terrain.GetComponentInChildren<LODGroup>();
             if (lodGroup == null || lodGroup.lodCount < 2)
                 throw new InvalidOperationException("SM_Env_IslandBase must import with LOD0 and LOD1.");
-            PerfSettings.UseCoastMaterial(lodGroup);
             var road = EnvironmentModel("SM_Env_Path_Standard", root.transform, Vector3.zero);
             // Match the authored Blender pose. The horned face of this FBX is on local -Z in Unity.
             path.AtDistance(0, out Vector3 tangent);
@@ -157,6 +156,8 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 throw new FileNotFoundException($"Model failed to import: {path}");
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             instance.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            // Script edits on prefab instances are lost on save unless recorded as overrides.
+            PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
             return instance;
         }
 

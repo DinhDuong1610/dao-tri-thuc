@@ -85,29 +85,6 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             return pipeline;
         }
 
-        public static void UseCoastMaterial(LODGroup island)
-        {
-            Material coast = null;
-            foreach (var lod in island.GetLODs())
-            foreach (var renderer in lod.renderers)
-            {
-                var source = renderer.sharedMaterial;
-                if (source == null || !source.HasProperty("_Cull"))
-                    throw new InvalidOperationException("Missing URP palette material on island LOD.");
-
-                // Both FBX LODs have inward-facing coast surfaces. Render them in the benchmark.
-                if (coast == null)
-                {
-                    coast = CopyAsset(source, PerfSceneBuilder.Folder + "/PerfCoast.mat");
-                    coast.SetFloat("_Cull", (float)CullMode.Off);
-                    EditorUtility.SetDirty(coast);
-                }
-
-                renderer.sharedMaterial = coast;
-                renderer.shadowCastingMode = ShadowCastingMode.TwoSided;
-            }
-        }
-
         private static T CopyAsset<T>(T source, string path) where T : Object
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
