@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using Unity.Profiling;
 using Unity.Profiling.LowLevel.Unsafe;
 using UnityEngine;
+using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -14,6 +15,7 @@ namespace DaoTriThuc.Sandbox.Perf
     [RequireComponent(typeof(PerfStage))]
     public sealed class PerfProbe : MonoBehaviour
     {
+        private static readonly ProfilerMarker SampleMarker = new ProfilerMarker("PerfProbe.Sample");
         private const double BytesPerMiB = 1024d * 1024d;
         private readonly List<double> _frameTimes = new List<double>(32768);
         private readonly Counter[] _counters =
@@ -24,6 +26,12 @@ namespace DaoTriThuc.Sandbox.Perf
 
         private PerfStage _stage;
         private string _quality;
+        private string _cameraPreset;
+        private string _variant;
+        private string _profile;
+        private bool _recordingProfile;
+        private bool _finished;
+        private float[] _robotScreenHeights;
         private int _density;
         private string _output;
         private bool _overlay;
@@ -39,9 +47,9 @@ namespace DaoTriThuc.Sandbox.Perf
         private int _skinned;
         private float _displayMs;
         private string _shots;
-        private int _shotIndex;
         private float _cameraDistance;
         private float _shadowDistance;
+        private float _shadowDepthBias;
         private float _islandScreenFill;
         private int _islandLod;
         private string _postProfile;
@@ -60,6 +68,23 @@ namespace DaoTriThuc.Sandbox.Perf
                 _quality = Value(args, "-perfQuality", "High");
                 if (_quality != "High" && _quality != "Low")
                     throw new ArgumentException("-perfQuality must be High or Low.");
+                _cameraPreset = Value(args, "-perfCamera", "battle");
+                if (_cameraPreset != "battle" && _cameraPreset != "overview")
+                    throw new ArgumentException("-perfCamera must be battle or overview.");
+                _variant = Value(args, "-perfVariant", "default");
+                switch (_variant)
+                {
+                    case "default":
+                    case "always-animate":
+                    case "no-shadows":
+                    case "vsync":
+                        break;
+                    case "original-low-uv" when _quality == "Low":
+                    case "original-low-uv-no-shadows" when _quality == "Low":
+                        break;
+                    default:
+                        throw new ArgumentException($"Invalid diagnostic variant for {_quality}: {_variant}");
+                }
                 string density = Value(args, "-perfDensity", "1");
                 if (density != "1" && density != "2")
                     throw new ArgumentException("-perfDensity must be 1 or 2.");
@@ -77,15 +102,16 @@ namespace DaoTriThuc.Sandbox.Perf
 
                 int level = Array.IndexOf(QualitySettings.names, _quality);
                 var pipeline = level >= 0 ? QualitySettings.GetRenderPipelineAssetAt(level) : null;
-                if (pipeline == null || pipeline.name != $"URP_{_quality}")
+                if (!(pipeline is UniversalRenderPipelineAsset urp) || urp.name != $"URP_{_quality}")
                     throw new InvalidOperationException($"Missing generated URP quality level: {_quality}.");
                 QualitySettings.SetQualityLevel(level, true);
-                QualitySettings.vSyncCount = 0;
+                QualitySettings.vSyncCount = _variant == "vsync" ? 1 : 0;
                 Application.targetFrameRate = -1;
                 Application.runInBackground = true;
 
                 _stage = GetComponent<PerfStage>();
-                _stage.Prepare(_quality == "High", _density);
+                _stage.Prepare(_quality == "High", _density, _cameraPreset == "battle", _variant);
+                urp.shadowDistance = _stage.ShadowDistance;
                 foreach (var renderer in _stage.GetComponentsInChildren<Renderer>())
                 {
                     if (renderer.enabled)
@@ -100,6 +126,18 @@ namespace DaoTriThuc.Sandbox.Perf
                 ProfilerRecorderHandle.GetAvailable(handles);
                 foreach (var counter in _counters)
                     counter.Open(handles);
+                string profile = Value(args, "-perfProfile", null);
+                if (profile != null)
+                {
+                    _profile = Path.GetFullPath(profile);
+                    if (!string.Equals(Path.GetExtension(_profile), ".raw", StringComparison.OrdinalIgnoreCase))
+                        throw new ArgumentException("-perfProfile needs a .raw output path.");
+                    Directory.CreateDirectory(Path.GetDirectoryName(_profile));
+                    Profiler.logFile = _profile;
+                    Profiler.enableBinaryLog = true;
+                    Profiler.enabled = true;
+                    _recordingProfile = true;
+                }
                 _launch = Time.unscaledTimeAsDouble;
             }
             catch (Exception error)
@@ -112,6 +150,9 @@ namespace DaoTriThuc.Sandbox.Perf
         {
             try
             {
+                if (_finished)
+                    return;
+
                 double now = Time.unscaledTimeAsDouble;
                 _displayMs = Time.unscaledDeltaTime * 1000f;
                 if (_measuring)
@@ -122,6 +163,7 @@ namespace DaoTriThuc.Sandbox.Perf
                     double frameMs = (now - _previous) * 1000d;
                     if (frameMs > 0)
                     {
+                        using var marker = SampleMarker.Auto();
                         _frameTimes.Add(frameMs);
                         foreach (var counter in _counters)
                             counter.Sample();
@@ -130,33 +172,32 @@ namespace DaoTriThuc.Sandbox.Perf
 
                     if (now - _begin >= _duration)
                     {
-                        if (_postOverrides == null)
-                            SampleScene();
+                        _finished = true;
+                        StopProfile();
                         WriteResult(now - _begin);
-                        enabled = false;
-                        Application.Quit(0);
+                        if (_shots == null)
+                            Application.Quit(0);
+                        else
+                            StartCoroutine(CaptureShots());
                         return;
                     }
 
-                    double phase = (now - _begin) / _duration;
-                    _stage.PoseCamera(Mathf.Clamp01((float)((phase - 1d / 3d) * 1.5d)));
-
-                    if (_postOverrides == null && now - _begin >= ShotTimes[0])
-                        SampleScene();
-
-                    if (_shots != null && _shotIndex < ShotTimes.Length && now - _begin >= ShotTimes[_shotIndex])
-                    {
-                        StartCoroutine(CaptureBmp(Path.Combine(_shots,
-                            $"shot-{_quality.ToLowerInvariant()}-{_width}x{_height}-d{_density}-{_shotIndex + 1}.bmp")));
-                        _shotIndex++;
-                    }
+                    if (_cameraPreset == "overview")
+                        _stage.PoseCamera(OrbitForElapsed(now - _begin));
                 }
                 else if (now - _launch >= _warmup)
                 {
-                    _begin = _previous = now;
-                    _measuring = true;
-                    _width = Screen.width;
-                    _height = Screen.height;
+                    if (_postOverrides == null)
+                    {
+                        SampleScene();
+                    }
+                    else
+                    {
+                        _begin = _previous = now;
+                        _measuring = true;
+                        _width = Screen.width;
+                        _height = Screen.height;
+                    }
                 }
 
                 _stage.PoseMonsters(now - _launch);
@@ -177,6 +218,8 @@ namespace DaoTriThuc.Sandbox.Perf
 
             _cameraDistance = _stage.CameraDistance;
             _shadowDistance = pipeline.shadowDistance;
+            _shadowDepthBias = pipeline.shadowDepthBias;
+            _robotScreenHeights = _stage.RobotScreenHeights();
             _islandScreenFill = _stage.IslandScreenFill();
             _islandLod = _stage.ActiveIslandLod;
             _postProfile = _stage.PostProfileName;
@@ -214,7 +257,8 @@ namespace DaoTriThuc.Sandbox.Perf
 
             var result = new
             {
-                quality = _quality, density = _density, resolution = new { width = _width, height = _height },
+                quality = _quality, density = _density, camera = _cameraPreset, variant = _variant,
+                profile = _profile, vSyncCount = QualitySettings.vSyncCount, resolution = new { width = _width, height = _height },
                 gpu = SystemInfo.graphicsDeviceName, cpu = SystemInfo.processorType, ram = SystemInfo.systemMemorySize,
                 seconds = elapsed, frames = _frameTimes.Count,
                 fpsAvg = 1000d / stats.Average, fps1Low = 1000d / stats.P99,
@@ -223,7 +267,8 @@ namespace DaoTriThuc.Sandbox.Perf
                 batchesAvg = _counters[1].Average, batchesMax = _counters[1].Max,
                 setPassAvg = _counters[2].Average, setPassMax = _counters[2].Max,
                 gfxMemMB = _counters[3].Average / BytesPerMiB, systemMemMB = _counters[4].Average / BytesPerMiB,
-                cameraDistanceM = _cameraDistance, shadowDistanceM = _shadowDistance,
+                cameraDistanceM = _cameraDistance, shadowDistanceM = _shadowDistance, shadowDepthBias = _shadowDepthBias,
+                frameWidthAtFocusM = _stage.FrameWidth, robotScreenHeights = _robotScreenHeights,
                 islandScreenFill = _islandScreenFill, postProfile = _postProfile, activePostOverrides = _postOverrides,
                 activeLodIsland = _islandLod,
                 skinnedRenderers = _skinned, renderers = _renderers, unavailableCounters = unavailable
@@ -244,8 +289,19 @@ namespace DaoTriThuc.Sandbox.Perf
                 GUI.Box(new Rect(8f, 8f, 145f, 26f), $"{1000f / _displayMs:F1} FPS  {_displayMs:F2} ms");
         }
 
+        private void StopProfile()
+        {
+            if (!_recordingProfile)
+                return;
+            Profiler.enabled = false;
+            Profiler.enableBinaryLog = false;
+            Profiler.logFile = string.Empty;
+            _recordingProfile = false;
+        }
+
         private void OnDisable()
         {
+            StopProfile();
             foreach (var counter in _counters)
                 counter.Dispose();
         }
@@ -274,6 +330,9 @@ namespace DaoTriThuc.Sandbox.Perf
                     case "-perfWarmup":
                     case "-perfOut":
                     case "-perfShots":
+                    case "-perfCamera":
+                    case "-perfProfile":
+                    case "-perfVariant":
                         if (i + 1 == commandLine.Length || commandLine[i + 1].StartsWith("-", StringComparison.Ordinal)
                             || string.IsNullOrWhiteSpace(commandLine[i + 1]))
                             throw new ArgumentException($"Missing value for {key}.");
@@ -289,11 +348,44 @@ namespace DaoTriThuc.Sandbox.Perf
             return args;
         }
 
+        private float OrbitForElapsed(double elapsed) =>
+            Mathf.Clamp01((float)((elapsed / _duration - 1d / 3d) * 1.5d));
+
+        private System.Collections.IEnumerator CaptureShots()
+        {
+            for (int i = 0; i < ShotTimes.Length; i++)
+            {
+                double elapsed = ShotTimes[i];
+                if (elapsed >= _duration)
+                    break;
+
+                if (_cameraPreset == "overview")
+                    _stage.PoseCamera(OrbitForElapsed(elapsed));
+                _stage.PoseMonsters(_warmup + elapsed);
+                yield return new WaitForEndOfFrame();
+
+                try
+                {
+                    var timer = System.Diagnostics.Stopwatch.StartNew();
+                    CaptureBmp(Path.Combine(_shots,
+                        $"shot-{_quality.ToLowerInvariant()}-{_width}x{_height}-d{_density}-{i + 1}.bmp"));
+                    Debug.Log($"PerfProbe BMP {i + 1}: {timer.Elapsed.TotalMilliseconds:F2} ms outside measurement.");
+                }
+                catch (Exception error)
+                {
+                    Fail(error);
+                    yield break;
+                }
+
+                yield return null;
+            }
+            Application.Quit(0);
+        }
+
         // ScreenCapture/ImageConversion modules are not enabled in this project, so read the back buffer
         // at end of frame and write an uncompressed 24-bit BMP with core APIs only.
-        private static System.Collections.IEnumerator CaptureBmp(string path)
+        private static void CaptureBmp(string path)
         {
-            yield return new WaitForEndOfFrame();
             int w = Screen.width, h = Screen.height;
             var texture = new Texture2D(w, h, TextureFormat.RGB24, false);
             texture.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);

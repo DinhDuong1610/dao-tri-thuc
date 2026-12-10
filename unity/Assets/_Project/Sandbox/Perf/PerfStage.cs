@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Profiling;
+using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -8,6 +9,9 @@ namespace DaoTriThuc.Sandbox.Perf
     {
         public const float Fov = 32f;
         public const float Pitch = 52f;
+        public const float FrameAspect = 16f / 9f;
+        private static readonly ProfilerMarker CameraMarker = new ProfilerMarker("PerfStage.Camera");
+        private static readonly ProfilerMarker MonstersMarker = new ProfilerMarker("PerfStage.Monsters");
         // The T-121b camera looks from +X/-Z, toward the horned face of the gate.
         public const float InitialYaw = 315f;
 
@@ -24,10 +28,20 @@ namespace DaoTriThuc.Sandbox.Perf
         [SerializeField] private Vector3[] _frameCorners;
         [SerializeField] private Vector3[] _orbitOffsets;
         [SerializeField] private float _monsterSpeed;
+        [SerializeField] private Vector3 _battleFocus;
+        [SerializeField] private Vector3 _battleOffset;
+        [SerializeField] private float _battleShadows;
+        [SerializeField] private float _overviewShadows;
+        [SerializeField] private Renderer[] _robots;
+        [SerializeField] private MeshFilter _lowIslandFilter;
+        [SerializeField] private Mesh _lowIslandMesh;
+        private bool _battle;
 
         private PerfPath _path;
 
-        internal float CameraDistance => Vector3.Distance(_camera.transform.position, _focus);
+        internal float CameraDistance => Vector3.Distance(_camera.transform.position, _battle ? _battleFocus : _focus);
+        internal float ShadowDistance => _battle ? _battleShadows : _overviewShadows;
+        internal float FrameWidth => PerfMath.FrameWidth(-(_battle ? _battleOffset : _orbitOffsets[0]).z);
         internal int ActiveIslandLod { get; private set; }
         internal string PostProfileName => _post.sharedProfile.name;
 
@@ -44,6 +58,19 @@ namespace DaoTriThuc.Sandbox.Perf
             return Mathf.Clamp01(right) - Mathf.Clamp01(left);
         }
 
+        internal float[] RobotScreenHeights()
+        {
+            var heights = new float[_robots.Length];
+            for (int i = 0; i < heights.Length; i++)
+            {
+                Bounds bounds = _robots[i].bounds;
+                Vector3 top = _camera.WorldToViewportPoint(bounds.center + Vector3.up * bounds.extents.y);
+                Vector3 bottom = _camera.WorldToViewportPoint(bounds.center - Vector3.up * bounds.extents.y);
+                heights[i] = Mathf.Clamp01(top.y) - Mathf.Clamp01(bottom.y);
+            }
+            return heights;
+        }
+
         internal bool HasActiveGlobalPost()
         {
             var data = _camera.GetUniversalAdditionalCameraData();
@@ -54,7 +81,9 @@ namespace DaoTriThuc.Sandbox.Perf
 
         public void Configure(Camera camera, Light sun, Volume post, VolumeProfile highPost, VolumeProfile lowPost,
             LODGroup islandLods, GameObject extraScatter, Transform[] monsters, Vector3[] waypoints,
-            Vector3 focus, Vector3[] frameCorners, Vector3[] orbitOffsets, float monsterSpeed)
+            Vector3 focus, Vector3[] frameCorners, Vector3[] orbitOffsets, float monsterSpeed,
+            Vector3 battleFocus, Vector3 battleOffset, float battleShadows, float overviewShadows, Renderer[] robots,
+            MeshFilter lowIslandFilter, Mesh lowIslandMesh)
         {
             _camera = camera;
             _sun = sun;
@@ -69,16 +98,34 @@ namespace DaoTriThuc.Sandbox.Perf
             _frameCorners = frameCorners;
             _orbitOffsets = orbitOffsets;
             _monsterSpeed = monsterSpeed;
+            _battleFocus = battleFocus;
+            _battleOffset = battleOffset;
+            _battleShadows = battleShadows;
+            _overviewShadows = overviewShadows;
+            _robots = robots;
+            _lowIslandFilter = lowIslandFilter;
+            _lowIslandMesh = lowIslandMesh;
+            _battle = true;
             PoseCamera(0f);
         }
 
-        internal void Prepare(bool high, int density)
+        internal void Prepare(bool high, int density, bool battle, string variant)
         {
             _path = new PerfPath(_waypoints);
-            _sun.shadows = high ? LightShadows.Soft : LightShadows.Hard;
+            _battle = battle;
+            PoseCamera(0f);
+            _sun.shadows = (variant == "no-shadows" || variant == "original-low-uv-no-shadows") ? LightShadows.None :
+                high ? LightShadows.Soft : LightShadows.Hard;
+            if (variant == "always-animate")
+            {
+                foreach (var animator in GetComponentsInChildren<Animator>())
+                    animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            }
             _post.sharedProfile = high ? _highPost : _lowPost;
             // A fixed island LOD per quality keeps the benchmark comparable throughout the orbit.
             ActiveIslandLod = high ? 0 : 1;
+            if (!high && !variant.StartsWith("original-low-uv", System.StringComparison.Ordinal))
+                _lowIslandFilter.sharedMesh = _lowIslandMesh;
             _islandLods.ForceLOD(ActiveIslandLod);
             _extraScatter.SetActive(density == 2);
             PoseMonsters(0);
@@ -86,7 +133,13 @@ namespace DaoTriThuc.Sandbox.Perf
 
         internal void PoseCamera(float orbit)
         {
+            using var marker = CameraMarker.Auto();
             Quaternion rotation = Quaternion.Euler(Pitch, InitialYaw + 360f * orbit, 0f);
+            if (_battle)
+            {
+                _camera.transform.SetPositionAndRotation(_battleFocus + rotation * _battleOffset, rotation);
+                return;
+            }
             float sample = Mathf.Repeat(orbit, 1f) * _orbitOffsets.Length;
             int lower = (int)sample;
             Vector3 offset = Vector3.Lerp(_orbitOffsets[lower], _orbitOffsets[(lower + 1) % _orbitOffsets.Length],
@@ -96,6 +149,7 @@ namespace DaoTriThuc.Sandbox.Perf
 
         internal void PoseMonsters(double elapsed)
         {
+            using var marker = MonstersMarker.Auto();
             float travel = (float)((elapsed * _monsterSpeed) % _path.Length);
             for (int i = 0; i < _monsters.Length; i++)
             {

@@ -33,12 +33,13 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 throw new InvalidOperationException($"Placement needs mesh geometry on {terrain.name} and {road.name}.");
         }
 
-        public void AddBuildings(Transform parent, JObject island)
+        public Bounds AddBuildings(Transform parent, JObject island)
         {
             var grid = island["grid"];
             int columns = (int)grid["cols"];
             int rows = (int)grid["rows"];
             float cellSize = (float)grid["cellMm"] * 0.001f;
+            Bounds townHall = default;
             var catalog = island["catalog"].ToDictionary(entry => (string)entry["type"]);
             foreach (var item in island["starting"])
             {
@@ -59,7 +60,10 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 var cell = item["cell"];
                 var position = PerfMath.CellCenter((int)cell[0], (int)cell[1], cellSize, width, depth);
                 var building = PerfSceneBuilder.Building($"{model}_L{item["level"]}", parent, position, rotation);
-                _reserved.Add(PerfSceneBuilder.BoundsOf(building));
+                var bounds = PerfSceneBuilder.BoundsOf(building);
+                _reserved.Add(bounds);
+                if (type == "town_hall")
+                    townHall = bounds;
                 _reserved.Add(new Bounds(position, new Vector3(width * cellSize, 1f, depth * cellSize)));
             }
 
@@ -79,7 +83,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 _reserved.Add(new Bounds(position, new Vector3(cellSize, 1f, cellSize)));
                 _reserved.Add(PerfSceneBuilder.BoundsOf(house));
                 if (placed == houseCount)
-                    return;
+                    return townHall;
             }
 
             throw new InvalidOperationException($"Only {placed} of {houseCount} houses fit on the island.");
