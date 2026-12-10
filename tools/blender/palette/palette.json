@@ -69,6 +69,10 @@
     { "token": "monster-dark", "hex": "#552A97", "cell": [1, 6], "group": "brick-character", "note": "Quái tím đậm, bóng quái" },
     { "token": "magic-glow", "hex": "#C07CFF", "cell": [2, 6], "group": "fx", "note": "Sọc sáng quái, cổng quái" },
     { "token": "select-glow", "hex": "#3FE0FF", "cell": [3, 6], "group": "fx", "note": "Viền chọn công trình/bệ, sách L4" },
+    { "token": "monster-armor", "hex": "#464E57", "cell": [4, 6], "group": "brick-character", "note": "Giáp vai gai, giáp ngực, đai lưng quái xám đậm" },
+    { "token": "monster-armor-light", "hex": "#6A7480", "cell": [5, 6], "group": "brick-character", "note": "Viền sáng giáp, khóa đai, đinh tán quái" },
+    { "token": "monster-armor-dark", "hex": "#2C313A", "cell": [6, 6], "group": "brick-character", "note": "Khe giáp, dây đai tối, đường nét mặt quái" },
+    { "token": "monster-eye", "hex": "#FF4DA6", "cell": [7, 6], "group": "fx", "note": "Mắt sáng và cổ ngữ hồng-tím quái (emissive)" },
 
     { "token": "window-glass", "hex": "#3B5B8C", "cell": [0, 7], "group": "brick-accent", "note": "Kính cửa sổ" },
     { "token": "window-glow", "hex": "#FFE28A", "cell": [1, 7], "group": "brick-accent", "note": "Ánh đèn ấm cửa sổ/đèn lồng" },

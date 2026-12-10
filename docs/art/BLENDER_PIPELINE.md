@@ -94,6 +94,13 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
     - `A_Robot_Hit`: khung `1–11` (0,33 s, không loop).
     - `A_Robot_Die`: khung `1–31` (1,00 s, không loop, giữ khung cuối nằm ngửa).
   - Các vai robot (`SK_Robot_Archer`, sau này Pháo thủ/Pháp sư băng) dùng **cùng khung xương `ARM_Robot` và 4 clip**; trong Unity dùng `Rig = Generic`, `Avatar Definition = Create From This Model` (cho `SK_Robot_Base`) hoặc `Copy From Other Avatar` (cho các vai khác).
+- **Quái Minifigure (`art/blender/characters/Monster.blend`, T-124 — dùng chung cho Quái Thường và Quái Nhanh T-128)**:
+  - **Rig Generic chung (`ARM_Monster`)**: **12 bone** (`≤ 40`, skin cứng **1 bone/đỉnh**): trùng bộ tên bone chính với Robot — `root`, `hips`, `torso`, `head`, `arm_L`, `hand_L`, `arm_R`, `hand_R`, `leg_L`, `leg_R` — cộng 2 bone socket `head_socket` (con `head`, đỉnh đầu gắn hiệu ứng/thanh máu) và `hit_socket` (con `torso`, giữa ngực làm điểm đạn trúng). Tất cả 12 bone bật `use_deform = True` để FBX exporter (`use_armature_deform_only=True`) giữ nguyên socket.
+  - **4 clip chuẩn (30 fps, NLA Strips bật, All Actions tắt, Root Motion tắt)**:
+    - `A_Monster_Walk`: khung `1–25` (0,80 s, **loop**, khung 1 = khung 25, **tại chỗ không root motion**; độ dài bước một chu kỳ = **`1,15 m`**, khớp tốc độ game `1,5 m/s` ở `animator.speed ≈ 1,04`).
+    - `A_Monster_Hit`: khung `1–11` (0,33 s, không loop, giật lùi rồi về dáng đi).
+    - `A_Monster_Die`: khung `1–28` (0,90 s, không loop, ngã ngửa nằm phẳng trên sàn `Z = 0`, giữ khung cuối).
+    - `A_Monster_Idle`: khung `1–61` (2,00 s, **loop**, khung 1 = khung 61, dùng khi chờ ở cổng).
 - Clip `Attack` phải có Animation Event `OnHitFrame` (gắn trong importer Unity, ghi số khung trong cột `notes` của `ASSET_REGISTER.csv`).
 - Thiếu clip bổ sung (`Spawn`, `Victory`…) → ưu tiên tween rẻ trong Unity trước.
 - Mixamo (chỉ CL-1 tải, tài khoản Adobe) / Retarget addon ngoài: chỉ dùng khi có quyết định riêng của CL-1; ghi nguồn clip vào register.
