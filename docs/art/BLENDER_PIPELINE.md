@@ -48,7 +48,7 @@ Toàn bộ model 3D của dự án **tự dựng trực tiếp trong cửa sổ 
 | `lib/mesh_utils.py` | Dọn scene, khối mượt/bổ trợ (`box`, `cylinder`, `roof_prism`, `wedge`, `sphere`, `arch_door`), gộp mesh (`pivot="bottom_center"` hoặc `"origin"`, `preserve_materials`) | `clear_scene`, `make_*`, `join_objects` / `merge` |
 | `lib/export_utils.py` | Thống kê tris/verts/dims, kiểm ngân sách P-34 rev 2, xuất FBX không nhúng texture (`path_mode="AUTO"`) | `stats`, `check_budget`, `export_fbx` |
 | `preview/preview.py` | Cảnh EEVEE chuẩn ART_BIBLE §5/§7 (FOV 32°, pitch 52°, yaw 45°, nắng chiều + bóng xanh-tím), xuất 4 ảnh WebP 1920×1080 | `--fbx`, `--out`, `--prefix`, `render_previews` |
-| `models/buildings/house.py` | Script lịch sử (T-120b). **Bản gốc hiện tại của công trình là file `.blend` tại `art/blender/buildings/`** (P-33 rev 2): `SM_Bld_House.blend` (T-120c), `SM_Bld_TownHall_L2.blend`, `SM_Bld_Barracks_L1.blend`, `SM_Bld_Storage_L1.blend` (T-122). | — |
+| `models/buildings/house.py` | Script lịch sử (T-120b). **Bản gốc hiện tại của công trình là file `.blend` tại `art/blender/buildings/`** (P-33 rev 2): `SM_Bld_House.blend` (T-120c), `SM_Bld_TownHall_L2.blend`, `SM_Bld_Barracks_L1.blend`, `SM_Bld_Storage_L1.blend` (T-122), `SM_Bld_TownHall_L3.blend`, `SM_Bld_TownHall_L4.blend`, `SM_Bld_Workshop_L1.blend`, `SM_Bld_Workshop_L2.blend`, `SM_Bld_Workshop_L3.blend` (T-126a). | — |
 | `models/environment/*.py` | Script lịch sử (T-121). **Bản gốc hiện tại của bộ Đảo chuẩn 24×14 (6 FBX + `scatter_standard.json`) là file `.blend` tại `art/blender/environment/Island_Standard.blend` (T-121b, P-33 rev 2)** dựng trực tiếp qua Blender MCP. | — |
 
 Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả trong Blender MCP lẫn headless `--factory-startup`.
