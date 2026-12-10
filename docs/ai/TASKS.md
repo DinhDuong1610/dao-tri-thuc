@@ -17,7 +17,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | S-06 | Spike hiệu năng: cảnh đảo chuẩn (3 công trình + 8 nhà, 5 Xạ thủ, 13 quái đi, cây rải ×1/×2) + build đo fps High/Low | CX-3 | `dtt-wt/S-06-perf` | docs/ai/tasks/S-06.md | Done | PR #41; Iris Xe: High 1080p 113 fps (1% 54), Low 720p 343 fps; bóng 150 m; chờ P-34 rev 3 + G1a |
 | T-121c | Sửa pháp tuyến bãi cát/vách quay vào trong của `SM_Env_IslandBase` (LOD0+LOD1), xuất lại FBX | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121c.md | Done | PR #42; 0 mặt lật ở LOD0/LOD1 |
 | G1a | PM duyệt bộ mẫu (10/12): **duyệt các model** (đảo, 3 công trình, Xạ thủ, quái); **chưa duyệt cảnh tổng** → T-121d, T-133, S-06b rồi xem lại (vòng 2) | PM | — | docs/ai/reports/G1a/ | InProgress | Cảnh: đảo trống/công trình nhỏ, cỏ gắt, biển phẳng, tường mảnh; High 1080p đo lại 87/42 (1% < 45) |
-| T-121d | Mặt cỏ nhiều sắc, mép cỏ/vách, tường thành cao dày + cổng vòm theo concept | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121d.md | Assigned | Song song T-133 |
+| T-121d | Mặt cỏ nhiều sắc, mép cỏ/vách, tường thành cao dày + cổng vòm theo concept | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121d.md | Done | PR #44 sau 1 vòng sửa cỏ; LOD0 38,7k; PerfIsland High 1080p 116/45 |
 | T-133 | Shader nước stylized URP (sâu/nông, bọt viền bờ, gợn) + áp vào cảnh đo | CX-3 | `dtt-wt/T-133-water` | docs/ai/tasks/T-133.md | Assigned | Song song T-121d |
 | S-06b | Camera `battle` gần (góc KEY-BATTLE) + `overview`; tìm nguyên nhân 1% thấp; đo lại 3 lượt trung vị; ảnh G1a-r2 | CX-3 | `dtt-wt/S-06b-perf` | docs/ai/tasks/S-06b.md | Backlog | Chờ T-121d + T-133 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
