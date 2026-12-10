@@ -275,4 +275,4 @@ Dựng lại **2 cảnh 3D chuẩn** khớp ảnh đã khóa tại `docs/art/con
 **Tiêu chí đạt**:
 - Khớp ngôn ngữ gạch nhựa B2 + địa hình mượt, bảng màu §6, ánh sáng nắng chiều & bóng xanh-tím §7, tỉ lệ nhân vật & công trình §8, góc camera §5.
 - Điểm ArtCheck toàn cảnh ≥ **8/10** (CL-1 chấm, PM xác nhận *"cùng phong cách B2"*).
-- Đạt ngân sách §9 (High ≤ 500k tris / ≤ 250 batch trên Intel Iris Xe; Low ≤ 250k tris); mọi asset trong cảnh có `status=verified`.
+- Đạt ngân sách §9 (P-34 rev 3: High ≤ 900k tris / ≤ 450 batch, Low ≤ 500k / ≤ 300, đếm cả bóng); mọi asset trong cảnh có `status=verified`.
