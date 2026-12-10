@@ -1,5 +1,14 @@
 # Handoff
 
+## 10/12/2026 (tối) — CL-1: robot, quái, S-06, P-34 rev 3, T-121c, G1a vòng 1
+
+- Merge: T-123 robot Xạ thủ (PR #39), T-124 quái thường (PR #40), S-06 spike hiệu năng (PR #41), T-121c sửa pháp tuyến đảo (PR #42), sửa builder ghi override prefab + bằng chứng G1a (PR #43).
+- P-34 rev 3 chốt (FPS là tiêu chí chính; bóng phủ đảo ~150 m; trần tris/batches đếm cả bóng). ART_BIBLE §5/§9 theo rev 3.
+- **G1a vòng 1**: PM duyệt model, chưa duyệt cảnh. Mở T-121d (GM-1, đất + tường), T-133 (CX-3, nước) song song; sau đó S-06b (CX-3, camera `battle`, 1% thấp, đo lại) → ảnh `docs/ai/reports/G1a-r2/` → PM xem vòng 2.
+- Đo lại cùng máy dao động lớn: High 1080p 113/54 → 86–87/41–42; nghi nhiệt, chưa kiểm chứng (S-06b làm).
+- Còn treo: loop Idle + OnHit khung 12 (robot), animator speed ≈1,04 (quái) khi lắp trận (T-131); CX-3 sửa mất `_EMISSION` khi `-nographics`; CX-2 endpoint cờ hướng dẫn. T-125…T-130 chỉ cần model đã duyệt — GM-1 nhận sau T-121d.
+- Lệnh đo: `tools/build/build-perf.ps1 -ProjectPath .\unity -Out .\Builds\Perf`; `tools/build/run-perf.ps1 -Exe .\Builds\Perf\PerfIsland.exe -Out .\TestResults\perf`.
+
 ## 10/12/2026 — CL-1: cổng GC đạt; UI game xong phần UXML
 
 - **GC đạt (PM chốt 10/12)**: duyệt Vòng 2 gọn T-141 (PR #24); ảnh hiện có đủ để dựng. Ảnh bổ sung (vd robot theo vai xoay 3 góc, mặt sau/trên công trình) chỉ làm theo lô khi tới món cần.

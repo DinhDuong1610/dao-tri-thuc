@@ -169,7 +169,7 @@ Mọi model tĩnh dùng chung **một material** `M_Palette_Main` trỏ vào `un
   - **Không viền đen (no cel-outline)**. Viền chọn công trình / ô đặt quân dùng phát sáng cyan `select-glow` (`#3FE0FF`).
 - **Ánh sáng chuẩn — Nắng chiều vàng ấm** (một preset cho mọi scene game & `tools/blender/preview/preview.py`):
   - **Directional Sun**: vàng ấm `#FFE8BC` (hoặc `#FFF1D6`), cường độ `1.3–1.4` trong Unity (`~2.8` trong EEVEE), chiếu từ **trên-trái** (góc X `46–50°`, Y `−35°`), bóng đổ dài mềm.
-  - **Bóng & Ambient xanh-tím lạnh**: Sky/Equator/Ground gradient ngả xanh-tím mềm (trời `#B8D4F8`, xích đạo `#C6C4E8`, bóng đất `#7A80A8`) để mặt khuất nắng giữ độ trong trẻo đúng ảnh `KEY-ISLAND` / `BLD-KIT-DECOR`; shadow distance ≤ 50–60 m, 2 cascade.
+  - **Bóng & Ambient xanh-tím lạnh**: Sky/Equator/Ground gradient ngả xanh-tím mềm (trời `#B8D4F8`, xích đạo `#C6C4E8`, bóng đất `#7A80A8`) để mặt khuất nắng giữ độ trong trẻo đúng ảnh `KEY-ISLAND` / `BLD-KIT-DECOR`; shadow distance phủ khung nhìn camera (≈ 150 m khi nhìn toàn đảo), High 2 cascade mềm, Low 1 cascade cứng (P-34 rev 3).
 - **Hậu kỳ (URP Volume)**: Tonemapping Neutral/ACES, Color Adjustments (saturation +8–12, contrast +4), Bloom nhẹ cho các chi tiết emissive (`robot-eye`, `select-glow`, `window-glow`, sách L4 — threshold `1.0`, intensity `0.25–0.30`), Vignette `0.12`. Không DOF, không motion blur, không SSAO nặng.
 - **Nước**: shader stylized mượt (chuyển màu `#4FD6D2` → `#1E8CC8` theo độ sâu + bọt trắng viền bờ `#F2FBFF` + gợn UV nhẹ), không phản chiếu realtime.
 
