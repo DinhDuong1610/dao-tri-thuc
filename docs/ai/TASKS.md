@@ -15,7 +15,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-123 | Robot gốc + Xạ thủ Lv1 trong Blender: model, rig Generic + socket, 4 clip Idle/Attack/Hit/Die | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-123.md | Done | PR #39, PM duyệt; còn đặt loop Idle + sự kiện OnHit khung 12 khi lắp trận |
 | T-124 | Quái thường trong Blender: model, rig Generic + socket, clip Walk/Hit/Die (+Idle tùy chọn) | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-124.md | Done | PR #40, PM duyệt; Walk 1,15 m/chu kỳ → animator speed ≈1,04 ở 1,5 m/s khi lắp trận |
 | S-06 | Spike hiệu năng: cảnh đảo chuẩn (3 công trình + 8 nhà, 5 Xạ thủ, 13 quái đi, cây rải ×1/×2) + build đo fps High/Low | CX-3 | `dtt-wt/S-06-perf` | docs/ai/tasks/S-06.md | Done | PR #41; Iris Xe: High 1080p 113 fps (1% 54), Low 720p 343 fps; bóng 150 m; chờ P-34 rev 3 + G1a |
-| T-121c | Sửa pháp tuyến bãi cát/vách quay vào trong của `SM_Env_IslandBase` (LOD0+LOD1), xuất lại FBX | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121c.md | InProgress | Trước G1a |
+| T-121c | Sửa pháp tuyến bãi cát/vách quay vào trong của `SM_Env_IslandBase` (LOD0+LOD1), xuất lại FBX | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121c.md | Done | PR #42; 0 mặt lật ở LOD0/LOD1 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
