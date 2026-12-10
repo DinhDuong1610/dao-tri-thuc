@@ -86,12 +86,17 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
 
 ## 6. Animation và retarget
 
-- Ưu tiên gói nhân vật **có sẵn clip** ART_BIBLE §4; thiếu clip → tween Unity trước.
-- Clip `Attack` phải có Animation Event `OnHitFrame` (gắn trong importer Unity, ghi số khung trong notes register).
-- Socket `muzzle` (điểm xuất tên/đạn pháo/băng), `head`, `back` (phụ kiện nâng cấp Lv3): ưu tiên bone/empty có sẵn; không có → `add_sockets.py`.
-- Rig: `Generic` cho robot/quái chibi; robot cùng bộ chia sẻ clip bằng **Avatar Definition = Copy From Other Avatar** (avatar của robot gốc).
-- Mixamo (chỉ CL-1 tải, tài khoản Adobe): rig humanoid 65 bone → import `Humanoid` nếu nhân vật đích là humanoid; chibi đầu to thường lệch tỉ lệ → kiểm kỹ, chấp nhận chỉ khi qua ArtCheck.
-- Retarget rig khác nhau bằng addon (Rokoko, Auto-Rig): cần cài thêm → **CL-1 duyệt**. Ghi nguồn clip vào register.
+- **Robot quân ta (`art/blender/characters/Robot.blend`, T-123)**:
+  - **Rig Generic chung (`ARM_Robot`)**: **14 bone** (`≤ 40`, skin cứng **1 bone/đỉnh**): `root`, `hips`, `torso`, `head`, `arm_L`, `hand_L`, `arm_R`, `hand_R`, `leg_L`, `leg_R` + 4 bone socket `head_socket` (con `head`), `back_socket` (con `torso`), `weapon_socket` (con `hand_R`), `muzzle` (con `weapon_socket`, đầu mũi nỏ). Tất cả 14 bone bật `use_deform = True` để FBX exporter (`use_armature_deform_only=True`) giữ nguyên socket.
+  - **4 clip chuẩn (30 fps, NLA Strips bật, All Actions tắt, Root Motion tắt)**:
+    - `A_Robot_Idle`: khung `1–61` (2,00 s, **loop**, khung 1 = khung 61).
+    - `A_Robot_Attack`: khung `1–25` (0,80 s, không loop, **`OnHitFrame = 12`** tại 0,40 s).
+    - `A_Robot_Hit`: khung `1–11` (0,33 s, không loop).
+    - `A_Robot_Die`: khung `1–31` (1,00 s, không loop, giữ khung cuối nằm ngửa).
+  - Các vai robot (`SK_Robot_Archer`, sau này Pháo thủ/Pháp sư băng) dùng **cùng khung xương `ARM_Robot` và 4 clip**; trong Unity dùng `Rig = Generic`, `Avatar Definition = Create From This Model` (cho `SK_Robot_Base`) hoặc `Copy From Other Avatar` (cho các vai khác).
+- Clip `Attack` phải có Animation Event `OnHitFrame` (gắn trong importer Unity, ghi số khung trong cột `notes` của `ASSET_REGISTER.csv`).
+- Thiếu clip bổ sung (`Spawn`, `Victory`…) → ưu tiên tween rẻ trong Unity trước.
+- Mixamo (chỉ CL-1 tải, tài khoản Adobe) / Retarget addon ngoài: chỉ dùng khi có quyết định riêng của CL-1; ghi nguồn clip vào register.
 - 30 fps; Root motion tắt (di chuyển bằng code).
 
 ## 7. Blender MCP (công cụ chính qua Antigravity — P-32, P-33 rev 2, P-35)
