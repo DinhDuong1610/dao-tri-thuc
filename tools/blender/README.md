@@ -14,6 +14,7 @@ Toàn bộ model 3D của dự án được dựng tái lập bằng script Pyth
 | `lib/export_utils.py` | `BUDGETS` (P-34 rev 2), `stats(obj)`, `check_budget(obj, kind)`, `export_fbx(obj, path, kind)` (`path_mode="AUTO"`, `embed_textures=False` — không tạo `.fbm/`). |
 | `preview/preview.py` | Cảnh EEVEE chuẩn ART_BIBLE §5/§7 (FOV 32°, pitch 52°, yaw 45°, nắng chiều vàng ấm `#FFE8BC`, bóng xanh-tím mềm `#B8C6F0`/`#9EA8E4`, nền biển `#4FD6D2`), xuất 4 ảnh WebP 1920×1080 (`game_cam`, `front`, `34`, `top`). |
 | `models/buildings/house.py` | Script lịch sử (T-120/T-120b). **Bản gốc hiện tại của `SM_Bld_House` là file `.blend` tại `art/blender/buildings/SM_Bld_House.blend` (P-33 rev 2)** dựng trực tiếp qua Blender MCP. |
+| `models/environment/*.py` | Script lịch sử (T-121). **Bản gốc hiện tại của bộ Đảo chuẩn 24×14 (`SM_Env_IslandBase`, `Path_Standard`, `Gate`, `Pedestal`, `Palm`, `Bush`) là `art/blender/environment/Island_Standard.blend` + `scatter_standard.json` (T-121b, P-33 rev 2)** dựng trực tiếp qua Blender MCP. |
 
 ## Lệnh chạy nhanh
 
