@@ -1,14 +1,14 @@
 ﻿<#
 .SYNOPSIS
-  Đo 5 tổ hợp S-06, xuất JSON, player log và summary.md.
+  Đo PerfIsland theo P-34 rev 3 hoặc chạy lượt chẩn đoán và chụp ảnh.
 .NOTES
-  Mã 0 khi thu đủ dữ liệu, kể cả khi FPS thấp hơn ngưỡng.
-  Mã 1 khi có lượt chạy lỗi. Mã 2 khi không thể khởi tạo bộ đo.
+  Mã 0 khi đủ dữ liệu, 1 khi có lượt lỗi, 2 khi không thể khởi tạo.
 #>
 [CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)][string]$Exe,
-  [Parameter(Mandatory = $true)][string]$Out
+  [Parameter(Mandatory = $true)][string]$Out,
+  [ValidateSet('Benchmark', 'Profile', 'Capture')][string]$Mode = 'Benchmark'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,10 +20,41 @@ function Format-Number($Value, [string]$Format = '0.00') {
   return ([double]$Value).ToString($Format, $invariant)
 }
 
-function Verdict([bool]$Fails, [bool]$Missing) {
-  if ($Fails) { return 'Không đạt' }
-  if ($Missing) { return 'Chưa đủ dữ liệu' }
-  return 'Đạt'
+function Get-Median($Values) {
+  if ($Values.Count -ne 3 -or $Values -contains $null) { return $null }
+  $sorted = @($Values | Sort-Object)
+  return $sorted[1]
+}
+
+function Get-MachineState {
+  $scheme = $ac = $clocks = $zones = $null
+  try {
+    $powercfg = & powercfg.exe /getactivescheme 2>$null
+    if ($LASTEXITCODE -eq 0) { $scheme = $powercfg -join ' ' }
+  } catch { }
+  try {
+    Add-Type -AssemblyName System.Windows.Forms
+    $ac = [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus.ToString()
+  } catch { }
+  try {
+    $clocks = @(Get-CimInstance Win32_Processor -OperationTimeoutSec 5 |
+      Select-Object DeviceID, CurrentClockSpeed, MaxClockSpeed)
+  } catch { }
+  try {
+    $zones = @(Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -OperationTimeoutSec 5 |
+      Select-Object InstanceName, @{ Name = 'Celsius'; Expression = { [math]::Round($_.CurrentTemperature / 10 - 273.15, 1) } })
+  } catch { }
+  return @{
+    time = [DateTimeOffset]::Now.ToString('o')
+    powerPlan = $scheme
+    powerLine = $ac
+    cpuClockMHz = $clocks
+    acpiThermalZones = $zones
+  }
+}
+
+function New-Configuration($Quality, $Width, $Height, $Density, $Camera, $Variant = 'default') {
+  return @{ Quality = $Quality; Width = $Width; Height = $Height; Density = $Density; Camera = $Camera; Variant = $Variant }
 }
 
 try {
@@ -31,103 +62,190 @@ try {
   if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) { throw "Không thấy player ($Exe)." }
   $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
   [System.IO.Directory]::CreateDirectory($output) | Out-Null
-  $summary = Join-Path $output 'summary.md'
 } catch {
   Write-Host $_.Exception.Message -ForegroundColor Red
   exit 2
 }
 
-$runs = @(
-  @{ Quality = 'High'; Width = 1920; Height = 1080; Density = 1; Gate = $true },
-  @{ Quality = 'High'; Width = 1280; Height = 720; Density = 1; Gate = $false },
-  @{ Quality = 'Low'; Width = 1920; Height = 1080; Density = 1; Gate = $false },
-  @{ Quality = 'Low'; Width = 1280; Height = 720; Density = 1; Gate = $true },
-  @{ Quality = 'High'; Width = 1920; Height = 1080; Density = 2; Gate = $false }
-)
-
-$lines = [System.Collections.Generic.List[string]]::new()
-$lines.AddRange([string[]]@(
-  '# S-06 — Kết quả đo PerfIsland',
-  '',
-  'Warmup 5 s, đo 30 s. FPS xét theo trung bình, tam giác và batch xét theo đỉnh.',
-  '',
-  'Ngưỡng High ≥ 45 FPS (mục tiêu ≥ 60), ≤ 500.000 tam giác. Ngưỡng Low ≥ 30 FPS, ≤ 250.000 tam giác. Cả hai ≤ 250 batch.',
-  'Hai dòng G1a dùng độ phân giải và mật độ chuẩn. Ba dòng Tham chiếu dùng cùng ngưỡng theo chất lượng.',
-  '',
-  '| Chất lượng | Độ phân giải | Mật độ | Mốc | FPS TB | FPS 1% thấp | ms TB / P50 / P95 / P99 | Tam giác TB / Max | Batch TB / Max | SetPass TB / Max | Gfx MiB | FPS | Tam giác | Batch | Tổng |',
-  '| --- | --- | ---: | --- | ---: | ---: | --- | --- | --- | --- | ---: | --- | --- | --- | --- |'
-))
-$details = [System.Collections.Generic.List[string]]::new()
-$machine = $null
-$failed = $false
-foreach ($run in $runs) {
-  $dimensions = '{0}×{1}' -f $run.Width, $run.Height
-  $stem = 'perf-{0}-{1}x{2}-d{3}' -f $run.Quality.ToLowerInvariant(), $run.Width, $run.Height, $run.Density
-  $json = Join-Path $output "$stem.json"
-  $log = Join-Path $output "$stem.log"
-  $gate = if ($run.Gate) { 'G1a' } else { 'Tham chiếu' }
-  $row = "| $($run.Quality) | $dimensions | $($run.Density) | $gate |"
-  Write-Host "Đang đo $stem"
-  try {
-    [System.IO.File]::Delete($json)
-    [System.IO.File]::Delete($log)
-    $argsForPlayer = @('-perfQuality', $run.Quality, '-perfDensity', $run.Density, '-perfSeconds', 30,
-      '-perfWarmup', 5, '-perfOut', ('"{0}"' -f $json), '-perfShots', ('"{0}"' -f (Join-Path $output 'shots')), '-screen-width', $run.Width,
-      '-screen-height', $run.Height, '-screen-fullscreen', 0, '-logFile', ('"{0}"' -f $log))
-    $proc = Start-Process -FilePath $exePath -ArgumentList $argsForPlayer -PassThru
-    try {
-      $null = $proc.Handle
-      if (-not $proc.WaitForExit(180000)) {
-        $proc.Kill()
-        throw 'Quá 180 giây.'
-      }
-      if ($proc.ExitCode -ne 0) { throw "Player thoát mã $($proc.ExitCode)." }
-    } finally {
-      $proc.Dispose()
-    }
-    $data = Get-Content -LiteralPath $json -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($data.quality -cne $run.Quality -or $data.density -ne $run.Density -or
-        $data.resolution.width -ne $run.Width -or $data.resolution.height -ne $run.Height -or
-        $data.frames -le 0 -or $data.seconds -lt 30 -or $data.fpsAvg -le 0) {
-      throw "JSON sai tổ hợp, độ phân giải hoặc thời lượng đo ($json)."
-    }
-    if ($null -eq $machine) {
-      $machine = '- Máy đo **{0}** · {1} · RAM {2} MiB' -f $data.gpu, $data.cpu, $data.ram
-    }
-    $fpsMin = if ($run.Quality -eq 'High') { 45 } else { 30 }
-    $triMax = if ($run.Quality -eq 'High') { 500000 } else { 250000 }
-    $fpsBad = $data.fpsAvg -lt $fpsMin
-    $triBad = $null -ne $data.trisMax -and $data.trisMax -gt $triMax
-    $batchBad = $null -ne $data.batchesMax -and $data.batchesMax -gt 250
-    $fpsStatus = Verdict $fpsBad $false
-    if ($run.Quality -eq 'High' -and $data.fpsAvg -ge 60) { $fpsStatus = 'Đạt mục tiêu' }
-    $triStatus = Verdict $triBad ($null -eq $data.trisMax)
-    $batchStatus = Verdict $batchBad ($null -eq $data.batchesMax)
-    $overall = Verdict ($fpsBad -or $triBad -or $batchBad) ($null -eq $data.trisMax -or $null -eq $data.batchesMax)
-    $times = @($data.frameMsAvg, $data.frameMsP50, $data.frameMsP95, $data.frameMsP99) |
-      ForEach-Object { Format-Number $_ }
-    $triangles = "$(Format-Number $data.trisAvg '0') / $(Format-Number $data.trisMax '0')"
-    $batches = "$(Format-Number $data.batchesAvg '0') / $(Format-Number $data.batchesMax '0')"
-    $setPass = "$(Format-Number $data.setPassAvg '0') / $(Format-Number $data.setPassMax '0')"
-    $lines.Add("$row $(Format-Number $data.fpsAvg) | $(Format-Number $data.fps1Low) | $($times -join ' / ') | " +
-      "$triangles | $batches | $setPass | $(Format-Number $data.gfxMemMB) | $fpsStatus | $triStatus | $batchStatus | $overall |")
-    foreach ($counter in $data.unavailableCounters.PSObject.Properties) {
-      $details.Add(('- [{0}.json]({0}.json) · {1} · {2}' -f $stem, $counter.Name, $counter.Value))
-    }
-  } catch {
-    $failed = $true
-    $lines.Add("$row — | — | — | — | — | — | — | — | — | — | Lỗi lượt đo |")
-    $details.Add(('- [{0}.log]({0}.log) · {1}' -f $stem, $_.Exception.Message))
-    Write-Host $_.Exception.Message -ForegroundColor Red
+$repeats = 1
+$seconds = 30
+switch ($Mode) {
+  'Benchmark' {
+    $repeats = 3
+    $runs = @(
+      (New-Configuration High 1920 1080 1 battle)
+      (New-Configuration High 1280 720 1 battle)
+      (New-Configuration Low 1920 1080 1 battle)
+      (New-Configuration Low 1280 720 1 battle)
+      (New-Configuration High 1920 1080 2 overview)
+    )
+  }
+  'Profile' {
+    $runs = @(
+      (New-Configuration High 1920 1080 1 battle)
+      (New-Configuration High 1920 1080 1 battle always-animate)
+      (New-Configuration High 1920 1080 1 battle no-shadows)
+      (New-Configuration High 1920 1080 1 battle vsync)
+      (New-Configuration High 1920 1080 1 overview)
+    )
+  }
+  'Capture' {
+    $runs = @(
+      (New-Configuration High 1920 1080 1 battle)
+      (New-Configuration High 1920 1080 1 overview)
+      (New-Configuration Low 1280 720 1 overview)
+      (New-Configuration Low 1280 720 1 overview original-low-uv)
+      (New-Configuration Low 1280 720 1 overview no-shadows)
+      (New-Configuration Low 1280 720 1 overview original-low-uv-no-shadows)
+    )
   }
 }
 
-if ($machine) { $details.Insert(0, $machine) }
-if ($details.Count -gt 0) {
-  $lines.Add('')
-  $lines.AddRange($details)
+$results = @{}
+$machine = $null
+$failed = $false
+$first = $true
+for ($round = 1; $round -le $repeats; $round++) {
+  foreach ($run in $runs) {
+    if (-not $first -and $Mode -ne 'Capture') {
+      Write-Host 'Nghỉ 60 giây trước lượt tiếp theo.'
+      Start-Sleep -Seconds 60
+    }
+    $first = $false
+    $key = 'perf-{0}-{1}x{2}-d{3}-{4}-{5}' -f $run.Quality.ToLowerInvariant(),
+      $run.Width, $run.Height, $run.Density, $run.Camera, $run.Variant
+    $stem = "$key-r$round"
+    $json = Join-Path $output "$stem.json"
+    $log = Join-Path $output "$stem.log"
+    $raw = Join-Path $output "$stem.raw"
+    $shots = Join-Path $output $stem
+    if (-not $results.ContainsKey($key)) { $results[$key] = [System.Collections.Generic.List[object]]::new() }
+    Write-Host "Đang chạy $stem"
+    $before = Get-MachineState
+    try {
+      [System.IO.File]::Delete($json)
+      [System.IO.File]::Delete($log)
+      $playerArgs = @('-perfQuality', $run.Quality, '-perfDensity', $run.Density, '-perfCamera', $run.Camera,
+        '-perfVariant', $run.Variant, '-perfSeconds', $seconds, '-perfWarmup', 5, '-perfOut', ('"{0}"' -f $json),
+        '-screen-width', $run.Width, '-screen-height', $run.Height, '-screen-fullscreen', 0, '-logFile', ('"{0}"' -f $log))
+      if ($Mode -eq 'Profile') {
+        [System.IO.File]::Delete($raw)
+        $playerArgs += @('-perfProfile', ('"{0}"' -f $raw))
+      }
+      if ($Mode -eq 'Capture') {
+        [System.IO.Directory]::CreateDirectory($shots) | Out-Null
+        $shot = Join-Path $shots ('shot-{0}-{1}x{2}-d{3}-1.bmp' -f $run.Quality.ToLowerInvariant(),
+          $run.Width, $run.Height, $run.Density)
+        [System.IO.File]::Delete($shot)
+        $playerArgs += @('-perfShots', ('"{0}"' -f $shots))
+      }
+      $proc = Start-Process -FilePath $exePath -ArgumentList $playerArgs -PassThru
+      try {
+        $null = $proc.Handle
+        if (-not $proc.WaitForExit(180000)) {
+          $proc.Kill()
+          throw 'Quá 180 giây.'
+        }
+        if ($proc.ExitCode -ne 0) { throw "Player thoát mã $($proc.ExitCode)." }
+      } finally {
+        $proc.Dispose()
+      }
+      $after = Get-MachineState
+      $data = Get-Content -LiteralPath $json -Raw -Encoding UTF8 | ConvertFrom-Json
+      if ($data.quality -cne $run.Quality -or $data.density -ne $run.Density -or
+          $data.camera -cne $run.Camera -or $data.variant -cne $run.Variant -or
+          $data.resolution.width -ne $run.Width -or $data.resolution.height -ne $run.Height -or
+          $data.frames -le 0 -or $data.seconds -lt $seconds -or $data.fpsAvg -le 0 -or $data.fps1Low -le 0) {
+        throw "JSON sai tổ hợp, độ phân giải hoặc thời lượng ($json)."
+      }
+      if ($Mode -eq 'Profile' -and (Get-Item -LiteralPath $raw).Length -le 0) {
+        throw "Profiler ghi file rỗng ($raw)."
+      }
+      if ($Mode -eq 'Capture' -and (Get-Item -LiteralPath $shot).Length -le 54) {
+        throw "Ảnh BMP không hợp lệ ($shot)."
+      }
+      if ($null -eq $machine) {
+        $machine = '- Máy đo **{0}** · {1} · RAM {2} MiB' -f $data.gpu, $data.cpu, $data.ram
+      }
+      $results[$key].Add(@{ Stem = $stem; Data = $data; Error = $null })
+    } catch {
+      $after = Get-MachineState
+      $failed = $true
+      $results[$key].Add(@{ Stem = $stem; Data = $null; Error = $_.Exception.Message })
+      Write-Host $_.Exception.Message -ForegroundColor Red
+    }
+    $telemetry = @{ before = $before; after = $after } | ConvertTo-Json -Depth 6
+    [System.IO.File]::WriteAllText((Join-Path $output "$stem-machine.json"), $telemetry, $utf8)
+  }
 }
+
+$lines = [System.Collections.Generic.List[string]]::new()
+$lines.Add("# S-06b — $Mode")
+$lines.Add('')
+if ($machine) { $lines.Add($machine); $lines.Add('') }
+if ($Mode -eq 'Benchmark') {
+  $lines.Add('Warmup 5 s, đo 30 s/lượt, nghỉ 60 s giữa mọi lượt. FPS và P99 dùng trung vị 3 lượt. Trần tam giác và batch xét theo đỉnh lớn nhất của 3 lượt.')
+  $lines.Add('')
+  $lines.Add('| Cấu hình | FPS TB | FPS 1% thấp | P99 ms | Tam giác đỉnh | Batch đỉnh | P-34 rev 3 |')
+  $lines.Add('| --- | ---: | ---: | ---: | ---: | ---: | --- |')
+  foreach ($run in $runs) {
+    $key = 'perf-{0}-{1}x{2}-d{3}-{4}-{5}' -f $run.Quality.ToLowerInvariant(),
+      $run.Width, $run.Height, $run.Density, $run.Camera, $run.Variant
+    $valid = @($results[$key] | Where-Object { $null -ne $_.Data } | ForEach-Object { $_.Data })
+    $avg = Get-Median @($valid | ForEach-Object { $_.fpsAvg })
+    $low = Get-Median @($valid | ForEach-Object { $_.fps1Low })
+    $p99 = Get-Median @($valid | ForEach-Object { $_.frameMsP99 })
+    $tris = $batches = $null
+    if ($valid.Count -eq 3 -and @($valid | Where-Object { $null -eq $_.trisMax }).Count -eq 0) {
+      $tris = ($valid.trisMax | Measure-Object -Maximum).Maximum
+    }
+    if ($valid.Count -eq 3 -and @($valid | Where-Object { $null -eq $_.batchesMax }).Count -eq 0) {
+      $batches = ($valid.batchesMax | Measure-Object -Maximum).Maximum
+    }
+    $gate = $run.Camera -eq 'battle' -and (($run.Quality -eq 'High' -and $run.Height -eq 1080) -or
+      ($run.Quality -eq 'Low' -and $run.Height -eq 720))
+    $verdict = 'Tham chiếu'
+    if ($gate) {
+      $high = $run.Quality -eq 'High'
+      $fpsFloor = if ($high) { 60 } else { 30 }
+      $triCeiling = if ($high) { 900000 } else { 500000 }
+      $batchCeiling = if ($high) { 450 } else { 300 }
+      $verdict = if (($null -ne $avg -and ($avg -lt $fpsFloor -or ($high -and $low -lt 45))) -or
+        ($null -ne $tris -and $tris -gt $triCeiling) -or ($null -ne $batches -and $batches -gt $batchCeiling)) {
+        'Không đạt'
+      } elseif ($null -eq $avg -or $null -eq $tris -or $null -eq $batches) {
+        'Chưa đủ dữ liệu'
+      } else { 'Đạt' }
+    }
+    $name = "$($run.Quality) $($run.Width)×$($run.Height) ×$($run.Density) $($run.Camera)"
+    $lines.Add("| $name | $(Format-Number $avg) | $(Format-Number $low) | $(Format-Number $p99) | " +
+      "$(Format-Number $tris '0') | $(Format-Number $batches '0') | $verdict |")
+  }
+  $lines.Add('')
+}
+$lines.Add('| Lượt | FPS TB | FPS 1% thấp | P99 ms | Log | Máy trước/sau | Trace / ảnh |')
+$lines.Add('| --- | ---: | ---: | ---: | --- | --- | --- |')
+foreach ($key in ($results.Keys | Sort-Object)) {
+  foreach ($item in $results[$key]) {
+    $stem = $item.Stem
+    $data = $item.Data
+    $artifact = '—'
+    if ($data -and $Mode -eq 'Profile') { $artifact = "[raw]($stem.raw)" }
+    if ($data -and $Mode -eq 'Capture') { $artifact = "[BMP]($stem/)" }
+    $name = if ($data) { "[$stem]($stem.json)" } else { $stem }
+    $lines.Add("| $name | $(Format-Number $data.fpsAvg) | $(Format-Number $data.fps1Low) | " +
+      "$(Format-Number $data.frameMsP99) | [log]($stem.log) | [máy]($stem-machine.json) | $artifact |")
+  }
+}
+$lines.Add('')
+foreach ($items in $results.Values) {
+  foreach ($item in $items) {
+    if ($item.Error) { $lines.Add("- $($item.Stem) · $($item.Error)") }
+  }
+}
+
 try {
+  $summary = Join-Path $output 'summary.md'
   [System.IO.File]::WriteAllLines($summary, $lines, $utf8)
 } catch {
   Write-Host $_.Exception.Message -ForegroundColor Red

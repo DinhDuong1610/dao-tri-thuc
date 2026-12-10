@@ -52,14 +52,33 @@ namespace DaoTriThuc.Tests.EditMode.Perf
                 Assert.That(pixels[i * shore.width + shore.width - 1], Is.EqualTo(255));
             }
 
-            // The build grid center (24, 14) is inland in the standard island.
-            var mapping = material.GetVector("_ShoreMapping");
-            int x = Mathf.FloorToInt((24f - mapping.x) * mapping.z * shore.width);
-            int y = Mathf.FloorToInt((14f - mapping.y) * mapping.w * shore.height);
-            Assert.That(x, Is.InRange(1, shore.width - 2));
-            Assert.That(y, Is.InRange(1, shore.height - 2));
-            Assert.That(pixels[y * shore.width + x], Is.Zero);
             Assert.That(pixels.Any(pixel => pixel > 42 && pixel < 170), Is.True);
+        }
+
+        [Test]
+        public void ShoreBakeClassifiesTheStandardIslandCenterAsLand()
+        {
+            var root = new GameObject("Shore Bake Test");
+            try
+            {
+                var island = PerfSceneBuilder.EnvironmentModel("SM_Env_IslandBase", root.transform, Vector3.zero);
+                var lodGroup = island.GetComponentInChildren<LODGroup>();
+                Assert.That(lodGroup, Is.Not.Null);
+
+                var pixels = PerfShoreDistance.GeneratePixels(lodGroup, PerfSceneBuilder.SeaLevel, out var mapping);
+                const int size = PerfShoreDistance.Resolution;
+                int x = Mathf.FloorToInt((24f - mapping.x) * mapping.z * size);
+                int y = Mathf.FloorToInt((14f - mapping.y) * mapping.w * size);
+                Assert.That(x, Is.InRange(1, size - 2));
+                Assert.That(y, Is.InRange(1, size - 2));
+                Assert.That(pixels[y * size + x], Is.Zero);
+                Assert.That(pixels[0], Is.EqualTo(255));
+                Assert.That(pixels.Any(pixel => pixel > 42 && pixel < 170), Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
         }
 
         [TestCase(ShaderType.Vertex)]

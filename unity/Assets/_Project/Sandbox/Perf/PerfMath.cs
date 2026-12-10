@@ -34,6 +34,40 @@ namespace DaoTriThuc.Sandbox.Perf
             return new Vector3(center.x, center.y, -distance);
         }
 
+        public static float FrameWidth(float depth) =>
+            2f * depth * Mathf.Tan(PerfStage.Fov * 0.5f * Mathf.Deg2Rad) * PerfStage.FrameAspect;
+
+        public static Vector3 FitBattleFrame(IReadOnlyList<Bounds> subjects, Vector3 focus, Quaternion rotation)
+        {
+            const float desiredWidth = 30f;
+            const float fill = 0.92f; // Leave 4% of the viewport at each edge.
+            var corners = new List<Vector3>(8 * subjects.Count);
+            foreach (var bounds in subjects)
+            {
+                for (int x = -1; x <= 1; x += 2)
+                for (int y = -1; y <= 1; y += 2)
+                for (int z = -1; z <= 1; z += 2)
+                    corners.Add(bounds.center + Vector3.Scale(bounds.extents, new Vector3(x, y, z)));
+            }
+            var offset = FitFrame(corners, focus, rotation, PerfStage.Fov, PerfStage.FrameAspect, fill);
+            offset.z = Mathf.Min(offset.z, -desiredWidth / FrameWidth(1f));
+            return offset;
+        }
+
+        public static float GroundShadowDistance(Vector3 position, Quaternion rotation, float groundHeight)
+        {
+            float slope = Mathf.Tan(PerfStage.Fov * 0.5f * Mathf.Deg2Rad);
+            float farthest = 0f;
+            for (int x = -1; x <= 1; x += 2)
+            for (int y = -1; y <= 1; y += 2)
+            {
+                Vector3 ray = rotation * new Vector3(x * slope * PerfStage.FrameAspect, y * slope, 1f);
+                float depth = (groundHeight - position.y) / ray.y;
+                farthest = Mathf.Max(farthest, depth * ray.magnitude);
+            }
+            return farthest * 1.1f;
+        }
+
         public static double Percentile(IReadOnlyList<double> sorted, double fraction)
         {
             double index = (sorted.Count - 1) * fraction;

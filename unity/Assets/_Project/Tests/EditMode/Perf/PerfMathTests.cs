@@ -48,6 +48,49 @@ namespace DaoTriThuc.Tests.EditMode.Perf
         }
 
         [Test]
+        public void BattleFitUsesThirtyMetersWhenItsSubjectsFit()
+        {
+            var rotation = Quaternion.Euler(PerfStage.Pitch, PerfStage.InitialYaw, 0f);
+            var bounds = new Bounds(Vector3.zero, new Vector3(4f, 3f, 4f));
+            Vector3 offset = PerfMath.FitBattleFrame(new[] { bounds }, Vector3.zero, rotation);
+            Assert.That(PerfMath.FrameWidth(-offset.z), Is.EqualTo(30f).Within(0.0001f));
+        }
+
+        [Test]
+        public void BattleFitKeepsSeparatedSubjectsVisibleAndCoversTheirGroundWithShadows()
+        {
+            var rotation = Quaternion.Euler(PerfStage.Pitch, PerfStage.InitialYaw, 0f);
+            var subjects = new[]
+            {
+                new Bounds(new Vector3(-14f, 1f, 8f), new Vector3(2f, 2f, 2f)),
+                new Bounds(new Vector3(20f, 2.5f, -4f), new Vector3(4f, 5f, 4f))
+            };
+            Vector3 offset = PerfMath.FitBattleFrame(subjects, Vector3.zero, rotation);
+            Vector3 camera = rotation * offset;
+            var inverse = Quaternion.Inverse(rotation);
+            float shadow = PerfMath.GroundShadowDistance(camera, rotation, -3f);
+            float halfHeightPerMeter = Mathf.Tan(PerfStage.Fov * 0.5f * Mathf.Deg2Rad);
+            const float fill = 0.92f;
+            Assert.That(PerfMath.FrameWidth(-offset.z), Is.GreaterThan(30f));
+
+            foreach (var bounds in subjects)
+            {
+                for (int x = -1; x <= 1; x += 2)
+                for (int y = -1; y <= 1; y += 2)
+                for (int z = -1; z <= 1; z += 2)
+                {
+                    Vector3 corner = bounds.center + Vector3.Scale(bounds.extents, new Vector3(x, y, z));
+                    Vector3 local = inverse * (corner - camera);
+                    Assert.That(local.z, Is.Positive);
+                    float halfHeight = local.z * halfHeightPerMeter * fill;
+                    Assert.That(Mathf.Abs(local.y), Is.LessThanOrEqualTo(halfHeight + 0.0001f));
+                    Assert.That(Mathf.Abs(local.x), Is.LessThanOrEqualTo(halfHeight * PerfStage.FrameAspect + 0.0001f));
+                    Assert.That(Vector3.Distance(camera, corner), Is.LessThan(shadow));
+                }
+            }
+        }
+
+        [Test]
         public void PolylineUsesSegmentLengthsAndFacesTheNextSegmentAtTheCorner()
         {
             var path = new PerfPath(new[] { Vector3.zero, new Vector3(3f, 0f, 0f), new Vector3(3f, 0f, 4f) });

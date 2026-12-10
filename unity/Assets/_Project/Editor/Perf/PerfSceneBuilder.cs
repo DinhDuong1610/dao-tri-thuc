@@ -19,7 +19,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
         internal const string ScenePath = Folder + "/PerfIsland.unity";
         private const string ModelFolder = "Assets/_Project/Art/Models";
         private const string Characters = ModelFolder + "/Characters/";
-        private const float SeaLevel = -3f;
+        internal const float SeaLevel = -3f;
         private const float CoastMargin = 6f;
         private const int MonsterCount = 13;
 
@@ -49,6 +49,11 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             var lodGroup = terrain.GetComponentInChildren<LODGroup>();
             if (lodGroup == null || lodGroup.lodCount < 2)
                 throw new InvalidOperationException("SM_Env_IslandBase must import with LOD0 and LOD1.");
+            var lowRenderers = lodGroup.GetLODs()[1].renderers;
+            if (lowRenderers.Length != 1 || !lowRenderers[0].TryGetComponent(out MeshFilter lowIslandFilter) ||
+                lowIslandFilter.sharedMesh == null)
+                throw new InvalidOperationException("PerfIsland expects one island LOD1 mesh.");
+            var lowIslandMesh = PerfSettings.BakeLowIslandMesh(lowIslandFilter.sharedMesh, repo);
             var road = EnvironmentModel("SM_Env_Path_Standard", root.transform, Vector3.zero);
             // Match the authored Blender pose. The horned face of this FBX is on local -Z in Unity.
             path.AtDistance(0, out Vector3 tangent);
@@ -62,6 +67,12 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             var robotController = LoopController("SK_Robot_Archer", "A_Robot_Idle", 1f);
             var monsterController = LoopController("SK_Monster_Normal", "A_Monster_Walk", monsterSpeed * 0.8f / 1.15f);
             var reserved = new List<Bounds> { gateBounds };
+            // The gate is left out on purpose: framing it pushes the camera back to ~68 m and robots below 3% of the frame.
+            var battleBounds = new List<Bounds>();
+            var robots = new List<Renderer>();
+            var battleArea = new Bounds(waypoints[0], Vector3.zero);
+            foreach (var waypoint in waypoints)
+                battleArea.Encapsulate(waypoint);
             foreach (var slot in layout["slots"])
             {
                 Vector3 position = ReadPosition(slot["posMm"], 0.001f);
@@ -70,8 +81,12 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 var bounds = BoundsOf(pedestal);
                 reserved.Add(bounds);
                 var robotPosition = new Vector3(position.x, bounds.max.y, position.z);
-                PlaceActor(root.transform, "SK_Robot_Archer", (int)slot["id"], robotPosition,
+                var robot = PlaceActor(root.transform, "SK_Robot_Archer", (int)slot["id"], robotPosition,
                     path.Nearest(position) - position, robotController);
+                bounds.Encapsulate(BoundsOf(robot.gameObject));
+                robots.Add(robot.GetComponentInChildren<SkinnedMeshRenderer>());
+                battleBounds.Add(bounds);
+                battleArea.Encapsulate(position);
             }
 
             var placement = new PerfPlacement(terrain, road, lodGroup, reserved, SeaLevel, path,
@@ -79,7 +94,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             GameObject extraScatter;
             try
             {
-                placement.AddBuildings(root.transform, island);
+                battleBounds.Add(placement.AddBuildings(root.transform, island));
                 extraScatter = placement.AddScatter(root.transform, scatter);
             }
             finally
@@ -119,6 +134,11 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 new Vector3(-CoastMargin, 0f, depth + CoastMargin)
             };
 
+            var battleFocus = battleArea.center;
+            var battleRotation = Quaternion.Euler(PerfStage.Pitch, PerfStage.InitialYaw, 0f);
+            var battleOffset = PerfMath.FitBattleFrame(battleBounds, battleFocus, battleRotation);
+            var battlePosition = battleFocus + battleRotation * battleOffset;
+            float battleShadows = PerfMath.GroundShadowDistance(battlePosition, battleRotation, SeaLevel);
             var orbitOffsets = FitOrbit(corners, focus, out float farthestCorner);
             float shadowDistance = farthestCorner * 1.1f;
             PerfSettings.GeneratePipelines(shadowDistance);
@@ -126,8 +146,15 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             var sea = AddSea(root.transform, focus, camera.farClipPlane);
             PerfShoreDistance.Bake(lodGroup, SeaLevel, sea.sharedMaterial);
             stage.Configure(camera, sun, post, highPost, lowPost, lodGroup, extraScatter, monsters, waypoints,
-                focus, corners, orbitOffsets, monsterSpeed);
-            Debug.Log($"PerfIsland shadow distance: {shadowDistance:F2} m (orbit corner max {farthestCorner:F2} m).");
+                focus, corners, orbitOffsets, monsterSpeed, battleFocus, battleOffset, battleShadows, shadowDistance, robots.ToArray(),
+                lowIslandFilter, lowIslandMesh);
+            Debug.Log($"PerfIsland shadow distance: battle {battleShadows:F2} m; overview {shadowDistance:F2} m. " +
+                $"Battle focus-plane width: {PerfMath.FrameWidth(-battleOffset.z):F2} m.");
+            Debug.Log($"PERF_SCENE_COUNTS roots={scene.rootCount} " +
+                $"transforms={root.GetComponentsInChildren<Transform>(true).Length} " +
+                $"renderers={root.GetComponentsInChildren<Renderer>(true).Length} " +
+                $"animators={root.GetComponentsInChildren<Animator>(true).Length} " +
+                $"extraScatter={extraScatter.transform.childCount}");
 
             if (!EditorSceneManager.SaveScene(scene, ScenePath))
                 throw new IOException($"Could not save {ScenePath}.");
@@ -240,7 +267,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 animator = instance.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
-            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            animator.cullingMode = AnimatorCullingMode.CullCompletely;
             return anchor;
         }
 
@@ -275,7 +302,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
         private static Vector3[] FitOrbit(Vector3[] corners, Vector3 focus, out float farthestCorner)
         {
             const float frameFill = 0.90f;
-            const float aspect = 16f / 9f;
+            const float aspect = PerfStage.FrameAspect;
             const int samples = 360;
             var offsets = new Vector3[samples];
             farthestCorner = 0f;

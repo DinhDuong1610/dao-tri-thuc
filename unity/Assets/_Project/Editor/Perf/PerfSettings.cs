@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -100,6 +103,48 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             return asset;
         }
 
+        public static Mesh BakeLowIslandMesh(Mesh source, string repo)
+        {
+            var palette = JObject.Parse(File.ReadAllText(Path.Combine(repo, "tools/blender/palette/palette.json")));
+            int cols = (int)palette["grid"]["cols"];
+            int rows = (int)palette["grid"]["rows"];
+            var grassCells = new HashSet<Vector2Int>();
+            Vector2Int? lawnCell = null;
+            foreach (var entry in palette["entries"])
+            {
+                string token = (string)entry["token"];
+                if (!token.StartsWith("grass-", StringComparison.Ordinal))
+                    continue;
+
+                var cell = new Vector2Int((int)entry["cell"][0], (int)entry["cell"][1]);
+                grassCells.Add(cell);
+                if (token == "grass-light")
+                    lawnCell = cell;
+            }
+            if (!lawnCell.HasValue)
+                throw new InvalidOperationException("PerfIsland needs grass-light in the project palette.");
+
+            // Decimated lawn triangles carry long, straight palette seams. Only the benchmark
+            // LOD1 copy uses uniform grass UVs. Its topology, materials and shadows stay the same.
+            var lawnUv = new Vector2((lawnCell.Value.x + 0.5f) / cols, 1f - (lawnCell.Value.y + 0.5f) / rows);
+            var uv = source.uv;
+            int changed = 0;
+            for (int i = 0; i < uv.Length; i++)
+            {
+                var cell = new Vector2Int(Mathf.FloorToInt(uv[i].x * cols), Mathf.FloorToInt((1f - uv[i].y) * rows));
+                if (grassCells.Contains(cell) && uv[i] != lawnUv)
+                {
+                    uv[i] = lawnUv;
+                    changed++;
+                }
+            }
+            var mesh = CopyAsset(source, SettingsFolder + "/PerfIslandLowMesh.asset");
+            mesh.uv = uv;
+            EditorUtility.SetDirty(mesh);
+            Debug.Log($"PerfIsland Low: normalized {changed} grass UVs on {mesh.vertexCount} vertices.");
+            return mesh;
+        }
+
         public static Volume AddVolume(Transform parent, out VolumeProfile high, out VolumeProfile low)
         {
             low = Profile("PerfPost");
@@ -108,8 +153,8 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             {
                 Component<Tonemapping>(profile).mode.Override(TonemappingMode.Neutral);
                 var color = Component<ColorAdjustments>(profile);
-                color.saturation.Override(10f);
-                color.contrast.Override(4f);
+                color.saturation.Override(profile == high ? 2f : 10f);
+                color.contrast.Override(profile == high ? 2f : 4f);
             }
 
             var bloom = Component<Bloom>(high);
