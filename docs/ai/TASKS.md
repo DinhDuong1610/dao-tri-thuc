@@ -12,7 +12,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-121 | Đảo chuẩn — bản script (PR #34) **PM không duyệt**: đảo nhỏ, đường thô, không giống concept → thay bằng T-121b | GM-1 | — | docs/ai/tasks/T-121.md | Superseded | Lỗi phụ CX-3: ArtMaterials.Ensure -nographics làm mất _EMISSION |
 | T-121b | Làm lại Đảo chuẩn trong Blender (P-33 rev 2), sân 24×14 (D-27), đường uốn mềm, cổng đầu quái, cây cọ/bụi | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-121b.md | Done | PR #37, PM duyệt 10/12 sau 2 vòng sửa; đường quái uốn mềm vào combat.json 0.3.0 (57,7 m) |
 | T-122 | 3 công trình khởi đầu trong Blender (Nhà chính L2, Doanh trại L1, Kho L1), so cạnh concept BLD-* | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-122.md | Done | PR #38, PM duyệt 10/12 (Nhà chính L2 10,4k+LOD, Doanh trại 5,8k, Kho 3,8k) |
-| T-123 | Robot gốc + Xạ thủ Lv1 trong Blender: model, rig Generic + socket, 4 clip Idle/Attack/Hit/Die | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-123.md | InProgress | PM xem trực tiếp trong Blender |
+| T-123 | Robot gốc + Xạ thủ Lv1 trong Blender: model, rig Generic + socket, 4 clip Idle/Attack/Hit/Die | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-123.md | Done | PR #39, PM duyệt; còn đặt loop Idle + sự kiện OnHit khung 12 khi lắp trận |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
