@@ -1,5 +1,12 @@
 # Handoff
 
+## 11/12/2026 — CL-1: G1a đạt
+
+- Merge T-121d (PR #44), T-133 nước SDF bờ (PR #45), S-06b camera battle/overview + đo trung vị (PR #47). T-125a bộ cây/đá PM duyệt — PR #46 chưa merge được (GitHub API 500), thử lại.
+- **G1a đạt** (PM duyệt vòng 2, 11/12). Ảnh `docs/ai/reports/G1a-r2/`. High 1080p battle trung vị 148,6/98,0 fps; lượt đầu sau build luôn chậm — đo theo trung vị 3 lượt.
+- Treo: đề xuất giảm bão hòa `grass-light`/`-hi` của palette (GM-1) — chưa quyết; khung battle không gồm cổng quái (có chủ đích).
+- Đang chạy: T-125b (GM-1). Tiếp: T-126…T-130 → T-131.
+
 ## 10/12/2026 (tối) — CL-1: robot, quái, S-06, P-34 rev 3, T-121c, G1a vòng 1
 
 - Merge: T-123 robot Xạ thủ (PR #39), T-124 quái thường (PR #40), S-06 spike hiệu năng (PR #41), T-121c sửa pháp tuyến đảo (PR #42), sửa builder ghi override prefab + bằng chứng G1a (PR #43).
