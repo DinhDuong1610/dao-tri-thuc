@@ -3,6 +3,7 @@
   "rootNamespace": "DaoTriThuc.Tests.EditMode.Perf",
   "references": [
     "DaoTriThuc.Sandbox.Perf",
+    "DaoTriThuc.Sandbox.Perf.Editor",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
