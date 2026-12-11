@@ -93,7 +93,10 @@ Mọi script không phụ thuộc addon ngoài, chạy lặp lại được cả
     - `A_Robot_Attack`: khung `1–25` (0,80 s, không loop, **`OnHitFrame = 12`** tại 0,40 s).
     - `A_Robot_Hit`: khung `1–11` (0,33 s, không loop).
     - `A_Robot_Die`: khung `1–31` (1,00 s, không loop, giữ khung cuối nằm ngửa).
-  - Các vai robot (`SK_Robot_Archer`, sau này Pháo thủ/Pháp sư băng) dùng **cùng khung xương `ARM_Robot` và 4 clip**; trong Unity dùng `Rig = Generic`, `Avatar Definition = Create From This Model` (cho `SK_Robot_Base`) hoặc `Copy From Other Avatar` (cho các vai khác).
+  - Các vai robot (9 biến thể 3 vai × 3 mức P-16: `SK_Robot_Archer` [Lv1], `SK_Robot_Archer_Lv2/3`, `SK_Robot_Cannon_Lv1/2/3`, `SK_Robot_Frost_Lv1/2/3`, T-123 & T-127) dùng **cùng khung xương `ARM_Robot` (14 bone) và 4 clip**; trong Unity dùng `Rig = Generic`, `Avatar Definition = Create From This Model` (cho `SK_Robot_Base`) hoặc `Copy From Other Avatar` (cho các vai/mức khác). Vị trí & bone cha của socket `muzzle` theo vai:
+    - **Xạ thủ (`Archer` Lv1–Lv3)**: cha `weapon_socket`, tọa độ đầu nỏ `(-0.248, -0.823, 0.375)`.
+    - **Pháo thủ (`Cannon` Lv1–Lv3)**: cha `torso` (gắn đầu nòng pháo vai), Lv1 `(-0.415, -0.555, 1.435)`, Lv2 `(-0.430, -0.595, 1.455)`, Lv3 `(-0.445, -0.590, 1.485)`.
+    - **Pháp sư băng (`Frost` Lv1–Lv3)**: cha `weapon_socket` (đầu tinh thể trượng), Lv1 `(-0.555, -0.180, 1.790)`, Lv2 & Lv3 `(-0.560, -0.175, 1.970)`.
 - **Quái Minifigure (`art/blender/characters/Monster.blend`, T-124 — dùng chung cho Quái Thường và Quái Nhanh T-128)**:
   - **Rig Generic chung (`ARM_Monster`)**: **12 bone** (`≤ 40`, skin cứng **1 bone/đỉnh**): trùng bộ tên bone chính với Robot — `root`, `hips`, `torso`, `head`, `arm_L`, `hand_L`, `arm_R`, `hand_R`, `leg_L`, `leg_R` — cộng 2 bone socket `head_socket` (con `head`, đỉnh đầu gắn hiệu ứng/thanh máu) và `hit_socket` (con `torso`, giữa ngực làm điểm đạn trúng). Tất cả 12 bone bật `use_deform = True` để FBX exporter (`use_armature_deform_only=True`) giữ nguyên socket.
   - **4 clip chuẩn (30 fps, NLA Strips bật, All Actions tắt, Root Motion tắt)**:
