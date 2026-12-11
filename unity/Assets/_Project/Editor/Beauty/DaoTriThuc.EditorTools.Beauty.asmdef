@@ -1,0 +1,12 @@
+{
+  "name": "DaoTriThuc.EditorTools.Beauty",
+  "rootNamespace": "DaoTriThuc.EditorTools.Beauty",
+  "references": [
+    "DaoTriThuc.EditorTools",
+    "DaoTriThuc.Presentation",
+    "DaoTriThuc.Sandbox.Perf",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"]
+}
