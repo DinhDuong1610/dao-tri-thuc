@@ -28,17 +28,22 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                     throw new InvalidOperationException("Install Windows x64 build support and use Mono and CPU skinning.");
                 }
 
-                PerfSceneBuilder.Build();
+                bool crowd = Array.IndexOf(args, "-perfBuildCrowd") >= 0;
+                if (crowd)
+                    CrowdSceneBuilder.Build();
+                else
+                    PerfSceneBuilder.Build();
+                string executable = crowd ? "PerfCrowd.exe" : "PerfIsland.exe";
                 Directory.CreateDirectory(output);
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
-                    scenes = new[] { PerfSceneBuilder.ScenePath },
-                    locationPathName = Path.Combine(output, "PerfIsland.exe"),
+                    scenes = new[] { crowd ? CrowdSceneBuilder.ScenePath : PerfSceneBuilder.ScenePath },
+                    locationPathName = Path.Combine(output, executable),
                     target = BuildTarget.StandaloneWindows64,
                     options = BuildOptions.Development | BuildOptions.StrictMode
                 });
                 if (report.summary.result != BuildResult.Succeeded)
-                    throw new InvalidOperationException($"PerfIsland build returned {report.summary.result}.");
+                    throw new InvalidOperationException($"{executable} build returned {report.summary.result}.");
                 Debug.Log("PERF_BUILD_SUCCEEDED");
                 exit = 0;
             }
