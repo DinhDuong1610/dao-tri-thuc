@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build and capture the G1 Beauty scene or the v2 preview in graphics batchmode.
+  Build and capture the G1 Beauty scene, v2 battle or island-v2 in graphics batchmode.
 .NOTES
   Requires Unity, a graphics device, and Python with Pillow. Set DTT_UNITY_EXE to override Unity.exe.
 #>
@@ -8,7 +8,7 @@
 param(
   [Parameter(Mandatory = $true)][string]$ProjectPath,
   [Parameter(Mandatory = $true)][string]$Out,
-  [ValidateSet('g1', 'v2')][string]$Variant = 'g1'
+  [ValidateSet('g1', 'v2', 'island-v2')][string]$Variant = 'g1'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -71,7 +71,11 @@ from PIL import Image, ImageOps
 output, concepts = map(Path, sys.argv[1:3])
 variant = sys.argv[3].lower()
 panel = (1920, 1080)
-shots = (("v2", None), ("v2-overview", None)) if variant == "v2" else (("island", "KEY-ISLAND"), ("battle", "KEY-BATTLE"))
+shots = {
+    "v2": (("v2", None), ("v2-overview", None)),
+    "g1": (("island", "KEY-ISLAND"), ("battle", "KEY-BATTLE")),
+    "island-v2": (("island-v2", None), ("island-v2-close", None)),
+}[variant]
 for shot, key in shots:
     for quality, size in (("low", (1280, 720)), ("high", panel)):
         with Image.open(output / f"{shot}-{quality}-{size[0]}x{size[1]}.png") as image:

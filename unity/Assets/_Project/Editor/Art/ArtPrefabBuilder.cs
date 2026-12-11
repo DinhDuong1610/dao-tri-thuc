@@ -16,7 +16,8 @@ namespace DaoTriThuc.EditorTools.Art
         public const string PrefabFolder = "Assets/_Project/Art/Prefabs";
         public const float Lod0Threshold = 0.35f;
         public const float Lod1Threshold = 0.08f;
-        private const string PrefabVersion = "3";
+        private const string PrefabVersion = "4";
+        private const float FlyerHoverHeight = 2.35f;
 
         [MenuItem("DaoTriThuc/Art/Build Prefabs")]
         public static void BuildAll()
@@ -85,11 +86,7 @@ namespace DaoTriThuc.EditorTools.Art
                 {
                     root = new GameObject();
                     SceneManager.MoveGameObjectToScene(root, scene);
-                    model.name = "Model";
-                    model.transform.SetParent(root.transform, false);
-                    model.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(model);
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(model.transform);
+                    AttachCharacterModel(root.transform, model, modelName == ArtAnimatorBuilder.Flyer);
                 }
 
                 root.name = Path.GetFileNameWithoutExtension(output);
@@ -105,9 +102,12 @@ namespace DaoTriThuc.EditorTools.Art
                 // Aiming heads and the landing ramp must remain movable after batching.
                 bool batching = category != "Characters" && category != "Projectiles" && category != "Turrets"
                     && modelName != "SM_Prop_LandingBoat";
-                SetStaticFlags(root, batching);
-                var highestDetail = ConfigureLods(root, renderers);
-                AddCollider(root, category, modelName, highestDetail);
+                var movingPart = ConfigureMotion(root, modelName);
+                SetStaticFlags(root, batching, movingPart);
+                var movingRenderers = movingPart == null
+                    ? Array.Empty<Renderer>() : movingPart.GetComponentsInChildren<Renderer>(true);
+                var highestDetail = ConfigureLods(root, renderers, movingRenderers);
+                AddCollider(root, category, modelName, highestDetail.Except(movingRenderers).ToArray());
                 if (controller != null)
                     ConfigureAnimator(model, modelName, controller);
 
@@ -122,17 +122,61 @@ namespace DaoTriThuc.EditorTools.Art
             }
         }
 
-        private static void SetStaticFlags(GameObject root, bool batching)
+        private static void AttachCharacterModel(Transform root, GameObject model, bool flying)
+        {
+            var facing = model.transform;
+            if (flying)
+            {
+                // Expose a hover anchor while preserving the elevation built into the mesh and clips.
+                facing = new GameObject("Model").transform;
+                facing.SetParent(root, false);
+                facing.localPosition = Vector3.up * FlyerHoverHeight;
+                model.name = "Rig";
+                model.transform.SetParent(facing, false);
+                model.transform.localPosition = Vector3.down * FlyerHoverHeight;
+            }
+            else
+            {
+                model.name = "Model";
+                facing.SetParent(root, false);
+            }
+            facing.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(model);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(model.transform);
+        }
+
+        private static Transform ConfigureMotion(GameObject root, string modelName)
+        {
+            string part = modelName switch
+            {
+                "SM_Bld_Windmill" => "blades",
+                "SM_Prop_ClassFlag" => "cloth",
+                _ => null
+            };
+            if (part == null)
+                return null;
+
+            var pivot = root.GetComponentsInChildren<Transform>(true).Single(child => child.name == part);
+            var motion = pivot.gameObject.AddComponent<ArtDisplayMotion>();
+            if (part == "blades")
+                motion.Configure(Vector3.forward, 42f, 0f);
+            else
+                motion.Configure(Vector3.up, 0f, 9f);
+            return pivot;
+        }
+
+        private static void SetStaticFlags(GameObject root, bool batching, Transform movingPart)
         {
             foreach (var child in root.GetComponentsInChildren<Transform>(true))
             {
                 GameObjectUtility.SetStaticEditorFlags(child.gameObject,
-                    batching ? StaticEditorFlags.BatchingStatic : 0);
+                    batching && (movingPart == null || (child != movingPart && !child.IsChildOf(movingPart)))
+                        ? StaticEditorFlags.BatchingStatic : 0);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(child.gameObject);
             }
         }
 
-        private static Renderer[] ConfigureLods(GameObject root, Renderer[] renderers)
+        private static Renderer[] ConfigureLods(GameObject root, Renderer[] renderers, Renderer[] shared)
         {
             var groups = root.GetComponentsInChildren<LODGroup>(true);
             var low = renderers.Where(renderer => HasLodSuffix(renderer, "_LOD1")).ToArray();
@@ -154,7 +198,11 @@ namespace DaoTriThuc.EditorTools.Art
                 groupToKeep = root.AddComponent<LODGroup>();
 
             groupToKeep.fadeMode = LODFadeMode.None;
-            groupToKeep.SetLODs(new[] { new LOD(Lod0Threshold, high), new LOD(Lod1Threshold, low) });
+            groupToKeep.SetLODs(new[]
+            {
+                new LOD(Lod0Threshold, high.Union(shared).ToArray()),
+                new LOD(Lod1Threshold, low.Union(shared).ToArray())
+            });
             groupToKeep.RecalculateBounds();
             PrefabUtility.RecordPrefabInstancePropertyModifications(groupToKeep);
             return renderers.Except(low).ToArray();
@@ -176,6 +224,18 @@ namespace DaoTriThuc.EditorTools.Art
                 var box = root.AddComponent<BoxCollider>();
                 box.center = bounds.center;
                 box.size = bounds.size;
+                var footprint = modelName switch
+                {
+                    "SM_Bld_Library_Lv2" or "SM_Bld_Library_Lv3" => new Vector2(4f, 4f),
+                    "SM_Bld_DockGrand" => new Vector2(6f, 4f),
+                    _ => Vector2.zero
+                };
+                if (footprint != Vector2.zero)
+                {
+                    var fit = new Vector3(footprint.x / bounds.size.x, 1f, footprint.y / bounds.size.z);
+                    root.transform.localScale = Vector3.Scale(root.transform.localScale, fit);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(root.transform);
+                }
             }
             else if (category == "Characters")
             {
@@ -234,7 +294,7 @@ namespace DaoTriThuc.EditorTools.Art
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.CullCompletely;
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
-            if (modelName.StartsWith("SK_Monster_", StringComparison.Ordinal))
+            if (modelName != ArtAnimatorBuilder.Flyer && modelName.StartsWith("SK_Monster_", StringComparison.Ordinal))
                 model.AddComponent<CharacterAnimDefaults>().Configure(ArtAnimatorBuilder.WalkSpeed(modelName));
         }
 

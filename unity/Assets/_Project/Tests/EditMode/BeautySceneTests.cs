@@ -40,13 +40,18 @@ namespace DaoTriThuc.Tests.EditMode
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void BuildWithSameInputsPreservesSceneAndMetaHashes(bool v2)
+        [TestCase("g1")]
+        [TestCase("v2")]
+        [TestCase("island-v2")]
+        public void BuildWithSameInputsPreservesSceneAndMetaHashes(string variant)
         {
             EnsureMainScene();
-            string scene = v2 ? BeautySceneBuilder.V2ScenePath : BeautySceneBuilder.ScenePath;
-            Action build = v2 ? (Action)BeautySceneBuilder.BuildV2 : BeautySceneBuilder.BuildAll;
+            var (scene, build) = variant switch
+            {
+                "v2" => (BeautySceneBuilder.V2ScenePath, (Action)BeautySceneBuilder.BuildV2),
+                "island-v2" => (BeautySceneBuilder.IslandV2ScenePath, (Action)BeautySceneBuilder.BuildIslandV2),
+                _ => (BeautySceneBuilder.ScenePath, (Action)BeautySceneBuilder.BuildAll)
+            };
             var importer = AssetImporter.GetAtPath(scene);
             if (importer != null)
             {
@@ -58,7 +63,7 @@ namespace DaoTriThuc.Tests.EditMode
             build();
             string firstScene = Hash(scene);
             string firstMeta = Hash(scene + ".meta");
-            var terrainFiles = v2
+            var terrainFiles = variant == "v2"
                 ? Enumerable.Range(0, 2).SelectMany(lod =>
                 {
                     string asset = $"{BeautySceneBuilder.EditorFolder}/BeautyV2Terrain_LOD{lod}.asset";
@@ -71,6 +76,123 @@ namespace DaoTriThuc.Tests.EditMode
             Assert.That(Hash(scene + ".meta"), Is.EqualTo(firstMeta));
             foreach (var terrain in terrainFiles)
                 Assert.That(Hash(terrain.Key), Is.EqualTo(terrain.Value), terrain.Key);
+        }
+
+        [Test]
+        public void IslandV2StagesGroupBOnTheG1IslandAndAlongTheShore()
+        {
+            EnsureMainScene();
+            BeautySceneBuilder.BuildIslandV2();
+            var scene = EditorSceneManager.OpenPreviewScene(BeautySceneBuilder.IslandV2ScenePath);
+            try
+            {
+                var roots = scene.GetRootGameObjects().ToDictionary(root => root.name);
+                Assert.That(roots.Keys, Is.EquivalentTo(new[] { "Island Set", "Sun", "Beauty Post", "island-v2" }));
+                var set = roots["Island Set"].transform;
+                var terrain = set.Find("PF_Env_IslandBase").gameObject;
+                var gate = set.Find("PF_Env_Gate").position;
+                var shot = roots["island-v2"].transform;
+                var camera = shot.Find("Camera").GetComponent<Camera>();
+                var close = shot.Find(BeautySceneBuilder.IslandV2CloseCamera).GetComponent<Camera>();
+                camera.aspect = BeautySceneBuilder.Aspect;
+                close.aspect = BeautySceneBuilder.Aspect;
+                Assert.That(close.fieldOfView, Is.InRange(27f, 30f));
+                Assert.That(close.enabled, Is.False);
+                float cell = new BeautyLayout().CellSize;
+
+                var buildings = shot.Find("Buildings");
+                Assert.That(buildings.Cast<Transform>().Select(item => item.name), Is.EquivalentTo(new[]
+                {
+                    "PF_Bld_TownHall_L4", "PF_Bld_Library_Lv1", "PF_Bld_Library_Lv2", "PF_Bld_Library_Lv3",
+                    "PF_Bld_Forge_Lv1", "PF_Bld_Forge_Lv2", "PF_Bld_Forge_Lv3",
+                    "PF_Bld_Fountain", "PF_Bld_Windmill", "PF_Bld_DockGrand"
+                }));
+                var dock = buildings.Find("PF_Bld_DockGrand");
+                foreach (Transform building in buildings)
+                {
+                    if (building != dock)
+                    {
+                        AssertOnGrid(building, 0f);
+                    }
+                    var center = building.TransformPoint(building.GetComponent<BoxCollider>().center);
+                    AssertVisible(camera, building.position, building.name);
+                    AssertVisible(camera, center, building.name);
+                    if (building != dock && building.name != "PF_Bld_TownHall_L4")
+                        AssertVisible(close, center, building.name);
+                }
+                Assert.That(dock.position.x, Is.EqualTo(21f).Within(0.001f));
+                Assert.That(dock.position.z, Is.Negative);
+                BeautySceneBuilder.WithTerrainCollider(terrain, collider =>
+                {
+                    var landing = dock.TransformPoint(BeautySceneBuilder.DockGrandLanding);
+                    Assert.That(collider.Raycast(new Ray(landing + Vector3.up, Vector3.down), out var bank, 2f), Is.True);
+                    Assert.That(landing.y, Is.EqualTo(bank.point.y - 0.02f).Within(0.01f));
+                    Assert.That(bank.point.y,
+                        Is.GreaterThanOrEqualTo(BeautySceneBuilder.SeaLevel - 0.001f + BeautySceneBuilder.DockGrandBankClearance));
+                    var box = dock.GetComponent<BoxCollider>();
+                    var edge = dock.TransformPoint(new Vector3(box.center.x, 0f, box.center.z - box.size.z / 2f));
+                    bool hitSeabed = collider.Raycast(new Ray(edge + Vector3.up, Vector3.down), out var seabed, 10f);
+                    Assert.That(!hitSeabed || seabed.point.y < BeautySceneBuilder.SeaLevel, Is.True,
+                        "The seaward end should extend over water.");
+                });
+
+                var props = shot.Find("Plaza Props").Cast<Transform>().ToArray();
+                Assert.That(props.Select(item => item.name).Distinct(), Is.EquivalentTo(new[]
+                {
+                    "PF_Prop_FenceLong", "PF_Prop_ClassFlag",
+                    "PF_Prop_StudentStatue", "PF_Prop_Torch", "PF_Prop_Cart"
+                }));
+                Assert.That(props.Count(item => item.name == "PF_Prop_FenceLong"), Is.GreaterThan(2));
+                Assert.That(props.Count(item => item.name == "PF_Prop_Torch"), Is.GreaterThan(1));
+                var layout = new BeautyLayout();
+                foreach (var prop in props)
+                {
+                    AssertOnGrid(prop, cell / 2f);
+                    Assert.That(layout.CanDressCell(Mathf.FloorToInt(prop.position.x / cell),
+                        Mathf.FloorToInt(prop.position.z / cell)), Is.True, prop.name);
+                    AssertVisible(camera, prop.position + Vector3.up, prop.name);
+                }
+                var settlement = shot.Find("Settlement").Cast<Transform>().ToArray();
+                Assert.That(settlement.Count(item => item.name == "PF_Bld_House"), Is.GreaterThan(1));
+                Assert.That(settlement.Count(item => item.name == "PF_Bld_Tree"), Is.GreaterThan(1));
+                foreach (var resident in settlement)
+                    AssertOnGrid(resident, cell / 2f);
+
+                var monsters = shot.Find("Gate Monsters").Cast<Transform>().ToArray();
+                Assert.That(monsters.Select(item => item.name),
+                    Is.EquivalentTo(new[] { "PF_Monster_Flyer", "PF_Monster_Boss" }));
+                foreach (var monster in monsters)
+                {
+                    Assert.That(monster.GetComponentInChildren<Animator>().enabled, Is.True, monster.name);
+                    Assert.That(monster.position.y, Is.EqualTo(0f).Within(0.001f), monster.name);
+                    Assert.That(Vector3.Distance(monster.position, gate), Is.LessThan(7f), monster.name);
+                    var towardCamera = camera.transform.position - monster.position;
+                    towardCamera.y = 0f;
+                    Assert.That(Vector3.Dot(towardCamera.normalized, monster.forward), Is.GreaterThan(0.99f), monster.name);
+                    AssertVisible(camera, monster.position + Vector3.up * 2.35f, monster.name);
+                }
+
+                void AssertOnGrid(Transform item, float offset)
+                {
+                    var position = item.position;
+                    Assert.That(position.x, Is.EqualTo(Mathf.Round((position.x - offset) / cell) * cell + offset)
+                        .Within(0.001f), item.name);
+                    Assert.That(position.z, Is.EqualTo(Mathf.Round((position.z - offset) / cell) * cell + offset)
+                        .Within(0.001f), item.name);
+                }
+
+                void AssertVisible(Camera view, Vector3 point, string name)
+                {
+                    var viewport = view.WorldToViewportPoint(point);
+                    Assert.That(viewport.z, Is.Positive, name);
+                    Assert.That(viewport.x, Is.InRange(0.03f, 0.97f), name);
+                    Assert.That(viewport.y, Is.InRange(0.03f, 0.97f), name);
+                }
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
         }
 
         [Test]

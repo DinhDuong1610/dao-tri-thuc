@@ -17,12 +17,14 @@ namespace DaoTriThuc.EditorTools.Art
         public const string HitEvent = "OnHitFrame";
         public const string RobotAttack = "A_Robot_Attack";
         public const string GuardAttack = "A_Robot_Attack_Melee";
+        public const string FlyerAttack = "A_Flyer_Attack";
         public const string BreakerAttack = "A_Monster_Attack_Smash";
         public const string ContactEvent = "OnHit";
         private static readonly IReadOnlyDictionary<string, int> HitFrames = new Dictionary<string, int>
         {
             [RobotAttack] = 12,
             [GuardAttack] = 12,
+            [FlyerAttack] = 14,
             [BreakerAttack] = 18
         };
 
@@ -48,6 +50,7 @@ namespace DaoTriThuc.EditorTools.Art
         {
             string clip = ClipName(name);
             return clip.EndsWith("_Idle", StringComparison.Ordinal)
+                || clip.EndsWith("_Idle_Fly", StringComparison.Ordinal)
                 || clip.EndsWith("_Walk", StringComparison.Ordinal);
         }
 
@@ -64,9 +67,9 @@ namespace DaoTriThuc.EditorTools.Art
                 clip.loopTime = Loops(clip.takeName);
                 clip.loopPose = clip.loopTime;
                 string name = ClipName(clip.takeName);
-                bool meleeContact = name == GuardAttack || name == BreakerAttack;
+                bool usesContactEvent = name == GuardAttack || name == BreakerAttack || name == FlyerAttack;
                 var events = (clip.events ?? Array.Empty<AnimationEvent>())
-                    .Where(item => item.functionName != HitEvent && (!meleeContact || item.functionName != ContactEvent))
+                    .Where(item => item.functionName != HitEvent && (!usesContactEvent || item.functionName != ContactEvent))
                     .ToList();
                 if (HitFrame(name) is int frame)
                 {
@@ -75,7 +78,7 @@ namespace DaoTriThuc.EditorTools.Art
                         throw new InvalidOperationException($"{clip.name} does not contain frame {frame}.");
                     events.Add(new AnimationEvent
                     {
-                        functionName = meleeContact ? ContactEvent : HitEvent,
+                        functionName = usesContactEvent ? ContactEvent : HitEvent,
                         // ModelImporter events use normalized clip time; the contract is the frame, not seconds.
                         time = frame / durationInFrames,
                         messageOptions = SendMessageOptions.DontRequireReceiver

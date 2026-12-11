@@ -41,22 +41,24 @@ namespace DaoTriThuc.EditorTools.Beauty
             Directory.CreateDirectory(output);
             int variantIndex = Array.IndexOf(args, "-beautyVariant");
             string variant = variantIndex < 0 ? "g1" : args.ElementAtOrDefault(variantIndex + 1);
-            bool v2 = string.Equals(variant, "v2", StringComparison.OrdinalIgnoreCase);
-            if (!v2 && !string.Equals(variant, "g1", StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException("Expected -beautyVariant g1 or v2.");
-
-            if (v2)
-                BeautySceneBuilder.BuildV2();
-            else
-                BeautySceneBuilder.BuildAll();
-            string path = v2 ? BeautySceneBuilder.V2ScenePath : BeautySceneBuilder.ScenePath;
+            var (path, build, shotNames) = variant?.ToLowerInvariant() switch
+            {
+                "g1" => (BeautySceneBuilder.ScenePath, (Action)BeautySceneBuilder.BuildAll, new[] { "island", "battle" }),
+                "v2" => (BeautySceneBuilder.V2ScenePath, (Action)BeautySceneBuilder.BuildV2, new[] { "v2" }),
+                BeautySceneBuilder.IslandV2Shot => (BeautySceneBuilder.IslandV2ScenePath,
+                    (Action)BeautySceneBuilder.BuildIslandV2, new[] { BeautySceneBuilder.IslandV2Shot }),
+                _ => throw new ArgumentException("Expected -beautyVariant g1, v2 or island-v2.")
+            };
+            build();
+            bool v2 = path == BeautySceneBuilder.V2ScenePath;
+            bool g1 = path == BeautySceneBuilder.ScenePath;
             var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var roots = scene.GetRootGameObjects().ToDictionary(obj => obj.name);
-            var shots = v2 ? new[] { roots["v2"] } : new[] { roots["island"], roots["battle"] };
+            var shots = shotNames.Select(name => roots[name]).ToArray();
             var originallyActive = shots.Select(shot => shot.activeSelf).ToArray();
             var sun = roots["Sun"].GetComponent<Light>();
             var volume = roots["Beauty Post"].GetComponent<Volume>();
-            var lowMesh = v2 ? null : BeautySceneBuilder.Load<Mesh>("Assets/_Project/Settings/PerfIslandLowMesh.asset");
+            var lowMesh = g1 ? BeautySceneBuilder.Load<Mesh>("Assets/_Project/Settings/PerfIslandLowMesh.asset") : null;
             var terrain = roots["Island Set"].transform.Find("PF_Env_IslandBase").GetComponentInChildren<LODGroup>();
             var terrainFilters = terrain.GetLODs().Select(lod => lod.renderers.Single().GetComponent<MeshFilter>()).ToArray();
             var lowFilter = terrainFilters[1];
@@ -69,7 +71,7 @@ namespace DaoTriThuc.EditorTools.Beauty
             {
                 ShaderUtil.allowAsyncCompilation = false;
                 CaptureQuality("High", BeautySceneBuilder.HighPost, LightShadows.Soft, 1920, 1080, 0);
-                if (!v2)
+                if (g1)
                     lowFilter.sharedMesh = lowMesh;
                 CaptureQuality("Low", BeautySceneBuilder.LowPost, LightShadows.Hard, 1280, 720, 1);
             }
@@ -113,13 +115,20 @@ namespace DaoTriThuc.EditorTools.Beauty
                     {
                         if (shot.name == "battle")
                             filter.sharedMesh = cutaway = CutBattleForeground(filter, layout);
-                        SimulateEffects(shot);
+                        if (shot.name != BeautySceneBuilder.IslandV2Shot)
+                            SimulateEffects(shot);
                         SavePng(camera, Path.Combine(output, file), width, height);
                         if (v2)
                         {
                             var overview = shot.transform.Find("Overview Camera").GetComponent<Camera>();
                             SavePng(overview, Path.Combine(output, $"v2-overview-{quality.ToLowerInvariant()}-{width}x{height}.png"),
                                 width, height);
+                        }
+                        else if (shot.name == BeautySceneBuilder.IslandV2Shot)
+                        {
+                            var close = shot.transform.Find(BeautySceneBuilder.IslandV2CloseCamera).GetComponent<Camera>();
+                            string closeFile = $"{BeautySceneBuilder.IslandV2CloseShot}-{quality.ToLowerInvariant()}-{width}x{height}.png";
+                            SavePng(close, Path.Combine(output, closeFile), width, height);
                         }
                     }
                     finally

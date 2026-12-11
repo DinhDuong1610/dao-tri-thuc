@@ -55,9 +55,14 @@ namespace DaoTriThuc.EditorTools.Beauty
             bool turned = yaw % 180 != 0;
             int width = (int)entry["footprint"][turned ? 1 : 0];
             int depth = (int)entry["footprint"][turned ? 0 : 1];
+            return Reserve(type, column, row, width, depth, (bool?)entry["edgeOnly"] == true);
+        }
+
+        internal Vector3 Reserve(string type, int column, int row, int width, int depth, bool edgeOnly = false)
+        {
             if (column < 0 || row < 0 || column + width > Columns || row + depth > Rows)
                 throw new InvalidOperationException($"{type} at ({column},{row}) exceeds the island grid.");
-            if ((bool?)entry["edgeOnly"] == true && column != 0 && row != 0 &&
+            if (edgeOnly && column != 0 && row != 0 &&
                 column + width != Columns && row + depth != Rows)
                 throw new InvalidOperationException($"{type} must touch an island edge.");
 
