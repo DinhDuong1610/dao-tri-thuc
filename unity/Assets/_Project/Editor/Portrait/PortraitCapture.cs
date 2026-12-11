@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using DaoTriThuc.EditorTools.Art;
@@ -13,6 +14,8 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
+
+[assembly: InternalsVisibleTo("DaoTriThuc.Tests.EditMode")]
 
 namespace DaoTriThuc.EditorTools.Portrait
 {
@@ -72,6 +75,7 @@ namespace DaoTriThuc.EditorTools.Portrait
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 throw new InvalidOperationException("Portrait capture requires a graphics device. Remove -nographics.");
 
+            ArtPrefabBuilder.BuildModelPrefabs();
             string styles = File.ReadAllText(StylePath);
             int styleStart = styles.IndexOf(StyleStart, StringComparison.Ordinal);
             int styleEnd = styles.IndexOf(StyleEnd, StringComparison.Ordinal);
@@ -116,7 +120,7 @@ namespace DaoTriThuc.EditorTools.Portrait
             }
         }
 
-        private static Camera CreateCamera(Scene scene)
+        internal static Camera CreateCamera(Scene scene)
         {
             var camera = CreateObject(scene, "Portrait Camera").AddComponent<Camera>();
             camera.scene = scene;
@@ -133,8 +137,7 @@ namespace DaoTriThuc.EditorTools.Portrait
             camera.useOcclusionCulling = false;
             camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
 
-            // The imported character prefabs face -Z (their back is toward +Z), so the camera sits on -Z.
-            Vector3 offset = Quaternion.AngleAxis(30f, Vector3.up) * Vector3.back;
+            Vector3 offset = Quaternion.AngleAxis(30f, Vector3.up) * Vector3.forward;
             offset = offset * Mathf.Cos(10f * Mathf.Deg2Rad) + Vector3.up * Mathf.Sin(10f * Mathf.Deg2Rad);
             camera.transform.rotation = Quaternion.LookRotation(-offset, Vector3.up);
             Quaternion view = camera.transform.rotation;
@@ -205,8 +208,14 @@ namespace DaoTriThuc.EditorTools.Portrait
                 idle = clips.Find(pair => pair.Key == idle).Value ?? idle;
             }
 
+            var model = animator.transform;
+            var position = model.localPosition;
+            var rotation = model.localRotation;
+            var scale = model.localScale;
             animator.enabled = false;
             idle.SampleAnimation(animator.gameObject, Mathf.Min(idle.length, 8f / idle.frameRate));
+            model.SetLocalPositionAndRotation(position, rotation);
+            model.localScale = scale;
         }
 
         private static void FrameCamera(Camera camera, GameObject instance, Framing frame)

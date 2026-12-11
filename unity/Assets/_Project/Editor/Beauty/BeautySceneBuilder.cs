@@ -47,6 +47,7 @@ namespace DaoTriThuc.EditorTools.Beauty
 
         public static void BuildAll()
         {
+            ArtPrefabBuilder.BuildModelPrefabs();
             string inputs = InputHash();
             if (File.Exists(ScenePath) && File.Exists(ScenePath + ".meta") && HasCurrentStamp(inputs))
             {
@@ -394,7 +395,7 @@ namespace DaoTriThuc.EditorTools.Beauty
 
         private static void Pose(GameObject actor, string name, float phase, string fallback = null)
         {
-            var animator = actor.GetComponent<Animator>();
+            var animator = actor.GetComponentInChildren<Animator>(true);
             if (animator == null || animator.runtimeAnimatorController == null)
                 throw new InvalidOperationException($"{actor.name} requires the T-131 Animator controller.");
             var clips = animator.runtimeAnimatorController.animationClips;
@@ -406,19 +407,19 @@ namespace DaoTriThuc.EditorTools.Beauty
                 : clip.length * phase;
 
             // AnimationMode restores preview values on exit. Direct sampling lets us save the
-            // generic rig's local transforms as instance overrides while retaining its skin and prefab link.
-            var root = actor.transform;
-            var position = root.localPosition;
-            var rotation = root.localRotation;
-            var scale = root.localScale;
+            // generic rig's local transforms as instance overrides. Preserve the FBX root's facing correction.
+            var model = animator.transform;
+            var position = model.localPosition;
+            var rotation = model.localRotation;
+            var scale = model.localScale;
             animator.enabled = false;
-            clip.SampleAnimation(actor, time);
-            root.SetLocalPositionAndRotation(position, rotation);
-            root.localScale = scale;
+            clip.SampleAnimation(animator.gameObject, time);
+            model.SetLocalPositionAndRotation(position, rotation);
+            model.localScale = scale;
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
-            foreach (var bone in actor.GetComponentsInChildren<Transform>(true))
+            foreach (var bone in model.GetComponentsInChildren<Transform>(true))
                 PrefabUtility.RecordPrefabInstancePropertyModifications(bone);
-            foreach (var skin in actor.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            foreach (var skin in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 skin.updateWhenOffscreen = true;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(skin);

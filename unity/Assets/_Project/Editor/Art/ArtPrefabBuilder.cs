@@ -16,7 +16,7 @@ namespace DaoTriThuc.EditorTools.Art
         public const string PrefabFolder = "Assets/_Project/Art/Prefabs";
         public const float Lod0Threshold = 0.35f;
         public const float Lod1Threshold = 0.08f;
-        private const string PrefabVersion = "1";
+        private const string PrefabVersion = "2";
 
         [MenuItem("DaoTriThuc/Art/Build Prefabs")]
         public static void BuildAll()
@@ -76,9 +76,22 @@ namespace DaoTriThuc.EditorTools.Art
                 return;
 
             ArtMaterials.EnsureFolder(Path.GetDirectoryName(output).Replace(Path.DirectorySeparatorChar, '/'));
-            var root = (GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(modelPath), scene);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(modelPath), scene);
+            var root = model;
             try
             {
+                // Characters face -Z in the FBX. Arrow and IceShard already face +Z, and Cannonball is symmetric.
+                if (category == "Characters")
+                {
+                    root = new GameObject();
+                    SceneManager.MoveGameObjectToScene(root, scene);
+                    model.name = "Model";
+                    model.transform.SetParent(root.transform, false);
+                    model.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(model);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(model.transform);
+                }
+
                 root.name = Path.GetFileNameWithoutExtension(output);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(root);
                 var renderers = root.GetComponentsInChildren<Renderer>(true);
@@ -93,7 +106,7 @@ namespace DaoTriThuc.EditorTools.Art
                 var highestDetail = ConfigureLods(root, renderers);
                 AddCollider(root, category, modelName, highestDetail);
                 if (controller != null)
-                    ConfigureAnimator(root, modelName, controller);
+                    ConfigureAnimator(model, modelName, controller);
 
                 PrefabUtility.SaveAsPrefabAsset(root, output, out bool saved);
                 if (!saved)
@@ -209,16 +222,17 @@ namespace DaoTriThuc.EditorTools.Art
         private static Mesh MeshOf(Renderer renderer) => renderer is SkinnedMeshRenderer skin
             ? skin.sharedMesh : renderer.GetComponent<MeshFilter>()?.sharedMesh;
 
-        private static void ConfigureAnimator(GameObject root, string modelName, RuntimeAnimatorController controller)
+        private static void ConfigureAnimator(GameObject model, string modelName, RuntimeAnimatorController controller)
         {
-            if (!root.TryGetComponent(out Animator animator))
-                animator = root.AddComponent<Animator>();
+            // Generic clip bindings are relative to the FBX root.
+            if (!model.TryGetComponent(out Animator animator))
+                animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.CullCompletely;
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
             if (modelName.StartsWith("SK_Monster_", StringComparison.Ordinal))
-                root.AddComponent<CharacterAnimDefaults>().Configure(ArtAnimatorBuilder.WalkSpeed(modelName));
+                model.AddComponent<CharacterAnimDefaults>().Configure(ArtAnimatorBuilder.WalkSpeed(modelName));
         }
 
         internal static T Load<T>(string path) where T : Object =>

@@ -105,7 +105,7 @@ namespace DaoTriThuc.Tests.EditMode
                     .And.Contain("PF_Robot_Cannon_Lv1").And.Contain("PF_Robot_Frost_Lv1"));
                 Assert.That(patrol.Count(item => PrefabName(item).EndsWith("_Lv1", StringComparison.Ordinal)),
                     Is.GreaterThan(patrol.Length / 2));
-                Assert.That(patrol.All(item => !item.GetComponent<Animator>().enabled), Is.True);
+                Assert.That(patrol.All(item => !item.GetComponentInChildren<Animator>().enabled), Is.True);
 
                 var gardens = IslandDressing(roots, "Courtyard Props/Gardens").Select(PrefabName).ToArray();
                 Assert.That(gardens.Count(item => item == "PF_Prop_VeggiePlot"), Is.EqualTo(8));
@@ -248,24 +248,25 @@ namespace DaoTriThuc.Tests.EditMode
                     {
                         var pedestal = pedestals[i];
                         Assert.That(Vector3.Distance(pedestal.position, slots[i].Position), Is.LessThan(0.001f));
-                        var robot = pedestal.GetComponentsInChildren<Animator>(true).Single();
-                        Assert.That(PrefabName(robot.transform), Is.EqualTo("PF_Robot_" + expectedRobots[i]));
-                        Assert.That(robot.transform.position.y, Is.GreaterThan(pedestal.position.y));
-                        Assert.That(robot.transform.position.x, Is.EqualTo(pedestal.position.x).Within(0.001f));
-                        Assert.That(robot.transform.position.z, Is.EqualTo(pedestal.position.z).Within(0.001f));
+                        var robot = pedestal.Find("PF_Robot_" + expectedRobots[i]);
+                        Assert.That(robot, Is.Not.Null);
+                        Assert.That(PrefabName(robot), Is.EqualTo("PF_Robot_" + expectedRobots[i]));
+                        Assert.That(robot.position.y, Is.GreaterThan(pedestal.position.y));
+                        Assert.That(robot.position.x, Is.EqualTo(pedestal.position.x).Within(0.001f));
+                        Assert.That(robot.position.z, Is.EqualTo(pedestal.position.z).Within(0.001f));
                         Assert.That(pedestal.GetComponentsInChildren<Renderer>(true)
-                            .Where(renderer => !renderer.transform.IsChildOf(robot.transform))
+                            .Where(renderer => !renderer.transform.IsChildOf(robot))
                             .SelectMany(renderer => renderer.sharedMaterials)
                             .Any(material => material.IsKeywordEnabled("_EMISSION")), Is.True);
                         var target = monsters.OrderBy(monster => (monster.position - pedestal.position).sqrMagnitude).First();
-                        var aim = target.position - robot.transform.position;
+                        var aim = target.position - robot.position;
                         aim.y = 0f;
-                        Assert.That(Vector3.Dot(aim.normalized, robot.transform.forward), Is.GreaterThan(0.999f));
+                        Assert.That(Vector3.Dot(aim.normalized, robot.forward), Is.GreaterThan(0.999f));
                         if (i == 0)
                             Assert.That(aim.magnitude, Is.InRange(3f, 4f));
 
                         var shot = shots[i];
-                        var origin = new Vector3(robot.transform.position.x, roadHeight + 1.2f, robot.transform.position.z);
+                        var origin = new Vector3(robot.position.x, roadHeight + 1.2f, robot.position.z);
                         float progress = Vector3.Dot(shot.position - origin, aim) / aim.sqrMagnitude;
                         Assert.That(progress, Is.InRange(0.4f, 0.6f), shot.name);
                         Assert.That(Vector3.Distance(shot.position, origin + aim * progress), Is.LessThan(0.001f), shot.name);
@@ -278,12 +279,15 @@ namespace DaoTriThuc.Tests.EditMode
                         Assert.That(scale, Is.EqualTo(enlarge ? 1.5f : 1f).Within(0.001f), shot.name);
                         CheckPose(preview, robot, ArtImportRules.RobotAttack, 0f);
                     }
+                    float[] distances = { 5.9f, 7.25f, 8.6f, 9.95f, 25f, 26.3f, 27.9f, 29.5f, 30.9f, 46.4f, 47.9f, 49.4f, 50.8f };
                     for (int i = 0; i < monsters.Length; i++)
                     {
                         var point = monsters[i].position;
                         point.y = 0f;
                         Assert.That(Vector3.Distance(point, layout.Road.Nearest(point)), Is.LessThan(0.37f));
-                        CheckPose(preview, monsters[i].GetComponent<Animator>(), "A_Monster_Walk", 0.05f + i * 0.071f);
+                        layout.Road.AtDistance(distances[i], out var forward);
+                        Assert.That(Vector3.Dot(monsters[i].forward, forward), Is.GreaterThan(0.999f), monsters[i].name);
+                        CheckPose(preview, monsters[i], "A_Monster_Walk", 0.05f + i * 0.071f);
                     }
                 }
                 finally
@@ -400,7 +404,8 @@ namespace DaoTriThuc.Tests.EditMode
                     }
                     if (renderer.gameObject != roots["Island Set"].transform.Find("Sea").gameObject)
                     {
-                        string path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(renderer.gameObject);
+                        var instance = PrefabUtility.GetOutermostPrefabInstanceRoot(renderer.gameObject);
+                        string path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(instance);
                         string folder = particle == null ? ArtPrefabBuilder.PrefabFolder + "/" : "Assets/_Project/Art/VFX/";
                         Assert.That(path, Does.StartWith(folder), renderer.name);
                     }
@@ -408,24 +413,28 @@ namespace DaoTriThuc.Tests.EditMode
             });
         }
 
-        private static void CheckPose(Scene preview, Animator actor, string name, float phase)
+        private static void CheckPose(Scene preview, Transform actor, string name, float phase)
         {
-            Assert.That(actor.enabled, Is.False, actor.name);
+            var posedAnimator = actor.GetComponentsInChildren<Animator>(true).Single();
+            Assert.That(posedAnimator.transform, Is.EqualTo(actor.Find("Model")), actor.name);
+            Assert.That(posedAnimator.enabled, Is.False, actor.name);
             string path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(actor.gameObject);
             var source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             var copy = (GameObject)PrefabUtility.InstantiatePrefab(source, preview);
             try
             {
-                var animator = copy.GetComponent<Animator>();
+                var animator = copy.GetComponentsInChildren<Animator>(true).Single();
                 animator.enabled = false;
+                Assert.That(Quaternion.Angle(posedAnimator.transform.localRotation, animator.transform.localRotation),
+                    Is.LessThan(0.15f), actor.name);
                 var clip = animator.runtimeAnimatorController.animationClips.Single(item => ArtImportRules.ClipName(item.name) == name);
                 float time = name == ArtImportRules.RobotAttack
                     ? AnimationUtility.GetAnimationEvents(clip).Single(item => item.functionName == ArtImportRules.HitEvent).time
                     : clip.length * phase;
-                var referenceBones = copy.GetComponentsInChildren<Transform>(true).Skip(1).ToArray();
+                var referenceBones = animator.GetComponentsInChildren<Transform>(true).Skip(1).ToArray();
                 var rest = referenceBones.Select(bone => (bone.localPosition, bone.localRotation)).ToArray();
-                clip.SampleAnimation(copy, time);
-                var bones = actor.GetComponentsInChildren<Transform>(true).Skip(1).ToArray();
+                clip.SampleAnimation(animator.gameObject, time);
+                var bones = posedAnimator.GetComponentsInChildren<Transform>(true).Skip(1).ToArray();
                 Assert.That(bones.Select(bone => bone.name), Is.EqualTo(referenceBones.Select(bone => bone.name)));
                 bool changed = false;
                 for (int i = 0; i < bones.Length; i++)

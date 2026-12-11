@@ -6,6 +6,7 @@ using DaoTriThuc.EditorTools.Art;
 using DaoTriThuc.Presentation;
 using DaoTriThuc.Sandbox.Region;
 using NUnit.Framework;
+using Unity.Collections;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -31,24 +32,43 @@ namespace DaoTriThuc.Tests.EditMode.Art
         }
 
         [Test]
-        public void EveryFbxHasOneVariantWithItsExpectedComponents()
+        public void EveryFbxHasOnePrefabWithExpectedComponentsAndFacing()
         {
             var outputs = AssetDatabase.FindAssets("t:Prefab", new[] { ArtPrefabBuilder.PrefabFolder })
                 .Select(AssetDatabase.GUIDToAssetPath).ToArray();
             Assert.That(outputs, Is.EquivalentTo(models.Select(ArtPrefabBuilder.PrefabPathFor)));
+            Assert.That(outputs, Has.Length.EqualTo(77));
             Assert.That(outputs, Does.Contain(ArtPrefabBuilder.PrefabFolder + "/Characters/PF_Robot_Archer_Lv1.prefab"));
 
             foreach (string model in models)
             {
                 var asset = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(model));
                 Assert.That(asset, Is.Not.Null, model);
-                Assert.That(PrefabUtility.GetPrefabAssetType(asset), Is.EqualTo(PrefabAssetType.Variant), model);
-                Assert.That(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(asset)),
+                bool character = model.Contains("/Characters/");
+                bool projectile = model.Contains("/Projectiles/");
+                Assert.That(PrefabUtility.GetPrefabAssetType(asset),
+                    Is.EqualTo(character ? PrefabAssetType.Regular : PrefabAssetType.Variant), model);
+                var linkedModel = asset;
+                if (character)
+                {
+                    Assert.That(asset.transform.childCount, Is.EqualTo(1), model);
+                    linkedModel = asset.transform.GetChild(0).gameObject;
+                    Assert.That(linkedModel.name, Is.EqualTo("Model"), model);
+                    Assert.That(Quaternion.Angle(linkedModel.transform.localRotation, Quaternion.Euler(0f, 180f, 0f)),
+                        Is.LessThan(0.01f), model);
+                    AssertCharacterFacing(asset);
+                }
+                else if (projectile)
+                {
+                    AssertProjectileFacing(asset);
+                }
+
+                Assert.That(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(linkedModel)),
                     Is.EqualTo(model), model);
                 AssertLods(model, asset);
                 AssertColliders(model, asset);
 
-                bool dynamic = model.Contains("/Characters/") || model.Contains("/Projectiles/");
+                bool dynamic = character || projectile;
                 foreach (var transform in asset.GetComponentsInChildren<Transform>(true))
                 {
                     var flags = GameObjectUtility.GetStaticEditorFlags(transform.gameObject);
@@ -79,8 +99,8 @@ namespace DaoTriThuc.Tests.EditMode.Art
             {
                 bool robot = Path.GetFileName(model).StartsWith("SK_Robot_", StringComparison.Ordinal);
                 var instance = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(model));
-                var animator = instance.GetComponent<Animator>();
-                Assert.That(animator, Is.Not.Null, model);
+                var animator = instance.GetComponentsInChildren<Animator>(true).Single();
+                Assert.That(animator.transform, Is.EqualTo(instance.transform.Find("Model")), model);
                 Assert.That(animator.applyRootMotion, Is.False, model);
                 var runtime = animator.runtimeAnimatorController;
                 Assert.That(runtime, Is.Not.Null, model);
@@ -103,7 +123,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
 
                 if (!robot)
                 {
-                    var defaults = instance.GetComponent<CharacterAnimDefaults>();
+                    var defaults = animator.GetComponent<CharacterAnimDefaults>();
                     Assert.That(defaults, Is.Not.Null, model);
                     float speed = Path.GetFileNameWithoutExtension(model) switch
                     {
@@ -262,6 +282,74 @@ namespace DaoTriThuc.Tests.EditMode.Art
             }
         }
 
+        private static void AssertCharacterFacing(GameObject prefab)
+        {
+            var bones = prefab.GetComponentsInChildren<Transform>(true);
+            var hips = bones.Single(bone => bone.name == "hips");
+            float torsoZ = prefab.transform.InverseTransformPoint(hips.position).z;
+            var muzzle = bones.SingleOrDefault(bone => bone.name == "muzzle");
+            if (muzzle != null)
+            {
+                Assert.That(prefab.transform.InverseTransformPoint(muzzle.position).z, Is.GreaterThan(torsoZ), prefab.name);
+                return;
+            }
+
+            // The emissive head contains the eyes. Ignore emissive details lower on the body.
+            var head = prefab.transform.InverseTransformPoint(bones.Single(bone => bone.name == "head").position);
+            var skin = prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single();
+            int emissiveSlot = Array.FindIndex(skin.sharedMaterials, material => material.name == "M_Palette_Main_Emissive");
+            Assert.That(emissiveSlot, Is.GreaterThanOrEqualTo(0), prefab.name);
+            var eyes = RootSpaceVertices(prefab.transform, skin.transform, skin.sharedMesh, emissiveSlot)
+                .Where(point => point.y >= head.y).ToArray();
+            Assert.That(eyes, Is.Not.Empty, prefab.name);
+            float faceZ = 0.5f * (eyes.Min(point => point.z) + eyes.Max(point => point.z));
+            Assert.That(faceZ, Is.GreaterThan(torsoZ), prefab.name);
+        }
+
+        private static void AssertProjectileFacing(GameObject prefab)
+        {
+            var filter = prefab.GetComponentsInChildren<MeshFilter>(true).Single();
+            var points = RootSpaceVertices(prefab.transform, filter.transform, filter.sharedMesh);
+            float minZ = points.Min(point => point.z);
+            float maxZ = points.Max(point => point.z);
+            float endDepth = (maxZ - minZ) * 0.1f;
+            float forwardWidth = Width(points.Where(point => point.z > maxZ - endDepth).ToArray());
+            float rearWidth = Width(points.Where(point => point.z < minZ + endDepth).ToArray());
+
+            Assert.That(maxZ, Is.Positive, prefab.name);
+            if (prefab.name == "PF_Proj_Cannonball")
+            {
+                Assert.That(maxZ, Is.EqualTo(-minZ).Within(0.001f), prefab.name);
+                Assert.That(forwardWidth, Is.EqualTo(rearWidth).Within(0.001f), prefab.name);
+                return;
+            }
+
+            Assert.That(maxZ - minZ, Is.GreaterThan(Width(points)), prefab.name);
+            Assert.That(forwardWidth, Is.LessThan(rearWidth * 0.5f), prefab.name);
+
+            static float Width(Vector3[] vertices) => Mathf.Max(
+                vertices.Max(point => point.x) - vertices.Min(point => point.x),
+                vertices.Max(point => point.y) - vertices.Min(point => point.y));
+        }
+
+        private static Vector3[] RootSpaceVertices(Transform root, Transform model, Mesh mesh, int subMesh = -1)
+        {
+            using var data = MeshUtility.AcquireReadOnlyMeshData(mesh);
+            var source = data[0];
+            using var positions = new NativeArray<Vector3>(source.vertexCount, Allocator.Temp);
+            source.GetVertices(positions);
+            var toRoot = root.worldToLocalMatrix * model.localToWorldMatrix;
+            if (subMesh < 0)
+                return positions.ToArray().Select(toRoot.MultiplyPoint3x4).ToArray();
+
+            using var indices = new NativeArray<int>(source.GetSubMesh(subMesh).indexCount, Allocator.Temp);
+            source.GetIndices(indices, subMesh, true);
+            var points = new Vector3[indices.Length];
+            for (int i = 0; i < indices.Length; i++)
+                points[i] = toRoot.MultiplyPoint3x4(positions[indices[i]]);
+            return points;
+        }
+
         private static void AssertLods(string model, GameObject prefab)
         {
             var source = AssetDatabase.LoadAssetAtPath<GameObject>(model);
@@ -295,6 +383,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
             else if (model.Contains("/Characters/"))
             {
                 Assert.That(colliders.Single(), Is.TypeOf<CapsuleCollider>(), model);
+                Assert.That(colliders[0].gameObject, Is.EqualTo(prefab), model);
                 Assert.That(colliders[0].isTrigger, Is.True, model);
             }
             else if (model.Contains("/Region/SM_Region_Isle_"))

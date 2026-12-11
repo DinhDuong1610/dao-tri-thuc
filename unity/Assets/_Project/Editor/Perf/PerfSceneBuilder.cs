@@ -223,7 +223,8 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             Quaternion rotation = Quaternion.LookRotation(forward);
             anchor.SetPositionAndRotation(position, rotation);
             var instance = Spawn($"{Characters}{model}.fbx", anchor, position, rotation.eulerAngles.y);
-            if (instance.GetComponentInChildren<SkinnedMeshRenderer>() == null || instance.GetComponent<Animator>() == null)
+            if (instance.GetComponentInChildren<SkinnedMeshRenderer>() == null ||
+                instance.GetComponentInChildren<Animator>() == null)
                 throw new InvalidOperationException($"{instance.name} has no skinned mesh or Animator.");
 
             return anchor;
