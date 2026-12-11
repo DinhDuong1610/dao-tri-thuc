@@ -12,7 +12,7 @@ namespace DaoTriThuc.EditorTools.Art
     {
         private readonly HashSet<string> warnedMaterials = new HashSet<string>(StringComparer.Ordinal);
 
-        public override uint GetVersion() => 2;
+        public override uint GetVersion() => 3;
 
         private void OnPreprocessModel()
         {

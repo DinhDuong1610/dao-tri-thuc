@@ -37,7 +37,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
             var outputs = AssetDatabase.FindAssets("t:Prefab", new[] { ArtPrefabBuilder.PrefabFolder })
                 .Select(AssetDatabase.GUIDToAssetPath).ToArray();
             Assert.That(outputs, Is.EquivalentTo(models.Select(ArtPrefabBuilder.PrefabPathFor)));
-            Assert.That(outputs, Has.Length.EqualTo(77));
+            Assert.That(outputs, Has.Length.EqualTo(94));
             Assert.That(outputs, Does.Contain(ArtPrefabBuilder.PrefabFolder + "/Characters/PF_Robot_Archer_Lv1.prefab"));
 
             foreach (string model in models)
@@ -68,7 +68,8 @@ namespace DaoTriThuc.Tests.EditMode.Art
                 AssertLods(model, asset);
                 AssertColliders(model, asset);
 
-                bool dynamic = character || projectile;
+                bool dynamic = character || projectile || model.Contains("/Turrets/") ||
+                    model.EndsWith("/SM_Prop_LandingBoat.fbx", StringComparison.Ordinal);
                 foreach (var transform in asset.GetComponentsInChildren<Transform>(true))
                 {
                     var flags = GameObjectUtility.GetStaticEditorFlags(transform.gameObject);
@@ -91,13 +92,68 @@ namespace DaoTriThuc.Tests.EditMode.Art
         }
 
         [Test]
+        public void GroupAPrefabsHaveTheAuthoredSocketsAndImportSettings()
+        {
+            var turrets = from kind in new[] { "Bolt", "Cannon", "Frost" }
+                          from level in Enumerable.Range(1, 3)
+                          select $"Turrets/SM_Turret_{kind}_Lv{level}";
+            string[] other =
+            {
+                "Characters/SK_Robot_Guard", "Characters/SK_Monster_Breaker", "Props/SM_Prop_LandingBoat",
+                "Props/SM_Ruin_Overlay_Debris", "Props/SM_Ruin_Overlay_Crack", "Props/SM_Ruin_Overlay_Smoke",
+                "Buildings/SM_Bld_House_Ruined", "Environment/SM_Env_Wall_Ruined"
+            };
+            foreach (string relative in turrets.Concat(other))
+            {
+                string path = $"{ArtImportRules.ModelFolder}/{relative}.fbx";
+                var importer = AssetImporter.GetAtPath(path) as ModelImporter;
+                Assert.That(importer, Is.Not.Null, path);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(path));
+                Assert.That(prefab, Is.Not.Null, path);
+                if (relative.StartsWith("Turrets/", StringComparison.Ordinal))
+                {
+                    Assert.That(importer.animationType, Is.EqualTo(ModelImporterAnimationType.None), path);
+                    Assert.That(importer.importAnimation, Is.False, path);
+                    Assert.That(importer.bakeAxisConversion, Is.True, path);
+                    var nodes = prefab.GetComponentsInChildren<Transform>(true);
+                    var yaw = nodes.Single(node => node.name == "turret_yaw");
+                    var muzzle = nodes.Single(node => node.name == "muzzle");
+                    Assert.That(muzzle.parent, Is.EqualTo(yaw), path);
+                    Assert.That(yaw.Find("Head"), Is.Not.Null, path);
+                    Assert.That(nodes.Single(node => node.name == "Base").IsChildOf(yaw), Is.False, path);
+                    Assert.That(Vector3.Dot(yaw.up, prefab.transform.up), Is.GreaterThan(0.99f), path);
+                    Assert.That(Vector3.Dot(muzzle.forward, prefab.transform.forward), Is.GreaterThan(0.99f), path);
+                    Assert.That(prefab.transform.InverseTransformPoint(muzzle.position).z, Is.Positive, path);
+                    var box = prefab.GetComponent<BoxCollider>();
+                    foreach (var filter in prefab.GetComponentsInChildren<MeshFilter>())
+                    {
+                        var points = RootSpaceVertices(prefab.transform, filter.transform, filter.sharedMesh);
+                        var bounds = new Bounds(box.center, box.size + Vector3.one * 0.001f);
+                        Assert.That(points.All(point => bounds.Contains(point)), Is.True, path);
+                    }
+                }
+                else if (relative == "Props/SM_Prop_LandingBoat")
+                {
+                    var ramp = prefab.GetComponentsInChildren<Transform>(true).Single(node => node.name == "ramp");
+                    Assert.That(ramp.parent.name == "Hull" || ramp.parent == prefab.transform, Is.True, path);
+                    Assert.That(prefab.transform.InverseTransformPoint(ramp.position).z, Is.EqualTo(1.78f).Within(0.01f), path);
+                }
+                else if (relative == "Characters/SK_Robot_Guard")
+                {
+                    Assert.That(prefab.GetComponentInChildren<LODGroup>().lodCount, Is.EqualTo(2), path);
+                }
+            }
+        }
+
+        [Test]
         public void CharactersUseTheirOwnClipsAndTheFamilyStateMachine()
         {
             var characters = models.Where(path => path.Contains("/Characters/")).ToArray();
-            Assert.That(characters, Has.Length.EqualTo(13));
+            Assert.That(characters, Has.Length.EqualTo(15));
             foreach (string model in characters)
             {
-                bool robot = Path.GetFileName(model).StartsWith("SK_Robot_", StringComparison.Ordinal);
+                string modelName = Path.GetFileNameWithoutExtension(model);
+                bool robot = modelName.StartsWith("SK_Robot_", StringComparison.Ordinal);
                 var instance = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(model));
                 var animator = instance.GetComponentsInChildren<Animator>(true).Single();
                 Assert.That(animator.transform, Is.EqualTo(instance.transform.Find("Model")), model);
@@ -107,29 +163,45 @@ namespace DaoTriThuc.Tests.EditMode.Art
 
                 var family = runtime is AnimatorOverrideController overrides
                     ? (AnimatorController)overrides.runtimeAnimatorController : (AnimatorController)runtime;
-                Assert.That(family.name, Is.EqualTo(robot ? "AC_Robot" : "AC_Monster"), model);
+                var (controllerName, expectedStates, triggers) = modelName switch
+                {
+                    "SK_Robot_Guard" => ("AC_Robot_Guard", new[] { "Idle", "Attack_Melee", "Block", "Hit", "Die" },
+                        new[] { "Attack_Melee", "Block", "Hit", "Die" }),
+                    "SK_Monster_Breaker" => ("AC_Monster_Breaker", new[] { "Walk", "Idle", "Attack_Smash", "Hit", "Die" },
+                        new[] { "Attack_Smash", "Hit", "Die" }),
+                    _ when robot => ("AC_Robot", new[] { "Idle", "Attack", "Hit", "Die" }, new[] { "Attack", "Hit", "Die" }),
+                    _ => ("AC_Monster", new[] { "Walk", "Idle", "Hit", "Die" }, new[] { "Hit", "Die" })
+                };
+                Assert.That(family.name, Is.EqualTo(controllerName), model);
                 var machine = family.layers.Single().stateMachine;
                 Assert.That(machine.defaultState.name, Is.EqualTo(robot ? "Idle" : "Walk"), model);
                 var states = machine.states.Select(child => child.state).ToDictionary(state => state.name);
-                Assert.That(states.Keys, Is.EquivalentTo(robot ? new[] { "Idle", "Attack", "Hit", "Die" }
-                    : new[] { "Walk", "Idle", "Hit", "Die" }), model);
+                Assert.That(states.Keys, Is.EquivalentTo(expectedStates), model);
+                foreach (string action in triggers.Where(trigger => trigger != "Die"))
+                {
+                    var finish = states[action].transitions.Single(transition => transition.hasExitTime);
+                    Assert.That(finish.destinationState, Is.SameAs(machine.defaultState), model);
+                    Assert.That(finish.exitTime, Is.EqualTo(1f), model);
+                }
                 Assert.That(states["Die"].transitions, Is.Empty, model);
                 Assert.That(machine.anyStateTransitions, Is.Empty, model);
                 Assert.That(family.parameters.Where(item => item.type == AnimatorControllerParameterType.Trigger)
-                    .Select(item => item.name), Is.EquivalentTo(robot ? new[] { "Attack", "Hit", "Die" } : new[] { "Hit", "Die" }), model);
-                var expectedClips = AssetDatabase.LoadAllAssetsAtPath(model).OfType<AnimationClip>()
-                    .Where(clip => ArtImportRules.ClipName(clip.name).StartsWith("A_", StringComparison.Ordinal));
-                Assert.That(runtime.animationClips, Is.EquivalentTo(expectedClips), model);
+                    .Select(item => item.name), Is.EquivalentTo(triggers), model);
+                string clipFamily = robot ? "Robot" : "Monster";
+                var expectedClips = expectedStates.Select(state => $"A_{clipFamily}_{state}");
+                Assert.That(runtime.animationClips.All(clip => AssetDatabase.GetAssetPath(clip) == model), Is.True, model);
+                Assert.That(runtime.animationClips.Select(clip => ArtImportRules.ClipName(clip.name)), Is.EquivalentTo(expectedClips), model);
 
                 if (!robot)
                 {
                     var defaults = animator.GetComponent<CharacterAnimDefaults>();
                     Assert.That(defaults, Is.Not.Null, model);
-                    float speed = Path.GetFileNameWithoutExtension(model) switch
+                    float speed = modelName switch
                     {
                         "SK_Monster_Normal" => 1.04f,
                         "SK_Monster_Fast" => 1.39f,
                         "SK_Monster_Tank" => 0.65f,
+                        "SK_Monster_Breaker" => 1f,
                         _ => throw new AssertionException(model)
                     };
                     Assert.That(defaults.WalkSpeed, Is.EqualTo(speed), model);
@@ -153,25 +225,47 @@ namespace DaoTriThuc.Tests.EditMode.Art
                 var clips = AssetDatabase.LoadAllAssetsAtPath(model).OfType<AnimationClip>()
                     .Where(clip => ArtImportRules.ClipName(clip.name).StartsWith($"A_{family}_", StringComparison.Ordinal))
                     .ToDictionary(clip => ArtImportRules.ClipName(clip.name));
-                var suffixes = robot ? new[] { "Idle", "Attack", "Hit", "Die" } : new[] { "Idle", "Walk", "Hit", "Die" };
+                var suffixes = Path.GetFileNameWithoutExtension(model) switch
+                {
+                    "SK_Robot_Guard" => new[] { "Idle", "Attack", "Attack_Melee", "Block", "Hit", "Die" },
+                    "SK_Monster_Breaker" => new[] { "Idle", "Walk", "Attack_Smash", "Hit", "Die" },
+                    _ when robot => new[] { "Idle", "Attack", "Hit", "Die" },
+                    _ => new[] { "Idle", "Walk", "Hit", "Die" }
+                };
                 Assert.That(clips.Keys, Is.EquivalentTo(suffixes.Select(suffix => $"A_{family}_{suffix}")), model);
 
                 foreach (string suffix in suffixes)
                 {
                     var clip = clips[$"A_{family}_{suffix}"];
                     Assert.That(clip.isLooping, Is.EqualTo(suffix == "Idle" || suffix == "Walk"), $"{model} {suffix}");
-                    var events = AnimationUtility.GetAnimationEvents(clip).Where(item => item.functionName == "OnHitFrame");
-                    if (suffix == "Attack")
+                    var events = AnimationUtility.GetAnimationEvents(clip)
+                        .Where(item => item.functionName == "OnHitFrame" || item.functionName == "OnHit").ToArray();
+                    switch (suffix)
                     {
-                        var hit = events.Single();
-                        Assert.That(hit.time * clip.frameRate, Is.EqualTo(12f).Within(0.01f), model);
+                        case "Attack":
+                            AssertHit("OnHitFrame", 12);
+                            break;
+                        case "Attack_Melee":
+                            AssertHit("OnHit", 12);
+                            break;
+                        case "Attack_Smash":
+                            AssertHit("OnHit", 18);
+                            break;
+                        default:
+                            Assert.That(events, Is.Empty, model);
+                            break;
+                    }
+
+                    void AssertHit(string functionName, int frame)
+                    {
+                        Assert.That(events, Has.Length.EqualTo(1), model);
+                        Assert.That(events[0].functionName, Is.EqualTo(functionName), model);
+                        Assert.That(events[0].time * clip.frameRate, Is.EqualTo(frame).Within(0.01f), model);
                         attacks++;
                     }
-                    else
-                        Assert.That(events, Is.Empty, model);
                 }
             }
-            Assert.That(attacks, Is.EqualTo(10));
+            Assert.That(attacks, Is.EqualTo(13));
         }
 
         [Test]
@@ -181,7 +275,8 @@ namespace DaoTriThuc.Tests.EditMode.Art
                 .Concat(Directory.GetFiles(Absolute("Assets/_Project/Art/Animation"))
                     .Where(path => !path.EndsWith(".meta", StringComparison.Ordinal)))
                 .Concat(new[] { LayoutPath, PreviewPath, "Assets/_Project/Sandbox/Region/M_Region_Sea.mat" })
-                .Select(path => Path.IsPathRooted(path) ? path : Absolute(path)).ToArray();
+                .Select(path => Path.IsPathRooted(path) ? path : Absolute(path))
+                .SelectMany(path => new[] { path, path + ".meta" }).ToArray();
 
             ArtPrefabBuilder.BuildAll();
             var hashes = paths.ToDictionary(path => path, Hash);
@@ -373,7 +468,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
         private static void AssertColliders(string model, GameObject prefab)
         {
             var colliders = prefab.GetComponentsInChildren<Collider>(true);
-            if (model.Contains("/Buildings/"))
+            if (model.Contains("/Buildings/") || model.Contains("/Turrets/"))
             {
                 Assert.That(colliders.Single(), Is.TypeOf<BoxCollider>(), model);
                 var box = prefab.GetComponent<BoxCollider>();

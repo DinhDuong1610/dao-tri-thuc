@@ -16,7 +16,7 @@ namespace DaoTriThuc.EditorTools.Art
         public const string PrefabFolder = "Assets/_Project/Art/Prefabs";
         public const float Lod0Threshold = 0.35f;
         public const float Lod1Threshold = 0.08f;
-        private const string PrefabVersion = "2";
+        private const string PrefabVersion = "3";
 
         [MenuItem("DaoTriThuc/Art/Build Prefabs")]
         public static void BuildAll()
@@ -102,7 +102,10 @@ namespace DaoTriThuc.EditorTools.Art
                     PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
                 }
 
-                SetStaticFlags(root, category != "Characters" && category != "Projectiles");
+                // Aiming heads and the landing ramp must remain movable after batching.
+                bool batching = category != "Characters" && category != "Projectiles" && category != "Turrets"
+                    && modelName != "SM_Prop_LandingBoat";
+                SetStaticFlags(root, batching);
                 var highestDetail = ConfigureLods(root, renderers);
                 AddCollider(root, category, modelName, highestDetail);
                 if (controller != null)
@@ -167,7 +170,7 @@ namespace DaoTriThuc.EditorTools.Art
 
         private static void AddCollider(GameObject root, string category, string modelName, Renderer[] renderers)
         {
-            if (category == "Buildings")
+            if (category == "Buildings" || category == "Turrets")
             {
                 var bounds = LocalBounds(root, renderers);
                 var box = root.AddComponent<BoxCollider>();
