@@ -8,7 +8,7 @@
 - T-125b đạo cụ + đảo xa + mây (PR #48, PM duyệt). T-126a (PR #49) + T-126b (PR #50) PM duyệt: đủ 10 loại công trình × mọi cấp. T-127 (PR #51) PM duyệt: 3 vai × Lv1–3 đủ. Tinh thể Pháp sư băng còn nhạt — xem lại ở T-131 (emissive/bloom trong trận). T-128 (PR #52) PM duyệt: đủ 3 loại quái; T-131 đặt animator.speed Fast ≈ 1,39, Tank ≈ 0,65. T-129 (PR #53) xong. PM ủy quyền CL-1 tự duyệt tới hết 3D-2. T-130 (PR #54) xong: mọi model 3D-2 đã có. T-131 (PR #55) xong → **giai đoạn 3D-2 đóng**: 77 prefab (LOD/collider/static), AC_Robot/AC_Monster, RegionLayout 16 vị trí, emissive sáng lại trong ArtCheck.
 
 ### Còn mở sau 3D-2 (cần PM)
-- FPS High 1080p battle giảm từ 148,6/98,0 (S-06b) xuống 123,2/68,5 sau khi dùng prefab (batch 301 → 147) — vẫn đạt P-34 rev 3; nên điều tra (static batching vs LOD) trước khi lắp trận thật.
+- FPS High 1080p: đã điều tra 11/12 — **không do T-131**. Đo xen kẽ cùng lúc: bản trước T-131 ~74 / 36 fps, bản hiện tại ~71 / 35, tắt static batching ~78 / 37 (chênh nằm trong nhiễu). Máy lúc đó chậm hơn hẳn (Chrome chiếm ~26% GPU Iris Xe). Lưu ý: có app nền dùng GPU thì 1% thấp High 1080p ~35 < 45 — cân nhắc khi chốt mặc định High/Low cho máy học sinh. PM không yêu cầu đo lại sạch.
 - Đề xuất giảm bão hòa cỏ (GM-1) chưa quyết. Tinh thể Pháp sư băng còn nhạt — xem lại khi có bloom trong trận.
 - FBX robot có thể xuất 24 fps (event khung 12 = 0,5 s thay vì 0,4 s) — hợp đồng theo khung, không ảnh hưởng.
 - CX-2: endpoint cờ hướng dẫn (tutorial flag) vẫn chờ. Pha lê/đèn chưa phát sáng trong ArtCheck do lỗi `_EMISSION` (CX-3).
