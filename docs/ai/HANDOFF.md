@@ -5,7 +5,7 @@
 - Merge T-121d (PR #44), T-133 nước SDF bờ (PR #45), S-06b camera battle/overview + đo trung vị (PR #47). T-125a bộ cây/đá (PR #46, PM duyệt).
 - **G1a đạt** (PM duyệt vòng 2, 11/12). Ảnh `docs/ai/reports/G1a-r2/`. High 1080p battle trung vị 148,6/98,0 fps; lượt đầu sau build luôn chậm — đo theo trung vị 3 lượt.
 - Treo: đề xuất giảm bão hòa `grass-light`/`-hi` của palette (GM-1) — chưa quyết; khung battle không gồm cổng quái (có chủ đích).
-- T-125b đạo cụ + đảo xa + mây (PR #48, PM duyệt). T-126a (PR #49) + T-126b (PR #50) PM duyệt: đủ 10 loại công trình × mọi cấp. T-127 (PR #51) PM duyệt: 3 vai × Lv1–3 đủ. Tinh thể Pháp sư băng còn nhạt — xem lại ở T-131 (emissive/bloom trong trận). T-128 (PR #52) PM duyệt: đủ 3 loại quái; T-131 đặt animator.speed Fast ≈ 1,39, Tank ≈ 0,65. T-129 (PR #53) xong. PM ủy quyền CL-1 tự duyệt tới hết 3D-2. Tiếp: T-130 → T-131. Pha lê/đèn chưa phát sáng trong ArtCheck do lỗi `_EMISSION` (CX-3).
+- T-125b đạo cụ + đảo xa + mây (PR #48, PM duyệt). T-126a (PR #49) + T-126b (PR #50) PM duyệt: đủ 10 loại công trình × mọi cấp. T-127 (PR #51) PM duyệt: 3 vai × Lv1–3 đủ. Tinh thể Pháp sư băng còn nhạt — xem lại ở T-131 (emissive/bloom trong trận). T-128 (PR #52) PM duyệt: đủ 3 loại quái; T-131 đặt animator.speed Fast ≈ 1,39, Tank ≈ 0,65. T-129 (PR #53) xong. PM ủy quyền CL-1 tự duyệt tới hết 3D-2. T-130 (PR #54) xong: mọi model 3D-2 đã có. Tiếp: T-131 (CX-3) đóng giai đoạn. Pha lê/đèn chưa phát sáng trong ArtCheck do lỗi `_EMISSION` (CX-3).
 
 ## 10/12/2026 (tối) — CL-1: robot, quái, S-06, P-34 rev 3, T-121c, G1a vòng 1
 
