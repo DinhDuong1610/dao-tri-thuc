@@ -246,3 +246,5 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 - `docs/ai/proposals/COMBAT-V2.md`: tháp máy, robot xuống sân, quái phá công trình (hồi sau trận), phù chú, danh sách model GM-1. **Chờ PM chốt 5 câu mục 5** trước khi viết D-29/GAME_RULES.
 - PM chốt D-29 (12/12): cả v2; công trình hư sau trận, sửa tốn vật liệu có trần; phù chú sau 0.1; số quái sau S-07; model A ngay, **B giao ngay sau A** (PM 12/12).
 - PR #60: GAME_RULES §3 v2 (nháp, chờ PM duyệt). S-07 (CX-3) nộp, CL-1 đang build/đo. T-144 vòng 1 trên nhánh `art/T-144` (đã push, chưa PR), chờ PM chọn A/B. T-145 GM-1 đang làm.
+- 12/12 cuối ngày: S-07 (PR #61, chốt 20/30/40 quái, đám đông baked), T-146 (PR #62, nhóm A trong Unity), T-147 (PR #63, nhóm B trong Unity) đã merge. Còn chờ PM duyệt PR #60 (GAME_RULES §3 v2) → sau đó CL-1 viết spec sim v2 (CX-1) + `combat.json` schema 2 + xác thực C+ (CX-2) + client trận v2 (CX-3).
+- Lưu ý merge: không `git push --delete` nhánh trước khi chắc PR đã MERGED (12/12 lỡ đóng PR #62, đã khôi phục).
