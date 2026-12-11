@@ -22,8 +22,8 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | S-06b | Camera `battle` gần (góc KEY-BATTLE) + `overview`; tìm nguyên nhân 1% thấp; đo lại 3 lượt trung vị; ảnh G1a-r2 | CX-3 | `dtt-wt/S-06b-perf` | docs/ai/tasks/S-06b.md | Done | PR #47; High 1080p battle trung vị 148,6/98,0 đạt P-34 rev 3; ảnh docs/ai/reports/G1a-r2/ |
 | T-125a | Bộ thực vật + đá (ENV-KIT-NATURE): cọ B, 2 cây tán tròn, thông, 2 bụi hoa, dương xỉ, 3 cụm đá, túm cỏ | GM-1 | — | docs/ai/tasks/T-125a.md | Done | PR #46 sau 2 vòng sửa, PM duyệt 11/12 |
 | T-125b | Đạo cụ trang trí (hàng rào + trụ, đèn cột, cờ sách, luống rau) + 2 đảo xa + 2 mây | GM-1 | — | docs/ai/tasks/T-125b.md | Done | PR #48, đạt vòng đầu, PM duyệt 11/12 |
-| T-126a | Nhà chính L3/L4 (đồ sộ nhất đảo, sách phát sáng) + Xưởng L1–L3; cấp = cấp trước + mảnh ghép | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-126a.md | Assigned | |
-| T-126b | Doanh trại L2/L3, Kho L2/L3, Bến thuyền, Tháp canh, Pha lê, Cây trang trí, Thùng hàng | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-126b.md | Ready | Sau T-126a |
+| T-126a | Nhà chính L3/L4 + Xưởng L1–L3 | GM-1 | — | docs/ai/tasks/T-126a.md | Done | PR #49, đạt vòng đầu, PM duyệt 11/12; Nhà chính 3 cấp theo 3 thiết kế của concept |
+| T-126b | Doanh trại L2/L3, Kho L2/L3, Bến thuyền, Tháp canh, Pha lê, Cây trang trí, Thùng hàng | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-126b.md | Assigned | |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
