@@ -31,6 +31,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-131 | Prefab + LOD + collider mọi model, Animator robot/quái, RegionLayout, sửa `_EMISSION`, cảnh đo dùng prefab | CX-3 | — | docs/ai/tasks/T-131.md | Done | PR #55; CL-1 sửa cảnh additive batchmode + 2 test; EditMode 79/79; High 1080p 123/68 fps (thấp hơn S-06b 149/98 — theo dõi); CL-1 duyệt theo ủy quyền PM 11/12 |
 | T-108 | Beauty shot: cảnh `Beauty.unity` dựng KEY-ISLAND + KEY-BATTLE bằng prefab, chụp batchmode + ảnh ghép concept (gate G1) | CX-3 | `dtt-wt/T-108-beauty` | docs/ai/tasks/T-108.md | Assigned | |
 | T-111 | VFX (11 id, variant từ CFXR + Quick Effects URP) + SFX/BGM CC0 + `FxCatalog` + contact sheet | CX-3 | `dtt-wt/T-111-vfx` | docs/ai/tasks/T-111.md | Done | PR #56; CL-1 duyệt theo ủy quyền PM 11/12; EditMode 111/111 |
+| T-116 | Chân dung 256² nền trong (9 robot, 3 quái, 3 avatar) + nối UI | CX-3 | `dtt-wt/T-116-portrait` | docs/ai/tasks/T-116.md | Assigned | |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
