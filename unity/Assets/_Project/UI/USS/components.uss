@@ -1595,3 +1595,21 @@
 .unity-base-dropdown__checkmark {
     -unity-background-image-tint-color: var(--color-text-accent);
 }
+
+/* T-116 portrait classes: begin */
+.pt-robot-archer-lv1 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Archer_Lv1.png"); }
+.pt-robot-archer-lv2 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Archer_Lv2.png"); }
+.pt-robot-archer-lv3 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Archer_Lv3.png"); }
+.pt-robot-cannon-lv1 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Cannon_Lv1.png"); }
+.pt-robot-cannon-lv2 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Cannon_Lv2.png"); }
+.pt-robot-cannon-lv3 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Cannon_Lv3.png"); }
+.pt-robot-frost-lv1 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Frost_Lv1.png"); }
+.pt-robot-frost-lv2 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Frost_Lv2.png"); }
+.pt-robot-frost-lv3 { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Robot_Frost_Lv3.png"); }
+.pt-monster-normal { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Monster_Normal.png"); }
+.pt-monster-fast { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Monster_Fast.png"); }
+.pt-monster-tank { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Monster_Tank.png"); }
+.av-robot-archer { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Archer.png"); }
+.av-robot-cannon { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Cannon.png"); }
+.av-robot-frost { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Frost.png"); }
+/* T-116 portrait classes: end */
