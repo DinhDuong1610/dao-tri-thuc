@@ -236,3 +236,7 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 - T-116 xong (PR #58): 15 chân dung `UI/Sprites/{Portraits,Avatars}`, `tools/unity/capture-portraits.ps1 -Verify` (EditMode có GPU). Lưu ý batchmode: `SubmitRenderRequest` trên preview scene và resolve MSAA đều trả ảnh rỗng → dùng `camera.Render()` + supersample.
 - Nhiễu khi mở Unity có đồ họa: `ProjectSettings/GraphicsSettings.asset` và material `Art/VFX/Materials/M_FX_*` bị ghi lại → hoàn lại trước khi commit (chưa xử lý gốc).
 - **3D-3 đóng.** Bước tiếp: **T-115 trình PM gate G1** (ảnh `docs/ai/reports/T-108-*.webp` + T-110a 3 màn UI + bảng hiệu năng); chờ PM chấm.
+
+### 12/12 — **G1 đạt** (PM duyệt) → M1 3D + UX-UI đóng
+- Còn chỉnh nhỏ sau (không chặn): FX-EXPLODE thiếu lõi lửa; FX nhỏ khi nhìn từ camera trận; góc trái dưới ảnh battle có mảng nước/tường lạ; cỏ/tinh thể băng nhạt (từ 3D-2).
+- Bước tiếp: theo đường găng M2–M4 (T-211 CX-1 chờ A-05; lõi C#, backend, client trên mock) — CL-1 lập kế hoạch, PM chốt.
