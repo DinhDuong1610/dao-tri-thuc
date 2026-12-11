@@ -227,3 +227,9 @@ bash tools/agents/setup-git.sh
 tools/agents/new-worktree.sh T-005 sim-harness feat --code-only
 tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md ../dtt-wt/T-005-sim-harness/docs/ai/reports/T-005.out
 ```
+
+### 11/12 — 3D-3: T-111 xong (PR #56); T-108 đang vòng 3
+- T-111: 2 gói VFX trong `unity/Assets/ThirdParty/` (PM tải từ My Assets; cache `D:/UnityCache/AssetStore`), 12 FX variant, 19 SFX + 2 BGM, `FxCatalog`. Chỉnh sau: `FX-EXPLODE` thiếu lõi lửa.
+- D-28: giữ tỉ lệ công trình theo ô; G1 không chấm tỉ lệ so concept.
+- T-108: vòng 2 ~7/10 mỗi shot (worktree `dtt-wt/T-108-beauty`, chưa commit). Vòng 3: gắn FX vào shot battle, gắn bến vào bờ, camera từ phía biển.
+- PM ủy quyền CL-1 tự duyệt tới hết 3D-3 (T-108, T-111, T-116); dừng trước G1 (T-115).
