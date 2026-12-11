@@ -9,7 +9,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$ProjectPath,
   [Parameter(Mandatory = $true)][string]$Out,
-  [ValidateRange(1, 120)][int]$TimeoutMinutes = 30
+  [ValidateRange(1, 120)][int]$TimeoutMinutes = 30,
+  [switch]$Crowd
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,6 +41,7 @@ try {
   $argList = @('-batchmode', '-quit', '-buildTarget', 'Win64', '-projectPath', ('"{0}"' -f $project),
     '-executeMethod', 'DaoTriThuc.Sandbox.Perf.Editor.PerfBuild.Build',
     '-perfBuildOut', ('"{0}"' -f (Join-Path $output '.')), '-logFile', ('"{0}"' -f $log))
+  if ($Crowd) { $argList += '-perfBuildCrowd' }
   Write-Host "Unity build log $log"
   $proc = Start-Process -FilePath $unity -ArgumentList $argList -PassThru -WindowStyle Hidden
   $null = $proc.Handle
@@ -55,7 +57,8 @@ try {
       'No ULF license found|Unity has not been activated|another Unity instance is running with this project open')) {
     throw "Unity thiếu license hoặc môi trường build phù hợp. Xem $log"
   }
-  $exe = Join-Path $output 'PerfIsland.exe'
+  $exeName = if ($Crowd) { 'PerfCrowd.exe' } else { 'PerfIsland.exe' }
+  $exe = Join-Path $output $exeName
   if ($unityExit -ne 0 -or $logText -notmatch '(?m)^PERF_BUILD_SUCCEEDED\s*$' -or
       -not (Test-Path -LiteralPath $exe -PathType Leaf)) {
     Write-Host "Build thất bại (Unity $unityExit). Xem $log" -ForegroundColor Red
