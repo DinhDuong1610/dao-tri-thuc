@@ -84,7 +84,7 @@ Hai ứng dụng dùng chung dữ liệu qua **máy chủ online** (dịch vụ 
 2. Đếm theo yêu cầu kiến thức; câu gốc và biến thể cùng một yêu cầu.
 3. Tiếp viện thuộc lượt; vật liệu và công trình thuộc tiến độ lâu dài.
 4. Không dùng tốc độ đọc/bấm làm sức mạnh hay tiêu chí xếp hạng.
-5. Sai/thua không mất tài sản; không cướp/phá/chuyển tài sản giữa đảo; không tấn công đảo offline.
+5. Sai/thua không mất tài sản: không mất công trình, không giảm cấp, không trừ số dư trực tiếp (sửa công trình hư sau trận tốn vật liệu có trần — D-29); không cướp/phá/chuyển tài sản giữa đảo; không tấn công đảo offline.
 6. **Máy chủ** chấm, xác nhận kết quả và giao dịch; gửi lại không sinh giao dịch trùng; client không tự khai thắng.
 7. Mất mạng → tạm dừng, không làm bài offline; giữ câu đã nộp và đợt đã xác nhận.
 8. Chỉ dùng asset **miễn phí, nguồn và giấy phép rõ ràng**; chỉnh sửa trên bản sao/variant của dự án.
