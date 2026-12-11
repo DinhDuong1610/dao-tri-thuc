@@ -1,0 +1,202 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6a6518dbf3e4a6d9dcbe67fa6c663ab, type: 3}
+  m_Name: FxCatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - Id: FX-MUZZLE-ARROW
+    Prefab: {fileID: 6047009889063265288, guid: da7c46e3006361e4ea5bd25264399a2c, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 67ac9f639054492e845e73afa3103ad8, type: 3}
+    - {fileID: 8300000, guid: 0e33ce6f2c1d45df87f553c3de5a0fc3, type: 3}
+    Volume: 0.34
+    Loop: 0
+  - Id: FX-HIT-ARROW
+    Prefab: {fileID: 6488492192471124386, guid: dad4d2bec7b1de2488f26100300bf9f7, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 52917404d7bb4e8f99d74f6e8fcebe84, type: 3}
+    - {fileID: 8300000, guid: 3bbad134b36544eb9fc0d731b79f7e47, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: FX-MUZZLE-CANNON
+    Prefab: {fileID: 6012900043986026622, guid: 4b0d687d7099ae5409e9133f294ee445, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: aaa71d75a21f4b1da618acce27ebe364, type: 3}
+    - {fileID: 8300000, guid: 6764edf54a9f41348ae13ab46b5eafb9, type: 3}
+    Volume: 0.45
+    Loop: 0
+  - Id: FX-EXPLODE
+    Prefab: {fileID: 133238725894758428, guid: 3e8f5db02c0b17442aa88dab93724352, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: aaa71d75a21f4b1da618acce27ebe364, type: 3}
+    - {fileID: 8300000, guid: 6764edf54a9f41348ae13ab46b5eafb9, type: 3}
+    Volume: 0.45
+    Loop: 0
+  - Id: FX-HIT-FROST
+    Prefab: {fileID: 7696133126104232692, guid: 6c801a2f455e00643bd3f099facbc05d, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: ca576344de2d4f27a7803e1b54238147, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: FX-SLOW
+    Prefab: {fileID: 193128902972387091, guid: 9516760d5a4ac4e488be1a4cc414a364, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: ca576344de2d4f27a7803e1b54238147, type: 3}
+    Volume: 0.38
+    Loop: 1
+  - Id: FX-MONSTER-DIE
+    Prefab: {fileID: 7213106022004556024, guid: 2603bc26d19fa83489915d866f44f76a, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 43290e5069f04ea88380f58b9824c6e9, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: FX-PORTAL-SPAWN
+    Prefab: {fileID: 305074542402400805, guid: f92cc53563ddc784685e4da81a6588f9, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 43e13cf3210c4d8987f8fbc248fab32f, type: 3}
+    Volume: 0.42
+    Loop: 0
+  - Id: FX-BASE-HIT
+    Prefab: {fileID: 1137696355250613040, guid: 2a5b6d7afc074a94fa3f4b2c1284a6d8, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 419f5f06578c4c00b757c56c1b6aae51, type: 3}
+    Volume: 0.44
+    Loop: 0
+  - Id: FX-BUILD-DONE
+    Prefab: {fileID: 16791212549384343, guid: 094a9f215832b354fa2c8e78339b5ae3, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 86947b9446da4557ab6fba4d54a5068b, type: 3}
+    Volume: 0.48
+    Loop: 0
+  - Id: FX-REWARD
+    Prefab: {fileID: 6555217709874002828, guid: 218988b27b049f94a8ea6a6d7e15c26e, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: f9391ee39e34400386a65c1b97c88c47, type: 3}
+    Volume: 0.5
+    Loop: 0
+  - Id: FX-STAR
+    Prefab: {fileID: 3339062915449288286, guid: 1120eabedc66f094ea14236b0ccf478e, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 7127ef55a3e3459cae6a6ae06ad5d321, type: 3}
+    Volume: 0.46
+    Loop: 0
+  - Id: SFX-ARROW
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 67ac9f639054492e845e73afa3103ad8, type: 3}
+    - {fileID: 8300000, guid: 0e33ce6f2c1d45df87f553c3de5a0fc3, type: 3}
+    Volume: 0.34
+    Loop: 0
+  - Id: SFX-CANNON
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: aaa71d75a21f4b1da618acce27ebe364, type: 3}
+    - {fileID: 8300000, guid: 6764edf54a9f41348ae13ab46b5eafb9, type: 3}
+    Volume: 0.45
+    Loop: 0
+  - Id: SFX-FROST
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: ca576344de2d4f27a7803e1b54238147, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: SFX-HIT
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 52917404d7bb4e8f99d74f6e8fcebe84, type: 3}
+    - {fileID: 8300000, guid: 3bbad134b36544eb9fc0d731b79f7e47, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: SFX-MONSTER-DIE
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 43290e5069f04ea88380f58b9824c6e9, type: 3}
+    Volume: 0.38
+    Loop: 0
+  - Id: SFX-GATE
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 43e13cf3210c4d8987f8fbc248fab32f, type: 3}
+    Volume: 0.42
+    Loop: 0
+  - Id: SFX-BASE-HIT
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 419f5f06578c4c00b757c56c1b6aae51, type: 3}
+    Volume: 0.44
+    Loop: 0
+  - Id: SFX-BUILD
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 86947b9446da4557ab6fba4d54a5068b, type: 3}
+    Volume: 0.48
+    Loop: 0
+  - Id: SFX-REWARD
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: f9391ee39e34400386a65c1b97c88c47, type: 3}
+    Volume: 0.5
+    Loop: 0
+  - Id: SFX-STAR
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 7127ef55a3e3459cae6a6ae06ad5d321, type: 3}
+    Volume: 0.46
+    Loop: 0
+  - Id: SFX-WIN
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 3a39868de5ea472eabaa40a082cb66a7, type: 3}
+    Volume: 0.5
+    Loop: 0
+  - Id: SFX-LOSE
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 25aa4ce643154ac2ab4baf90a4e6ea50, type: 3}
+    Volume: 0.5
+    Loop: 0
+  - Id: SFX-UI-CLICK
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 086046ecb35b4ed988cc919fe6477a54, type: 3}
+    Volume: 0.3
+    Loop: 0
+  - Id: SFX-UI-CONFIRM
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 697253461701430e919f469f9171b31a, type: 3}
+    Volume: 0.36
+    Loop: 0
+  - Id: SFX-UI-BACK
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: f9ac70bb4bfc41ba93fd27a295e65968, type: 3}
+    Volume: 0.3
+    Loop: 0
+  - Id: SFX-UI-ERROR
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 4dc7c2eac9fc4b97ba058f65110cfd73, type: 3}
+    Volume: 0.34
+    Loop: 0
+  - Id: BGM-ISLAND
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: a6ea409d00944e3a8fc2962f2397ed8d, type: 3}
+    Volume: 0.3
+    Loop: 1
+  - Id: BGM-BATTLE
+    Prefab: {fileID: 0}
+    Clips:
+    - {fileID: 8300000, guid: 8c968674e9ea448f9683b7ba219de3b7, type: 3}
+    Volume: 0.3
+    Loop: 1
