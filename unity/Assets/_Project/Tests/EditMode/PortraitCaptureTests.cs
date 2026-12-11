@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using DaoTriThuc.EditorTools.Portrait;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
@@ -39,6 +40,20 @@ namespace DaoTriThuc.Tests.EditMode
         public void CaptureCatalog_MatchesTheFifteenExpectedPaths()
         {
             CollectionAssert.AreEquivalent(_paths, PortraitCapture.OutputPaths);
+
+            var scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var offset = -PortraitCapture.CreateCamera(scene).transform.forward;
+                var horizontal = new Vector3(offset.x, 0f, offset.z);
+                Assert.That(Vector3.SignedAngle(Vector3.forward, horizontal, Vector3.up), Is.EqualTo(30f).Within(0.01f));
+                Assert.That(Vector3.Angle(horizontal, offset), Is.EqualTo(10f).Within(0.01f));
+                Assert.That(offset.y, Is.Positive);
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
         }
 
         [TestCaseSource(nameof(_paths))]
