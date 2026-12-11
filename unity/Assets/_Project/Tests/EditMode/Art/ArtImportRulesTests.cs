@@ -8,6 +8,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
     {
         [TestCase("Assets/_Project/Art/Models/Characters/Robots/SK_Robot.fbx", ModelImporterAnimationType.Generic, true)]
         [TestCase("Assets/_Project/Art/Models/Buildings/SM_Bld_House.fbx", ModelImporterAnimationType.None, false)]
+        [TestCase("Assets/_Project/Art/Models/Turrets/SM_Turret_Bolt_Lv1.fbx", ModelImporterAnimationType.None, false)]
         [TestCase("Assets/_Project/Art/Models/SM_Prop.fbx", ModelImporterAnimationType.None, false)]
         [TestCase("Assets/_Project/Art/Models/CharactersExtra/SK_Other.fbx", ModelImporterAnimationType.None, false)]
         public void ForPathChoosesRigAndAnimation(string path, ModelImporterAnimationType type, bool importAnimation)

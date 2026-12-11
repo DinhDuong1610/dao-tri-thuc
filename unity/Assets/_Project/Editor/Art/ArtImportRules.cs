@@ -16,9 +16,14 @@ namespace DaoTriThuc.EditorTools.Art
 
         public const string HitEvent = "OnHitFrame";
         public const string RobotAttack = "A_Robot_Attack";
+        public const string GuardAttack = "A_Robot_Attack_Melee";
+        public const string BreakerAttack = "A_Monster_Attack_Smash";
+        public const string ContactEvent = "OnHit";
         private static readonly IReadOnlyDictionary<string, int> HitFrames = new Dictionary<string, int>
         {
-            [RobotAttack] = 12
+            [RobotAttack] = 12,
+            [GuardAttack] = 12,
+            [BreakerAttack] = 18
         };
 
         public ModelImporterAnimationType AnimationType { get; }
@@ -58,16 +63,19 @@ namespace DaoTriThuc.EditorTools.Art
             {
                 clip.loopTime = Loops(clip.takeName);
                 clip.loopPose = clip.loopTime;
+                string name = ClipName(clip.takeName);
+                bool meleeContact = name == GuardAttack || name == BreakerAttack;
                 var events = (clip.events ?? Array.Empty<AnimationEvent>())
-                    .Where(item => item.functionName != HitEvent).ToList();
-                if (HitFrame(clip.takeName) is int frame)
+                    .Where(item => item.functionName != HitEvent && (!meleeContact || item.functionName != ContactEvent))
+                    .ToList();
+                if (HitFrame(name) is int frame)
                 {
                     float durationInFrames = clip.lastFrame - clip.firstFrame;
                     if (durationInFrames < frame)
                         throw new InvalidOperationException($"{clip.name} does not contain frame {frame}.");
                     events.Add(new AnimationEvent
                     {
-                        functionName = HitEvent,
+                        functionName = meleeContact ? ContactEvent : HitEvent,
                         // ModelImporter events use normalized clip time; the contract is the frame, not seconds.
                         time = frame / durationInFrames,
                         messageOptions = SendMessageOptions.DontRequireReceiver

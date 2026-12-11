@@ -40,11 +40,13 @@ namespace DaoTriThuc.Tests.EditMode
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
 
-        [Test]
-        public void BuildAllWithSameInputsPreservesSceneAndMetaHashes()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BuildWithSameInputsPreservesSceneAndMetaHashes(bool v2)
         {
             EnsureMainScene();
-            string scene = BeautySceneBuilder.ScenePath;
+            string scene = v2 ? BeautySceneBuilder.V2ScenePath : BeautySceneBuilder.ScenePath;
+            Action build = v2 ? (Action)BeautySceneBuilder.BuildV2 : BeautySceneBuilder.BuildAll;
             var importer = AssetImporter.GetAtPath(scene);
             if (importer != null)
             {
@@ -53,13 +55,175 @@ namespace DaoTriThuc.Tests.EditMode
                 AssetDatabase.WriteImportSettingsIfDirty(scene);
             }
 
-            BeautySceneBuilder.BuildAll();
+            build();
             string firstScene = Hash(scene);
             string firstMeta = Hash(scene + ".meta");
+            var terrainFiles = v2
+                ? Enumerable.Range(0, 2).SelectMany(lod =>
+                {
+                    string asset = $"{BeautySceneBuilder.EditorFolder}/BeautyV2Terrain_LOD{lod}.asset";
+                    return new[] { asset, asset + ".meta" };
+                }).ToDictionary(path => path, Hash)
+                : new Dictionary<string, string>();
             LogAssert.Expect(LogType.Log, $"Beauty scene ready (current): {scene}");
-            BeautySceneBuilder.BuildAll();
+            build();
             Assert.That(Hash(scene), Is.EqualTo(firstScene));
             Assert.That(Hash(scene + ".meta"), Is.EqualTo(firstMeta));
+            foreach (var terrain in terrainFiles)
+                Assert.That(Hash(terrain.Key), Is.EqualTo(terrain.Value), terrain.Key);
+        }
+
+        [Test]
+        public void V2PreviewStagesGroupAWithinTheBattleCamera()
+        {
+            EnsureMainScene();
+            string g1 = BeautySceneBuilder.ScenePath;
+            string g1Before = File.Exists(g1) ? Hash(g1) : null;
+            BeautySceneBuilder.BuildV2();
+            Assert.That(File.Exists(g1) ? Hash(g1) : null, Is.EqualTo(g1Before));
+            var scene = EditorSceneManager.OpenPreviewScene(BeautySceneBuilder.V2ScenePath);
+            try
+            {
+                var roots = scene.GetRootGameObjects().ToDictionary(root => root.name);
+                var shot = roots["v2"].transform;
+                var camera = shot.Find("Camera").GetComponent<Camera>();
+                var overview = shot.Find("Overview Camera").GetComponent<Camera>();
+                camera.aspect = BeautySceneBuilder.Aspect;
+                overview.aspect = BeautySceneBuilder.Aspect;
+                Assert.That(camera.fieldOfView, Is.EqualTo(27f));
+                var layout = new BeautyLayout();
+                var targets = shot.GetComponentsInChildren<Animator>()
+                    .Select(animator => animator.transform.parent)
+                    .Where(actor => actor.name.StartsWith("PF_Monster_", StringComparison.Ordinal)).ToArray();
+
+                var slots = shot.Find("Slots").Cast<Transform>().ToArray();
+                Assert.That(slots, Has.Length.EqualTo(5));
+                var expectedSlots = layout.Slots;
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    var pedestal = slots[i];
+                    Assert.That(pedestal.name, Is.EqualTo("PF_Env_Pedestal"));
+                    Assert.That(pedestal.position, Is.EqualTo(expectedSlots[i].Position));
+                    var turret = pedestal.Cast<Transform>().Single(child => child.name.StartsWith("PF_Turret_", StringComparison.Ordinal));
+                    Assert.That(turret.position.y, Is.GreaterThan(pedestal.position.y));
+                    AssertInFrame(overview, turret.position + Vector3.up);
+                    var target = targets.OrderBy(actor =>
+                        BeautySceneBuilder.FlatDistanceSquared(actor.position, turret.position)).First();
+                    var aim = target.position - turret.position;
+                    aim.y = 0f;
+                    var muzzle = turret.GetComponentsInChildren<Transform>().Single(node => node.name == "muzzle");
+                    Assert.That(Vector3.Dot(muzzle.forward, aim.normalized), Is.GreaterThan(0.99f));
+                }
+
+                var squads = shot.Find("Squads").Cast<Transform>().ToArray();
+                Assert.That(squads, Has.Length.EqualTo(2));
+                foreach (var squad in squads)
+                {
+                    var actors = squad.Cast<Transform>().ToArray();
+                    Assert.That(actors.Count(actor => actor.name == "PF_Robot_Guard"), Is.EqualTo(2));
+                    Assert.That(actors.Count(actor => actor.name == "PF_Robot_Archer_Lv1"), Is.EqualTo(2));
+                    Assert.That(actors.Count(actor => actor.name == "PF_Monster_Normal"), Is.EqualTo(2));
+                    foreach (var actor in actors.Where(actor => actor.GetComponentInChildren<Animator>() != null))
+                    {
+                        Assert.That(actor.GetComponentInChildren<Animator>().enabled, Is.False, actor.name);
+                        AssertInFrame(camera, actor.position + Vector3.up);
+                        if (actor.name.StartsWith("PF_Robot_", StringComparison.Ordinal))
+                        {
+                            float height = camera.WorldToViewportPoint(actor.position + 1.8f * Vector3.up).y
+                                - camera.WorldToViewportPoint(actor.position).y;
+                            Assert.That(height, Is.GreaterThanOrEqualTo(0.04f), actor.name);
+                        }
+                    }
+                }
+                Assert.That(squads.Any(squad => squad.Cast<Transform>().Where(actor => actor.GetComponentInChildren<Animator>() != null)
+                    .All(actor => (actor.position - layout.Road.Nearest(actor.position)).magnitude > 1.55f)), Is.True);
+
+                var siege = shot.Find("Siege");
+                foreach (string name in new[]
+                {
+                    "PF_Bld_House", "PF_Monster_Breaker",
+                    "PF_Ruin_Overlay_Debris", "PF_Ruin_Overlay_Crack", "PF_Ruin_Overlay_Smoke"
+                })
+                    AssertInFrame(camera, siege.Find(name).position);
+
+                var house = siege.Find("PF_Bld_House");
+                var breaker = siege.Find("PF_Monster_Breaker");
+                Assert.That(Vector3.Dot(breaker.forward, (house.position - breaker.position).normalized), Is.GreaterThan(0.99f));
+
+                var terrain = roots["Island Set"].transform.Find("PF_Env_IslandBase").gameObject;
+                AssertV2Breach(shot, terrain);
+
+                var shore = shot.Find("Shore");
+                var boat = shore.Find("PF_Prop_LandingBoat");
+                var ramp = boat.GetComponentsInChildren<MeshFilter>().Single(filter => filter.name == "ramp");
+                var toe = ramp.sharedMesh.vertices.Select(ramp.transform.TransformPoint).OrderByDescending(p => p.z).First();
+                Assert.That(toe.z, Is.GreaterThan(boat.position.z + 3f));
+                Assert.That(boat.position.y, Is.EqualTo(BeautySceneBuilder.SeaLevel).Within(0.01f));
+                Assert.That(shore.Cast<Transform>().Count(child => child.name == "PF_Monster_Normal"), Is.EqualTo(3));
+                AssertInFrame(overview, boat.position + Vector3.up);
+                AssertInFrame(overview, boat.TransformPoint(new Vector3(0f, 0f, -3.1f)));
+                AssertInFrame(overview, toe);
+                BeautySceneBuilder.WithTerrainCollider(terrain, collider =>
+                {
+                    var waterline = new Vector3(boat.position.x, boat.position.y, collider.bounds.min.z - 1f);
+                    Assert.That(collider.Raycast(new Ray(waterline, Vector3.forward), out var coast, 45f), Is.True);
+                    Assert.That(boat.position.z, Is.InRange(coast.point.z - 3f, coast.point.z));
+                    Assert.That(collider.Raycast(new Ray(toe + Vector3.up, Vector3.down), out var sand, 2f), Is.True);
+                    Assert.That(sand.point.y, Is.EqualTo(toe.y).Within(0.12f));
+                    Assert.That(sand.point.y, Is.GreaterThan(BeautySceneBuilder.SeaLevel));
+                });
+
+                void AssertInFrame(Camera view, Vector3 position)
+                {
+                    var point = view.WorldToViewportPoint(position);
+                    Assert.That(point.z, Is.Positive, position.ToString());
+                    Assert.That(point.x, Is.InRange(0.02f, 0.98f), position.ToString());
+                    Assert.That(point.y, Is.InRange(0.02f, 0.98f), position.ToString());
+                }
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
+        private static void AssertV2Breach(Transform shot, GameObject terrain)
+        {
+            var ruins = shot.GetComponentsInChildren<Transform>()
+                .Single(node => node.name == "PF_Env_Wall_Ruined");
+            Assert.That(ruins.position, Is.EqualTo(BeautySceneBuilder.V2BreachCenter));
+            Assert.That(ruins.parent.Find("PF_Monster_Normal").position.x, Is.EqualTo(ruins.position.x));
+            foreach (var lod in terrain.GetComponentInChildren<LODGroup>().GetLODs())
+            {
+                var filter = lod.renderers.Single().GetComponent<MeshFilter>();
+                var original = PrefabUtility.GetCorrespondingObjectFromSource(filter).sharedMesh;
+                var preview = filter.sharedMesh;
+                Assert.That(preview, Is.Not.SameAs(original));
+                var originalPoints = original.vertices.Select(filter.transform.TransformPoint).ToArray();
+                var previewPoints = preview.vertices.Select(filter.transform.TransformPoint).ToArray();
+                Assert.That(previewPoints.Take(originalPoints.Length), Is.EqualTo(originalPoints));
+                for (int submesh = 0; submesh < original.subMeshCount; submesh++)
+                {
+                    var sourceFaces = Faces(original, submesh).ToArray();
+                    var intact = sourceFaces.Where(face => !InBay(face, originalPoints)).ToArray();
+                    Assert.That(intact.Length, Is.LessThan(sourceFaces.Length));
+                    var previewFaces = Faces(preview, submesh).ToArray();
+                    var intactPreview = previewFaces.Where(face => face.a < original.vertexCount
+                        && face.b < original.vertexCount && face.c < original.vertexCount).ToArray();
+                    Assert.That(intactPreview, Is.EqualTo(intact), "Terrain and every wall bay outside the breach are retained.");
+                    Assert.That(previewFaces.Any(face => InBay(face, previewPoints)), Is.False, "The former wall must clear the opening.");
+                }
+            }
+
+            static IEnumerable<(int a, int b, int c)> Faces(Mesh mesh, int submesh)
+            {
+                var triangles = mesh.GetTriangles(submesh);
+                for (int i = 0; i < triangles.Length; i += 3)
+                    yield return (triangles[i], triangles[i + 1], triangles[i + 2]);
+            }
+
+            static bool InBay((int a, int b, int c) face, Vector3[] points) =>
+                BeautySceneBuilder.InV2WallBay(points[face.a], points[face.b], points[face.c]);
         }
 
         [Test]

@@ -39,14 +39,24 @@ namespace DaoTriThuc.EditorTools.Beauty
 
             string output = Path.GetFullPath(args[index + 1]);
             Directory.CreateDirectory(output);
-            BeautySceneBuilder.BuildAll();
-            var scene = EditorSceneManager.OpenScene(BeautySceneBuilder.ScenePath, OpenSceneMode.Single);
+            int variantIndex = Array.IndexOf(args, "-beautyVariant");
+            string variant = variantIndex < 0 ? "g1" : args.ElementAtOrDefault(variantIndex + 1);
+            bool v2 = string.Equals(variant, "v2", StringComparison.OrdinalIgnoreCase);
+            if (!v2 && !string.Equals(variant, "g1", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("Expected -beautyVariant g1 or v2.");
+
+            if (v2)
+                BeautySceneBuilder.BuildV2();
+            else
+                BeautySceneBuilder.BuildAll();
+            string path = v2 ? BeautySceneBuilder.V2ScenePath : BeautySceneBuilder.ScenePath;
+            var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var roots = scene.GetRootGameObjects().ToDictionary(obj => obj.name);
-            var island = roots["island"];
-            var battle = roots["battle"];
+            var shots = v2 ? new[] { roots["v2"] } : new[] { roots["island"], roots["battle"] };
+            var originallyActive = shots.Select(shot => shot.activeSelf).ToArray();
             var sun = roots["Sun"].GetComponent<Light>();
             var volume = roots["Beauty Post"].GetComponent<Volume>();
-            var lowMesh = BeautySceneBuilder.Load<Mesh>("Assets/_Project/Settings/PerfIslandLowMesh.asset");
+            var lowMesh = v2 ? null : BeautySceneBuilder.Load<Mesh>("Assets/_Project/Settings/PerfIslandLowMesh.asset");
             var terrain = roots["Island Set"].transform.Find("PF_Env_IslandBase").GetComponentInChildren<LODGroup>();
             var terrainFilters = terrain.GetLODs().Select(lod => lod.renderers.Single().GetComponent<MeshFilter>()).ToArray();
             var lowFilter = terrainFilters[1];
@@ -59,7 +69,8 @@ namespace DaoTriThuc.EditorTools.Beauty
             {
                 ShaderUtil.allowAsyncCompilation = false;
                 CaptureQuality("High", BeautySceneBuilder.HighPost, LightShadows.Soft, 1920, 1080, 0);
-                lowFilter.sharedMesh = lowMesh;
+                if (!v2)
+                    lowFilter.sharedMesh = lowMesh;
                 CaptureQuality("Low", BeautySceneBuilder.LowPost, LightShadows.Hard, 1280, 720, 1);
             }
             finally
@@ -71,8 +82,8 @@ namespace DaoTriThuc.EditorTools.Beauty
                 QualitySettings.SetQualityLevel(originalQuality, true);
                 volume.sharedProfile = BeautySceneBuilder.Load<VolumeProfile>(BeautySceneBuilder.HighPost);
                 sun.shadows = LightShadows.Soft;
-                battle.SetActive(false);
-                island.SetActive(true);
+                for (int i = 0; i < shots.Length; i++)
+                    shots[i].SetActive(originallyActive[i]);
             }
             Debug.Log($"Beauty capture complete: {output}");
 
@@ -87,10 +98,10 @@ namespace DaoTriThuc.EditorTools.Beauty
                 volume.sharedProfile = BeautySceneBuilder.Load<VolumeProfile>(profile);
                 sun.shadows = shadows;
 
-                foreach (var shot in new[] { island, battle })
+                foreach (var shot in shots)
                 {
-                    island.SetActive(shot == island);
-                    battle.SetActive(shot == battle);
+                    foreach (var candidate in shots)
+                        candidate.SetActive(candidate == shot);
                     foreach (var group in groups.Where(group => group.gameObject.activeInHierarchy))
                         group.ForceLOD(Mathf.Min(lod, group.lodCount - 1));
                     var camera = shot.GetComponentInChildren<Camera>();
@@ -100,10 +111,16 @@ namespace DaoTriThuc.EditorTools.Beauty
                     Mesh cutaway = null;
                     try
                     {
-                        if (shot == battle)
+                        if (shot.name == "battle")
                             filter.sharedMesh = cutaway = CutBattleForeground(filter, layout);
                         SimulateEffects(shot);
                         SavePng(camera, Path.Combine(output, file), width, height);
+                        if (v2)
+                        {
+                            var overview = shot.transform.Find("Overview Camera").GetComponent<Camera>();
+                            SavePng(overview, Path.Combine(output, $"v2-overview-{quality.ToLowerInvariant()}-{width}x{height}.png"),
+                                width, height);
+                        }
                     }
                     finally
                     {

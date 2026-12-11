@@ -1,13 +1,14 @@
 <#
 .SYNOPSIS
-  Build Beauty.unity and capture the island and battle cameras in graphics batchmode.
+  Build and capture the G1 Beauty scene or the v2 preview in graphics batchmode.
 .NOTES
   Requires Unity, a graphics device, and Python with Pillow. Set DTT_UNITY_EXE to override Unity.exe.
 #>
 [CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)][string]$ProjectPath,
-  [Parameter(Mandatory = $true)][string]$Out
+  [Parameter(Mandatory = $true)][string]$Out,
+  [ValidateSet('g1', 'v2')][string]$Variant = 'g1'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,20 +28,22 @@ if (-not (Test-Path -LiteralPath (Join-Path $project 'ProjectSettings/ProjectVer
 }
 
 $concepts = Join-Path (Split-Path $project -Parent) 'docs/art/concepts/3d/KEY'
-foreach ($key in @('KEY-ISLAND', 'KEY-BATTLE')) {
-  if (-not (Test-Path -LiteralPath (Join-Path $concepts "$key.webp") -PathType Leaf)) {
-    throw "Missing reference $key.webp in $concepts"
+if ($Variant -eq 'g1') {
+  foreach ($key in @('KEY-ISLAND', 'KEY-BATTLE')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $concepts "$key.webp") -PathType Leaf)) {
+      throw "Missing reference $key.webp in $concepts"
+    }
   }
 }
 & python -c 'from PIL import Image, ImageOps'
-if ($LASTEXITCODE -ne 0) { throw 'Python with Pillow is required to assemble the comparison PNGs.' }
+if ($LASTEXITCODE -ne 0) { throw 'Python with Pillow is required to verify the PNGs.' }
 
 $outDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
 [System.IO.Directory]::CreateDirectory($outDir) | Out-Null
 $log = Join-Path $outDir ('capture-beauty-' + [Guid]::NewGuid().ToString('N') + '.log')
 $arguments = @('-batchmode', '-quit', '-projectPath', (Quote-Argument $project),
   '-executeMethod', 'DaoTriThuc.EditorTools.Beauty.BeautyCapture.Run',
-  '-beautyOut', (Quote-Argument $outDir), '-logFile', (Quote-Argument $log))
+  '-beautyVariant', $Variant, '-beautyOut', (Quote-Argument $outDir), '-logFile', (Quote-Argument $log))
 Write-Host "Unity Beauty capture. Log at $log"
 $process = Start-Process -FilePath $unity -ArgumentList $arguments -PassThru -WindowStyle Hidden
 try {
@@ -60,28 +63,30 @@ if ($unityExit -ne 0 -or -not (Select-String -LiteralPath $log -SimpleMatch 'Bea
   throw "Beauty capture failed with Unity exit code $unityExit. See $log"
 }
 
-$montage = @'
+$verifyImages = @'
 import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
-output, concepts = map(Path, sys.argv[1:])
+output, concepts = map(Path, sys.argv[1:3])
+variant = sys.argv[3].lower()
 panel = (1920, 1080)
-for shot, key in (("island", "KEY-ISLAND"), ("battle", "KEY-BATTLE")):
-    with Image.open(output / f"{shot}-low-1280x720.png") as low:
-        if low.size != (1280, 720):
-            raise ValueError(f"Unexpected Low resolution for {shot}: {low.size}")
-        low.verify()
-    with Image.open(concepts / f"{key}.webp") as concept, Image.open(output / f"{shot}-high-1920x1080.png") as capture:
-        if capture.size != panel:
-            raise ValueError(f"Unexpected High resolution for {shot}: {capture.size}")
-        montage = Image.new("RGB", (panel[0] * 2, panel[1]), (24, 24, 24))
-        left = ImageOps.pad(concept.convert("RGB"), panel, Image.Resampling.LANCZOS, color=(24, 24, 24))
-        montage.paste(left, (0, 0))
-        montage.paste(capture.convert("RGB"), (panel[0], 0))
-        montage.save(output / f"{shot}-concept-vs-unity.png")
+shots = (("v2", None), ("v2-overview", None)) if variant == "v2" else (("island", "KEY-ISLAND"), ("battle", "KEY-BATTLE"))
+for shot, key in shots:
+    for quality, size in (("low", (1280, 720)), ("high", panel)):
+        with Image.open(output / f"{shot}-{quality}-{size[0]}x{size[1]}.png") as image:
+            if image.size != size:
+                raise ValueError(f"Unexpected {quality} resolution for {shot}: {image.size}")
+            image.verify()
+    if key is not None:
+        with Image.open(concepts / f"{key}.webp") as concept, Image.open(output / f"{shot}-high-1920x1080.png") as capture:
+            montage = Image.new("RGB", (panel[0] * 2, panel[1]), (24, 24, 24))
+            left = ImageOps.pad(concept.convert("RGB"), panel, Image.Resampling.LANCZOS, color=(24, 24, 24))
+            montage.paste(left, (0, 0))
+            montage.paste(capture.convert("RGB"), (panel[0], 0))
+            montage.save(output / f"{shot}-concept-vs-unity.png")
 '@
 # Pass the source on stdin so Windows PowerShell preserves the path arguments.
-$montage | & python - $outDir $concepts
-if ($LASTEXITCODE -ne 0) { throw "Could not assemble Beauty comparisons in $outDir" }
-Write-Host "Beauty captures and comparisons are in $outDir"
+$verifyImages | & python - $outDir $concepts $Variant
+if ($LASTEXITCODE -ne 0) { throw "Could not verify Beauty captures in $outDir" }
+Write-Host "Beauty $Variant captures are in $outDir"
