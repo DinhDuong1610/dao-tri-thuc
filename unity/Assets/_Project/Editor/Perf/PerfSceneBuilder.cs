@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DaoTriThuc.EditorTools.Art;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
@@ -17,7 +18,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
     {
         internal const string Folder = "Assets/_Project/Sandbox/Perf";
         internal const string ScenePath = Folder + "/PerfIsland.unity";
-        private const string ModelFolder = "Assets/_Project/Art/Models";
+        private const string ModelFolder = ArtImportRules.ModelFolder;
         private const string Characters = ModelFolder + "/Characters/";
         internal const float SeaLevel = -3f;
         private const float CoastMargin = 6f;
@@ -40,6 +41,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             var waypoints = layout["pathWaypointsMm"].Select(point => ReadPosition(point, 0.001f)).ToArray();
             var path = new PerfPath(waypoints);
 
+            ArtPrefabBuilder.BuildModelPrefabs();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var root = new GameObject("Perf Island");
             var stage = root.AddComponent<PerfStage>();
@@ -54,6 +56,11 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 lowIslandFilter.sharedMesh == null)
                 throw new InvalidOperationException("PerfIsland expects one island LOD1 mesh.");
             var lowIslandMesh = PerfSettings.BakeLowIslandMesh(lowIslandFilter.sharedMesh, repo);
+            // PerfStage replaces this mesh at runtime in Low. Leave this renderer out of static batches.
+            var lowIslandObject = lowIslandFilter.gameObject;
+            GameObjectUtility.SetStaticEditorFlags(lowIslandObject,
+                GameObjectUtility.GetStaticEditorFlags(lowIslandObject) & ~StaticEditorFlags.BatchingStatic);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(lowIslandObject);
             var road = EnvironmentModel("SM_Env_Path_Standard", root.transform, Vector3.zero);
             // Match the authored Blender pose. The horned face of this FBX is on local -Z in Unity.
             path.AtDistance(0, out Vector3 tangent);
@@ -64,8 +71,6 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 $"pivot {gate.transform.position}, yaw {gate.transform.eulerAngles.y:F1}, " +
                 $"scale {gate.transform.localScale}, height {gateBounds.size.y:F3} m.");
 
-            var robotController = LoopController("SK_Robot_Archer", "A_Robot_Idle", 1f);
-            var monsterController = LoopController("SK_Monster_Normal", "A_Monster_Walk", monsterSpeed * 0.8f / 1.15f);
             var reserved = new List<Bounds> { gateBounds };
             // The gate is left out on purpose: framing it pushes the camera back to ~68 m and robots below 3% of the frame.
             var battleBounds = new List<Bounds>();
@@ -82,7 +87,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                 reserved.Add(bounds);
                 var robotPosition = new Vector3(position.x, bounds.max.y, position.z);
                 var robot = PlaceActor(root.transform, "SK_Robot_Archer", (int)slot["id"], robotPosition,
-                    path.Nearest(position) - position, robotController);
+                    path.Nearest(position) - position);
                 bounds.Encapsulate(BoundsOf(robot.gameObject));
                 robots.Add(robot.GetComponentInChildren<SkinnedMeshRenderer>());
                 battleBounds.Add(bounds);
@@ -110,8 +115,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             {
                 Vector3 position = path.AtDistance(path.Length * i / monsters.Length, out Vector3 forward);
                 position.y = roadHeight;
-                monsters[i] = PlaceActor(root.transform, "SK_Monster_Normal", i + 1, position, forward,
-                    monsterController);
+                monsters[i] = PlaceActor(root.transform, "SK_Monster_Normal", i + 1, position, forward);
             }
 
             CheckInstancing(root);
@@ -177,11 +181,12 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             return Spawn($"{ModelFolder}/Buildings/{name}.fbx", parent, position, yaw);
         }
 
-        private static GameObject Spawn(string path, Transform parent, Vector3 position, float yaw = 0f)
+        private static GameObject Spawn(string modelPath, Transform parent, Vector3 position, float yaw = 0f)
         {
+            string path = ArtPrefabBuilder.PrefabPathFor(modelPath);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab == null)
-                throw new FileNotFoundException($"Model failed to import: {path}");
+                throw new FileNotFoundException($"Perf prefab missing: {path}");
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             instance.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
             // Script edits on prefab instances are lost on save unless recorded as overrides.
@@ -212,62 +217,15 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
             }
         }
 
-        private static RuntimeAnimatorController LoopController(string model, string clipName, float speed)
-        {
-            string fbx = Characters + model + ".fbx";
-            var source = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().SingleOrDefault(
-                clip => clip.name == clipName || clip.name.EndsWith("|" + clipName, StringComparison.Ordinal));
-            if (source == null)
-                throw new InvalidOperationException($"Animation {clipName} not found in {fbx}.");
-
-            string clipPath = $"{Folder}/{clipName}_Perf.anim";
-            var loop = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
-            if (loop == null)
-            {
-                loop = Object.Instantiate(source);
-                AssetDatabase.CreateAsset(loop, clipPath);
-            }
-            else
-                EditorUtility.CopySerialized(source, loop);
-
-            loop.hideFlags = HideFlags.None;
-            loop.name = clipName + "_Perf";
-            var settings = AnimationUtility.GetAnimationClipSettings(loop);
-            settings.loopTime = true;
-            AnimationUtility.SetAnimationClipSettings(loop, settings);
-            EditorUtility.SetDirty(loop);
-
-            string controllerPath = $"{Folder}/{clipName}_Perf.controller";
-            var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath);
-            if (controller == null)
-                controller = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
-            var machine = controller.layers[0].stateMachine;
-            var state = machine.states.Length == 0 ? machine.AddState(clipName) : machine.states[0].state;
-            state.motion = loop;
-            state.speed = speed;
-            machine.defaultState = state;
-            EditorUtility.SetDirty(state);
-            EditorUtility.SetDirty(machine);
-            return controller;
-        }
-
-        private static Transform PlaceActor(Transform parent, string model, int index, Vector3 position,
-            Vector3 forward, RuntimeAnimatorController controller)
+        private static Transform PlaceActor(Transform parent, string model, int index, Vector3 position, Vector3 forward)
         {
             var anchor = Child(parent, $"{model} {index}").transform;
             Quaternion rotation = Quaternion.LookRotation(forward);
             anchor.SetPositionAndRotation(position, rotation);
             var instance = Spawn($"{Characters}{model}.fbx", anchor, position, rotation.eulerAngles.y);
-            if (instance.GetComponentInChildren<SkinnedMeshRenderer>() == null)
-                throw new InvalidOperationException($"{instance.name} has no skinned mesh.");
+            if (instance.GetComponentInChildren<SkinnedMeshRenderer>() == null || instance.GetComponent<Animator>() == null)
+                throw new InvalidOperationException($"{instance.name} has no skinned mesh or Animator.");
 
-            // Generic clips can bind to transforms directly when the importer supplies no Avatar.
-            // TryGetComponent handles missing Unity objects.
-            if (!instance.TryGetComponent(out Animator animator))
-                animator = instance.AddComponent<Animator>();
-            animator.runtimeAnimatorController = controller;
-            animator.applyRootMotion = false;
-            animator.cullingMode = AnimatorCullingMode.CullCompletely;
             return anchor;
         }
 

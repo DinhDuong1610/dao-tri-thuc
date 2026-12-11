@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AC_Robot_Frost_Lv1
+  m_Controller: {fileID: 9100000, guid: 9ea6dee1f786ef04598a901cce069e80, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -6667731622992454675, guid: fee733f9bf1a9cb49bb11569b71aa872, type: 3}
+    m_OverrideClip: {fileID: -6667731622992454675, guid: cecf631623b3f724d844073d1e39bd20, type: 3}
+  - m_OriginalClip: {fileID: -2455769800655576948, guid: fee733f9bf1a9cb49bb11569b71aa872, type: 3}
+    m_OverrideClip: {fileID: -2455769800655576948, guid: cecf631623b3f724d844073d1e39bd20, type: 3}
+  - m_OriginalClip: {fileID: 1281709075757849901, guid: fee733f9bf1a9cb49bb11569b71aa872, type: 3}
+    m_OverrideClip: {fileID: 1281709075757849901, guid: cecf631623b3f724d844073d1e39bd20, type: 3}
+  - m_OriginalClip: {fileID: -3511299352304561017, guid: fee733f9bf1a9cb49bb11569b71aa872, type: 3}
+    m_OverrideClip: {fileID: -3511299352304561017, guid: cecf631623b3f724d844073d1e39bd20, type: 3}

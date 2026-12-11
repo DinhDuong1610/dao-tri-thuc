@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AC_Monster_Tank
+  m_Controller: {fileID: 9100000, guid: ebab077bb89c19f43867d80a329a647f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 2361881298627677674, guid: bd449105d26c6964cbe70cc83cd2c552, type: 3}
+    m_OverrideClip: {fileID: 2361881298627677674, guid: fc06d9a88c115a24ea9b68281fc20d58, type: 3}
+  - m_OriginalClip: {fileID: -3120074911920312616, guid: bd449105d26c6964cbe70cc83cd2c552, type: 3}
+    m_OverrideClip: {fileID: -3120074911920312616, guid: fc06d9a88c115a24ea9b68281fc20d58, type: 3}
+  - m_OriginalClip: {fileID: 1442020494867844069, guid: bd449105d26c6964cbe70cc83cd2c552, type: 3}
+    m_OverrideClip: {fileID: 1442020494867844069, guid: fc06d9a88c115a24ea9b68281fc20d58, type: 3}
+  - m_OriginalClip: {fileID: 3611031478020773918, guid: bd449105d26c6964cbe70cc83cd2c552, type: 3}
+    m_OverrideClip: {fileID: 3611031478020773918, guid: fc06d9a88c115a24ea9b68281fc20d58, type: 3}
