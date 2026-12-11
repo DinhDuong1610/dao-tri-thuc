@@ -13,7 +13,7 @@
         </ui:VisualElement>
 
         <ui:VisualElement class="pnl-unit-upgrade__identity">
-            <ui:VisualElement name="img-unit-portrait" class="pnl-unit-upgrade__portrait c-icon ic-build" picking-mode="Ignore" />
+            <ui:VisualElement name="img-unit-portrait" class="pnl-unit-upgrade__portrait pt-robot-archer-lv1" picking-mode="Ignore" />
             <ui:VisualElement class="pnl-unit-upgrade__meta">
                 <ui:Label name="lbl-unit-name" text="Xạ thủ" class="t-h2 pnl-unit-upgrade__name" />
                 <ui:Label name="lbl-unit-level" text="Cấp 1 / 3 ★☆☆" class="t-caption pnl-unit-upgrade__level" />

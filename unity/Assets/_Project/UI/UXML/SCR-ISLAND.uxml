@@ -8,7 +8,7 @@
     <ui:VisualElement name="root-scr-island" class="u-full-screen scr-island" picking-mode="Ignore">
         <ui:VisualElement class="scr-island__topbar" picking-mode="Ignore">
             <ui:VisualElement class="c-panel--hud scr-island__profile">
-                <ui:VisualElement name="img-avatar" class="scr-island__avatar c-icon ic-star" picking-mode="Ignore" />
+                <ui:VisualElement name="img-avatar" class="scr-island__avatar av-robot-archer" picking-mode="Ignore" />
                 <ui:VisualElement class="scr-island__profile-info">
                     <ui:Label name="lbl-island-name" text="Đảo của An" class="scr-island__name" />
                     <ui:VisualElement class="scr-island__level-row">
