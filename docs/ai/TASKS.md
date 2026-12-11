@@ -34,8 +34,9 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-116 | Chân dung 256² nền trong (9 robot, 3 quái, 3 avatar) + nối UI | CX-3 | `dtt-wt/T-116-portrait` | docs/ai/tasks/T-116.md | Done | PR #58; CL-1 duyệt theo ủy quyền PM 11/12; Graphics EditMode 128/128 |
 | T-115 | Trình PM gate G1 (beauty T-108, VFX T-111, chân dung T-116, UI T-110a, hiệu năng T-131) | CL-1 | — | BACKLOG | Done | **PM duyệt G1 12/12** → M1 đóng |
 | T-134 | Sửa hướng nhân vật/đạn: prefab nhìn về +Z (PM thấy quái đi lùi, robot quay lưng) | CX-3 | `dtt-wt/T-134-facing` | docs/ai/tasks/T-134.md | Done | PR #59, PM duyệt merge 12/12 |
-| S-07 | Spike hiệu năng đám đông trận v2: 20–80 quái + 10–30 robot, Animator vs GPU instancing nướng sẵn, chốt số quái (D-29) | CX-3 | `dtt-wt/S-07-crowd` | docs/ai/tasks/S-07.md | Assigned | |
-| T-144 | Model trận v2 nhóm A vòng 1: phác khối A/B (3 tháp máy, Cận vệ, đổ nát, thuyền, quái Phá thành) để PM chọn | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-144.md | Assigned | |
+| S-07 | Spike hiệu năng đám đông trận v2: 20–80 quái + 10–30 robot, Animator vs GPU instancing nướng sẵn, chốt số quái (D-29) | CX-3 | `dtt-wt/S-07-crowd` | docs/ai/tasks/S-07.md | Review |CX-3 nộp; CL-1 build + đo ma trận |
+| T-144 | Model trận v2 nhóm A vòng 1: phác khối A/B (3 tháp máy, Cận vệ, đổ nát, thuyền, quái Phá thành) để PM chọn | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-144.md | Review |vòng 1 nộp (nhánh art/T-144); PM: chưa đủ chi tiết → **vòng 2 chi tiết hóa** xếp sau T-145 |
+| T-145 | Model nhóm B vòng 1: phác khối A/B (quái Bay, trùm, Thư viện, Lò rèn, đài phun nước, cối xay gió, cầu cảng lớn, đạo cụ) — PM 12/12: giao ngay sau T-144 | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-145.md | In progress | |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
