@@ -1,6 +1,6 @@
 # Đề xuất: Trận đánh v2 — quân xuống sân, tháp máy, quái phá công trình
 
-CL-1, 12/12/2026. Trạng thái: **PM duyệt 12/12 → D-29** (sửa: công trình hư sau trận, sửa tốn vật liệu có trần; phù chú để sau 0.1; số quái chốt sau S-07) (thay GAME_RULES §3 và P-16/P-29 khi được duyệt).
+CL-1, 12/12/2026. Trạng thái: **PM duyệt 12/12 → D-29** (sửa: công trình hư sau trận, sửa tốn vật liệu có trần; phù chú để sau 0.1; số quái chốt sau S-07) — **S-07 12/12: chốt 20/30/40 quái mỗi đợt** (thay GAME_RULES §3 và P-16/P-29 khi được duyệt).
 
 ## 1. Vì sao đổi
 - PM thấy trận v1 (5 robot đứng trên bệ, quái đi một hàng trên một đường tới Nhà chính) **rải rác, ít vui**.
