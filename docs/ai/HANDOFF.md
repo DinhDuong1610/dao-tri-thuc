@@ -240,3 +240,7 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 ### 12/12 — **G1 đạt** (PM duyệt) → M1 3D + UX-UI đóng
 - Còn chỉnh nhỏ sau (không chặn): FX-EXPLODE thiếu lõi lửa; FX nhỏ khi nhìn từ camera trận; góc trái dưới ảnh battle có mảng nước/tường lạ; cỏ/tinh thể băng nhạt (từ 3D-2).
 - Bước tiếp: theo đường găng M2–M4 (T-211 CX-1 chờ A-05; lõi C#, backend, client trên mock) — CL-1 lập kế hoạch, PM chốt.
+
+## 12/12 — T-134 + đề xuất trận v2
+- T-134 (PR #59): prefab nhân vật nhìn +Z (con `Model` xoay 180°). EditMode 135/1 skip; beauty chụp lại đúng hướng.
+- `docs/ai/proposals/COMBAT-V2.md`: tháp máy, robot xuống sân, quái phá công trình (hồi sau trận), phù chú, danh sách model GM-1. **Chờ PM chốt 5 câu mục 5** trước khi viết D-29/GAME_RULES.

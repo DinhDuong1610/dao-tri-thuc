@@ -33,7 +33,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-111 | VFX (11 id, variant từ CFXR + Quick Effects URP) + SFX/BGM CC0 + `FxCatalog` + contact sheet | CX-3 | `dtt-wt/T-111-vfx` | docs/ai/tasks/T-111.md | Done | PR #56; CL-1 duyệt theo ủy quyền PM 11/12; EditMode 111/111 |
 | T-116 | Chân dung 256² nền trong (9 robot, 3 quái, 3 avatar) + nối UI | CX-3 | `dtt-wt/T-116-portrait` | docs/ai/tasks/T-116.md | Done | PR #58; CL-1 duyệt theo ủy quyền PM 11/12; Graphics EditMode 128/128 |
 | T-115 | Trình PM gate G1 (beauty T-108, VFX T-111, chân dung T-116, UI T-110a, hiệu năng T-131) | CL-1 | — | BACKLOG | Done | **PM duyệt G1 12/12** → M1 đóng |
-| T-134 | Sửa hướng nhân vật/đạn: prefab nhìn về +Z (PM thấy quái đi lùi, robot quay lưng) | CX-3 | `dtt-wt/T-134-facing` | docs/ai/tasks/T-134.md | Assigned | |
+| T-134 | Sửa hướng nhân vật/đạn: prefab nhìn về +Z (PM thấy quái đi lùi, robot quay lưng) | CX-3 | `dtt-wt/T-134-facing` | docs/ai/tasks/T-134.md | Done | PR #59, PM duyệt merge 12/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
