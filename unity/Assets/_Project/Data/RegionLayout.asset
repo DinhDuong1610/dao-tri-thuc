@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc58b3297f75433292bf8aacf1058174, type: 3}
+  m_Name: RegionLayout
+  m_EditorClassIdentifier: 
+  slots:
+  - position: {x: -18, y: 22.5}
+    yaw: -22
+    shape: 0
+    scale: 1.12
+    previewTier: 4
+  - position: {x: 4.5, y: 25.5}
+    yaw: 28
+    shape: 1
+    scale: 1.14
+    previewTier: 4
+  - position: {x: 21.5, y: 19.5}
+    yaw: -54
+    shape: 2
+    scale: 0.94
+    previewTier: 2
+  - position: {x: -27.5, y: 11}
+    yaw: -112
+    shape: 3
+    scale: 0.86
+    previewTier: 1
+  - position: {x: -23, y: -2.5}
+    yaw: 15
+    shape: 1
+    scale: 0.98
+    previewTier: 2
+  - position: {x: -15.5, y: -14.5}
+    yaw: -148
+    shape: 2
+    scale: 1.02
+    previewTier: 3
+  - position: {x: -26, y: -24.5}
+    yaw: 36
+    shape: 0
+    scale: 0.88
+    previewTier: 1
+  - position: {x: -8.5, y: 5}
+    yaw: -38
+    shape: 3
+    scale: 1
+    previewTier: 3
+  - position: {x: 12, y: 9.5}
+    yaw: 52
+    shape: 0
+    scale: 1.04
+    previewTier: 3
+  - position: {x: 23, y: 1.5}
+    yaw: -86
+    shape: 1
+    scale: 0.9
+    previewTier: 2
+  - position: {x: 2, y: -11}
+    yaw: -6
+    shape: 3
+    scale: 1.12
+    previewTier: 4
+  - position: {x: 18.5, y: -12}
+    yaw: 72
+    shape: 2
+    scale: 0.96
+    previewTier: 2
+  - position: {x: -11, y: -27.5}
+    yaw: -64
+    shape: 1
+    scale: 0.85
+    previewTier: 1
+  - position: {x: 4.5, y: -27.5}
+    yaw: -134
+    shape: 0
+    scale: 0.87
+    previewTier: 1
+  - position: {x: 19.5, y: -25}
+    yaw: 95
+    shape: 3
+    scale: 0.86
+    previewTier: 1
+  - position: {x: -5.5, y: 18}
+    yaw: -165
+    shape: 2
+    scale: 0.86
+    previewTier: 1

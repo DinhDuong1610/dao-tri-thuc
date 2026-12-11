@@ -3,6 +3,7 @@
   "rootNamespace": "DaoTriThuc.Sandbox.Perf.Editor",
   "references": [
     "DaoTriThuc.Sandbox.Perf",
+    "DaoTriThuc.EditorTools",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.Universal.Runtime"
   ],

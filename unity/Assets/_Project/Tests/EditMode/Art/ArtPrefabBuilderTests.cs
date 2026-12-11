@@ -1,0 +1,319 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using DaoTriThuc.EditorTools.Art;
+using DaoTriThuc.Presentation;
+using DaoTriThuc.Sandbox.Region;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DaoTriThuc.Tests.EditMode.Art
+{
+    public sealed class ArtPrefabBuilderTests
+    {
+        private const string LayoutPath = "Assets/_Project/Data/RegionLayout.asset";
+        private const string PreviewPath = "Assets/_Project/Sandbox/Region/RegionPreview.unity";
+        private const string PaletteFolder = "Assets/_Project/Art/Materials/";
+        private string[] models;
+
+        [OneTimeSetUp]
+        public void BuildAssets()
+        {
+            models = Directory.GetFiles(Absolute(ArtImportRules.ModelFolder), "*.fbx", SearchOption.AllDirectories)
+                .Select(path => "Assets" + path.Substring(Application.dataPath.Length).Replace(Path.DirectorySeparatorChar, '/')).ToArray();
+            Assert.That(models, Is.Not.Empty);
+            ArtPrefabBuilder.BuildAll();
+        }
+
+        [Test]
+        public void EveryFbxHasOneVariantWithItsExpectedComponents()
+        {
+            var outputs = AssetDatabase.FindAssets("t:Prefab", new[] { ArtPrefabBuilder.PrefabFolder })
+                .Select(AssetDatabase.GUIDToAssetPath).ToArray();
+            Assert.That(outputs, Is.EquivalentTo(models.Select(ArtPrefabBuilder.PrefabPathFor)));
+            Assert.That(outputs, Does.Contain(ArtPrefabBuilder.PrefabFolder + "/Characters/PF_Robot_Archer_Lv1.prefab"));
+
+            foreach (string model in models)
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(model));
+                Assert.That(asset, Is.Not.Null, model);
+                Assert.That(PrefabUtility.GetPrefabAssetType(asset), Is.EqualTo(PrefabAssetType.Variant), model);
+                Assert.That(AssetDatabase.GetAssetPath(PrefabUtility.GetCorrespondingObjectFromSource(asset)),
+                    Is.EqualTo(model), model);
+                AssertLods(model, asset);
+                AssertColliders(model, asset);
+
+                bool dynamic = model.Contains("/Characters/") || model.Contains("/Projectiles/");
+                foreach (var transform in asset.GetComponentsInChildren<Transform>(true))
+                {
+                    var flags = GameObjectUtility.GetStaticEditorFlags(transform.gameObject);
+                    Assert.That(flags, Is.EqualTo(dynamic ? (StaticEditorFlags)0 : StaticEditorFlags.BatchingStatic), model);
+                }
+
+                var source = AssetDatabase.LoadAssetAtPath<GameObject>(model);
+                var sourceRenderers = source.GetComponentsInChildren<Renderer>(true);
+                var prefabRenderers = asset.GetComponentsInChildren<Renderer>(true);
+                Assert.That(prefabRenderers.Length, Is.EqualTo(sourceRenderers.Length), model);
+                for (int i = 0; i < sourceRenderers.Length; i++)
+                {
+                    var slots = sourceRenderers[i].sharedMaterials.Select(material => PaletteFolder +
+                        (material != null && material.name == "M_Palette_Main_Emissive"
+                            ? "M_Palette_Main_Emissive.mat" : "M_Palette_Main.mat"));
+                    Assert.That(prefabRenderers[i].sharedMaterials.Select(item => AssetDatabase.GetAssetPath(item)),
+                        Is.EqualTo(slots), model);
+                }
+            }
+        }
+
+        [Test]
+        public void CharactersUseTheirOwnClipsAndTheFamilyStateMachine()
+        {
+            var characters = models.Where(path => path.Contains("/Characters/")).ToArray();
+            Assert.That(characters, Has.Length.EqualTo(13));
+            foreach (string model in characters)
+            {
+                bool robot = Path.GetFileName(model).StartsWith("SK_Robot_", StringComparison.Ordinal);
+                var instance = AssetDatabase.LoadAssetAtPath<GameObject>(ArtPrefabBuilder.PrefabPathFor(model));
+                var animator = instance.GetComponent<Animator>();
+                Assert.That(animator, Is.Not.Null, model);
+                Assert.That(animator.applyRootMotion, Is.False, model);
+                var runtime = animator.runtimeAnimatorController;
+                Assert.That(runtime, Is.Not.Null, model);
+
+                var family = runtime is AnimatorOverrideController overrides
+                    ? (AnimatorController)overrides.runtimeAnimatorController : (AnimatorController)runtime;
+                Assert.That(family.name, Is.EqualTo(robot ? "AC_Robot" : "AC_Monster"), model);
+                var machine = family.layers.Single().stateMachine;
+                Assert.That(machine.defaultState.name, Is.EqualTo(robot ? "Idle" : "Walk"), model);
+                var states = machine.states.Select(child => child.state).ToDictionary(state => state.name);
+                Assert.That(states.Keys, Is.EquivalentTo(robot ? new[] { "Idle", "Attack", "Hit", "Die" }
+                    : new[] { "Walk", "Idle", "Hit", "Die" }), model);
+                Assert.That(states["Die"].transitions, Is.Empty, model);
+                Assert.That(machine.anyStateTransitions, Is.Empty, model);
+                Assert.That(family.parameters.Where(item => item.type == AnimatorControllerParameterType.Trigger)
+                    .Select(item => item.name), Is.EquivalentTo(robot ? new[] { "Attack", "Hit", "Die" } : new[] { "Hit", "Die" }), model);
+                var expectedClips = AssetDatabase.LoadAllAssetsAtPath(model).OfType<AnimationClip>()
+                    .Where(clip => ArtImportRules.ClipName(clip.name).StartsWith("A_", StringComparison.Ordinal));
+                Assert.That(runtime.animationClips, Is.EquivalentTo(expectedClips), model);
+
+                if (!robot)
+                {
+                    var defaults = instance.GetComponent<CharacterAnimDefaults>();
+                    Assert.That(defaults, Is.Not.Null, model);
+                    float speed = Path.GetFileNameWithoutExtension(model) switch
+                    {
+                        "SK_Monster_Normal" => 1.04f,
+                        "SK_Monster_Fast" => 1.39f,
+                        "SK_Monster_Tank" => 0.65f,
+                        _ => throw new AssertionException(model)
+                    };
+                    Assert.That(defaults.WalkSpeed, Is.EqualTo(speed), model);
+                    Assert.That(states["Walk"].speedParameterActive, Is.True, model);
+                    Assert.That(states["Walk"].speedParameter, Is.EqualTo("WalkSpeed"), model);
+                    Assert.That(family.parameters.Single(item => item.name == "WalkSpeed").type,
+                        Is.EqualTo(AnimatorControllerParameterType.Float), model);
+                }
+            }
+        }
+
+        [Test]
+        public void ImportedClipsFollowLoopAndHitFrameContract()
+        {
+            Assert.That(ArtImportRules.HitFrame("ARM_Robot|A_Robot_Attack"), Is.EqualTo(12));
+            int attacks = 0;
+            foreach (string model in models.Where(path => path.Contains("/Characters/")))
+            {
+                bool robot = model.Contains("/SK_Robot_");
+                string family = robot ? "Robot" : "Monster";
+                var clips = AssetDatabase.LoadAllAssetsAtPath(model).OfType<AnimationClip>()
+                    .Where(clip => ArtImportRules.ClipName(clip.name).StartsWith($"A_{family}_", StringComparison.Ordinal))
+                    .ToDictionary(clip => ArtImportRules.ClipName(clip.name));
+                var suffixes = robot ? new[] { "Idle", "Attack", "Hit", "Die" } : new[] { "Idle", "Walk", "Hit", "Die" };
+                Assert.That(clips.Keys, Is.EquivalentTo(suffixes.Select(suffix => $"A_{family}_{suffix}")), model);
+
+                foreach (string suffix in suffixes)
+                {
+                    var clip = clips[$"A_{family}_{suffix}"];
+                    Assert.That(clip.isLooping, Is.EqualTo(suffix == "Idle" || suffix == "Walk"), $"{model} {suffix}");
+                    var events = AnimationUtility.GetAnimationEvents(clip).Where(item => item.functionName == "OnHitFrame");
+                    if (suffix == "Attack")
+                    {
+                        var hit = events.Single();
+                        Assert.That(hit.time * clip.frameRate, Is.EqualTo(12f).Within(0.01f), model);
+                        attacks++;
+                    }
+                    else
+                        Assert.That(events, Is.Empty, model);
+                }
+            }
+            Assert.That(attacks, Is.EqualTo(10));
+        }
+
+        [Test]
+        public void BuildAllDoesNotChangeGeneratedFileHashes()
+        {
+            var paths = models.Select(ArtPrefabBuilder.PrefabPathFor)
+                .Concat(Directory.GetFiles(Absolute("Assets/_Project/Art/Animation"))
+                    .Where(path => !path.EndsWith(".meta", StringComparison.Ordinal)))
+                .Concat(new[] { LayoutPath, PreviewPath, "Assets/_Project/Sandbox/Region/M_Region_Sea.mat" })
+                .Select(path => Path.IsPathRooted(path) ? path : Absolute(path)).ToArray();
+
+            ArtPrefabBuilder.BuildAll();
+            var hashes = paths.ToDictionary(path => path, Hash);
+            ArtPrefabBuilder.BuildAll();
+            foreach (string path in paths)
+                Assert.That(Hash(path), Is.EqualTo(hashes[path]), path);
+        }
+
+        [Test]
+        public void EnsureRepairsAndPersistsEmissiveMaterial()
+        {
+            const string keyword = "_EMISSION";
+            const string path = PaletteFolder + "M_Palette_Main_Emissive.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+
+            // Simulate the state left by the broken headless run.
+            material.DisableKeyword(keyword);
+            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.EmissiveIsBlack;
+            material.SetColor("_EmissionColor", Color.black);
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
+            try
+            {
+                ArtMaterials.Ensure();
+                var first = Hash(Absolute(path));
+                ArtMaterials.Ensure();
+                Assert.That(Hash(Absolute(path)), Is.EqualTo(first));
+
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                material = AssetDatabase.LoadAssetAtPath<Material>(path);
+                Assert.That(material.globalIlluminationFlags, Is.EqualTo(MaterialGlobalIlluminationFlags.BakedEmissive));
+                Assert.That(material.GetColor("_EmissionColor"), Is.EqualTo(Color.white));
+                if (material.shader.keywordSpace.FindKeyword(keyword).isValid)
+                    Assert.That(material.IsKeywordEnabled(keyword), Is.True);
+                using var serialized = new SerializedObject(material);
+                var settings = serialized.FindProperty("m_ValidKeywords");
+                Assert.That(Enumerable.Range(0, settings.arraySize).Select(i => settings.GetArrayElementAtIndex(i).stringValue),
+                    Does.Contain(keyword));
+                Assert.That(serialized.FindProperty("m_LightmapFlags").intValue,
+                    Is.EqualTo((int)MaterialGlobalIlluminationFlags.BakedEmissive));
+            }
+            finally
+            {
+                ArtMaterials.Ensure();
+            }
+        }
+
+        [Test]
+        public void RegionLayoutHas16SlotsWithClearanceAndPreviewInstances()
+        {
+            var layout = AssetDatabase.LoadAssetAtPath<RegionLayout>(LayoutPath);
+            Assert.That(layout, Is.Not.Null);
+            Assert.That(layout.Slots.Count, Is.EqualTo(16));
+            Assert.That(layout.Slots.Select(slot => slot.Position).Distinct().Count(), Is.EqualTo(16));
+            float[] diameters = { 11.76f, 12.57f, 11.14f, 12.02f }; // Largest horizontal dimension per T-130 shape.
+            for (int i = 0; i < layout.Slots.Count; i++)
+            for (int j = i + 1; j < layout.Slots.Count; j++)
+            {
+                var first = layout.Slots[i];
+                var second = layout.Slots[j];
+                float combinedRadius = (diameters[(int)first.Shape] * first.Scale +
+                    diameters[(int)second.Shape] * second.Scale) * 0.5f;
+                Assert.That(Vector2.Distance(first.Position, second.Position), Is.GreaterThanOrEqualTo(combinedRadius),
+                    $"Slots {i + 1} and {j + 1}");
+            }
+
+            var scene = SceneManager.GetSceneByPath(PreviewPath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened)
+                scene = EditorSceneManager.OpenScene(PreviewPath, OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var slots = roots.Where(root => root.name.StartsWith("Slot ", StringComparison.Ordinal))
+                    .OrderBy(root => root.name, StringComparer.Ordinal).ToArray();
+                Assert.That(slots, Has.Length.EqualTo(16));
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    var slot = layout.Slots[i];
+                    var instance = slots[i].transform;
+                    Assert.That(instance.position, Is.EqualTo(new Vector3(slot.Position.x, 0, slot.Position.y)));
+                    Assert.That(instance.localScale, Is.EqualTo(Vector3.one * slot.Scale));
+                    Assert.That(instance.GetChild(0).name, Is.EqualTo($"PF_Region_Isle_{slot.Shape}"));
+                    Assert.That(instance.GetChild(1).name, Is.EqualTo($"PF_Region_Tier_{slot.PreviewTier}"));
+                    Assert.That(instance.childCount, Is.EqualTo(i == 10 ? 4 : 2));
+                }
+                Assert.That(slots[10].transform.GetChild(2).name, Is.EqualTo("PF_Region_PlayerRing"));
+                Assert.That(slots[10].transform.GetChild(3).name, Is.EqualTo("PF_Region_PlayerFlag"));
+                var sea = roots.Single(root => root.name == "Sea").GetComponent<MeshRenderer>();
+                Assert.That(sea.bounds.size.x, Is.GreaterThanOrEqualTo(280f));
+                Assert.That(sea.bounds.size.z, Is.GreaterThanOrEqualTo(240f));
+                Assert.That(sea.sharedMaterial.parent.name, Is.EqualTo("M_Water_Sea"));
+            }
+            finally
+            {
+                if (opened)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        private static void AssertLods(string model, GameObject prefab)
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(model);
+            bool hasLow = source.GetComponentsInChildren<Transform>(true)
+                .Any(child => child.name.EndsWith("_LOD1", StringComparison.OrdinalIgnoreCase))
+                || source.GetComponentsInChildren<LODGroup>(true).Any(group => group.lodCount >= 2);
+            var groups = prefab.GetComponentsInChildren<LODGroup>(true);
+            Assert.That(groups.Length, Is.EqualTo(hasLow ? 1 : 0), model);
+            if (!hasLow)
+                return;
+
+            var lods = groups[0].GetLODs();
+            Assert.That(lods, Has.Length.EqualTo(2), model);
+            Assert.That(lods[0].screenRelativeTransitionHeight, Is.EqualTo(0.35f), model);
+            Assert.That(lods[1].screenRelativeTransitionHeight, Is.EqualTo(0.08f), model);
+            Assert.That(lods[0].renderers, Is.Not.Empty, model);
+            Assert.That(lods[1].renderers, Is.Not.Empty, model);
+            Assert.That(lods[0].renderers.Intersect(lods[1].renderers), Is.Empty, model);
+        }
+
+        private static void AssertColliders(string model, GameObject prefab)
+        {
+            var colliders = prefab.GetComponentsInChildren<Collider>(true);
+            if (model.Contains("/Buildings/"))
+            {
+                Assert.That(colliders.Single(), Is.TypeOf<BoxCollider>(), model);
+                var box = prefab.GetComponent<BoxCollider>();
+                Assert.That(Mathf.Min(box.size.x, box.size.y, box.size.z), Is.GreaterThan(0f), model);
+                Assert.That(box.isTrigger, Is.False, model);
+            }
+            else if (model.Contains("/Characters/"))
+            {
+                Assert.That(colliders.Single(), Is.TypeOf<CapsuleCollider>(), model);
+                Assert.That(colliders[0].isTrigger, Is.True, model);
+            }
+            else if (model.Contains("/Region/SM_Region_Isle_"))
+            {
+                Assert.That(colliders.Single(), Is.TypeOf<MeshCollider>(), model);
+                Assert.That(((MeshCollider)colliders[0]).convex, Is.True, model);
+                Assert.That(((MeshCollider)colliders[0]).sharedMesh, Is.Not.Null, model);
+            }
+            else
+                Assert.That(colliders, Is.Empty, model);
+        }
+
+        private static string Absolute(string path) => Path.Combine(Application.dataPath, path.Substring("Assets/".Length));
+
+        private static string Hash(string path)
+        {
+            using var sha = SHA256.Create();
+            using var file = File.OpenRead(path);
+            return BitConverter.ToString(sha.ComputeHash(file));
+        }
+    }
+}

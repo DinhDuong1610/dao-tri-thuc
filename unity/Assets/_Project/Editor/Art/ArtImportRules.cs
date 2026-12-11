@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
+using UnityEngine;
 
 namespace DaoTriThuc.EditorTools.Art
 {
@@ -10,6 +13,13 @@ namespace DaoTriThuc.EditorTools.Art
         private const string ModelPrefix = ModelFolder + "/";
         private static readonly ArtImportRules Character = new ArtImportRules(ModelImporterAnimationType.Generic);
         private static readonly ArtImportRules Static = new ArtImportRules(ModelImporterAnimationType.None);
+
+        public const string HitEvent = "OnHitFrame";
+        public const string RobotAttack = "A_Robot_Attack";
+        private static readonly IReadOnlyDictionary<string, int> HitFrames = new Dictionary<string, int>
+        {
+            [RobotAttack] = 12
+        };
 
         public ModelImporterAnimationType AnimationType { get; }
         public bool ImportAnimation => AnimationType == ModelImporterAnimationType.Generic;
@@ -27,6 +37,47 @@ namespace DaoTriThuc.EditorTools.Art
             return path.StartsWith(ModelPrefix + "Characters/", StringComparison.Ordinal) ? Character : Static;
         }
 
+        public static string ClipName(string name) => name.Substring(name.LastIndexOf('|') + 1);
+
+        public static bool Loops(string name)
+        {
+            string clip = ClipName(name);
+            return clip.EndsWith("_Idle", StringComparison.Ordinal)
+                || clip.EndsWith("_Walk", StringComparison.Ordinal);
+        }
+
+        public static int? HitFrame(string name) => HitFrames.TryGetValue(ClipName(name), out int frame) ? frame : (int?)null;
+
+        internal static void ApplyClips(ModelImporter importer)
+        {
+            var clips = importer.clipAnimations;
+            if (clips.Length == 0)
+                clips = importer.defaultClipAnimations;
+
+            foreach (var clip in clips)
+            {
+                clip.loopTime = Loops(clip.takeName);
+                clip.loopPose = clip.loopTime;
+                var events = (clip.events ?? Array.Empty<AnimationEvent>())
+                    .Where(item => item.functionName != HitEvent).ToList();
+                if (HitFrame(clip.takeName) is int frame)
+                {
+                    float durationInFrames = clip.lastFrame - clip.firstFrame;
+                    if (durationInFrames < frame)
+                        throw new InvalidOperationException($"{clip.name} does not contain frame {frame}.");
+                    events.Add(new AnimationEvent
+                    {
+                        functionName = HitEvent,
+                        // ModelImporter events use normalized clip time; the contract is the frame, not seconds.
+                        time = frame / durationInFrames,
+                        messageOptions = SendMessageOptions.DontRequireReceiver
+                    });
+                }
+                clip.events = events.ToArray();
+            }
+            importer.clipAnimations = clips;
+        }
+
         internal void Apply(ModelImporter importer)
         {
             importer.globalScale = 1f;
@@ -39,6 +90,7 @@ namespace DaoTriThuc.EditorTools.Art
             importer.importLights = false;
             importer.importNormals = ModelImporterNormals.Import;
             importer.importBlendShapes = false;
+            importer.addCollider = false;
             importer.animationType = AnimationType;
             importer.importAnimation = ImportAnimation;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;

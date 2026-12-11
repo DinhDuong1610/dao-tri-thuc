@@ -12,7 +12,7 @@ namespace DaoTriThuc.EditorTools.Art
     {
         private readonly HashSet<string> warnedMaterials = new HashSet<string>(StringComparer.Ordinal);
 
-        public override uint GetVersion() => 1;
+        public override uint GetVersion() => 2;
 
         private void OnPreprocessModel()
         {
@@ -29,6 +29,12 @@ namespace DaoTriThuc.EditorTools.Art
                 if (entry.Key.type == typeof(Material))
                     Remap(importer, entry.Key);
             }
+        }
+
+        private void OnPreprocessAnimation()
+        {
+            if (ArtImportRules.ForPath(assetPath)?.ImportAnimation == true)
+                ArtImportRules.ApplyClips((ModelImporter)assetImporter);
         }
 
         private Material OnAssignMaterialModel(Material material, Renderer renderer)
