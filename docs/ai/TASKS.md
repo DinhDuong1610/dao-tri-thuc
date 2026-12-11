@@ -25,7 +25,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-126a | Nhà chính L3/L4 + Xưởng L1–L3 | GM-1 | — | docs/ai/tasks/T-126a.md | Done | PR #49, đạt vòng đầu, PM duyệt 11/12; Nhà chính 3 cấp theo 3 thiết kế của concept |
 | T-126b | Doanh trại L2/L3, Kho L2/L3, Bến thuyền, Tháp canh, Pha lê, Cây trang trí, Thùng hàng | GM-1 | — | docs/ai/tasks/T-126b.md | Done | PR #50, 1 vòng sửa (buồm đặc), PM duyệt 11/12; đủ 10 loại × mọi cấp island.json |
 | T-127 | Robot Pháo thủ + Pháp sư băng Lv1–3, Xạ thủ Lv2/Lv3 (8 FBX, chung armature + clip) | GM-1 | — | docs/ai/tasks/T-127.md | Done | PR #51, đạt vòng đầu, PM duyệt 11/12; tinh thể Pháp sư băng còn nhạt (xem lại khi lắp trận T-131) |
-| T-128 | Quái nhanh + Quái trâu (Bigfig), cùng tên bone/clip `ARM_Monster` | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-128.md | Assigned | |
+| T-128 | Quái nhanh + Quái trâu (Bigfig), cùng tên bone/clip `ARM_Monster` | GM-1 | — | docs/ai/tasks/T-128.md | Done | PR #52, 1 vòng sửa (Fast đậm + giáp), PM duyệt 11/12; animator.speed Fast ≈ 1,39, Tank ≈ 0,65 (T-131) |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
