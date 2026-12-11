@@ -21,6 +21,8 @@ namespace DaoTriThuc.EditorTools.Beauty
     {
         public const string ScenePath = "Assets/_Project/Scenes/Dev/Beauty.unity";
         public const string V2ScenePath = "Assets/_Project/Scenes/Dev/BeautyV2.unity";
+        public const string IslandV2ScenePath = "Assets/_Project/Scenes/Dev/BeautyIslandV2.unity";
+        internal const string IslandV2Shot = "island-v2";
         internal const string HighPost = "Assets/_Project/Sandbox/Perf/PerfPostHigh.asset";
         internal const string LowPost = "Assets/_Project/Sandbox/Perf/PerfPost.asset";
         internal const string EditorFolder = "Assets/_Project/Editor/Beauty";
@@ -46,7 +48,7 @@ namespace DaoTriThuc.EditorTools.Beauty
                 EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
         }
 
-        public static void BuildAll() => BuildScene(ScenePath, v2: false);
+        public static void BuildAll() => BuildScene(ScenePath);
 
         [MenuItem("DaoTriThuc/Art/Build Beauty V2 Scene")]
         private static void BuildV2FromMenu()
@@ -59,11 +61,14 @@ namespace DaoTriThuc.EditorTools.Beauty
                 EditorSceneManager.OpenScene(V2ScenePath, OpenSceneMode.Single);
         }
 
-        public static void BuildV2() => BuildScene(V2ScenePath, v2: true);
+        public static void BuildV2() => BuildScene(V2ScenePath);
 
-        private static void BuildScene(string path, bool v2)
+        public static void BuildIslandV2() => BuildScene(IslandV2ScenePath);
+
+        private static void BuildScene(string path)
         {
             ArtPrefabBuilder.BuildModelPrefabs();
+            bool v2 = path == V2ScenePath;
             string inputs = InputHash();
             if (File.Exists(path) && File.Exists(path + ".meta") && HasCurrentStamp(path, inputs)
                 && (!v2 || HasV2TerrainMeshes()))
@@ -92,15 +97,21 @@ namespace DaoTriThuc.EditorTools.Beauty
                 var gate = Spawn(set, "Environment/Env_Gate", entry, Yaw(-direction));
                 AddSea(set, layout);
                 AddLighting();
-                var fx = Load<FxCatalog>(FxCatalogPath);
                 if (v2)
                 {
                     var preview = new GameObject("v2").transform;
+                    var fx = Load<FxCatalog>(FxCatalogPath);
                     WithTerrainCollider(terrain, collider => BuildV2Preview(preview, layout, collider, fx));
                     ApplyV2WallBreach(terrain);
                 }
+                else if (path == IslandV2ScenePath)
+                {
+                    var island = new GameObject(IslandV2Shot).transform;
+                    WithTerrainCollider(terrain, collider => BuildIslandV2Preview(island, layout, collider, entry));
+                }
                 else
                 {
+                    var fx = Load<FxCatalog>(FxCatalogPath);
                     var island = new GameObject("island").transform;
                     var battle = new GameObject("battle").transform;
                     WithTerrainCollider(terrain, collider =>
@@ -147,7 +158,7 @@ namespace DaoTriThuc.EditorTools.Beauty
 
             var dockCell = Child(buildings, "Dock Cell");
             dockCell.position = layout.Reserve("dock", 3, 0, 180);
-            Spawn(dockCell, "Buildings/Bld_Dock", DockLanding(dockCell.position, terrain));
+            Spawn(dockCell, "Buildings/Bld_Dock", DockLanding(dockCell.position, terrain, DockStep));
 
             Place("crystal", "Crystal", 2, 5);
             Place("crystal", "Crystal", 12, 6);
@@ -419,7 +430,8 @@ namespace DaoTriThuc.EditorTools.Beauty
             return new Vector2(span.x * width, span.y * height).magnitude;
         }
 
-        private static void Pose(GameObject actor, string name, float phase, string fallback = null)
+        private static void Pose(GameObject actor, string name, float phase, string fallback = null,
+            bool playInGame = false)
         {
             var animator = actor.GetComponentInChildren<Animator>(true);
             if (animator == null || animator.runtimeAnimatorController == null)
@@ -443,6 +455,7 @@ namespace DaoTriThuc.EditorTools.Beauty
             clip.SampleAnimation(animator.gameObject, time);
             model.SetLocalPositionAndRotation(position, rotation);
             model.localScale = scale;
+            animator.enabled = playInGame;
             PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
             foreach (var bone in model.GetComponentsInChildren<Transform>(true))
                 PrefabUtility.RecordPrefabInstancePropertyModifications(bone);
@@ -558,11 +571,12 @@ namespace DaoTriThuc.EditorTools.Beauty
             renderer.receiveShadows = false;
         }
 
-        private static Vector3 DockLanding(Vector3 cell, MeshCollider terrain)
+        private static Vector3 DockLanding(Vector3 cell, MeshCollider terrain, Vector3 landing,
+            float bankClearance = DryBeachHeight)
         {
             // The dock, boat and mooring are one mesh. Land the stone step on the dry slope
             // and keep the rest of the dock projecting seaward along -Z.
-            var origin = new Vector3(cell.x + DockStep.x, SeaLevel + 0.035f, terrain.bounds.min.z - 1f);
+            var origin = new Vector3(cell.x + landing.x, SeaLevel + 0.035f, terrain.bounds.min.z - 1f);
             if (!terrain.Raycast(new Ray(origin, Vector3.forward), out var shore, cell.z - origin.z))
                 throw new InvalidOperationException("The front dock has no exposed beach on the island mesh.");
             // The beach meets the sea at a very shallow angle, so the waterline reads as open water
@@ -570,8 +584,8 @@ namespace DaoTriThuc.EditorTools.Beauty
             for (float step = DockOverlap; step < cell.z - shore.point.z; step += 0.25f)
             {
                 var probe = shore.point + Vector3.forward * step + Vector3.up * 20f;
-                if (terrain.Raycast(new Ray(probe, Vector3.down), out var sand, 40f) && sand.point.y >= SeaLevel + DryBeachHeight)
-                    return sand.point - DockStep - Vector3.up * 0.02f;
+                if (terrain.Raycast(new Ray(probe, Vector3.down), out var sand, 40f) && sand.point.y >= SeaLevel + bankClearance)
+                    return sand.point - landing - Vector3.up * 0.02f;
             }
             throw new InvalidOperationException("The front dock has no dry sand beneath its landing.");
         }

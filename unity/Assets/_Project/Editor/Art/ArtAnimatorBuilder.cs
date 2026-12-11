@@ -15,10 +15,15 @@ namespace DaoTriThuc.EditorTools.Art
         private const string MonsterBase = "SK_Monster_Normal";
         private const string Guard = "SK_Robot_Guard";
         private const string Breaker = "SK_Monster_Breaker";
+        internal const string Flyer = "SK_Monster_Flyer";
+        private const string Boss = "SK_Monster_Boss";
+        private const string IsWalking = "IsWalking";
         private static readonly string[] RobotStates = { "Idle", "Attack", "Hit", "Die" };
         private static readonly string[] MonsterStates = { "Walk", "Idle", "Hit", "Die" };
         private static readonly string[] GuardStates = { "Idle", "Attack_Melee", "Block", "Hit", "Die" };
         private static readonly string[] BreakerStates = { "Walk", "Idle", "Attack_Smash", "Hit", "Die" };
+        private static readonly string[] FlyerStates = { "Idle_Fly", "Attack", "Hit", "Die" };
+        private static readonly string[] BossStates = { "Idle", "Walk", "Attack_Smash", "Hit", "Die" };
         private readonly AnimatorController robot;
         private readonly AnimatorController monster;
 
@@ -35,6 +40,10 @@ namespace DaoTriThuc.EditorTools.Art
                 return EnsureController("Robot", Guard, GuardStates, "Die", "Hit", "Attack_Melee", "Block");
             if (model == Breaker)
                 return EnsureController("Monster", Breaker, BreakerStates, "Die", "Hit", "Attack_Smash");
+            if (model == Flyer)
+                return EnsureController("Flyer", Flyer, FlyerStates, "Die", "Hit", "Attack");
+            if (model == Boss)
+                return EnsureController("Monster", Boss, BossStates, "Die", "Hit", "Attack_Smash");
 
             bool isMonster = model.StartsWith("SK_Monster_", StringComparison.Ordinal);
             var template = isMonster ? monster : robot;
@@ -77,6 +86,7 @@ namespace DaoTriThuc.EditorTools.Art
             "SK_Monster_Fast" => 1.39f,
             "SK_Monster_Tank" => 0.65f,
             Breaker => 1f,
+            Boss => 1f,
             _ => throw new ArgumentOutOfRangeException(nameof(model), model, "Missing monster walk speed.")
         };
 
@@ -147,10 +157,26 @@ namespace DaoTriThuc.EditorTools.Art
                 EditorUtility.SetDirty(state);
             }
 
+            if (model == Boss)
+            {
+                controller.AddParameter(IsWalking, AnimatorControllerParameterType.Bool);
+                AddMovementTransition(states["Idle"], states["Walk"], AnimatorConditionMode.If);
+                AddMovementTransition(states["Walk"], states["Idle"], AnimatorConditionMode.IfNot);
+            }
+
             EditorUtility.SetDirty(machine);
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssetIfDirty(controller);
             return controller;
+        }
+
+        private static void AddMovementTransition(AnimatorState from, AnimatorState to, AnimatorConditionMode condition)
+        {
+            var transition = from.AddTransition(to);
+            transition.hasExitTime = false;
+            transition.duration = 0f;
+            transition.AddCondition(condition, 0f, IsWalking);
+            EditorUtility.SetDirty(from);
         }
 
         private static Dictionary<string, AnimationClip> LoadClips(string model, string family, string[] stateNames)
