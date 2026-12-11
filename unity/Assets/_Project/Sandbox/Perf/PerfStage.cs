@@ -44,6 +44,9 @@ namespace DaoTriThuc.Sandbox.Perf
         internal float FrameWidth => PerfMath.FrameWidth(-(_battle ? _battleOffset : _orbitOffsets[0]).z);
         internal int ActiveIslandLod { get; private set; }
         internal string PostProfileName => _post.sharedProfile.name;
+        public LODGroup IslandLods => _islandLods;
+        public Vector3 PathStart => _waypoints[0];
+        public Vector3 PathEnd => _waypoints[_waypoints.Length - 1];
 
         internal float IslandScreenFill()
         {
@@ -109,9 +112,8 @@ namespace DaoTriThuc.Sandbox.Perf
             PoseCamera(0f);
         }
 
-        internal void Prepare(bool high, int density, bool battle, string variant)
+        internal void Prepare(bool high, int density, bool battle, string variant, bool crowd)
         {
-            _path = new PerfPath(_waypoints);
             _battle = battle;
             PoseCamera(0f);
             _sun.shadows = (variant == "no-shadows" || variant == "original-low-uv-no-shadows") ? LightShadows.None :
@@ -128,7 +130,31 @@ namespace DaoTriThuc.Sandbox.Perf
                 _lowIslandFilter.sharedMesh = _lowIslandMesh;
             _islandLods.ForceLOD(ActiveIslandLod);
             _extraScatter.SetActive(density == 2);
-            PoseMonsters(0);
+            if (crowd)
+            {
+                foreach (var monster in _monsters)
+                    monster.gameObject.SetActive(false);
+                foreach (var robot in _robots)
+                {
+                    var anchor = robot.transform;
+                    while (anchor.parent != transform)
+                        anchor = anchor.parent;
+                    anchor.gameObject.SetActive(false);
+                }
+            }
+            else
+            {
+                _path = new PerfPath(_waypoints);
+                PoseMonsters(0);
+            }
+        }
+
+        internal CrowdBattle BeginCrowd(int monsters, int robots, bool baked, bool bars)
+        {
+            if (!TryGetComponent(out CrowdBattle crowd))
+                throw new System.InvalidOperationException("Build PerfCrowd with build-perf.ps1 -Crowd first.");
+            crowd.Begin(_camera, monsters, robots, baked, bars);
+            return crowd;
         }
 
         internal void PoseCamera(float orbit)

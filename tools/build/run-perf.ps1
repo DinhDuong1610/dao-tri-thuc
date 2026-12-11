@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Đo PerfIsland theo P-34 rev 3 hoặc chạy lượt chẩn đoán và chụp ảnh.
+  Đo PerfIsland hoặc ma trận PerfCrowd theo P-34 rev 3, chẩn đoán và chụp ảnh.
 .NOTES
   Mã 0 khi đủ dữ liệu, 1 khi có lượt lỗi, 2 khi không thể khởi tạo.
 #>
@@ -8,7 +8,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$Exe,
   [Parameter(Mandatory = $true)][string]$Out,
-  [ValidateSet('Benchmark', 'Profile', 'Capture')][string]$Mode = 'Benchmark'
+  [ValidateSet('Benchmark', 'Crowd', 'Profile', 'Capture')][string]$Mode = 'Benchmark',
+  [ValidateSet(0, 1)][int]$CrowdBars = 1
 )
 
 $ErrorActionPreference = 'Stop'
@@ -57,6 +58,13 @@ function New-Configuration($Quality, $Width, $Height, $Density, $Camera, $Varian
   return @{ Quality = $Quality; Width = $Width; Height = $Height; Density = $Density; Camera = $Camera; Variant = $Variant }
 }
 
+function Get-RunKey($Run) {
+  $key = 'perf-{0}-{1}x{2}-d{3}-{4}-{5}' -f $Run.Quality.ToLowerInvariant(),
+    $Run.Width, $Run.Height, $Run.Density, $Run.Camera, $Run.Variant
+  if ($Run.CrowdMode) { $key += "-m$($Run.Monsters)-r$($Run.Robots)-$($Run.CrowdMode)-bars$CrowdBars" }
+  return $key
+}
+
 try {
   $exePath = (Resolve-Path -LiteralPath $Exe).Path
   if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) { throw "Không thấy player ($Exe)." }
@@ -79,6 +87,21 @@ switch ($Mode) {
       (New-Configuration Low 1280 720 1 battle)
       (New-Configuration High 1920 1080 2 overview)
     )
+  }
+  'Crowd' {
+    $repeats = 3
+    $pairs = @(@(20, 10), @(30, 15), @(40, 20), @(60, 20), @(80, 30))
+    $runs = foreach ($pair in $pairs) {
+      foreach ($preset in @(@('High', 1920, 1080), @('Low', 1280, 720))) {
+        foreach ($crowdMode in @('animator', 'baked')) {
+          $run = New-Configuration $preset[0] $preset[1] $preset[2] 1 battle
+          $run.Monsters = $pair[0]
+          $run.Robots = $pair[1]
+          $run.CrowdMode = $crowdMode
+          $run
+        }
+      }
+    }
   }
   'Profile' {
     $runs = @(
@@ -112,8 +135,7 @@ for ($round = 1; $round -le $repeats; $round++) {
       Start-Sleep -Seconds 60
     }
     $first = $false
-    $key = 'perf-{0}-{1}x{2}-d{3}-{4}-{5}' -f $run.Quality.ToLowerInvariant(),
-      $run.Width, $run.Height, $run.Density, $run.Camera, $run.Variant
+    $key = Get-RunKey $run
     $stem = "$key-r$round"
     $json = Join-Path $output "$stem.json"
     $log = Join-Path $output "$stem.log"
@@ -128,6 +150,10 @@ for ($round = 1; $round -le $repeats; $round++) {
       $playerArgs = @('-perfQuality', $run.Quality, '-perfDensity', $run.Density, '-perfCamera', $run.Camera,
         '-perfVariant', $run.Variant, '-perfSeconds', $seconds, '-perfWarmup', 5, '-perfOut', ('"{0}"' -f $json),
         '-screen-width', $run.Width, '-screen-height', $run.Height, '-screen-fullscreen', 0, '-logFile', ('"{0}"' -f $log))
+      if ($run.CrowdMode) {
+        $playerArgs += @('-perfCrowd', '-crowdMonsters', $run.Monsters, '-crowdRobots', $run.Robots,
+          '-crowdMode', $run.CrowdMode, '-crowdBars', $CrowdBars)
+      }
       if ($Mode -eq 'Profile') {
         [System.IO.File]::Delete($raw)
         $playerArgs += @('-perfProfile', ('"{0}"' -f $raw))
@@ -158,6 +184,13 @@ for ($round = 1; $round -le $repeats; $round++) {
           $data.frames -le 0 -or $data.seconds -lt $seconds -or $data.fpsAvg -le 0 -or $data.fps1Low -le 0) {
         throw "JSON sai tổ hợp, độ phân giải hoặc thời lượng ($json)."
       }
+      if ($run.CrowdMode -and ($data.crowdMode -cne $run.CrowdMode -or
+          $data.crowdMonsters -ne $run.Monsters -or $data.crowdRobots -ne $run.Robots -or
+          $data.crowdBars -ne $CrowdBars -or $null -eq $data.skinnedRenderers -or
+          ($run.CrowdMode -eq 'baked' -and $data.skinnedRenderers -ne 0) -or
+          ($run.CrowdMode -eq 'animator' -and $data.skinnedRenderers -lt ($run.Monsters + $run.Robots)))) {
+        throw "JSON sai cấu hình đám đông hoặc số skinned renderer ($json)."
+      }
       if ($Mode -eq 'Profile' -and (Get-Item -LiteralPath $raw).Length -le 0) {
         throw "Profiler ghi file rỗng ($raw)."
       }
@@ -180,21 +213,24 @@ for ($round = 1; $round -le $repeats; $round++) {
 }
 
 $lines = [System.Collections.Generic.List[string]]::new()
-$lines.Add("# S-06b — $Mode")
+$title = if ($Mode -eq 'Crowd') { 'S-07' } else { 'S-06b' }
+$lines.Add("# $title — $Mode")
 $lines.Add('')
 if ($machine) { $lines.Add($machine); $lines.Add('') }
-if ($Mode -eq 'Benchmark') {
+if ($Mode -in @('Benchmark', 'Crowd')) {
   $lines.Add('Warmup 5 s, đo 30 s/lượt, nghỉ 60 s giữa mọi lượt. FPS và P99 dùng trung vị 3 lượt. Trần tam giác và batch xét theo đỉnh lớn nhất của 3 lượt.')
   $lines.Add('')
-  $lines.Add('| Cấu hình | FPS TB | FPS 1% thấp | P99 ms | Tam giác đỉnh | Batch đỉnh | P-34 rev 3 |')
-  $lines.Add('| --- | ---: | ---: | ---: | ---: | ---: | --- |')
+  $lines.Add('| Cấu hình | FPS TB | FPS 1% thấp | P99 ms | Tam giác đỉnh | Batch đỉnh | CPU main ms | CPU render ms | P-34 rev 3 |')
+  $lines.Add('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |')
+  $verdicts = @{}
   foreach ($run in $runs) {
-    $key = 'perf-{0}-{1}x{2}-d{3}-{4}-{5}' -f $run.Quality.ToLowerInvariant(),
-      $run.Width, $run.Height, $run.Density, $run.Camera, $run.Variant
+    $key = Get-RunKey $run
     $valid = @($results[$key] | Where-Object { $null -ne $_.Data } | ForEach-Object { $_.Data })
     $avg = Get-Median @($valid | ForEach-Object { $_.fpsAvg })
     $low = Get-Median @($valid | ForEach-Object { $_.fps1Low })
     $p99 = Get-Median @($valid | ForEach-Object { $_.frameMsP99 })
+    $cpuMain = Get-Median @($valid | ForEach-Object { $_.cpuMainMsAvg })
+    $cpuRender = Get-Median @($valid | ForEach-Object { $_.cpuRenderMsAvg })
     $tris = $batches = $null
     if ($valid.Count -eq 3 -and @($valid | Where-Object { $null -eq $_.trisMax }).Count -eq 0) {
       $tris = ($valid.trisMax | Measure-Object -Maximum).Maximum
@@ -217,11 +253,41 @@ if ($Mode -eq 'Benchmark') {
         'Chưa đủ dữ liệu'
       } else { 'Đạt' }
     }
+    $verdicts[$key] = $verdict
     $name = "$($run.Quality) $($run.Width)×$($run.Height) ×$($run.Density) $($run.Camera)"
+    if ($run.CrowdMode) {
+      $name += " · $($run.Monsters) quái / $($run.Robots) robot · $($run.CrowdMode) · bars=$CrowdBars"
+    }
     $lines.Add("| $name | $(Format-Number $avg) | $(Format-Number $low) | $(Format-Number $p99) | " +
-      "$(Format-Number $tris '0') | $(Format-Number $batches '0') | $verdict |")
+      "$(Format-Number $tris '0') | $(Format-Number $batches '0') | $(Format-Number $cpuMain) | " +
+      "$(Format-Number $cpuRender) | $verdict |")
   }
   $lines.Add('')
+  if ($Mode -eq 'Crowd') {
+    $lines.Add('| Chế độ | Cặp lớn nhất đạt High | Cặp lớn nhất đạt Low | Cặp lớn nhất đạt cả hai |')
+    $lines.Add('| --- | --- | --- | --- |')
+    foreach ($crowdMode in @('animator', 'baked')) {
+      $maxima = foreach ($scope in @('High', 'Low', 'Cả hai')) {
+        $eligible = @($runs | Where-Object { $_.CrowdMode -eq $crowdMode -and
+          ($scope -eq 'Cả hai' -or $_.Quality -eq $scope) })
+        $best = $null
+        $missing = $false
+        foreach ($group in ($eligible | Group-Object -Property { $_.Monsters })) {
+          $gates = @($group.Group | ForEach-Object { $verdicts[(Get-RunKey $_)] })
+          if ($gates -contains 'Chưa đủ dữ liệu') { $missing = $true }
+          if ($gates -notcontains 'Không đạt' -and $gates -notcontains 'Chưa đủ dữ liệu') {
+            $sample = $group.Group[0]
+            if ($null -eq $best -or $sample.Monsters -gt $best.Monsters) { $best = $sample }
+          }
+        }
+        $label = if ($best) { "$($best.Monsters) quái / $($best.Robots) robot" } else { 'Chưa có cặp đạt' }
+        if ($missing) { $label += ' (còn lượt thiếu dữ liệu)' }
+        $label
+      }
+      $lines.Add("| $crowdMode | $($maxima[0]) | $($maxima[1]) | $($maxima[2]) |")
+    }
+    $lines.Add('')
+  }
 }
 $lines.Add('| Lượt | FPS TB | FPS 1% thấp | P99 ms | Log | Máy trước/sau | Trace / ảnh |')
 $lines.Add('| --- | ---: | ---: | ---: | --- | --- | --- |')

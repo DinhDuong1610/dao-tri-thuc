@@ -21,10 +21,14 @@ namespace DaoTriThuc.Sandbox.Perf
         private readonly Counter[] _counters =
         {
             new Counter("Triangles Count"), new Counter("Batches Count"), new Counter("SetPass Calls Count"),
-            new Counter("Gfx Used Memory"), new Counter("System Used Memory")
+            new Counter("Gfx Used Memory"), new Counter("System Used Memory"),
+            new Counter("CPU Main Thread Frame Time"), new Counter("CPU Render Thread Frame Time")
         };
 
         private PerfStage _stage;
+        private CrowdBattle _crowd;
+        private string _crowdMode;
+        private int _crowdMonsters, _crowdRobots, _crowdBars;
         private string _quality;
         private string _cameraPreset;
         private string _variant;
@@ -89,6 +93,21 @@ namespace DaoTriThuc.Sandbox.Perf
                 if (density != "1" && density != "2")
                     throw new ArgumentException("-perfDensity must be 1 or 2.");
                 _density = int.Parse(density, CultureInfo.InvariantCulture);
+                bool crowd = args.ContainsKey("-perfCrowd");
+                if (crowd)
+                {
+                    if (_cameraPreset != "battle")
+                        throw new ArgumentException("-perfCrowd requires the battle camera.");
+                    _crowdMode = Value(args, "-crowdMode", "animator");
+                    if (_crowdMode != "animator" && _crowdMode != "baked")
+                        throw new ArgumentException("-crowdMode must be animator or baked.");
+                    _crowdMonsters = ReadCount(args, "-crowdMonsters", 20, CrowdBattle.MaxPerSide);
+                    _crowdRobots = ReadCount(args, "-crowdRobots", 10, CrowdBattle.MaxPerSide);
+                    _crowdBars = ReadCount(args, "-crowdBars", 1, 1);
+                }
+                else if (args.ContainsKey("-crowdMode") || args.ContainsKey("-crowdMonsters") ||
+                    args.ContainsKey("-crowdRobots") || args.ContainsKey("-crowdBars"))
+                    throw new ArgumentException("Crowd options require -perfCrowd.");
                 _duration = ReadSeconds(args, "-perfSeconds", 30, false);
                 _warmup = ReadSeconds(args, "-perfWarmup", 5, true);
                 _overlay = args.ContainsKey("-perfOverlay");
@@ -110,7 +129,9 @@ namespace DaoTriThuc.Sandbox.Perf
                 Application.runInBackground = true;
 
                 _stage = GetComponent<PerfStage>();
-                _stage.Prepare(_quality == "High", _density, _cameraPreset == "battle", _variant);
+                _stage.Prepare(_quality == "High", _density, _cameraPreset == "battle", _variant, crowd);
+                if (crowd)
+                    _crowd = _stage.BeginCrowd(_crowdMonsters, _crowdRobots, _crowdMode == "baked", _crowdBars == 1);
                 urp.shadowDistance = _stage.ShadowDistance;
                 foreach (var renderer in _stage.GetComponentsInChildren<Renderer>())
                 {
@@ -200,7 +221,10 @@ namespace DaoTriThuc.Sandbox.Perf
                     }
                 }
 
-                _stage.PoseMonsters(now - _launch);
+                if (_crowd != null)
+                    _crowd.Tick(Time.unscaledDeltaTime);
+                else
+                    _stage.PoseMonsters(now - _launch);
             }
             catch (Exception error)
             {
@@ -219,7 +243,7 @@ namespace DaoTriThuc.Sandbox.Perf
             _cameraDistance = _stage.CameraDistance;
             _shadowDistance = pipeline.shadowDistance;
             _shadowDepthBias = pipeline.shadowDepthBias;
-            _robotScreenHeights = _stage.RobotScreenHeights();
+            _robotScreenHeights = _crowd == null ? _stage.RobotScreenHeights() : Array.Empty<float>();
             _islandScreenFill = _stage.IslandScreenFill();
             _islandLod = _stage.ActiveIslandLod;
             _postProfile = _stage.PostProfileName;
@@ -258,6 +282,8 @@ namespace DaoTriThuc.Sandbox.Perf
             var result = new
             {
                 quality = _quality, density = _density, camera = _cameraPreset, variant = _variant,
+                crowdMode = _crowdMode, crowdMonsters = _crowdMonsters, crowdRobots = _crowdRobots, crowdBars = _crowdBars,
+                crowdRespawns = _crowd?.MonsterRespawns, crowdAttacks = _crowd?.RobotAttackStarts,
                 profile = _profile, vSyncCount = QualitySettings.vSyncCount, resolution = new { width = _width, height = _height },
                 gpu = SystemInfo.graphicsDeviceName, cpu = SystemInfo.processorType, ram = SystemInfo.systemMemorySize,
                 seconds = elapsed, frames = _frameTimes.Count,
@@ -267,6 +293,8 @@ namespace DaoTriThuc.Sandbox.Perf
                 batchesAvg = _counters[1].Average, batchesMax = _counters[1].Max,
                 setPassAvg = _counters[2].Average, setPassMax = _counters[2].Max,
                 gfxMemMB = _counters[3].Average / BytesPerMiB, systemMemMB = _counters[4].Average / BytesPerMiB,
+                cpuMainMsAvg = _counters[5].Average / 1_000_000d,
+                cpuRenderMsAvg = _counters[6].Average / 1_000_000d,
                 cameraDistanceM = _cameraDistance, shadowDistanceM = _shadowDistance, shadowDepthBias = _shadowDepthBias,
                 frameWidthAtFocusM = _stage.FrameWidth, robotScreenHeights = _robotScreenHeights,
                 islandScreenFill = _islandScreenFill, postProfile = _postProfile, activePostOverrides = _postOverrides,
@@ -322,6 +350,7 @@ namespace DaoTriThuc.Sandbox.Perf
                 switch (key)
                 {
                     case "-perfOverlay":
+                    case "-perfCrowd":
                         args.Add(key, null);
                         break;
                     case "-perfQuality":
@@ -333,13 +362,18 @@ namespace DaoTriThuc.Sandbox.Perf
                     case "-perfCamera":
                     case "-perfProfile":
                     case "-perfVariant":
+                    case "-crowdMonsters":
+                    case "-crowdRobots":
+                    case "-crowdMode":
+                    case "-crowdBars":
                         if (i + 1 == commandLine.Length || commandLine[i + 1].StartsWith("-", StringComparison.Ordinal)
                             || string.IsNullOrWhiteSpace(commandLine[i + 1]))
                             throw new ArgumentException($"Missing value for {key}.");
                         args.Add(key, commandLine[++i]);
                         break;
                     default:
-                        if (key.StartsWith("-perf", StringComparison.OrdinalIgnoreCase))
+                        if (key.StartsWith("-perf", StringComparison.OrdinalIgnoreCase) ||
+                            key.StartsWith("-crowd", StringComparison.OrdinalIgnoreCase))
                             throw new ArgumentException($"Unknown argument: {key}.");
                         break;
                 }
@@ -361,7 +395,10 @@ namespace DaoTriThuc.Sandbox.Perf
 
                 if (_cameraPreset == "overview")
                     _stage.PoseCamera(OrbitForElapsed(elapsed));
-                _stage.PoseMonsters(_warmup + elapsed);
+                if (_crowd != null)
+                    _crowd.Draw();
+                else
+                    _stage.PoseMonsters(_warmup + elapsed);
                 yield return new WaitForEndOfFrame();
 
                 try
@@ -377,6 +414,8 @@ namespace DaoTriThuc.Sandbox.Perf
                     yield break;
                 }
 
+                if (_crowd != null)
+                    break;
                 yield return null;
             }
             Application.Quit(0);
@@ -424,6 +463,15 @@ namespace DaoTriThuc.Sandbox.Perf
                 || double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds < 0 || (!allowZero && seconds == 0))
                 throw new ArgumentException($"Invalid duration for {name}: {text}.");
             return seconds;
+        }
+
+        private static int ReadCount(Dictionary<string, string> args, string name, int fallback, int max)
+        {
+            if (!args.TryGetValue(name, out string text))
+                return fallback;
+            if (!int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int count) || count > max)
+                throw new ArgumentException($"{name} must be an integer from 0 to {max}.");
+            return count;
         }
 
         private sealed class Counter : IDisposable

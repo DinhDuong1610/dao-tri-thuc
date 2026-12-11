@@ -17,9 +17,10 @@ using Object = UnityEngine.Object;
 
 namespace DaoTriThuc.EditorTools.Beauty
 {
-    public static class BeautySceneBuilder
+    public static partial class BeautySceneBuilder
     {
         public const string ScenePath = "Assets/_Project/Scenes/Dev/Beauty.unity";
+        public const string V2ScenePath = "Assets/_Project/Scenes/Dev/BeautyV2.unity";
         internal const string HighPost = "Assets/_Project/Sandbox/Perf/PerfPostHigh.asset";
         internal const string LowPost = "Assets/_Project/Sandbox/Perf/PerfPost.asset";
         internal const string EditorFolder = "Assets/_Project/Editor/Beauty";
@@ -45,19 +46,35 @@ namespace DaoTriThuc.EditorTools.Beauty
                 EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
         }
 
-        public static void BuildAll()
+        public static void BuildAll() => BuildScene(ScenePath, v2: false);
+
+        [MenuItem("DaoTriThuc/Art/Build Beauty V2 Scene")]
+        private static void BuildV2FromMenu()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                return;
+
+            BuildV2();
+            if (SceneManager.GetActiveScene().path != V2ScenePath)
+                EditorSceneManager.OpenScene(V2ScenePath, OpenSceneMode.Single);
+        }
+
+        public static void BuildV2() => BuildScene(V2ScenePath, v2: true);
+
+        private static void BuildScene(string path, bool v2)
         {
             ArtPrefabBuilder.BuildModelPrefabs();
             string inputs = InputHash();
-            if (File.Exists(ScenePath) && File.Exists(ScenePath + ".meta") && HasCurrentStamp(inputs))
+            if (File.Exists(path) && File.Exists(path + ".meta") && HasCurrentStamp(path, inputs)
+                && (!v2 || HasV2TerrainMeshes()))
             {
-                Debug.Log($"Beauty scene ready (current): {ScenePath}");
+                Debug.Log($"Beauty scene ready (current): {path}");
                 return;
             }
 
             var layout = new BeautyLayout();
             var previous = SceneManager.GetActiveScene();
-            var loaded = SceneManager.GetSceneByPath(ScenePath);
+            var loaded = SceneManager.GetSceneByPath(path);
             // Unity refuses an additive scene next to an untitled one (the batchmode default), so replace it instead.
             bool replace = !previous.IsValid() || previous == loaded || string.IsNullOrEmpty(previous.path);
             if (!replace && loaded.isLoaded)
@@ -75,21 +92,30 @@ namespace DaoTriThuc.EditorTools.Beauty
                 var gate = Spawn(set, "Environment/Env_Gate", entry, Yaw(-direction));
                 AddSea(set, layout);
                 AddLighting();
-                var island = new GameObject("island").transform;
-                var battle = new GameObject("battle").transform;
                 var fx = Load<FxCatalog>(FxCatalogPath);
-                WithTerrainCollider(terrain, collider =>
+                if (v2)
                 {
-                    AddCoastalPlanting(set, collider, layout);
-                    BuildSettlement(set, layout, collider);
-                });
-                MoveIslandOnlyDressing(set, island, layout);
-                BuildIsland(island, layout, roadHeight, fx);
-                BuildBattle(battle, layout, gate, roadHeight, fx);
-                battle.gameObject.SetActive(false);
+                    var preview = new GameObject("v2").transform;
+                    WithTerrainCollider(terrain, collider => BuildV2Preview(preview, layout, collider, fx));
+                    ApplyV2WallBreach(terrain);
+                }
+                else
+                {
+                    var island = new GameObject("island").transform;
+                    var battle = new GameObject("battle").transform;
+                    WithTerrainCollider(terrain, collider =>
+                    {
+                        AddCoastalPlanting(set, collider, layout);
+                        BuildSettlement(set, layout, collider);
+                    });
+                    MoveIslandOnlyDressing(set, island, layout);
+                    BuildIsland(island, layout, roadHeight, fx);
+                    BuildBattle(battle, layout, gate, roadHeight, fx);
+                    battle.gameObject.SetActive(false);
+                }
 
-                if (!EditorSceneManager.SaveScene(scene, ScenePath))
-                    throw new IOException($"Could not save {ScenePath}.");
+                if (!EditorSceneManager.SaveScene(scene, path))
+                    throw new IOException($"Could not save {path}.");
             }
             finally
             {
@@ -100,10 +126,10 @@ namespace DaoTriThuc.EditorTools.Beauty
                 }
             }
 
-            var importer = AssetImporter.GetAtPath(ScenePath);
-            importer.userData = Stamp(inputs);
-            AssetDatabase.WriteImportSettingsIfDirty(ScenePath);
-            Debug.Log($"Beauty scene ready: {ScenePath}");
+            var importer = AssetImporter.GetAtPath(path);
+            importer.userData = Stamp(path, inputs);
+            AssetDatabase.WriteImportSettingsIfDirty(path);
+            Debug.Log($"Beauty scene ready: {path}");
         }
 
         private static void BuildSettlement(Transform set, BeautyLayout layout, MeshCollider terrain)
@@ -402,8 +428,9 @@ namespace DaoTriThuc.EditorTools.Beauty
             var clip = clips.SingleOrDefault(item => ArtImportRules.ClipName(item.name) == name)
                 ?? clips.SingleOrDefault(item => ArtImportRules.ClipName(item.name) == fallback)
                 ?? throw new InvalidOperationException($"Animation {name} is missing on {actor.name}.");
-            float time = name == ArtImportRules.RobotAttack
-                ? AnimationUtility.GetAnimationEvents(clip).Single(item => item.functionName == ArtImportRules.HitEvent).time
+            string hitEvent = name == ArtImportRules.RobotAttack ? ArtImportRules.HitEvent : ArtImportRules.ContactEvent;
+            float time = ArtImportRules.HitFrame(name).HasValue
+                ? AnimationUtility.GetAnimationEvents(clip).Single(item => item.functionName == hitEvent).time
                 : clip.length * phase;
 
             // AnimationMode restores preview values on exit. Direct sampling lets us save the
@@ -607,17 +634,17 @@ namespace DaoTriThuc.EditorTools.Beauty
             return Hash128.Compute(string.Join("\n", inputs)).ToString();
         }
 
-        private static bool HasCurrentStamp(string inputs)
+        private static bool HasCurrentStamp(string path, string inputs)
         {
-            string expected = $"userData: {Stamp(inputs)}";
+            string expected = $"userData: {Stamp(path, inputs)}";
             // The SceneImporter instance can be recreated during SaveScene/import.
-            return File.ReadLines(ScenePath + ".meta").Any(line => line.Trim() == expected);
+            return File.ReadLines(path + ".meta").Any(line => line.Trim() == expected);
         }
 
-        private static string Stamp(string inputs)
+        private static string Stamp(string path, string inputs)
         {
             using var sha = SHA256.Create();
-            return $"T-108:{inputs}:{FileHash(sha, ScenePath)}";
+            return $"T-108:{inputs}:{FileHash(sha, path)}";
         }
 
         private static string FileHash(SHA256 sha, string path)

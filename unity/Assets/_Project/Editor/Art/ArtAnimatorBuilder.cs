@@ -13,20 +13,29 @@ namespace DaoTriThuc.EditorTools.Art
         private const string Folder = "Assets/_Project/Art/Animation";
         private const string RobotBase = "SK_Robot_Base";
         private const string MonsterBase = "SK_Monster_Normal";
+        private const string Guard = "SK_Robot_Guard";
+        private const string Breaker = "SK_Monster_Breaker";
         private static readonly string[] RobotStates = { "Idle", "Attack", "Hit", "Die" };
         private static readonly string[] MonsterStates = { "Walk", "Idle", "Hit", "Die" };
+        private static readonly string[] GuardStates = { "Idle", "Attack_Melee", "Block", "Hit", "Die" };
+        private static readonly string[] BreakerStates = { "Walk", "Idle", "Attack_Smash", "Hit", "Die" };
         private readonly AnimatorController robot;
         private readonly AnimatorController monster;
 
         internal ArtAnimatorBuilder()
         {
             ArtMaterials.EnsureFolder(Folder);
-            robot = EnsureController("Robot", RobotBase, RobotStates);
-            monster = EnsureController("Monster", MonsterBase, MonsterStates);
+            robot = EnsureController("Robot", RobotBase, RobotStates, "Die", "Hit", "Attack");
+            monster = EnsureController("Monster", MonsterBase, MonsterStates, "Die", "Hit");
         }
 
         internal RuntimeAnimatorController ForModel(string model)
         {
+            if (model == Guard)
+                return EnsureController("Robot", Guard, GuardStates, "Die", "Hit", "Attack_Melee", "Block");
+            if (model == Breaker)
+                return EnsureController("Monster", Breaker, BreakerStates, "Die", "Hit", "Attack_Smash");
+
             bool isMonster = model.StartsWith("SK_Monster_", StringComparison.Ordinal);
             var template = isMonster ? monster : robot;
             if (model == (isMonster ? MonsterBase : RobotBase))
@@ -67,12 +76,15 @@ namespace DaoTriThuc.EditorTools.Art
             "SK_Monster_Normal" => 1.04f,
             "SK_Monster_Fast" => 1.39f,
             "SK_Monster_Tank" => 0.65f,
+            Breaker => 1f,
             _ => throw new ArgumentOutOfRangeException(nameof(model), model, "Missing monster walk speed.")
         };
 
-        private static AnimatorController EnsureController(string family, string model, string[] stateNames)
+        private static AnimatorController EnsureController(string family, string model, string[] stateNames,
+            params string[] triggers)
         {
-            string path = $"{Folder}/AC_{family}.controller";
+            string controllerName = model == RobotBase || model == MonsterBase ? family : model.Substring(3);
+            string path = $"{Folder}/AC_{controllerName}.controller";
             var clips = LoadClips(model, family, stateNames);
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
             if (controller != null)
@@ -101,7 +113,6 @@ namespace DaoTriThuc.EditorTools.Art
                 states.Add(name, state);
             }
             machine.defaultState = states[stateNames[0]];
-            var triggers = family == "Robot" ? new[] { "Die", "Hit", "Attack" } : new[] { "Die", "Hit" };
             foreach (string trigger in triggers)
                 controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
 
@@ -126,7 +137,7 @@ namespace DaoTriThuc.EditorTools.Art
                     transition.duration = 0f;
                     transition.AddCondition(AnimatorConditionMode.If, 0f, trigger);
                 }
-                if (state.name == "Hit" || state.name == "Attack")
+                if (triggers.Contains(state.name))
                 {
                     var finish = state.AddTransition(machine.defaultState);
                     finish.hasExitTime = true;
