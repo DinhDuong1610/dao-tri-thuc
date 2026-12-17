@@ -13,6 +13,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
+    <None Include="../../content/config/combat.json" Link="combat.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../Domain/DaoTriThuc.Domain.csproj" />
     <ProjectReference Include="../Application/DaoTriThuc.Application.csproj" />
   </ItemGroup>
