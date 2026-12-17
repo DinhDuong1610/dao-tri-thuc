@@ -1,6 +1,6 @@
 # Luật game (chính thức) — bản 0.1
 
-Trạng thái: **v0.1 — PM duyệt 28/11/2026 (P-28, P-29, P-30)**. Sau khi duyệt, đổi luật = mục mới trong `docs/ai/DECISIONS.md`.
+Trạng thái: **v0.1 — PM duyệt 28/11/2026 (P-28, P-29, P-30)**; **§3 viết lại theo trận v2 (D-29, 12/12/2026) — nháp chờ PM duyệt**. Sau khi duyệt, đổi luật = mục mới trong `docs/ai/DECISIONS.md`.
 
 Nguồn: [PROJECT_BRIEF](../context/PROJECT_BRIEF.md) (bất biến mục 6), [DECISIONS](../ai/DECISIONS.md), [legacy game-rules](../sources/legacy-v1/game-rules.md), [legacy decisions](../sources/legacy-v1/decisions.md) (DEC-026, DEC-028, DEC-033, DEC-036). Trị số nằm trong `content/config/*.json` (mỗi file có `configVersion`); tài liệu này giải thích **luật**, file JSON là **nguồn số**. Mục ghi `(Q-xx)` là mặc định theo khuyến nghị CL-1, PM duyệt cùng tài liệu (P-28); PM đổi được bằng quyết định mới.
 
@@ -61,75 +61,111 @@ Variant  ─sai──▶ Feedback ─▶ NotMet (chưa đạt) ─▶ requiremen
 - Luyện tập (mục 5.3): mỗi requirement lấy biến thể **chưa dùng gần nhất** của học sinh đó (xoay vòng theo thứ tự biến thể); bộ đề phải có ≥ 2 biến thể/requirement để luyện tập không cạn.
 - Thứ tự requirement trong nhóm theo `order` của bộ đề (tất định, không ngẫu nhiên trong 0.1).
 
-## 3. PvE — phòng thủ đảo
+## 3. PvE — phòng thủ đảo (trận v2, D-29 — **nháp chờ PM duyệt**)
 
-### 3.1 Luồng
+> Thay bản v1 (5 robot đứng trên bệ, quái đi một hàng, P-16/P-29). Trị số trong mục này là **giá trị khởi điểm** để CX-1 cân bằng ở sim; số quái mỗi đợt chốt sau spike S-07. Nguồn số cuối cùng: `content/config/combat.json` schema 2.
+
+### 3.1 Luồng (giữ v1)
 ```text
 MissionPreview → Preparing
-  → [Questions(nhóm w) → Deploying(w) → WaveRunning(w)] × số đợt
+  → [Questions(nhóm w) → Deploying(w) → WaveRunning(w)] × 3 đợt
 WaveRunning(w) ─Nhà chính hết máu─▶ CombatLost → Review
 WaveRunning(cuối) ─hết quái─▶ CombatWon → Review
-Review (làm nốt requirement chưa làm) → Result → Island
+Review → Result (gồm báo cáo hư hại công trình) → Island
 ```
-- Chỉ `WaveRunning` chạy mô phỏng; câu hỏi và triển khai **dừng** chiến đấu.
-- Thua giữa chừng: các nhóm câu chưa làm chuyển sang `Review` — vẫn chấm, vẫn tính học, không cấp tiếp viện (không còn trận).
-- Không có giới hạn thời gian theo câu (bất biến #4). Contest có đồng hồ tổng do server giữ.
+- Chỉ `WaveRunning` chạy mô phỏng; câu hỏi và triển khai **dừng** trận. Không giới hạn thời gian theo câu (bất biến #4). Trong `WaveRunning` người chơi **chỉ xem** (không ra lệnh) — sức mạnh không phụ thuộc tốc độ bấm.
+- Thua giữa chừng: nhóm câu chưa làm sang `Review`, vẫn chấm, không cấp tiếp viện.
 
 ### 3.2 Chiến trường
-- Một tuyến đường quái cố định (waypoint), một Nhà chính ở cuối đường, **5 ô đặt quân** cố định; quân không chặn đường.
-- 0.1 dùng **một mẫu chiến trường `standard`** cho mọi trận (nhiệm vụ, luyện tập, contest) — P-29. Mẫu riêng cho từng đảo: sau G2, nếu còn thời gian.
-- Trận diễn ra trên đảo của học sinh (hiển thị); công trình trang trí không ảnh hưởng chiến trường.
+- Trận diễn ra **trên lưới đảo 24×14** (ô 2 m). Mẫu chiến trường `standard` (P-29 sửa) khai báo: Nhà chính, **5 bệ tháp**, **tường + cổng viền đảo**, **2–3 điểm sinh quái** (cổng quái, bến đổ bộ), **3 điểm tập kết** quân.
+- Nhiệm vụ thường và luyện tập: dùng **công trình thật của đảo** học sinh (vị trí, cấp) làm vật cản/mục tiêu. **Contest**: dùng bố cục và cấp công trình **chuẩn** của mẫu `standard` (công bằng), không gây hư hại cho đảo thật.
+- Ô có công trình hoặc tường: **chặn đường đi** (quái phải vòng hoặc đập). Ô đường lát chỉ là trang trí, không bắt buộc quái đi theo.
 
-### 3.3 Tiếp viện (thuộc lượt — bất biến #3)
-- Đầu attempt: `combat.reinforcement.initial` = 6.
-- Mỗi requirement đạt (`FirstTry` hoặc `AfterRetry`) trong giai đoạn `Questions`: +`perRequirementMet` = 2, **một lần** cho mỗi `(attemptId, requirementId)`.
-- Tiếp viện **chỉ** tiêu trong `Deploying`; phần dư mang sang đợt sau của cùng attempt; hết attempt thì mất.
-- Server tự tính số dư tiếp viện từ các câu đã chấm; client không tự khai.
+### 3.3 Tiếp viện (thuộc lượt — bất biến #3, giữ v1)
+- Đầu attempt: `reinforcement.initial`; mỗi requirement đạt trong `Questions`: +`perRequirementMet`, một lần cho mỗi `(attemptId, requirementId)`.
+- Chỉ tiêu trong `Deploying`; dư mang sang đợt sau của cùng attempt; hết attempt thì mất. Server tính số dư.
 
-### 3.4 Quân và nâng quân trong trận (P-16)
-| Quân | ID | Giá | Tấn công | Đặc tính |
+### 3.4 Phòng thủ: tháp máy và tiểu đội
+**Tháp máy** (đặt trên 5 bệ cố định; một tháp/bệ; không bán, không dời trong attempt):
+
+| Tháp | ID | Giá | Tấn công | Đặc tính |
 | --- | --- | --- | --- | --- |
-| Xạ thủ | `archer` | 3 | đơn mục tiêu | — |
-| Pháo | `cannon` | 4 | vùng | xuyên giáp |
-| Băng | `frost` | 3 | đơn mục tiêu | làm chậm có hạn |
+| Tháp nỏ | `bolt_tower` | 3 | đơn mục tiêu, bắn nhanh | bắn được quái bay |
+| Tháp pháo | `cannon_tower` | 4 | vùng | xuyên giáp |
+| Tháp băng | `frost_tower` | 3 | đơn mục tiêu | làm chậm có hạn |
 
-- Đặt quân: một quân/ô, chỉ ô trống, trả `cost` tiếp viện. Không bán, không dời quân đã đặt trong 0.1.
-- Nâng tạm: `combat.upgrade.cost` = 3 tiếp viện/lần, +50% sát thương mỗi cấp so với cấp 1, tối đa cấp 3. Reset khi hết attempt; **không** liên quan nâng công trình lâu dài.
-- Không mua/nâng trong `WaveRunning`.
-- Trị số chi tiết (sát thương, tầm, hồi chiêu, làm chậm): `content/config/combat.json`.
+- Nâng tháp: `upgrade.cost` = 3 tiếp viện/lần, +50% sát thương mỗi cấp, tối đa cấp 3; reset khi hết attempt (giữ P-16). Tháp có máu; quái có thể đập tháp; tháp hết máu → tắt tới hết đợt, đầu `Deploying` sau hồi đầy (tháp là đồ trong trận, không phải tài sản).
+
+**Tiểu đội robot** (mua trong `Deploying`, xuất từ Doanh trại, đi tới **điểm tập kết** người chơi chọn):
+
+| Tiểu đội | ID | Giá | Số robot | Vai trò |
+| --- | --- | --- | --- | --- |
+| Cận vệ | `guard_squad` | 4 | 4 | cận chiến, máu cao, giữ chân quái |
+| Xạ thủ | `archer_squad` | 4 | 3 | đánh xa đơn mục tiêu, bắn được quái bay |
+| Pháo thủ | `cannon_squad` | 5 | 2 | đánh xa vùng, xuyên giáp |
+| Pháp sư băng | `frost_squad` | 4 | 2 | đánh xa, làm chậm |
+
+- Số tiểu đội tối đa cùng lúc = `squads.maxByBarracksLevel` (cấp 1: 2, cấp 2: 3, cấp 3: 4). Contest dùng cấp chuẩn (3 tiểu đội).
+- Robot tự chọn mục tiêu (3.6), đuổi trong `squads.leashMm` quanh điểm tập kết rồi quay về. Robot hết máu thì **ngã** tới hết attempt (mất). Đầu mỗi `Deploying`: robot còn sống **hồi đầy máu**; người chơi được đổi điểm tập kết miễn phí.
+- Không nâng tiểu đội trong 0.1 (giữ đơn giản); Xưởng +% sát thương áp cho cả tháp và robot (trừ contest).
 
 ### 3.5 Quái và đợt
-- 3 loại: thường `normal`, nhanh `fast`, trâu `tank` (có giáp). Đợt 1–3 theo chuỗi trong `combat.json` (7/11/13 quái).
-- Giáp trừ phẳng mỗi phát của quân không xuyên giáp, sát thương tối thiểu 1.
-- Làm chậm: không cộng dồn; trúng lại thì làm mới thời gian.
-- Quái tới Nhà chính gây mất máu theo loại rồi rời trận. Nhà chính `baseHp` = 10 (hiển thị ×10 = 100 (Q-07)). Hết máu → thua.
+| Quái | ID | Đặc tính |
+| --- | --- | --- |
+| Thường | `normal` | — |
+| Nhanh | `fast` | máu thấp, chạy nhanh |
+| Trâu | `tank` | giáp, chậm |
+| Phá thành | `breaker` | sát thương lên công trình/tường ×3, ưu tiên công trình |
+| Bay (sau, nhóm B) | `flyer` | bỏ qua tường/vật cản; chỉ `bolt_tower` và `archer_squad` bắn được |
 
-### 3.6 Tất định (điều kiện cho audit C+ và phương án A)
-- Tick cố định `combat.tickMs`; mọi trị số là số nguyên: độ dài mm, thời gian ms (bội số của tick), phần trăm nguyên.
-- Công thức sát thương: `dmg = base × (100 + workshopPct) × (100 + 50×(level−1)) / 10000`, chia nguyên cắt bỏ; nếu không xuyên giáp: `max(1, dmg − armor)`.
-- Chọn mục tiêu: tiến độ trên đường lớn nhất → khoảng cách bình phương tới quân nhỏ nhất → `spawnId` nhỏ nhất.
-- PRNG `XorShift32(seed)` tự viết; seed do server cấp ở `attempt-start`. (Sim 0.1 không cần ngẫu nhiên; seed giữ cho mở rộng.)
-- Thứ tự xử lý mỗi tick: sinh quái → quái di chuyển → quân hồi chiêu/bắn (theo `slotId` tăng dần) → áp sát thương → loại quái chết → quái tới đích trừ máu Nhà chính.
+- Đợt 1–3: số quái **mục tiêu 20/30/40** (chốt sau S-07), sinh theo chuỗi khai báo trong config, chia theo các điểm sinh; bến đổ bộ: một thuyền thả một nhóm 4–6 quái.
+- Giáp trừ phẳng mỗi đòn không xuyên giáp, tối thiểu 1. Làm chậm không cộng dồn, trúng lại làm mới.
+- Mỗi quái có máu, sát thương, tốc độ, tầm đánh, hồi chiêu, `structureDamagePct` (sát thương lên công trình theo %).
+- Quái **tới Nhà chính thì đánh Nhà chính** (không rời trận như v1). Nhà chính hết máu → thua. Máu Nhà chính `baseHp` (trị số mới, hiển thị ×10).
 
-### 3.7 Xác thực trận — C+ (P-07, Q-23)
-- Server cấp seed, ghi snapshot cấu hình (`configVersion`, cấp Xưởng, chuẩn hóa hay không).
-- **Lệnh triển khai do server kiểm và ghi trước mỗi đợt**: đủ tiếp viện, ô hợp lệ/trống, loại quân, cấp ≤ 3, đúng pha. Sai → từ chối.
-- Kết quả mỗi đợt do client báo (`baseHpAfter`, số quái lọt theo loại, `simHash`). Server **từ chối** kết quả không thể (máu tăng, âm, lọt nhiều hơn số quái của đợt, máu mất không khớp số lọt × sát thương loại) và **gắn cờ** kết quả đáng ngờ (ví dụ thắng khi không đặt quân nào). Cờ hiện trong báo cáo giáo viên; `sim/BalanceRunner --audit` chạy lại log sau buổi.
-- Thưởng chiến đấu vẫn phát khi chỉ có cờ (pilot có giám sát); không tự thu hồi trong 0.1.
-- Giới hạn đã biết: client vẫn có thể báo kết quả "hợp lý" sai; chỉ phát hiện sau buổi. Phương án A sau pilot.
+### 3.6 Di chuyển và chọn mục tiêu (tất định)
+- **Trường hướng** (flow field) trên lưới: Dijkstra số nguyên từ ô Nhà chính; ô trống giá 1, ô công trình/tường giá `flow.blockedCellCost` (quái thà đập tường nếu vòng quá xa). Tính lại khi công trình/tường đổ nát.
+- Quái mỗi tick, theo thứ tự:
+  1. Có robot trong `aggroMm` → đánh robot gần nhất (đứng lại).
+  2. Ô kế tiếp theo trường hướng là công trình/tường còn máu → đánh nó.
+  3. `breaker`, hoặc quái có công trình trong `buildingAggroMm` → đánh công trình gần nhất.
+  4. Ngược lại đi theo trường hướng.
+- Robot: quái gần nhất trong tầm (trong vùng `leash`) → đánh; không có → về điểm tập kết.
+- Tháp: quái gần Nhà chính nhất (khoảng cách trường hướng nhỏ nhất) trong tầm → khoảng cách bình phương nhỏ nhất → `spawnId` nhỏ nhất.
+- Tách đám: đẩy nhẹ giữa các đơn vị gần nhau (số nguyên, thứ tự theo `entityId`) để không chồng lên nhau.
+- Thứ tự tick: sinh quái → tính lại trường hướng nếu cần → quái chọn mục tiêu/di chuyển → robot chọn mục tiêu/di chuyển → tách đám → hồi chiêu/tấn công (tháp theo `slotId`, rồi robot, rồi quái, theo `entityId`) → áp sát thương → loại đơn vị chết, công trình đổ nát → kiểm thắng/thua.
+- Mọi trị số nguyên (mm, ms bội tick, %); PRNG `XorShift32(seed)` nếu cần; công thức sát thương giữ v1: `dmg = base × (100 + workshopPct) × (100 + 50×(level−1)) / 10000`, không xuyên giáp `max(1, dmg − armor)`; lên công trình nhân `structureDamagePct/100`.
 
-### 3.8 Snapshot, checkpoint, khôi phục (bất biến #7)
-- `attempt-start` chụp: `configVersion`, cấp Xưởng hiện tại, seed, mẫu chiến trường. Xây/nâng sau đó chỉ áp dụng attempt mới.
-- Server lưu sau mỗi câu được chấm, sau lệnh triển khai, sau kết quả mỗi đợt.
-- Mất mạng: client vào `Reconnecting`, khóa mọi thao tác ghi; trận đang chạy dừng. Nối lại → tải trạng thái từ server và **chạy lại đợt hiện tại từ đầu** với cùng quân đã xác nhận (đợt chưa có kết quả coi như chưa diễn ra). Không khôi phục từ trạng thái client tự khai.
-- Mỗi học sinh tối đa **một attempt đang mở** cho mỗi assignment; vào lại thì tiếp tục attempt đó.
-- Attempt bỏ dở quá `learning.attemptAbandonHours` (12 giờ) → server đóng, giữ kết quả học đã chấm, không thưởng chiến đấu.
+### 3.7 Công trình trong trận và hư hại sau trận (D-29)
+- Mỗi công trình có máu trong trận theo loại và cấp (`structures` trong config). Tường/cổng viền đảo là **đồ của mẫu chiến trường**: hồi nguyên sau mỗi trận, không tốn gì.
+- Tác dụng trong trận: Tháp canh tự bắn như tháp nỏ cấp 1 (tầm ngắn); Doanh trại là cửa xuất quân (đổ nát → tiểu đội mới xuất từ Nhà chính); Xưởng bị đổ nát **không** mất % sát thương trong trận đang diễn ra (snapshot đầu attempt). Nhà dân, kho, cây, thùng… chỉ là vật cản có máu.
+- **Sau trận** (thắng hoặc thua; chỉ nhiệm vụ thường và luyện tập), mỗi công trình nhận trạng thái theo máu thấp nhất trong attempt: `intact` (> 50%), `damaged` (1–50%), `ruined` (0).
+- **Sửa** (trên đảo, bất kỳ lúc nào): `damaged` = `repair.damagedPct` (5%) giá trị công trình, `ruined` = `repair.ruinedPct` (15%); giá trị = tổng giá đã trả cho các cấp (công trình khởi đầu dùng `repair.baseValue` theo loại); làm tròn lên, tối thiểu 1. **Tổng phí sửa phát sinh từ một attempt ≤ `repair.maxPerAttempt` (20 vật liệu)** — vượt thì giảm đều theo tỉ lệ.
+- Chưa sửa **vẫn chơi được**: không mất công trình, không giảm cấp, không giảm điểm xây dựng/cấp đảo; hiển thị nứt/khói/đổ nát; công trình `damaged` vào trận sau với 50% máu, `ruined` vào trận sau với 25% máu và **không** có tác dụng trận (Tháp canh không bắn, Doanh trại không xuất quân); không nâng cấp được tới khi sửa. Xưởng `ruined` → không cộng % sát thương ở attempt mới tới khi sửa.
+- Không có hư hại khi chưa có đợt nào chạy (thoát ở `Questions` đợt 1); attempt bỏ dở quá hạn (3.10) không tạo hư hại.
+- Sửa là giao dịch server: kiểm số dư, trừ vật liệu + đổi trạng thái **nguyên tử**, gửi lại không trừ trùng (bất biến #6).
 
-### 3.9 Cân bằng mục tiêu (kiểm ở T-206, bộ mẫu 8 requirement)
-- 0 quân → thua mọi đợt 1 hoặc 2.
+### 3.8 Xác thực trận — C+ (P-07, Q-23, cập nhật v2)
+- Server cấp seed, ghi snapshot cấu hình (`configVersion`, bố cục và cấp công trình dùng trong trận, trạng thái hư hại đầu trận, cấp Xưởng, chuẩn hóa hay không).
+- **Lệnh triển khai do server kiểm và ghi trước mỗi đợt**: đủ tiếp viện, bệ hợp lệ/trống, loại tháp, cấp ≤ 3, số tiểu đội ≤ trần, điểm tập kết hợp lệ, đúng pha. Sai → từ chối.
+- Kết quả mỗi đợt do client báo: `townHallHpAfter`, số quái chết theo loại, robot còn sống theo tiểu đội, máu thấp nhất của từng công trình, `simHash`. Server **từ chối** kết quả không thể (máu Nhà chính tăng hoặc âm; chết > sinh; robot sống lại; máu công trình tăng trong attempt; thắng khi Nhà chính 0) và **gắn cờ** kết quả đáng ngờ (thắng khi không triển khai gì; không hư hại công trình nào khi thua). Audit `sim/BalanceRunner --audit` chạy lại log sau buổi.
+- Phí sửa tính **ở server** từ trạng thái hư hại đã nhận, theo 3.7 (có trần). Giới hạn đã biết: client có thể báo ít hư hại hơn thật — chỉ phát hiện ở audit; chấp nhận cho pilot.
+
+### 3.9 Snapshot, checkpoint, khôi phục (bất biến #7, giữ v1)
+- `attempt-start` chụp như 3.8. Xây/nâng/sửa sau đó chỉ áp dụng attempt mới.
+- Server lưu sau mỗi câu được chấm, sau lệnh triển khai, sau kết quả mỗi đợt. Mất mạng → `Reconnecting`, khóa ghi, trận dừng; nối lại → chạy lại đợt hiện tại từ đầu với quân đã xác nhận và trạng thái đầu đợt.
+- Mỗi học sinh tối đa một attempt mở cho mỗi assignment.
+
+### 3.10 Bỏ dở
+- Attempt bỏ dở quá `learning.attemptAbandonHours` (12 giờ) → server đóng, giữ kết quả học, không thưởng chiến đấu, không tạo hư hại.
+
+### 3.11 Cân bằng mục tiêu (kiểm ở sim, bộ mẫu 8 requirement)
+- 0 triển khai → thua ở đợt 1 hoặc 2.
 - Đạt 0–3/8 → thua với mọi chiến thuật mẫu.
 - Đạt 6/8 → có chiến thuật thắng.
-- Đạt 8/8 → thắng giữ đủ máu với chiến thuật hợp lý.
+- Đạt 8/8 → thắng, Nhà chính còn ≥ 70% máu với chiến thuật hợp lý.
+- Thua đợt 3 với chiến thuật hợp lý → tổng phí sửa điển hình ≤ 50% `repair.maxPerAttempt`; thắng 8/8 → phí sửa điển hình ≤ 5 vật liệu.
+- Trận mỗi đợt kéo dài 45–90 s ở tốc độ 1×.
 
 ## 4. Nhiệm vụ thường
 
@@ -180,17 +216,18 @@ Nguồn số: `content/config/island.json`. Tổng chi phí toàn danh mục ≈
 | --- | --- | --- | --- | --- |
 | `town_hall` | Nhà chính | khởi đầu cấp 2; cấp 3: 120; cấp 4: 200 | 1, không dời | Giới hạn cấp các công trình khác |
 | `workshop` | Xưởng | xây 60; cấp 2: 30; cấp 3: 80 | 1 | +15% sát thương mỗi cấp (nhiệm vụ thường + luyện tập, **không** contest) |
-| `barracks` | Doanh trại | khởi đầu cấp 1; cấp 2: 70; cấp 3: 120 | 1 | Uy tín; cấp 1 đã mở cả 3 quân |
+| `barracks` | Doanh trại | khởi đầu cấp 1; cấp 2: 70; cấp 3: 120 | 1 | Cửa xuất quân; cấp → số tiểu đội tối đa (3.4) |
 | `storage` | Kho | khởi đầu cấp 1; cấp 2: 50; cấp 3: 90 | 1 | Uy tín |
 | `dock` | Bến thuyền | 80 | 1, ô mép đảo | Uy tín |
-| `watchtower` | Tháp canh | 60 | 2 | Uy tín |
+| `watchtower` | Tháp canh | 60 | 2 | Uy tín; trong trận tự bắn (3.7) |
 | `house` | Nhà dân | 25 | 3 | Trang trí |
 | `crystal` | Pha lê | 15 | 3 | Trang trí |
 | `tree` | Cây | 10 | 4 | Trang trí |
 | `crate` | Thùng hàng | 5 | 6 | Trang trí |
 
 - Cấp của công trình khác ≤ cấp Nhà chính.
-- Trang trí và uy tín **không** cộng sức mạnh chiến đấu.
+- Trang trí và uy tín **không** cộng sức mạnh chiến đấu; trong trận v2 mọi công trình là vật cản có máu và có thể hư (3.7).
+- Công trình hư: sửa trên đảo tốn vật liệu có trần (3.7); chưa sửa vẫn giữ cấp, giữ điểm xây dựng.
 
 ### 6.3 Thao tác
 ```text
@@ -272,7 +309,7 @@ PvP (đặc tả lưu ở legacy), boss, mở khóa bản thiết kế theo mố
 | #2 đếm requirement | 2.2–2.3, 3.3 |
 | #3 tiếp viện thuộc lượt | 3.3–3.4, 5.1 |
 | #4 không tốc độ | 3.1, 7.3 |
-| #5 không mất tài sản | 5.4, 6.3 |
+| #5 không mất tài sản | 3.7 (hư có trần, không mất công trình/cấp), 5.4, 6.3 |
 | #6 server xác nhận | 2.1, 3.7, 5.2, 6.3 (C+: giữ một phần cho kết quả trận) |
 | #7 mất mạng | 3.8, 10 |
 | #8 asset | ngoài tài liệu này (ASSET_SOURCING) |
