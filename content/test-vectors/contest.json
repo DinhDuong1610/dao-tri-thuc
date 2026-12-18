@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "0.1.0",
+  "combatConfigVersion": "1.1.0",
+  "economyConfigVersion": "0.1.0",
+  "baseHp": 60,
+  "hpFormula": "floor(internalHp * 10 / baseHp)",
+  "order": "score DESC, name UTF-16 ordinal ASC, studentId UTF-16 ordinal ASC",
+  "requirements": ["r1", "r2", "r3"],
+  "mandatory": ["r1"],
+  "passThreshold": 2,
+  "waveCount": 3,
+  "cases": [
+    {
+      "id": "timeout",
+      "durationMinutes": 5,
+      "openedAtUnixMs": 1000,
+      "closedAtUnixMs": 301000,
+      "attempts": [
+        {"studentId":"b","name":"Ánh","outcomes":["FirstTry","AfterRetry","NotMet"],"confirmedWaveHp":[60,59,54],"expectedScore":45,"passed":true,"won":true},
+        {"studentId":"a","name":"Z","outcomes":["FirstTry","AfterRetry","NotMet"],"confirmedWaveHp":[59,59,59],"expectedScore":45,"passed":true,"won":true},
+        {"studentId":"d","name":"An","outcomes":["FirstTry","AfterRetry"],"confirmedWaveHp":[35],"expectedScore":21,"passed":true,"won":false},
+        {"studentId":"c","name":"An","outcomes":["FirstTry","AfterRetry"],"confirmedWaveHp":[30,30],"expectedScore":21,"passed":true,"won":false},
+        {"studentId":"e","name":"Em","outcomes":[],"confirmedWaveHp":[],"expectedScore":10,"passed":false,"won":false},
+        {"studentId":"f","name":"F","outcomes":["NotMet"],"confirmedWaveHp":[0],"expectedScore":0,"passed":false,"won":false}
+      ],
+      "expected": [
+        {"studentId":"a","rank":1,"materials":30,"tier":"gold"},
+        {"studentId":"b","rank":1,"materials":30,"tier":"gold"},
+        {"studentId":"c","rank":3,"materials":10,"tier":"bronze"},
+        {"studentId":"d","rank":3,"materials":10,"tier":"bronze"},
+        {"studentId":"e","rank":5,"materials":0,"tier":null},
+        {"studentId":"f","rank":6,"materials":0,"tier":null}
+      ],
+      "absent": ["g"]
+    },
+    {
+      "id": "manual",
+      "durationMinutes": 45,
+      "openedAtUnixMs": 500,
+      "closedAtUnixMs": 90000,
+      "attempts": [
+        {"studentId":"x","name":"X","outcomes":["NotMet","FirstTry","AfterRetry"],"confirmedWaveHp":[60,40,1],"expectedScore":36,"passed":false,"won":true},
+        {"studentId":"y","name":"Y","outcomes":["FirstTry","FirstTry"],"confirmedWaveHp":[0],"expectedScore":20,"passed":true,"won":false},
+        {"studentId":"z","name":"Z","outcomes":["NotMet"],"confirmedWaveHp":[5],"expectedScore":0,"passed":false,"won":false}
+      ],
+      "expected": [
+        {"studentId":"x","rank":1,"materials":30,"tier":"gold"},
+        {"studentId":"y","rank":2,"materials":20,"tier":"silver"},
+        {"studentId":"z","rank":3,"materials":0,"tier":null}
+      ],
+      "absent": ["w"]
+    }
+  ]
+}
