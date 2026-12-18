@@ -83,7 +83,7 @@ if (Test-Path -LiteralPath $captureLog) { Remove-Item -LiteralPath $captureLog }
 Invoke-PortraitUnity -Log $captureLog -EditorArguments @(
   '-quit', '-executeMethod', 'DaoTriThuc.EditorTools.Portrait.PortraitCapture.CaptureAll'
 )
-if (-not (Select-String -LiteralPath $captureLog -SimpleMatch 'Portrait capture complete (28 sprites).' -Quiet)) {
+if (-not (Select-String -LiteralPath $captureLog -SimpleMatch 'Portrait capture complete (38 sprites).' -Quiet)) {
   throw "Unity did not report a complete catalog. See $captureLog"
 }
 
@@ -92,9 +92,10 @@ $images = @(
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Robot_*.png' | Sort-Object Name
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Tower_*.png' | Sort-Object Name
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Monster_*.png' | Sort-Object Name
+  Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Building_*.png' | Sort-Object Name
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Avatars') -File -Filter 'AV_Robot_*.png' | Sort-Object Name
 )
-if ($images.Count -ne 28) { throw "Expected 28 portraits, found $($images.Count)." }
+if ($images.Count -ne 38) { throw "Expected 38 portraits, found $($images.Count)." }
 
 Add-Type -AssemblyName System.Drawing
 $sheetPath = Join-Path $outDir 'portraits-sheet.png'

@@ -45,6 +45,16 @@ namespace DaoTriThuc.Tests.EditMode
             Root + "/Portraits/PT_Monster_Normal.png",
             Root + "/Portraits/PT_Monster_Fast.png",
             Root + "/Portraits/PT_Monster_Tank.png",
+            Root + "/Portraits/PT_Building_library.png",
+            Root + "/Portraits/PT_Building_forge.png",
+            Root + "/Portraits/PT_Building_windmill.png",
+            Root + "/Portraits/PT_Building_fountain.png",
+            Root + "/Portraits/PT_Building_dock_grand.png",
+            Root + "/Portraits/PT_Building_statue.png",
+            Root + "/Portraits/PT_Building_torch.png",
+            Root + "/Portraits/PT_Building_fence_long.png",
+            Root + "/Portraits/PT_Building_cart.png",
+            Root + "/Portraits/PT_Building_class_flag.png",
             Root + "/Avatars/AV_Robot_Archer.png",
             Root + "/Avatars/AV_Robot_Cannon.png",
             Root + "/Avatars/AV_Robot_Frost.png"
@@ -94,7 +104,10 @@ namespace DaoTriThuc.Tests.EditMode
                 Assert.That(image.height, Is.EqualTo(256), path);
                 foreach (var corner in new[] { (0, 0), (last, 0), (0, last), (last, last) })
                     Assert.That(image.GetPixel(corner.Item1, corner.Item2).a, Is.Zero, $"{path} {corner}");
-                Assert.That(image.GetPixel(128, 128).a, Is.GreaterThan(0f), path);
+                if (path.Contains("PT_Building_"))
+                    Assert.That(image.GetPixels32().Count(pixel => pixel.a > 128), Is.GreaterThan(256), path);
+                else
+                    Assert.That(image.GetPixel(128, 128).a, Is.GreaterThan(0f), path);
             }
             finally
             {

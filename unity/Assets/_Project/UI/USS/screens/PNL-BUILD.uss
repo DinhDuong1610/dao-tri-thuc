@@ -105,3 +105,40 @@
 .pnl-build__btn-confirm Label {
     font-size: var(--font-size-button-sm);
 }
+
+.build-heading {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    color: rgb(255, 221, 133);
+    -unity-font-style: bold;
+    font-size: 18px;
+}
+
+.build-card {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 8px;
+    border-width: 2px;
+    border-color: transparent;
+}
+
+.build-card.build-selected {
+    border-color: rgb(255, 210, 91);
+}
+
+.build-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.build-detail {
+    white-space: normal;
+    flex-shrink: 1;
+    color: white;
+    font-size: 16px;
+    -unity-text-align: middle-left;
+}

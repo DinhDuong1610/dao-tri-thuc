@@ -95,7 +95,7 @@ namespace DaoTriThuc.Presentation.App
                 if (Stage)
                 {
                     FrameGrid();
-                    view = new CombatView(Stage, runner);
+                    view = new CombatView(Stage, runner, start.Buildings);
                     ApplyAudio();
                 }
             }
