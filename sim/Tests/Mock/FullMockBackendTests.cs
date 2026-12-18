@@ -88,9 +88,9 @@ namespace DaoTriThuc.Tests.Mock
             _ => new[] { new DeploymentCommand(7, "upgradeTower", 4) }
         };
 
-        private ReportWaveRequest Simulate(StartAttemptResponse start, AttemptState state)
+        private ReportWaveRequest Simulate(StartAttemptResponse start, AttemptState state, CombatConfig? config = null)
         {
-            var sim = BattleReplay.Restore(start, state, _combat, _rules);
+            var sim = BattleReplay.Restore(start, state, config ?? _combat, _rules);
             Assert.That(sim.TickCount, Is.Zero);
             Assert.That(sim.ReinforcementRemaining, Is.EqualTo(state.Reinforcement));
             while (!sim.IsFinished) sim.Tick();
@@ -152,7 +152,7 @@ namespace DaoTriThuc.Tests.Mock
                 Reinforcement = accepted.Reinforcement,
                 Waves = new[] { accepted.Deployment }
             };
-            var report = Simulate(start, state);
+            var report = Simulate(start, state, Combat.CombatFixture.ForVersion(start.ConfigVersion));
             Assert.That(report.SimHash, Is.EqualTo(expected.SimHash));
             Assert.That(report.Ticks, Is.EqualTo(expected.Ticks));
             Assert.That(report.TownHallHpAfter, Is.EqualTo(after.BaseHp));

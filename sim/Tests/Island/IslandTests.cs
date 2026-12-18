@@ -24,8 +24,8 @@ namespace DaoTriThuc.Tests.Island
             using var json = JsonDocument.Parse(Read("test-vectors/costs.json"));
             JsonElement data = json.RootElement;
             Assert.That(_rules.ConfigVersion, Is.EqualTo(data.GetProperty("configVersion").GetString()));
-            Assert.That(CombatConfig.Parse(Read("config/combat.json")).ConfigVersion,
-                Is.EqualTo(data.GetProperty("combatConfigVersion").GetString()));
+            var published = Combat.CombatFixture.ForVersion(data.GetProperty("combatConfigVersion").GetString()!);
+            Assert.That(_rules.Grid, Is.EqualTo(published.StandardLayout.Grid).UsingPropertiesComparer());
             var wallet = new Wallet(data.GetProperty("initial").GetProperty("balance").GetInt32());
             IslandState state = _rules.Starting;
             foreach (JsonElement step in data.GetProperty("steps").EnumerateArray())
