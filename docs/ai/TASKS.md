@@ -48,9 +48,9 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-210 | API_CONTRACT trận v2 + DTO + `FullMockBackend` dùng Domain thật (vòng chơi trọn vẹn không cần server) | CX-1 | `dtt-wt/T-210-mock` | docs/ai/tasks/T-210.md | Done | PR #73; 248/248; API_CONTRACT v2 + FullMockBackend; CL-1 tự duyệt 18/12 |
 | T-112 | UI trận v2 (tháp/tiểu đội/điểm tập kết) + công trình hư/sửa: cập nhật UXML/USS, PNL-SQUAD, PNL-REPAIR | GM-1 | `dtt-wt/GM1-slot` (art/T-112) | docs/ai/tasks/T-112.md | Done | PR #75; EditMode 165/1 skip; chân dung tháp/Cận vệ còn tạm; CL-1 tự duyệt 18/12 |
 | T-401 | Client vòng chơi đầy đủ trên FullMockBackend: Boot → Đăng nhập → Khu vực → Đảo (xây/sửa) → Nhiệm vụ → Trận v2 → Kết quả → Contest (gộp T-401/403/404a/405a-b/406a-c/408 phần mock) | CX-3 (hồ sơ 1) | `dtt-wt/T-401-client` | docs/ai/tasks/T-401.md | Assigned | |
-| T-012 | CI GitHub Actions: sim, backend (Supabase local trên runner), web | CL-1 | `dtt-wt/T-012-ci` | BACKLOG T-012 | Review | |
+| T-012 | CI GitHub Actions: sim, backend (Supabase local trên runner), web | CL-1 | `dtt-wt/T-012-ci` | BACKLOG T-012 | Done | PR #76; CI sim xanh (backend/web bật khi có thư mục) |
 | T-301 | Backend nền: Supabase local + toàn bộ migration + RLS + pgTAP (gộp S-01 phần CI, T-301a/b/c) | CX-2 (hồ sơ 2) | `dtt-wt/T-301-db` | docs/ai/tasks/T-301.md | Assigned | |
-| T-501 | Web giáo viên 0.1 trên API giả: khung + mọi màn (gộp T-501/T-503 + UI T-502/504/505) | CX-1 web (hồ sơ 3, gpt-6.2-sol) | `dtt-wt/T-501-web` | docs/ai/tasks/T-501.md | Assigned | |
+| T-501 | Web giáo viên 0.1 trên API giả: khung + mọi màn (gộp T-501/T-503 + UI T-502/504/505) | CX-1 web (hồ sơ 1) | `dtt-wt/T-501-web` | docs/ai/tasks/T-501.md | Assigned | chuyển sang hồ sơ 1 (hồ sơ 3 chỉ có model cũ) |
 | T-407a | Hiển thị trận v2 theo sim: cảnh `CombatPlayground` chơi được (triển khai tối giản, VAT đám đông, công trình hư, ảnh 3 đợt, simHash khớp vector) | CX-3 | `dtt-wt/T-407a-combat` | docs/ai/tasks/T-407a.md | Done | PR #70; EditMode 158/1 skip, PlayMode 1/1; simHash 3 đợt khớp vector; fps đợt 3 TB 1893/1% 455 (máy dev); CL-1 tự duyệt 18/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
