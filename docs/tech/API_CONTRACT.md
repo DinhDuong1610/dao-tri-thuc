@@ -311,7 +311,7 @@ Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board
 | `content/test-vectors/repair.json` | phân loại hư, trần và chia phí | T-205b |
 | `content/test-vectors/audit/matched.json` | log phát lại chiến đấu | T-206 |
 
-## 11. Việc còn mở cho CX-2 khi rà
-1. Chấm trong EF (TS) hay hàm SQL — hợp đồng không đổi, chọn theo test vector.
-2. `get-attempt-state` để EF hay RPC (cần ẩn đáp án → EF đơn giản hơn).
-3. Giới hạn `auth-login` theo username trên Supabase (bảng đếm hay Upstash) — không dùng dịch vụ trả phí.
+## 11. Phân định EF và RPC nội bộ (T-304)
+1. EF chấm bằng TypeScript. Chỉ `service_role` được gọi `game_command` để đọc dữ liệu và xác nhận giao dịch, `game_audit` để xuất log cho T-206. Các hàm hỗ trợ `app.game_context` và `app.game_reward` cũng là nội bộ.
+2. Client dùng EF `get-attempt-state` theo §5. `attempt-start` có thể gửi thêm `configVersion` để kiểm trước khi tạo lượt. Khi bỏ qua trường này, client đối chiếu bản trả về trước khi chạy sim.
+3. EF `auth-login` dùng RPC nội bộ `game_login` và bộ đếm theo username trong PostgreSQL. Ngưỡng lấy từ `app_config.login_max_failures` (mặc định 5). Mỗi username được bắt đầu tối đa 15 lần trong một phút, mỗi lần chỉ có một yêu cầu xác thực đang xử lý. Khi tạo hoặc đặt lại tài khoản, dùng mật khẩu Supabase là PIN nối trực tiếp với secret `DTT_PIN_PEPPER`.
