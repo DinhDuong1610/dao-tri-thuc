@@ -22,6 +22,14 @@ namespace DaoTriThuc.Tests.EditMode.Combat
             vectors = File.ReadAllText(Path.Combine(content, "test-vectors/sim-v2.json"));
         }
 
+        [TestCase("flyer", 2.5f)]
+        [TestCase("normal", 1f)]
+        public void AimUsesHeightAboveGround(string type, float height)
+        {
+            var ground = new Vector3(12, .06f, 7);
+            Assert.That(CombatView.AimPoint(ground, type), Is.EqualTo(ground + Vector3.up * height));
+        }
+
         [Test]
         public void RetainsRemainderAcrossSpeedChange()
         {

@@ -67,7 +67,7 @@ namespace DaoTriThuc.EditorTools.Combat
             }).ToArray();
             game.Prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Art/Prefabs" })
                 .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => new[] { "PF_Turret_", "PF_Robot_", "PF_Bld_", "PF_Monster_", "PF_Ruin_",
+                .Where(path => new[] { "PF_Proj_Arrow", "PF_Turret_", "PF_Robot_", "PF_Bld_", "PF_Monster_", "PF_Ruin_",
                     "PF_Env_Wall_Ruined", "PF_Env_Gate", "PF_Prop_LandingBoat" }
                     .Any(prefix => Path.GetFileName(path).StartsWith(prefix)))
                 .OrderBy(path => path).Select(Load<GameObject>).ToArray();

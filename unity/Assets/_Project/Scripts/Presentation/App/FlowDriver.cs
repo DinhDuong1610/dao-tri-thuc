@@ -21,7 +21,13 @@ namespace DaoTriThuc.Presentation.App
             if (index < 0) return;
             UnityEngine.Application.runInBackground = true;
             capturePath = args[index + 1];
+            UnityEngine.Application.logMessageReceived += AbortCapture;
             StartCoroutine(PlayThrough(true));
+        }
+
+        static void AbortCapture(string message, string trace, LogType type)
+        {
+            if (type == LogType.Exception) UnityEngine.Application.Quit(1);
         }
 
         IEnumerator Frame(string id)
@@ -30,6 +36,24 @@ namespace DaoTriThuc.Presentation.App
             yield return null;
             yield return null;
             yield return new WaitForEndOfFrame();
+            if (id == "Island" || id == "Repair")
+            {
+                float right = id == "Repair" ? .64f : 1f;
+                foreach (var (_, anchor) in tags)
+                {
+                    var v = WorldCamera.WorldToViewportPoint(anchor.position);
+                    if (v.z <= 0 || v.x <= 0 || v.x >= right || v.y <= 0 || v.y >= 1)
+                        throw new InvalidOperationException($"Building outside {id}: {anchor.name}");
+                }
+            }
+            if (id == "Deploy")
+            {
+                var actions = Need<VisualElement>(page, "list-tower-cards")
+                    .Query<Button>(className: "scr-pve__deploy-action").ToList();
+                if (actions.Count != 2 || actions[0].worldBound.xMax >= actions[1].worldBound.xMin ||
+                    actions[1].worldBound.xMax > page.worldBound.xMax)
+                    throw new InvalidOperationException("Deployment actions overlap or overflow");
+            }
             int w = Screen.width, h = Screen.height;
             var image = new Texture2D(w, h, TextureFormat.RGB24, false);
             try
@@ -53,7 +77,62 @@ namespace DaoTriThuc.Presentation.App
                 throw new InvalidOperationException($"Expected {id}, got {Ui?.name} (busy={Busy})");
         }
 
-        // Drive the same presenters as the buttons. Leave the first wave undefended to exercise repair.
+        // The first two grants total 18. Spend 11 first, then 7 with the carry-over.
+        void PlanDefense()
+        {
+            int seq = state.ExpectedSeq;
+            if (state.CurrentWave == 1)
+            {
+                draft.Add(new(seq++, "placeTower", 2, "bolt_tower"));
+                draft.Add(new(seq++, "placeTower", 4, "cannon_tower"));
+                draft.Add(new(seq++, "buySquad", SquadId: 1, SquadType: "archer_squad"));
+                draft.Add(new(seq, "setRally", SquadId: 1, RallyPointId: 1));
+            }
+            else if (state.CurrentWave == 2)
+            {
+                draft.Add(new(seq++, "placeTower", 5, "bolt_tower"));
+                draft.Add(new(seq++, "buySquad", SquadId: 2, SquadType: "guard_squad"));
+                draft.Add(new(seq, "setRally", SquadId: 2, RallyPointId: 1));
+            }
+            refreshDeployment();
+        }
+
+        // Stop on a real contact, keeping Update from stepping past it during ReadPixels.
+        IEnumerator CaptureFight(int wave)
+        {
+            paused = true;
+            long robot = -100, tower = -100;
+            bool archers = false;
+            var sim = runner.State;
+            while (!sim.IsFinished)
+            {
+                runner.Advance(config.TickMs / 1000d, s =>
+                {
+                    view?.AfterTick(s);
+                    CombatContacts.Read(s, (id, _) =>
+                    {
+                        if (s.Towers.Any(t => t.EntityId == id)) tower = s.TickCount;
+                        else robot = s.TickCount;
+                    });
+                });
+                if (sim.IsFinished) break;
+                if (wave == 1 && !archers && robot == Tick)
+                {
+                    archers = true;
+                    yield return Frame("Archers");
+                }
+                if (Tick - Math.Min(tower, robot) <= 4 && sim.Enemies.Count >= 4)
+                {
+                    Health(sim.TownHallHp);
+                    yield return Frame(wave == 1 ? "Battle" : "Battle2");
+                    paused = false;
+                    yield break;
+                }
+                if (Tick % 40 == 0) yield return null;
+            }
+            throw new InvalidOperationException($"No combat frame for wave {wave}");
+        }
+
         public IEnumerator PlayThrough(bool interrupt)
         {
             yield return new WaitUntil(() => !Busy && ScreenId == "SCR-LOGIN");
@@ -66,12 +145,15 @@ namespace DaoTriThuc.Presentation.App
             yield return Frame("Region");
             GoHome();
             Expect("SCR-ISLAND");
+            if (tags.Count != home.Buildings.Count(b => !b.Stored))
+                throw new InvalidOperationException("Missing island model");
             yield return Frame("Island");
             GoMissions();
             Expect("SCR-MISSIONS");
             yield return Frame("Missions");
             Preview();
             Expect("SCR-MISSION-PREVIEW");
+            yield return Frame("Preview");
             BeginMission();
             Expect("SCR-PVE");
             yield return Frame("Question");
@@ -91,7 +173,9 @@ namespace DaoTriThuc.Presentation.App
                 }
                 else if (state.Phase == "deploying")
                 {
-                    yield return Frame("Deploy");
+                    FastForward = false;
+                    PlanDefense();
+                    if (state.CurrentWave == 1) yield return Frame("Deploy");
                     Launch();
                     if (runner == null) throw new InvalidOperationException("Missing confirmed wave");
                     Pause(true);
@@ -99,8 +183,7 @@ namespace DaoTriThuc.Presentation.App
                     yield return null;
                     if (Tick != beforePause) throw new InvalidOperationException("Wave advanced while paused");
                     Pause(false);
-                    yield return new WaitUntil(() => Tick >= 120);
-                    yield return Frame("Battle");
+                    if (state.CurrentWave <= 2) yield return CaptureFight(state.CurrentWave);
                     if (interrupt && !Recovered)
                     {
                         string id = state.AttemptId;
@@ -121,6 +204,7 @@ namespace DaoTriThuc.Presentation.App
             yield return Frame("Result");
             Reward();
             Expect("OVL-REWARD");
+            yield return Frame("Reward");
             GoHome();
             Repairs();
             Expect("PNL-REPAIR");
@@ -132,7 +216,22 @@ namespace DaoTriThuc.Presentation.App
             RepairOne(RepairedId);
             if (home.Balance != BeforeRepair - RepairFee || home.Buildings.Single(b => b.Id == RepairedId).Status != "intact"
                 || (interrupt && !Recovered)) throw new InvalidOperationException("Flow validation failed");
-            if (capturePath != null) UnityEngine.Application.Quit(0);
+            if (capturePath != null)
+            {
+                Run(Contest);
+                Expect("SCR-CONTEST");
+                yield return Frame("Contest");
+                GoHome();
+                Expect("SCR-ISLAND");
+                // Use earned materials and a confirmed upgrade to show a non-zero score.
+                var storage = home.Buildings.Single(b => b.Type == "storage");
+                SendIsland(new("upgrade", BuildingId: storage.Id), Region);
+                Expect("SCR-REGION");
+                if (home.BuildScore <= 0) throw new InvalidOperationException("Upgrade did not change score");
+                yield return Frame("RegionUpgraded");
+                UnityEngine.Application.logMessageReceived -= AbortCapture;
+                UnityEngine.Application.Quit(0);
+            }
         }
     }
 }

@@ -94,16 +94,18 @@ namespace DaoTriThuc.Presentation.App
                 }
                 if (Stage)
                 {
-                    var rot = Quaternion.Euler(52, 315, 0);
-                    Stage.ViewCamera.transform.SetPositionAndRotation(Stage.Focus + rot * Stage.Offset, rot);
+                    FrameGrid();
                     view = new CombatView(Stage, runner);
                 }
             }
         }
 
+        string HallHealth(int hp) =>
+            $"Nhà chính {hp * start.BaseHpDisplayMultiplier} / {config.BaseHp * start.BaseHpDisplayMultiplier}";
+
         void Health(int hp)
         {
-            Set(page, "lbl-base-hp", $"Nhà chính {hp * start.BaseHpDisplayMultiplier} / {config.BaseHp * start.BaseHpDisplayMultiplier}");
+            Set(page, "lbl-base-hp", HallHealth(hp));
             var bar = Need<ProgressBar>(page, "bar-base-hp");
             bar.highValue = config.BaseHp;
             bar.value = hp;
@@ -196,6 +198,7 @@ namespace DaoTriThuc.Presentation.App
             });
         }
 
+        Action refreshDeployment;
         readonly List<DeploymentCommand> draft = new();
         static string Unit(string id) => id.Split('_')[0] switch
         {
@@ -235,7 +238,8 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-deploy-reinforce", state.Reinforcement + " tiếp viện");
             void Refresh()
             {
-                Set(page, "lbl-squad-cap", last + " đội đã mua");
+                int pending = NewId() - last - 1;
+                Set(page, "lbl-squad-cap", pending == 0 ? last + " đội đã mua" : $"{last} đội · chờ {pending}");
                 Set(page, "lbl-rally-target", squad == 0 ? "Chọn tiểu đội" : "Đội " + squad);
                 string Summary(DeploymentCommand c) => c.Kind switch
                 {
@@ -276,12 +280,22 @@ namespace DaoTriThuc.Presentation.App
             {
                 int id = i;
                 var b = Bind(page, "slot-" + (id - 1), () => { slot = id; Refresh(); });
-                if (confirmed.Any(c => c.SlotId == id)) b.text = $"Bệ {id} · Có tháp";
+                if (confirmed.Any(c => c.SlotId == id))
+                {
+                    b.text = $"Bệ {id} •";
+                    b.tooltip = "Đã đặt tháp";
+                }
             }
             foreach (var t in config.Towers)
                 Card(towers, t.Id, t.Cost, 0, () =>
                     Add(new(Next(), "placeTower", slot, t.Id), Unit(t.Id) + " ở bệ " + slot));
-            Choice(towers, "Nâng · " + config.Upgrade.Cost, () => Add(new(Next(), "upgradeTower", slot), "Nâng bệ " + slot));
+            void DeployAction(VisualElement list, string text, Action click)
+            {
+                var button = Choice(list, text, click);
+                button.AddToClassList("scr-pve__deploy-action");
+                button.style.whiteSpace = WhiteSpace.NoWrap;
+            }
+            DeployAction(towers, "Nâng · " + config.Upgrade.Cost, () => Add(new(Next(), "upgradeTower", slot), "Nâng bệ " + slot));
             foreach (var t in config.Squads.Types)
                 Card(squads, t.Id, t.Cost, t.RobotCount, () =>
                 {
@@ -289,7 +303,7 @@ namespace DaoTriThuc.Presentation.App
                     Add(new(Next(), "buySquad", SquadId: squad, SquadType: t.Id), Unit(t.Id) + " · Đội " + squad);
                 });
             foreach (var list in new[] { squads, towers })
-                Choice(list, "Xóa lệnh chờ", () => { draft.Clear(); squad = last; Refresh(); Show(page, "panel-deploy-error", false); });
+                DeployAction(list, "Xóa lệnh chờ", () => { draft.Clear(); squad = last; Refresh(); Show(page, "panel-deploy-error", false); });
             for (int i = 0; i < 3; i++)
             {
                 int id = i + 1;
@@ -299,6 +313,7 @@ namespace DaoTriThuc.Presentation.App
                 });
             }
             Bind(page, "btn-start-wave", Launch);
+            refreshDeployment = Refresh;
             Tab(false);
             Refresh();
         }

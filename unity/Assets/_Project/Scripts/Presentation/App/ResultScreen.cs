@@ -35,7 +35,7 @@ namespace DaoTriThuc.Presentation.App
             page.Q<Label>(className: "scr-result__btn-review-label").text = "XEM YÊU CẦU";
             Set(page, "lbl-learn-reward", $"Thưởng học +{total - combat} vật liệu");
             Set(page, "lbl-combat-outcome", battle.Outcome == "won" ? "Đã bảo vệ Nhà chính" : "Nhà chính đã thất thủ");
-            Set(page, "lbl-combat-base-hp", $"Nhà chính {battle.BaseHp * start.BaseHpDisplayMultiplier}");
+            Set(page, "lbl-combat-base-hp", HallHealth(battle.BaseHp));
             Set(page, "lbl-combat-reward", $"Thưởng trận +{combat} vật liệu");
             Show(page, "lbl-no-loss-note", battle.Outcome == "lost");
             Set(page, "lbl-repair-cap", $"Trần mỗi lượt {config.Repair.MaxPerAttempt} vật liệu");
