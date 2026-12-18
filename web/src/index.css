@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/500.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+/*
+ * Token thiết kế web giáo viên — UI_STYLE_GUIDE §8 (theme sáng, concept 01).
+ * Đặt tên --dtt-* để bảng màu của designer (docs/ux/WEB_VISUAL.md) thay vào được mà không sửa component.
+ */
+:root {
+  --dtt-bg: #f6f7fb;
+  --dtt-surface: #ffffff;
+  --dtt-border: #e5e7ef;
+  --dtt-text: #1e2240;
+  --dtt-muted: #6b7194;
+  --dtt-primary: #5b4be8;
+  --dtt-primary-fg: #ffffff;
+  --dtt-primary-hover: #4a3bd6;
+  --dtt-accent: #ecebff;
+  --dtt-accent-fg: #3f31c9;
+  --dtt-ring: #7c6df2;
+  --dtt-success: #16a34a;
+  --dtt-success-bg: #e7f7ee;
+  --dtt-warning: #d97706;
+  --dtt-warning-bg: #fef3e2;
+  --dtt-danger: #dc2626;
+  --dtt-danger-bg: #fdecec;
+  --dtt-info: #2563eb;
+  --dtt-info-bg: #e8f0fe;
+  --dtt-stat-1: #eef0ff;
+  --dtt-stat-2: #e8f2ff;
+  --dtt-stat-3: #fff6e0;
+  --dtt-stat-4: #eaf0ff;
+  --dtt-radius: 12px;
+  --dtt-radius-control: 8px;
+}
+
+@theme inline {
+  --color-bg: var(--dtt-bg);
+  --color-surface: var(--dtt-surface);
+  --color-border: var(--dtt-border);
+  --color-text: var(--dtt-text);
+  --color-muted: var(--dtt-muted);
+  --color-primary: var(--dtt-primary);
+  --color-primary-fg: var(--dtt-primary-fg);
+  --color-primary-hover: var(--dtt-primary-hover);
+  --color-accent: var(--dtt-accent);
+  --color-accent-fg: var(--dtt-accent-fg);
+  --color-ring: var(--dtt-ring);
+  --color-success: var(--dtt-success);
+  --color-success-bg: var(--dtt-success-bg);
+  --color-warning: var(--dtt-warning);
+  --color-warning-bg: var(--dtt-warning-bg);
+  --color-danger: var(--dtt-danger);
+  --color-danger-bg: var(--dtt-danger-bg);
+  --color-info: var(--dtt-info);
+  --color-info-bg: var(--dtt-info-bg);
+  --color-stat-1: var(--dtt-stat-1);
+  --color-stat-2: var(--dtt-stat-2);
+  --color-stat-3: var(--dtt-stat-3);
+  --color-stat-4: var(--dtt-stat-4);
+  --radius-card: var(--dtt-radius);
+  --radius-control: var(--dtt-radius-control);
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--dtt-text);
+    background: var(--dtt-bg);
+    font-size: 14px;
+  }
+  body {
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--dtt-ring);
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* In phiếu đăng nhập: chỉ in vùng .print-area, mỗi phiếu không bị cắt giữa trang. */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .slip {
+    break-inside: avoid;
+  }
+}

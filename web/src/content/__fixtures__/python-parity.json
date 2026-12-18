@@ -1,0 +1,206 @@
+{
+ "content/test-vectors/content-validation/valid/approved-minimal.json": [],
+ "content/test-vectors/content-validation/valid/demo-python-operators.json": [],
+ "content/test-vectors/content-validation/invalid/APPROVAL_MISSING-1.json": [
+  {
+   "path": "approval",
+   "code": "APPROVAL_MISSING",
+   "message": "Thiếu trường bắt buộc approval."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/CORRECT_OPTION-1.json": [
+  {
+   "path": "requirements[0].questions[1].correctOptionId",
+   "code": "CORRECT_OPTION",
+   "message": "Đáp án đúng phải thuộc các lựa chọn."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/DUPLICATE_CODE-1.json": [
+  {
+   "path": "requirements[1].code",
+   "code": "DUPLICATE_CODE",
+   "message": "Mã yêu cầu bị trùng trong bộ đề."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/DUPLICATE_CODE-2.json": [
+  {
+   "path": "requirements[1].questions[0].code",
+   "code": "DUPLICATE_CODE",
+   "message": "Mã câu bị trùng trong bộ đề."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/DUPLICATE_OPTION_TEXT-1.json": [
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "DUPLICATE_OPTION_TEXT",
+   "message": "Các lựa chọn không được trùng chữ."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/EMPTY_ACCEPTED-1.json": [
+  {
+   "path": "requirements[0].questions[0].acceptedAnswers",
+   "code": "EMPTY_ACCEPTED",
+   "message": "Phải có đáp án và mọi đáp án phải khác rỗng."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/EMPTY_ACCEPTED-2.json": [
+  {
+   "path": "requirements[0].questions[0].acceptedAnswers",
+   "code": "EMPTY_ACCEPTED",
+   "message": "Phải có đáp án và mọi đáp án phải khác rỗng."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/EMPTY_EXPLANATION-1.json": [
+  {
+   "path": "requirements[0].questions[0].explanation",
+   "code": "EMPTY_EXPLANATION",
+   "message": "Lời giải không được rỗng."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/MANDATORY_UNKNOWN-1.json": [
+  {
+   "path": "mandatoryRequirementCodes[0]",
+   "code": "MANDATORY_UNKNOWN",
+   "message": "Mã yêu cầu bắt buộc không tồn tại."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/NOT_NFC-1.json": [
+  {
+   "path": "title",
+   "code": "NOT_NFC",
+   "message": "Chuỗi phải chuẩn NFC và không có khoảng trắng đầu/cuối."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/NOT_NFC-2.json": [
+  {
+   "path": "requirements[0].questions[0].prompt",
+   "code": "NOT_NFC",
+   "message": "Chuỗi phải chuẩn NFC và không có khoảng trắng đầu/cuối."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/OPTION_COUNT-1.json": [
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "OPTION_COUNT",
+   "message": "Cần từ 2 đến 4 lựa chọn."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/OPTION_COUNT-2.json": [
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "OPTION_COUNT",
+   "message": "Cần từ 2 đến 4 lựa chọn."
+  },
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "OPTION_ID",
+   "message": "Mã lựa chọn phải khác nhau và thuộc a–d."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/OPTION_ID-1.json": [
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "OPTION_ID",
+   "message": "Mã lựa chọn phải khác nhau và thuộc a–d."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/OPTION_ID-2.json": [
+  {
+   "path": "requirements[0].questions[1].options",
+   "code": "OPTION_ID",
+   "message": "Mã lựa chọn phải khác nhau và thuộc a–d."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/ORDER-1.json": [
+  {
+   "path": "requirements",
+   "code": "ORDER",
+   "message": "Thứ tự phải khác nhau và liên tục từ 1 đến số yêu cầu."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/ORDER-2.json": [
+  {
+   "path": "requirements",
+   "code": "ORDER",
+   "message": "Thứ tự phải khác nhau và liên tục từ 1 đến số yêu cầu."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/ORIGINAL_COUNT-1.json": [
+  {
+   "path": "requirements[0].questions",
+   "code": "ORIGINAL_COUNT",
+   "message": "Mỗi yêu cầu phải có đúng một câu gốc."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/ORIGINAL_COUNT-2.json": [
+  {
+   "path": "requirements[0].questions",
+   "code": "ORIGINAL_COUNT",
+   "message": "Mỗi yêu cầu phải có đúng một câu gốc."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/SCHEMA-1.json": [
+  {
+   "path": "unknown",
+   "code": "SCHEMA",
+   "message": "Trường không được phép."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/SCHEMA-2.json": [
+  {
+   "path": "requirements[0].questions[0].prompt",
+   "code": "SCHEMA",
+   "message": "Thiếu trường bắt buộc prompt."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/SCHEMA-3.json": [
+  {
+   "path": "requirements[0].questions[2].correctAnswer",
+   "code": "SCHEMA",
+   "message": "Phải có kiểu boolean."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/SCHEMA-4.json": [
+  {
+   "path": "requirements[0].questions[2].acceptedAnswers",
+   "code": "SCHEMA",
+   "message": "Trường không được phép."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/THRESHOLD_RANGE-1.json": [
+  {
+   "path": "passThreshold",
+   "code": "THRESHOLD_RANGE",
+   "message": "Ngưỡng đạt phải từ 1 đến số yêu cầu."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/THRESHOLD_RANGE-2.json": [
+  {
+   "path": "passThreshold",
+   "code": "THRESHOLD_RANGE",
+   "message": "Ngưỡng đạt phải từ 1 đến số yêu cầu."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/TOO_FEW_VARIANTS-1.json": [
+  {
+   "path": "requirements[0].questions",
+   "code": "TOO_FEW_VARIANTS",
+   "message": "Cần ít nhất 2 biến thể."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/WAVE_GROUP_SIZE-1.json": [
+  {
+   "path": "waveGroupSizes",
+   "code": "WAVE_GROUP_SIZE",
+   "message": "Số yêu cầu mỗi đợt không khớp khai báo."
+  }
+ ],
+ "content/test-vectors/content-validation/invalid/WAVE_GROUP_SIZE-2.json": [
+  {
+   "path": "waveGroupSizes",
+   "code": "WAVE_GROUP_SIZE",
+   "message": "Số yêu cầu mỗi đợt không khớp khai báo."
+  }
+ ],
+ "content/examples/sets/demo-python-operators.json": []
+}
