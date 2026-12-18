@@ -10,6 +10,7 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../unity/Assets/_Project/Scripts/Infrastructure/Telemetry/**/*.cs" Link="Telemetry/Client/%(Filename)%(Extension)" />
     <Compile Include="../../unity/Assets/_Project/Scripts/Infrastructure/Supabase/**/*.cs" Link="Supabase/Client/%(Filename)%(Extension)" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />

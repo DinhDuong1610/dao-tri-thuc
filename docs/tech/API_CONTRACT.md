@@ -292,8 +292,23 @@ Làm rõ T-306. Hai RPC công khai `contest_open(p jsonb)` và `contest_close(p 
 
 | Tên | Loại | Request | Ghi chú |
 | --- | --- | --- | --- |
-| `log_client_error` | RPC (anon + authenticated) | `{clientVersion, scene, message, stack}` | cắt 4 KB; 20/phút/người |
-| `log_pilot_event` | RPC | `{kind, payload}` | |
+| `log_client_error` | RPC công khai, anon hoặc học sinh | `{clientVersion, scene, message, stack, idempotencyKey}` | 20 lỗi/phút/người, anon chung một hạn mức |
+| `log_pilot_event` | RPC công khai, học sinh | `{kind, payload, idempotencyKey}` | 60 sự kiện/phút/học sinh |
+
+Cả hai trả `{}`. Học sinh phải đang hoạt động trong lớp chưa lưu trữ. Server lấy chủ thể từ `auth.uid()`. Riêng lỗi trước đăng nhập được gửi không có Bearer, lưu `user_id` null. Khóa UUID v4 nằm trong body, lưu trên từng bảng theo chủ thể. Gửi lại cùng nội dung đã chuẩn hóa trả `{}` kể cả khi hết hạn mức. Đổi nội dung trả `IDEMPOTENCY_MISMATCH`. Client cũ bỏ khóa khi gửi lỗi sẽ được cấp khóa mới mỗi lần gọi. Cửa sổ trượt 60 giây, `RATE_LIMITED` kèm `retryAfterSeconds=60`.
+
+Payload pilot là object tối đa 2048 byte UTF-8 theo `jsonb::text`. Bắt buộc đúng các khóa dưới đây. ID dùng UUID chữ thường có dấu gạch nối. Sai kiểu, thừa khóa hoặc sai loại sự kiện trả `VALIDATION_FAILED`. Không gửi đáp án hay văn bản tự do.
+
+| kind | payload | Thời điểm |
+| --- | --- | --- |
+| `session_start` | `{sessionId}` | Vào phiên sau xác thực, sinh UUID mới |
+| `session_end` | `{sessionId, durationSeconds}` | Kết thúc phiên, số giây nguyên 0–99999999 đo tại client |
+| `reconnect` | `{sessionId}` | Kết nối lại trong phiên |
+| `attempt_start`, `attempt_end` | `{attemptId}` | Server xác nhận bắt đầu hoặc kết thúc lượt |
+| `mission_complete` | `{assignmentId}` | Server xác nhận lần đầu đạt yêu cầu học của nhiệm vụ |
+| `practice_return` | `{assignmentId}` | Bắt đầu lượt luyện lại bài đã làm |
+
+Hai loại cuối phục vụ T-704. Dữ liệu tự báo chỉ dùng thống kê. Tuần tính theo giờ nhận trên máy chủ và múi giờ lớp, xem `docs/ops/PILOT_QUERIES.sql`. Ghi lỗi chỉ gửi phiên bản, mã màn, mã lỗi và stack đã lọc, tránh token, dữ liệu cá nhân, đề và bài làm. Server cắt lần lượt ở 64, 128, 768 ký tự và phần stack còn vừa tổng 4096 byte UTF-8.
 
 ## 9. Bản đồ lỗi → màn hình (client)
 

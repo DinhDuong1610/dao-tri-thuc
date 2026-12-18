@@ -9,7 +9,9 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Domain.Common;
 using DaoTriThuc.Infrastructure.Supabase;
+using DaoTriThuc.Infrastructure.Telemetry;
 using DaoTriThuc.Tests.Ports;
 using NUnit.Framework;
 
@@ -104,7 +106,8 @@ namespace DaoTriThuc.Tests.Supabase
             Assert.That(sent.Path, Is.EqualTo(prefix + endpoint));
             Assert.That(sent.Auth, Is.EqualTo(endpoint is "auth-login" or "get_app_config" ? null : "Bearer old"));
             var input = JsonNode.Parse(request)!;
-            Assert.That(sent.Key, Is.EqualTo((string?)input["idempotencyKey"]));
+            // log_* RPCs carry idempotencyKey in the body, not the header.
+            Assert.That(sent.Key, Is.EqualTo(endpoint.StartsWith("log_") ? null : (string?)input["idempotencyKey"]));
             var wire = endpoint switch
             {
                 "get_region_snapshot" => new JsonObject { ["p_since_event_id"] = input["sinceEventId"]!.DeepClone() },
@@ -117,6 +120,82 @@ namespace DaoTriThuc.Tests.Supabase
             Assert.That(JsonNode.DeepEquals(JsonNode.Parse(sent.Body), wire), Is.True, endpoint);
             if (result is LoginResponse login)
                 Assert.That(_store.Load(), Is.EqualTo(login.Session));
+        }
+
+        private sealed class Clock : IClock
+        {
+            public long UtcNowUnixMs { get; set; }
+        }
+
+        [Test]
+        public async Task AnonymousClientErrorKeepsKeyWhenResponseIsLost()
+        {
+            _store.Clear();
+            _server.Responses.Enqueue((0, ""));
+            _server.Responses.Enqueue((200, "{}"));
+            await _client.LogClientErrorAsync(new("0.1", "Login", "TIMEOUT", ""), default);
+            Assert.That(_server.Requests.Count, Is.EqualTo(2));
+            Assert.That(_server.Requests[0].Auth, Is.Null);
+            Assert.That(_server.Requests[1].Body, Is.EqualTo(_server.Requests[0].Body));
+            Assert.That(Guid.TryParse((string?)JsonNode.Parse(_server.Requests[0].Body)!["idempotencyKey"],
+                out _), Is.True);
+        }
+
+        [Test]
+        public async Task TelemetrySurvivesOfflineRestartAndOnlyDrainsForItsOwner()
+        {
+            string directory = Directory.CreateTempSubdirectory().FullName;
+            try
+            {
+                var owner = Guid.NewGuid();
+                var current = owner;
+                var clock = new Clock();
+                PilotTelemetry Open() => new(directory, owner, () => current, _client, clock);
+                var queue = Open();
+                queue.StartSession();
+                queue.StartSession();
+                var assignment = Guid.NewGuid();
+                queue.MissionComplete(assignment);
+                queue.PracticeReturn(assignment);
+                queue.ClientError("0.1", "Region", "NETWORK");
+                clock.UtcNowUnixMs = 43500;
+                queue.EndSession();
+                queue.EndSession();
+                for (int i = 0; i < 4; i++)
+                    _server.Responses.Enqueue((0, ""));
+                await queue.FlushAsync(default);
+                Assert.That(_server.Requests.Count, Is.EqualTo(4));
+                queue = Open();
+                current = Guid.NewGuid();
+                await queue.FlushAsync(default);
+                Assert.That(_server.Requests.Count, Is.EqualTo(4));
+                current = owner;
+                _server.Responses.Enqueue((400, "{\"code\":\"P0001\",\"message\":\"RATE_LIMITED\"}"));
+                await queue.FlushAsync(default);
+                for (int i = 0; i < 5; i++)
+                    _server.Responses.Enqueue((200, "{}"));
+                await Task.WhenAll(queue.FlushAsync(default), queue.FlushAsync(default));
+                await Open().FlushAsync(default);
+                var sent = _server.Requests.Select(r => JsonNode.Parse(r.Body)!).ToArray();
+                Assert.That(sent.Length, Is.EqualTo(10));
+                Assert.That(sent.Take(6).All(item => JsonNode.DeepEquals(item, sent[0])), Is.True);
+                Assert.That(sent.Skip(5).Select(item => Guid.Parse((string)item["idempotencyKey"]!)),
+                    Is.Unique);
+                Assert.That((string?)sent[5]["kind"], Is.EqualTo("session_start"));
+                Assert.That((string?)sent[6]["kind"], Is.EqualTo("mission_complete"));
+                Assert.That((string?)sent[7]["kind"], Is.EqualTo("practice_return"));
+                Assert.That((string?)sent[7]["payload"]!["assignmentId"], Is.EqualTo(assignment.ToString()));
+                Assert.That(_server.Requests[8].Path, Does.EndWith("/log_client_error"));
+                Assert.That((string?)sent[8]["message"], Is.EqualTo("NETWORK"));
+                Assert.That((string?)sent[9]["kind"], Is.EqualTo("session_end"));
+                Assert.That((int)sent[9]["payload"]!["durationSeconds"]!, Is.EqualTo(43));
+                Assert.That((string?)sent[9]["payload"]!["sessionId"],
+                    Is.EqualTo((string?)sent[5]["payload"]!["sessionId"]));
+            }
+            finally
+            {
+                Directory.Delete(directory, true);
+            }
         }
 
         [Test]
