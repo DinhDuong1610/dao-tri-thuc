@@ -1,5 +1,11 @@
 # Handoff
 
+## 19/12/2026 — CL-1: duyệt trải nghiệm vòng 1–2 (D-32), web giáo viên mở lại
+- PM chơi bản thật, chê trải nghiệm → D-32, chuẩn `docs/ux/GAMEPLAY_REVIEW.md`. Đã merge: #98 camera tự do, #99 thuyền đổ bộ + bệ sáng + HUD trận, #100 chọn/kéo-thả công trình, #101 câu hỏi/kết quả/thưởng, #103 gợi ý bước tiếp/contest/panel. CL-1 tự chạy EditMode 319/1 bỏ qua, PlayMode 4/4, Release sau mỗi lần gộp.
+- Bản chơi thử mới: `D:/IT/TRAINING/UNITY/dtt-play-dev/DaoTriThuc.exe` (commit 46c5299, giữ `supabase.json` dev).
+- Web (PM 19/12: subagent Claude + Gemini): T-502 #102 merge; T-501 PR chờ CI. Tiếp: T-503 (RPC đọc + nối Supabase + bảng màu T-502).
+- Còn ghi cho vòng UX sau: thanh máu quái khó thấy; "Quái a/b" → "Đã hạ"; nâng tháp bằng nhấp tháp; khu vực đảo nhỏ, biển phẳng; contest khoảng trống trên công thức; GM1-slot đang ở nhánh art/T-502 (đã merge, remote đã xóa).
+
 ## 11/12/2026 — CL-1: G1a đạt
 
 - Merge T-121d (PR #44), T-133 nước SDF bờ (PR #45), S-06b camera battle/overview + đo trung vị (PR #47). T-125a bộ cây/đá (PR #46, PM duyệt).

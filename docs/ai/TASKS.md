@@ -50,7 +50,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-401 | Client vòng chơi đầy đủ trên FullMockBackend: Boot → Đăng nhập → Khu vực → Đảo (xây/sửa) → Nhiệm vụ → Trận v2 → Kết quả → Contest (gộp T-401/403/404a/405a-b/406a-c/408 phần mock) | CX-3 (hồ sơ 1) | `dtt-wt/T-401-client` | docs/ai/tasks/T-401.md | Done | PR #77; EditMode 201/1, PlayMode 3/3; 9 ảnh vòng chơi; polish → T-401b; CL-1 tự duyệt 18/12 |
 | T-012 | CI GitHub Actions: sim, backend (Supabase local trên runner), web | CL-1 | `dtt-wt/T-012-ci` | BACKLOG T-012 | Done | PR #76; CI sim xanh (backend/web bật khi có thư mục) |
 | T-301 | Backend nền: Supabase local + toàn bộ migration + RLS + pgTAP (gộp S-01 phần CI, T-301a/b/c) | CX-2 (hồ sơ 2) | `dtt-wt/T-301-db` | docs/ai/tasks/T-301.md | Done | PR #78; CI backend xanh (Supabase local + pgTAP); CL-1 tự duyệt 18/12 |
-| T-501 | Web giáo viên 0.1 trên API giả: khung + mọi màn (gộp T-501/T-503 + UI T-502/504/505) | CX-1 web (hồ sơ 1) | `dtt-wt/T-501-web` | docs/ai/tasks/T-501.md | Paused | PM 18/12: tập trung game Unity, web để sau; worktree giữ nguyên |
+| T-501 | Web giáo viên 0.1 trên API giả: khung + mọi màn (gộp T-501/T-503 + UI T-502/504/505) | CX-1 web (hồ sơ 1) | `dtt-wt/T-501-web` | docs/ai/tasks/T-501.md | Review | subagent Claude (PM 19/12) · PR chờ CI · RPC đọc → T-503 |
 | T-205c | Sim trận v2: quái bay (dơi máy) + đưa vào đợt 2–3 + cân bằng lại | CX-1 (hồ sơ 1) | `dtt-wt/T-205c-flyer` | docs/ai/tasks/T-205c.md | Done | PR #79; 259/259, matrix 756 PASS; Unity 201/1 + 3/3, hash khớp; CL-1 tự duyệt 18/12 |
 | T-401b | Đánh bóng vòng chơi: đảo khởi đầu đủ, kịch bản tự chạy thắng đợt 1, chữ đè, quái bay hiển thị, bảng xếp hạng | CX-3 (hồ sơ 1) | `dtt-wt/T-401b-polish` | docs/ai/tasks/T-401b.md | Done | PR #80; EditMode 203/1, PlayMode 4/4; ảnh 1080p+768p; CL-1 tự duyệt 18/12 |
 | T-304 | Edge Functions game: auth-login + attempt-start/answer-submit/wave-start/wave-checkpoint/attempt-finish + port vector TS | CX-2 (hồ sơ 2) | `dtt-wt/T-304-functions` | docs/ai/tasks/T-304.md | Done | PR #81; CI backend xanh (deno + pgTAP); CL-1 sửa bundle config 1.2.0 + `tools/backend/sync-config.py`; CL-1 tự duyệt 18/12 |
@@ -66,9 +66,14 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-604b | UI vòng 2: skeleton tải, màn lỗi server, ô PIN | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-604b.md | Done | PR #94; vòng 2 Codex tự chạy Unity (D-31): EditMode 286/1, Release đạt; CL-1 tự duyệt 19/12 |
 | T-601 | Hướng dẫn soạn đề + mẫu CSV + bộ list | subagent CL-1 | – | BACKLOG T-601 | Done | PR #93; unittest 31 OK, validator PASS |
 | T-606 | Gói zip Windows + hướng dẫn cài phòng máy + hotfix | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-606.md | Done | PR #95; chưa có ISCC (.exe); nợ: zip dùng `\` (CreateFromDirectory .NET Framework) |
-| T-430 | Đảo: chọn model, kéo-thả bằng chuột, tooltip thay nhãn | CX-3 (hồ sơ 1) | `dtt-wt/T-430-interact` | docs/ai/tasks/T-430.md | Assigned | D-32 |
-| T-431 | Camera tự do (đảo/khu vực/trận) + biển tên đảo ở khu vực | CX-2 (hồ sơ 2) | `dtt-wt/T-431-camera` | docs/ai/tasks/T-431.md | Assigned | D-32 |
-| T-432 | Trận: thuyền đổ bộ chở quái từ biển vào | sau T-431 | – | – | Planned | D-32 |
+| T-430 | Đảo: chọn model, kéo-thả bằng chuột, tooltip thay nhãn | CX-3 (hồ sơ 1) | `dtt-wt/T-430-interact` | docs/ai/tasks/T-430.md | Done | #100 · D-32 |
+| T-431 | Camera tự do (đảo/khu vực/trận) + biển tên đảo ở khu vực | CX-2 (hồ sơ 2) | `dtt-wt/T-431-camera` | docs/ai/tasks/T-431.md | Done | #98 · D-32 |
+| T-432 | Trận: thuyền đổ bộ chở quái từ biển vào | sau T-431 | – | – | Done | #99 · gộp T-434 · D-32 |
+| T-433 | Câu hỏi, kết quả, thưởng, nhiệm vụ rõ ràng | CX-2 (hồ sơ 2) | – | docs/ai/tasks/T-433.md | Done | #101 · D-32 |
+| T-435 | Đảo gợi ý bước tiếp, contest, panel xây/sửa, nền đăng nhập | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-435.md | Done | #103 · D-32 |
+| T-402b | Số dư sau lệnh đảo + mock khớp server | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-402b.md | Done | #97 (+ backend #96) |
+| T-502 | Web: thiết kế, token `--dtt-*`, logo, minh họa SVG | GM-1 | – | docs/ai/tasks/T-502.md | Done | #102 |
+| T-503 | Web: RPC đọc cho giáo viên (get_class, students, assignments, contest, rewards) + nối Supabase thật + áp bảng màu T-502 | – | – | – | Planned | câu hỏi mở trong reports/T-501.md |
 | T-414 | Sự kiện pilot + lỗi client (RPC, hàng đợi client) | CX-2 (hồ sơ 2) | `dtt-wt/T-414-telemetry` | docs/ai/tasks/T-414.md | Done | PR #88; CI xanh; Unity EditMode 246/1; nối Presentation để sau; CL-1 tự duyệt 18/12 |
 | T-407a | Hiển thị trận v2 theo sim: cảnh `CombatPlayground` chơi được (triển khai tối giản, VAT đám đông, công trình hư, ảnh 3 đợt, simHash khớp vector) | CX-3 | `dtt-wt/T-407a-combat` | docs/ai/tasks/T-407a.md | Done | PR #70; EditMode 158/1 skip, PlayMode 1/1; simHash 3 đợt khớp vector; fps đợt 3 TB 1893/1% 455 (máy dev); CL-1 tự duyệt 18/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
