@@ -112,6 +112,7 @@ namespace DaoTriThuc.Presentation.App
             motion.RegisterValueChangedCallback(e =>
             {
                 options.reducedMotion = e.newValue;
+                if (rig) rig.ReducedMotion = e.newValue;
                 ApplyAudio();
                 options.Save(OptionsKey);
             });

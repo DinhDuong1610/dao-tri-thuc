@@ -127,6 +127,7 @@ namespace DaoTriThuc.Presentation.App
                 if (Tick - Math.Min(tower, robot) <= 4 && sim.Enemies.Count >= 4)
                 {
                     Health(sim.TownHallHp);
+                    if (wave == 1) yield return Frame("BattleOverview");
                     yield return Frame(wave == 1 ? "Battle" : "Battle2");
                     paused = false;
                     yield break;
@@ -176,7 +177,7 @@ namespace DaoTriThuc.Presentation.App
                 yield return new WaitUntil(() => submit.enabledInHierarchy || Time.realtimeSinceStartupAsDouble >= deadline);
                 if (!submit.enabledInHierarchy) throw new InvalidOperationException("Login cooldown did not expire");
             }
-            preferenceScope = "flow.";
+            preferenceScope = "flow." + Guid.NewGuid().ToString("N") + ".";
             SignIn("demo", "1234");
             Expect("OVL-ISLAND-NAME");
             PlayerPrefs.DeleteKey(AccountKey("tutorial"));
@@ -240,12 +241,35 @@ namespace DaoTriThuc.Presentation.App
                 Latency = 0;
             }
             Expect("SCR-REGION");
+            captureHover = capturePath != null;
+            hover = null;
             yield return Frame("Region");
+            if (capturePath != null)
+            {
+                nextPoll = Time.unscaledTime + 30;
+                rig.SetView(rig.Center, rig.Overview * 1.28f, 0);
+                yield return Frame("RegionFar");
+                rig.SetView(signs[0].Point, rig.Overview * .48f, 0);
+                yield return Frame("RegionZoom");
+                hover = HitIsland(WorldCamera.ScreenPointToRay(WorldCamera.WorldToScreenPoint(signs[0].Point)));
+                if (hover != signs[0]) throw new InvalidOperationException("Region hit test failed");
+                yield return new WaitForSecondsRealtime(.25f);
+                yield return Frame("RegionHover");
+                captureHover = false;
+            }
             GoHome();
             Expect("SCR-ISLAND");
             if (tags.Count != home.Buildings.Count(b => !b.Stored))
                 throw new InvalidOperationException("Missing island model");
             yield return Frame("Island");
+            if (capturePath != null)
+            {
+                rig.SetView(rig.Center, rig.Overview, 38);
+                yield return Frame("IslandRotated");
+                rig.SetView(tags[0].anchor.position, rig.Overview * .4f, 38);
+                yield return Frame("IslandZoomClose");
+                rig.ResetView();
+            }
             BuildPanel(null, "dock_grand");
             yield return null;
             BuildCatalogVerified = !Need<Button>(overlay, "btn-confirm-build").enabledSelf &&
