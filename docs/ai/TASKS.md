@@ -45,6 +45,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-202 | Chấm câu + vector `grading.json`, tiến trình requirement (T-203), tiếp viện theo lượt (T-204) | CX-1 (hồ sơ 2) | `dtt-wt/T-202-learning` | docs/ai/tasks/T-202.md | Done | PR #69; grading 55 ca + reinforcement vector; 217/217; CL-1 tự duyệt 18/12 |
 | T-207 | Kinh tế preview + vector rewards (T-207) và đảo: xây/nâng/di chuyển/cất/sửa, điểm xây dựng + vector costs (T-208) | CX-1 | `dtt-wt/T-207-economy` | docs/ai/tasks/T-207.md | Done | PR #71; 231/231; vector rewards/costs; CL-1 tự duyệt 18/12 |
 | T-209 | Contest: vòng đời, điểm D-17 (máu v2 quy 0–10), đồng hạng, top 3, vắng mặt + vector `contest.json` | CX-1 | `dtt-wt/T-209-contest` | docs/ai/tasks/T-209.md | Assigned | |
+| T-210 | API_CONTRACT trận v2 + DTO + `FullMockBackend` dùng Domain thật (vòng chơi trọn vẹn không cần server) | CX-1 | `dtt-wt/T-210-mock` | docs/ai/tasks/T-210.md | Queued (sau T-209) | |
 | T-407a | Hiển thị trận v2 theo sim: cảnh `CombatPlayground` chơi được (triển khai tối giản, VAT đám đông, công trình hư, ảnh 3 đợt, simHash khớp vector) | CX-3 | `dtt-wt/T-407a-combat` | docs/ai/tasks/T-407a.md | Done | PR #70; EditMode 158/1 skip, PlayMode 1/1; simHash 3 đợt khớp vector; fps đợt 3 TB 1893/1% 455 (máy dev); CL-1 tự duyệt 18/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
