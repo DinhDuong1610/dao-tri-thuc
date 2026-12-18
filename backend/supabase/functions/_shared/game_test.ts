@@ -9,6 +9,7 @@ import {
   snapshot,
 } from "./combat.ts";
 import { Funds } from "./rules.ts";
+import bundle from "./config.json" with { type: "json" };
 
 function equal(a: unknown, b: unknown) {
   if (JSON.stringify(a) !== JSON.stringify(b)) {
@@ -72,7 +73,7 @@ function context(): Context {
     contestState: "open",
     closesAt: null,
     threshold: 6,
-    configVersion: "1.1.0",
+    configVersion: bundle.combat.configVersion,
     requirements: Array.from({ length: 8 }, (_, i) => ({
       requirementId: uuid(),
       title: "Test",

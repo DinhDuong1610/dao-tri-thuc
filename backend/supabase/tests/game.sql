@@ -43,7 +43,7 @@ declare
     aid uuid:=pg_temp.uid('attempt');
     q jsonb:=jsonb_build_object('questionVersionId',pg_temp.uid('q'),'requirementId',pg_temp.uid('req'),'role','original');
     req jsonb:=jsonb_build_object('assignmentId',pg_temp.uid('job'),'idempotencyKey',gen_random_uuid());
-    projection jsonb:=jsonb_build_object('attemptId',aid,'seed',4294967295,'configVersion','1.1.0','mode','mission',
+    projection jsonb:=jsonb_build_object('attemptId',aid,'seed',4294967295,'configVersion','1.2.0','mode','mission',
         'battle','{"buildings":[],"structures":[],"workshopLevel":0,"workshopPct":0}'::jsonb,'baseHp',60);
     change_set jsonb;
     prep jsonb;

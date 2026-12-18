@@ -51,7 +51,7 @@ begin
     ctx:=jsonb_build_object('game',a.game,'status',a.state,'studentId',p_user,'kind',job.kind,
         'contestState',ct.state,'closesAt',ct.closes_at,'threshold',v.pass_threshold,
         'rewardScopeId',scope,'serviceDay',day_key,'balance',funds,
-        'configVersion',coalesce((select value from public.app_config where key='config_version'),'"1.1.0"'),
+        'configVersion',coalesce((select value from public.app_config where key='config_version'),'"1.2.0"'),
         'first',coalesce((select jsonb_agg(jsonb_build_object('studentId',student_id,'rewardScopeId',reward_scope_id,
             'condition',condition,'attemptId',attempt_id) order by condition) from public.reward_claims
             where student_id=p_user and reward_scope_id=scope),'[]'),
