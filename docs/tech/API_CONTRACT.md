@@ -268,7 +268,7 @@ Lỗi: `REPAIR_REQUIRED` khi nâng công trình hư, `NOT_DAMAGED`, `INVALID_BUI
 
 ## 7. Web giáo viên
 
-Web đăng nhập bằng email và mật khẩu qua Supabase Auth, kiểm tra hồ sơ `teachers` qua RLS. RPC đọc nhận trực tiếp các trường trong bảng. RPC ghi nhận `{"p":{…,"idempotencyKey":"<UUID v4>"}}`. EF nhận trực tiếp JSON và khóa theo §1.3. Mẫu request/response trong `content/examples/api/`.
+Web đăng nhập bằng email và mật khẩu qua Supabase Auth, kiểm tra hồ sơ `teachers` qua RLS. RPC đọc nhận trực tiếp các trường trong bảng. RPC ghi nhận `{"p":{…,"idempotencyKey":"<UUID v4>"}}`. EF nhận trực tiếp JSON và khóa theo §1.3. Mẫu request/response trong `content/examples/api/web/` (mẫu web giáo viên; mẫu game ở `content/examples/api/`).
 
 Các RPC đọc bên dưới chỉ dành cho giáo viên đăng nhập. Danh sách lớp và bộ đề lọc theo chủ sở hữu. Truy vấn đích danh lớp, bài hoặc contest của người khác trả `FORBIDDEN`. Vai trò `anon` không có quyền thực thi.
 
