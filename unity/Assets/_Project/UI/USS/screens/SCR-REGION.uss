@@ -130,3 +130,31 @@
     flex-grow: 1;
     min-height: 0;
 }
+.region-loading {
+    background-color: rgb(20, 122, 163);
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-3);
+}
+.region-loading__map {
+    flex-grow: 1;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.region-loading__island {
+    position: absolute;
+    width: 20%;
+    height: 10%;
+    border-radius: 80px;
+    background-color: rgba(194, 244, 238, 0.25);
+}
+.region-loading__title {
+    color: white;
+}
+.region-loading__row {
+    height: 64px;
+    border-radius: var(--radius-md);
+    margin-top: var(--space-3);
+    background-color: rgba(20, 122, 163, 0.16);
+}

@@ -26,12 +26,71 @@ namespace DaoTriThuc.Presentation.App
             var pin = Need<TextField>(page, "txt-password");
             pin.isPasswordField = true;
             Bind(page, "btn-toggle-password", () => pin.isPasswordField = !pin.isPasswordField);
-            Bind(page, "btn-login", () =>
+            pin.RegisterValueChangedCallback(e =>
             {
-                var name = Need<TextField>(page, "txt-username").value.Trim();
-                if (name.Length == 0 || pin.value.Length == 0) { Show(page, "lbl-error", true); return; }
-                SignIn(name, pin.value);
+                var digits = new string(e.newValue.Where(c => c >= '0' && c <= '9').Take(6).ToArray());
+                if (digits != e.newValue) pin.SetValueWithoutNotify(digits);
             });
+            var username = Need<TextField>(page, "txt-username");
+            void Submit()
+            {
+                if (Busy || overlay != null || !Need<Button>(page, "btn-login").enabledSelf) return;
+                var name = username.value.Trim();
+                if (name.Length == 0 || pin.value.Length < 4)
+                {
+                    LoginError(vi["login.error.input"]);
+                    return;
+                }
+                Show(page, "lbl-error", false);
+                SignIn(name, pin.value);
+            }
+            Bind(page, "btn-login", Submit);
+            page.RegisterCallback<KeyDownEvent>(e =>
+            {
+                if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
+                e.StopImmediatePropagation();
+                Submit();
+            }, TrickleDown.TrickleDown);
+        }
+
+        void LoginError(string message)
+        {
+            Set(page, "lbl-error", message);
+            Show(page, "lbl-error", true);
+        }
+
+        static int RetrySeconds(string details)
+        {
+            if (string.IsNullOrEmpty(details)) return 0;
+            try
+            {
+                var value = Newtonsoft.Json.Linq.JObject.Parse(details)["retryAfterSeconds"];
+                return int.TryParse(value?.ToString(), out int seconds) && seconds > 0 ? seconds : 0;
+            }
+            catch (Newtonsoft.Json.JsonException) { return 0; }
+        }
+
+        void LoginFailure(BackendException error)
+        {
+            int seconds = error.Code is "RATE_LIMITED" or "ACCOUNT_LOCKED" ? RetrySeconds(error.DetailsJson) : 0;
+            if (seconds == 0) { LoginError(Message(error.Code)); return; }
+            var button = Need<Button>(page, "btn-login");
+            button.SetEnabled(false);
+            double until = Time.realtimeSinceStartupAsDouble + seconds;
+            IVisualElementScheduledItem timer = null;
+            void Tick()
+            {
+                int left = (int)Math.Ceiling(until - Time.realtimeSinceStartupAsDouble);
+                if (left > 0) LoginError(string.Format(vi["login.error.wait"], left));
+                else
+                {
+                    timer.Pause();
+                    Show(page, "lbl-error", false);
+                    button.SetEnabled(true);
+                }
+            }
+            timer = button.schedule.Execute(Tick).Every(200);
+            Tick();
         }
 
         public void SignIn(string name, string pin)
@@ -172,9 +231,55 @@ namespace DaoTriThuc.Presentation.App
             Show(rank, "img-online", row.Online);
         }
 
-        async Task Region()
+        async Task WithLoading(string target, string message, Func<Task> load)
         {
-            pendingLabel.text = "Đang tải khu vực lớp…";
+            // Refreshes keep the current screen and its scroll position.
+            if (ScreenId == target)
+            {
+                await load();
+                return;
+            }
+
+            var previous = page;
+            var dialog = overlay;
+            var display = previous.style.display;
+            var dialogDisplay = dialog?.style.display ?? default;
+            // Execute disables the root. Its disabled tint must not reveal the 3D scene.
+            var opacity = root.style.opacity;
+            root.style.opacity = 1;
+            previous.style.display = DisplayStyle.None;
+            if (dialog != null) dialog.style.display = DisplayStyle.None;
+
+            var backdrop = new VisualElement { name = target + "-loading" };
+            backdrop.StretchToParentSize();
+            backdrop.style.backgroundColor = new Color(.08f, .48f, .64f);
+            root.Add(backdrop);
+            pendingLabel.text = message;
+            pendingLabel.BringToFront();
+            IVisualElementScheduledItem delay = null;
+            if (target == "SCR-REGION")
+            {
+                delay = backdrop.schedule.Execute(() =>
+                {
+                    Tree("RegionLoading", backdrop);
+                    pendingLabel.style.display = DisplayStyle.None;
+                }).StartingIn(LoadingDelayMs);
+            }
+            try { await load(); }
+            finally
+            {
+                delay?.Pause();
+                backdrop.RemoveFromHierarchy();
+                root.style.opacity = opacity;
+                if (page == previous) previous.style.display = display;
+                if (dialog != null && overlay == dialog) dialog.style.display = dialogDisplay;
+            }
+        }
+
+        Task Region() => WithLoading("SCR-REGION", "Đang tải khu vực lớp…", LoadRegion);
+
+        async Task LoadRegion()
+        {
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
             Page("SCR-REGION");
             Ocean();
@@ -261,12 +366,8 @@ namespace DaoTriThuc.Presentation.App
         }
 
         MissionItem mission;
-        async Task Missions()
-        {
-            pendingLabel.text = "Đang tải nhiệm vụ…";
-            var items = await api.GetMissionsAsync(new(), Token);
-            ShowMissions(items);
-        }
+        Task Missions() => WithLoading("SCR-MISSIONS", "Đang tải nhiệm vụ…", async () =>
+            ShowMissions(await api.GetMissionsAsync(new(), Token)));
 
         void ShowMissions(GetMissionsResponse items)
         {

@@ -141,6 +141,41 @@ namespace DaoTriThuc.Presentation.App
             yield return new WaitUntil(() => !Busy && ScreenId == "SCR-LOGIN");
             Latency = 0;
             yield return Frame("Login");
+            if (capturePath != null || interrupt)
+            {
+                var pin = Need<TextField>(page, "txt-password");
+                var submit = Need<Button>(page, "btn-login");
+                Need<TextField>(page, "txt-username").value = "demo";
+                void Enter()
+                {
+                    using var key = KeyDownEvent.GetPooled(new Event { type = EventType.KeyDown, keyCode = KeyCode.Return });
+                    key.target = pin;
+                    pin.SendEvent(key);
+                }
+                pin.value = "0a12!3";
+                if (pin.value != "0123" || !pin.isPasswordField) throw new InvalidOperationException("Invalid PIN filter");
+                pin.value = "123";
+                Enter();
+                if (Need<Label>(page, "lbl-error").text != vi["login.error.input"])
+                    throw new InvalidOperationException("Short PIN accepted");
+                pin.value = "1234";
+                Latency = 100;
+                mock.FailNextCall("INVALID_CREDENTIALS");
+                Enter();
+                if (!Busy || submit.enabledInHierarchy) throw new InvalidOperationException("Login still enabled");
+                yield return new WaitUntil(() => !Busy);
+                Latency = 0;
+                Expect("SCR-LOGIN");
+                if (Need<Label>(page, "lbl-error").text != vi["error.INVALID_CREDENTIALS"])
+                    throw new InvalidOperationException("Missing login error");
+                yield return Frame("LoginError");
+                mock.FailNextWithDetails("RATE_LIMITED", "{\"retryAfterSeconds\":1}");
+                Enter();
+                if (submit.enabledInHierarchy) throw new InvalidOperationException("Missing login cooldown");
+                double deadline = Time.realtimeSinceStartupAsDouble + 5;
+                yield return new WaitUntil(() => submit.enabledInHierarchy || Time.realtimeSinceStartupAsDouble >= deadline);
+                if (!submit.enabledInHierarchy) throw new InvalidOperationException("Login cooldown did not expire");
+            }
             preferenceScope = "flow.";
             SignIn("demo", "1234");
             Expect("OVL-ISLAND-NAME");
@@ -188,7 +223,22 @@ namespace DaoTriThuc.Presentation.App
                 && page.Q("chip-material") == null && tags.Count > 0;
             if (!VisitVerified) throw new InvalidOperationException("Invalid public island");
             yield return Frame("Visit");
+            bool slowRegion = capturePath != null || interrupt;
+            if (slowRegion) Latency = 1800;
             GoRegion();
+            if (root.Q("RegionLoading") != null) throw new InvalidOperationException("Immediate loading flash");
+            if (slowRegion)
+            {
+                yield return new WaitUntil(() => root.Q("RegionLoading") != null || !Busy);
+                var loading = Need<VisualElement>(root, "SCR-REGION-loading");
+                Need<VisualElement>(loading, "RegionLoading");
+                if (page.style.display.value != DisplayStyle.None)
+                    throw new InvalidOperationException("Previous screen visible during region loading");
+                yield return Frame("RegionLoading");
+                yield return new WaitUntil(() => !Busy);
+                if (root.Q("RegionLoading") != null) throw new InvalidOperationException("Loading view still attached");
+                Latency = 0;
+            }
             Expect("SCR-REGION");
             yield return Frame("Region");
             GoHome();
