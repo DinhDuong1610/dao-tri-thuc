@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using DaoTriThuc.EditorTools.Portrait;
 using NUnit.Framework;
 using UnityEditor;
@@ -28,6 +29,19 @@ namespace DaoTriThuc.Tests.EditMode
             Root + "/Portraits/PT_Robot_Frost_Lv1.png",
             Root + "/Portraits/PT_Robot_Frost_Lv2.png",
             Root + "/Portraits/PT_Robot_Frost_Lv3.png",
+            Root + "/Portraits/PT_Robot_Guard_Lv1.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv1.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv2.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv3.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv1.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv2.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv3.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv1.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv2.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv3.png",
+            Root + "/Portraits/PT_Monster_Breaker.png",
+            Root + "/Portraits/PT_Monster_Boss.png",
+            Root + "/Portraits/PT_Monster_Flyer.png",
             Root + "/Portraits/PT_Monster_Normal.png",
             Root + "/Portraits/PT_Monster_Fast.png",
             Root + "/Portraits/PT_Monster_Tank.png",
@@ -37,7 +51,7 @@ namespace DaoTriThuc.Tests.EditMode
         };
 
         [Test]
-        public void CaptureCatalog_MatchesTheFifteenExpectedPaths()
+        public void CaptureCatalog_MatchesExpectedPaths()
         {
             CollectionAssert.AreEquivalent(_paths, PortraitCapture.OutputPaths);
 
@@ -54,6 +68,16 @@ namespace DaoTriThuc.Tests.EditMode
             {
                 EditorSceneManager.ClosePreviewScene(scene);
             }
+        }
+
+        [Test]
+        public void PortraitStyles_MatchCatalogExactly()
+        {
+            var expected = _paths.Where(path => path.Contains("/Portraits/"))
+                .Select(path => Path.GetFileNameWithoutExtension(path).ToLowerInvariant().Replace('_', '-'));
+            var classes = Regex.Matches(File.ReadAllText(Styles), @"\.(pt-[\w-]+)\b")
+                .Cast<Match>().Select(match => match.Groups[1].Value);
+            CollectionAssert.AreEquivalent(expected, classes);
         }
 
         [TestCaseSource(nameof(_paths))]
