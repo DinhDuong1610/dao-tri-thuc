@@ -70,7 +70,7 @@ values (pg_temp.uid('owner'),pg_temp.uid('command'),'wave-start','test','{}');
 insert into audit_log(class_id,actor_id,action,target) values (pg_temp.uid('A'),pg_temp.uid('teacher'),'test','{}');
 insert into client_errors(user_id,client_version,scene,message) values (pg_temp.uid('owner'),'test','test','test');
 insert into pilot_events(student_id,kind) values (pg_temp.uid('owner'),'session_start');
-insert into app_config(key,value) values ('island.catalog','{"islandLevelThresholds":[0,50,100]}');
+update app_config set value='{"islandLevelThresholds":[0,50,100]}' where key='island.catalog';
 
 -- Each role actually queries each relation. A denied grant and a filtered row
 -- are distinct outcomes. Scope predicates isolate the target from other fixtures.

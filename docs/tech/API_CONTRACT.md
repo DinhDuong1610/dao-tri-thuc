@@ -84,6 +84,8 @@ Gọi mỗi `pollIntervalSeconds`; đồng thời cập nhật `last_seen_at`.
 ```
 `myAttemptState`: `none` | `active` | `completed`. `activeContest` null nếu không có contest `scheduled`/`open`.
 
+Làm rõ T-306. Lần đầu gửi `p_since_event_id` bằng 0 hoặc null để lấy tối đa 30 sự kiện mới nhất. Các lần sau gửi ID lớn nhất đã nhận để lấy tối đa 30 sự kiện tiếp theo có ID lớn hơn. Kết quả sắp theo ID tăng dần. Khi không có sự kiện mới, giữ nguyên con trỏ.
+
 ### `get_island(p_student_id uuid)`
 Cùng lớp được đọc (chỉ xem). Response: `{ "islandId", "studentId", "name", "layoutVersion", "islandLevel", "buildScore", "buildings": [ { "id", "type", "level", "cell": [x,y], "rotation", "stored" } ], "badges": [ { "contestId", "tier" } ] }`. Học sinh khác: không có `balance`.
 
@@ -97,6 +99,8 @@ Cùng lớp được đọc (chỉ xem). Response: `{ "islandId", "studentId", "
 } ] }
 ```
 Với contest: `"contest": { "contestId", "state", "closesAt", "scored": true|false, "makeupAvailable": bool }`.
+
+Làm rõ T-306. `scored` cho biết học sinh đã bắt đầu lượt tính điểm. `makeupAvailable` bật sau khi chốt cho học sinh chưa có lượt tính điểm và chưa đạt phần học của lượt làm bù. Nếu đã có lượt đang chơi, dùng `activeAttemptId` để tiếp tục.
 
 ### `get_wallet(p_limit int)`
 `{ "balance": 35, "entries": [ { "delta": 80, "kind": "learning_first", "balanceAfter": 115, "at": "…" } ] }`
@@ -251,6 +255,8 @@ Request `island_command(p jsonb)`:
 | --- | --- | --- |
 | `build` | `type`, `cell`, `rotation` | trừ giá cấp 1 |
 | `upgrade` | `buildingId` | trừ giá cấp kế; cấp ≤ cấp Nhà chính |
+| `move` | `buildingId`, `cell` | T-306, dời một công trình đang đặt, giữ hướng |
+| `rotate` | `buildingId`, `rotation` | T-306, đặt hướng tuyệt đối 0–3, giữ ô gốc |
 | `save_layout` | `placements: [ { buildingId, cell, rotation } ]` | miễn phí; gửi mọi công trình đang đặt |
 | `store` | `buildingId` | không cho thiết yếu |
 | `place_stored` | `buildingId`, `cell`, `rotation` | miễn phí |
@@ -279,6 +285,8 @@ Lỗi: `REPAIR_REQUIRED` khi nâng công trình hư, `NOT_DAMAGED`, `INVALID_BUI
 | `regrade` | EF | `{fromSetVersionId, toSetVersionId, idempotencyKey}` → `{jobId, affectedAttempts}` | `INVALID_STATE` |
 
 Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board`.
+
+Làm rõ T-306. Hai RPC công khai `contest_open(p jsonb)` và `contest_close(p jsonb)` nhận body PostgREST `{"p":{"contestId":"…","idempotencyKey":"…"}}`. Gửi khóa theo §1.3 để nhận lại kết quả khi thử lại. Nếu chỉ gửi `contestId` như bảng trên, mỗi lần gọi được kiểm theo trạng thái hiện tại. Chỉ giáo viên chủ lớp được mở từ `scheduled` và đóng contest. Đóng thủ công trả `finalized` ngay trong giao dịch, giữ `closesAt` là hạn ban đầu. Khi hết hạn, RPC đọc trả `closed` trong lúc chờ hàm nội bộ `app.contest_tick()` chạy mỗi phút để chốt và phát thưởng. Giáo viên chủ lớp cũng được đọc `get_contest_board`.
 
 ## 8. Vận hành
 
