@@ -17,6 +17,7 @@ namespace DaoTriThuc.Presentation.Combat
         public Vector3 Focus, Offset;
         public Vector3[] Feet;
         public GameObject[] Landings;
+        public MeshCollider Beach;
         public GameObject[] Prefabs;
         public FxCatalog Fx;
         public Material Bars;

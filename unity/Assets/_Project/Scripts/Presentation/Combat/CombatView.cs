@@ -25,7 +25,60 @@ namespace DaoTriThuc.Presentation.Combat
         private readonly List<int> removed = new();
         private readonly List<(int batch, Vector3 point, Quaternion rotation, float start)> deaths = new();
         private readonly Dictionary<int, float> impacts = new();
-        private readonly HashSet<string> boats = new();
+        private readonly Dictionary<string, Landing> boats = new();
+        private readonly Dictionary<int, (Vector3 from, float start)> arrivals = new();
+
+        private sealed class Landing
+        {
+            public Transform Hull;
+            public Vector3 Dock, Bow;
+            public float Time;
+            public long Tick;
+            public LineRenderer Foam;
+        }
+
+        private void PrepareBoats(CombatState state)
+        {
+            if (scene.Landings == null) return;
+            var wave = state.Config.Waves.Single(w => w.Index == state.WaveIndex);
+            foreach (var (group, point, tick) in new BattleTimeline(wave, state.Config.TickMs).Landings)
+            {
+                var source = scene.Landings.Single(x => x.name == point);
+                var hull = Object.Instantiate(source, root, true).transform;
+                var foam = new GameObject("Bow wave").AddComponent<LineRenderer>();
+                foam.transform.SetParent(hull, false);
+                foam.sharedMaterial = scene.Bars;
+                foam.useWorldSpace = false;
+                foam.positionCount = 13;
+                foam.startColor = foam.endColor = new Color(.74f, .98f, 1);
+                for (int i = 0; i <= 12; i++)
+                {
+                    float x = (i - 6) / 6f;
+                    foam.SetPosition(i, new Vector3(x * 2.1f, .16f, 2 - 4 * x * x));
+                }
+                boats[group] = new Landing
+                {
+                    Hull = hull, Dock = hull.position, Tick = tick, Foam = foam,
+                    Bow = hull.GetComponentsInChildren<Transform>(true).Single(t => t.name == "ramp").position,
+                    Time = tick * state.Config.TickMs * .001f
+                };
+            }
+        }
+
+        private void Sail(float time)
+        {
+            foreach (var boat in boats.Values)
+            {
+                float age = time - boat.Time;
+                bool visible = age >= -4 && age <= 5;
+                if (boat.Hull.gameObject.activeSelf != visible) boat.Hull.gameObject.SetActive(visible);
+                if (!visible) continue;
+                float distance = Mathf.SmoothStep(0, 14, age < 0 ? -age / 4 : (age - 1.5f) / 3.5f);
+                boat.Hull.position = boat.Dock - boat.Hull.forward * distance;
+                boat.Foam.enabled = !reducedMotion;
+                boat.Foam.widthMultiplier = .12f + .32f * Mathf.Clamp01(1 - Mathf.Abs(age) * 2);
+            }
+        }
         private readonly List<(Transform arrow, Vector3 from, Vector3 to, float start)> arrows = new();
         private readonly Dictionary<int, Transform> shadows = new();
         private Mesh shadowMesh;
@@ -59,6 +112,7 @@ namespace DaoTriThuc.Presentation.Combat
             var state = runner.State;
             hall = Point(state.Layout.Grid.Center(state.Layout.TownHallCell));
             hallHp = state.TownHallHp;
+            PrepareBoats(state);
             BuildingModels.Spawn(prefabs.Values, BuildingModels.Name("town_hall",
                 buildings?.FirstOrDefault(b => b.Type == "town_hall")?.Level ?? 2), hall, root);
             foreach (var item in state.Structures) Building(item);
@@ -203,6 +257,8 @@ namespace DaoTriThuc.Presentation.Combat
         public void AfterTick(CombatState state)
         {
             CombatContacts.Read(state, Fire);
+            foreach (var boat in boats.Values)
+                if (state.TickCount == boat.Tick) Effect("SFX-GATE", boat.Bow);
             if (state.TownHallHp != hallHp)
             {
                 hallHp = state.TownHallHp;
@@ -223,12 +279,14 @@ namespace DaoTriThuc.Presentation.Combat
                     if (Batch(enemy.Type.Id) < 0)
                         Add(id, "Monster_" + Kind(enemy.Type.Id), Point(enemy.Position), enemy.Type.Id);
                     if (enemy.Type.Id == "flyer") PrepareFlyer(id);
-                    if (enemy.BoatGroupId != null && boats.Add(enemy.BoatGroupId))
+                    float born = state.TickCount * state.Config.TickMs * .001f;
+                    if (enemy.Type.Id == "flyer")
+                        arrivals[id] = (Point(enemy.Position) + Vector3.left * 9, born);
+                    else if (enemy.BoatGroupId != null && boats.TryGetValue(enemy.BoatGroupId, out var boat))
                     {
-                        var source = scene.Landings.Single(x => x.name == enemy.SpawnPointId);
-                        var boat = Object.Instantiate(source, root, true);
-                        boat.SetActive(true);
-                        Object.Destroy(boat, 18f / (runner.DoubleSpeed ? 2 : 1));
+                        var row = id % 3 - 1;
+                        arrivals[id] = (boat.Bow + boat.Hull.right * row * .65f
+                            - boat.Hull.forward * (id % 2) * .8f, born);
                     }
                 }
                 if (actors.TryGetValue(id, out var special) && CombatContacts.Fired(enemy, enemy.Type.CooldownMs, state))
@@ -239,6 +297,7 @@ namespace DaoTriThuc.Presentation.Combat
                 if (pair.Value.Hp == 0)
                 {
                     removed.Add(pair.Key);
+                    arrivals.Remove(pair.Key);
                     var ground = Point(pair.Value.Position);
                     if (shadows.TryGetValue(pair.Key, out var shadow))
                     {
@@ -258,6 +317,7 @@ namespace DaoTriThuc.Presentation.Combat
         {
             var state = runner.State;
             float time = (state.TickCount + runner.Alpha) * state.Config.TickMs * .001f;
+            Sail(time);
             for (int i = arrows.Count - 1; i >= 0; i--)
             {
                 var shot = arrows[i];
@@ -269,6 +329,9 @@ namespace DaoTriThuc.Presentation.Combat
                 }
                 else shot.arrow.position = Vector3.Lerp(shot.from, shot.to, .2f + .8f * progress);
             }
+            foreach (var item in state.Structures)
+                if (item.Hp > 0 && item.Hp < item.MaxHp && item.Placement.Type is "wall" or "gate")
+                    bars.Add(Point(item.Position) + Vector3.up * 1.6f, (float)item.Hp / item.MaxHp, true);
             foreach (var tower in state.Towers)
             {
                 var actor = actors[tower.EntityId];
@@ -296,6 +359,21 @@ namespace DaoTriThuc.Presentation.Combat
             int id = unit.EntityId;
             Vector3 point = Interpolate(runner, unit);
             Vector3 direction = Point(unit.Position) - Point(runner.Previous(unit));
+            if (!robot && arrivals.TryGetValue(id, out var arrival))
+            {
+                bool flyer = shadows.ContainsKey(id);
+                float progress = (time - arrival.start) / (flyer ? 1.2f : 2.8f);
+                if (progress >= 1) arrivals.Remove(id);
+                else
+                {
+                    direction = point - arrival.from;
+                    direction.y = 0;
+                    point = Vector3.Lerp(arrival.from, point, progress);
+                    if (!flyer && scene.Beach && scene.Beach.Raycast(
+                        new Ray(point + Vector3.up * 10, Vector3.down), out var hit, 20))
+                        point.y = Mathf.Max(arrival.from.y, hit.point.y + .06f);
+                }
+            }
             bool moving = direction.sqrMagnitude > .0004f;
             float height = 2f;
             if (batch >= 0)

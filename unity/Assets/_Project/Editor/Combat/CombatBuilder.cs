@@ -73,6 +73,9 @@ namespace DaoTriThuc.EditorTools.Combat
                     || DaoTriThuc.Presentation.BuildingModels.IsBuildingProp(Path.GetFileNameWithoutExtension(path)))
                 .OrderBy(path => path).Select(Load<GameObject>).ToArray();
             game.Landings = BuildLandings(terrain, config, game.Prefabs.Single(x => x.name == "PF_Prop_LandingBoat"));
+            // Sample only this collider for the walk from the ramp to the grid.
+            game.Beach = terrain.gameObject.AddComponent<MeshCollider>();
+            game.Beach.sharedMesh = terrain.sharedMesh;
             game.Fx = Load<FxCatalog>(Root + "Art/VFX/FxCatalog.asset");
             game.gameObject.AddComponent<UIDocument>().panelSettings =
                 Load<PanelSettings>(Root + "UI/PanelSettings/GamePanelSettings.asset");

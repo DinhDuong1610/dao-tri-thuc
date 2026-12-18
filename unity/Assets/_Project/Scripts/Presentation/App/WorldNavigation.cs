@@ -112,6 +112,7 @@ namespace DaoTriThuc.Presentation.App
 
         void UpdateSigns()
         {
+            positionPads?.Invoke();
             if (signs.Count == 0 || !rig || root.panel == null) return;
             var mouse = Mouse.current;
             if (mouse != null && !captureHover)
