@@ -29,13 +29,16 @@ namespace DaoTriThuc.Presentation.App
             if (!camera) return;
             float width = rules.Grid.WidthMm * .001f;
             float depth = rules.Grid.HeightMm * .001f;
-            float available = sidePanel ? .63f : 1f;
-            var rotation = Quaternion.Euler(55, 0, 0);
-            camera.orthographic = true;
-            camera.orthographicSize = Mathf.Max(depth * .58f, (width + 8) / (2 * camera.aspect * available));
-            float shift = (1 - available) * camera.aspect * camera.orthographicSize;
-            var center = new Vector3(width / 2 + shift, 0, depth / 2);
-            camera.transform.SetPositionAndRotation(center - rotation * Vector3.forward * 52, rotation);
+            var size = new Vector3(width, 0, depth);
+            var bounds = new Bounds(size / 2, size + new Vector3(5, 0, 4));
+            if (ScreenId == "SCR-PVE")
+            {
+                foreach (var spawn in config.StandardLayout.SpawnPoints)
+                    bounds.Encapsulate(CombatView.Point(config.StandardLayout.Grid.Center(spawn.Cell)));
+                bounds.Expand(new Vector3(2, 0, 3));
+            }
+            ConfigureCamera(bounds, sidePanel ? .37f : 0,
+                ScreenId == "SCR-PVE" && state.Phase == "deploying" ? .25f : 0);
         }
 
         Vector3 BuildingPoint(IslandBuilding b)
@@ -91,6 +94,7 @@ namespace DaoTriThuc.Presentation.App
 
         void LateUpdate()
         {
+            UpdateSigns();
             if (tags.Count == 0 || !WorldCamera) return;
             foreach (var (label, anchor) in tags)
             {
