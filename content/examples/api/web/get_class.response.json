@@ -1,0 +1,10 @@
+{
+  "classId": "10000000-0000-4000-8000-000000000001",
+  "name": "Lớp mẫu",
+  "studentCount": 1,
+  "regionId": "10000000-0000-4000-8000-000000000002",
+  "slug": "lop-12345678",
+  "createdAt": "2026-12-19T02:00:00Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "maxStudents": 16
+}

@@ -145,7 +145,7 @@ export function ContestPage() {
         </CardHeader>
         <CardContent>
           {board.rows.length === 0 ? (
-            <EmptyState illustration="empty-contest" icon={Users} title="Chưa có học sinh nào vào contest" description={detail.state === 'draft' ? 'Bấm Mở contest khi cả lớp đã sẵn sàng.' : 'Bảng sẽ cập nhật khi các em bắt đầu làm.'} />
+            <EmptyState illustration="empty-contest" icon={Users} title="Chưa có học sinh nào vào contest" description={detail.state === 'draft' || detail.state === 'scheduled' ? 'Bấm Mở contest khi cả lớp đã sẵn sàng.' : 'Bảng sẽ cập nhật khi các em bắt đầu làm.'} />
           ) : (
             <Table>
               <THead><TR className="hover:bg-transparent"><TH>Hạng</TH><TH>Học sinh</TH><TH>Đảo</TH><TH className="text-right">Điểm</TH><TH>Huy hiệu</TH></TR></THead>

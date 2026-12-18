@@ -1,0 +1,19 @@
+[
+  {
+    "classId": "10000000-0000-4000-8000-000000000001",
+    "setVersionId": "10000000-0000-4000-8000-000000000005",
+    "title": "Thi thử",
+    "kind": "contest",
+    "assignmentId": "10000000-0000-4000-8000-000000000006",
+    "contestId": "10000000-0000-4000-8000-000000000007",
+    "setTitle": "Python",
+    "versionNo": 1,
+    "createdAt": "2026-12-19T02:00:00Z",
+    "dueAt": null,
+    "contestState": "open",
+    "studentCount": 1,
+    "submittedCount": 1,
+    "startedCount": 1,
+    "passedCount": 1
+  }
+]

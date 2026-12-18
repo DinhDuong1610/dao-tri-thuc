@@ -268,21 +268,34 @@ Lỗi: `REPAIR_REQUIRED` khi nâng công trình hư, `NOT_DAMAGED`, `INVALID_BUI
 
 ## 7. Web giáo viên
 
+Web đăng nhập bằng email và mật khẩu qua Supabase Auth, kiểm tra hồ sơ `teachers` qua RLS. RPC đọc nhận trực tiếp các trường trong bảng. RPC ghi nhận `{"p":{…,"idempotencyKey":"<UUID v4>"}}`. EF nhận trực tiếp JSON và khóa theo §1.3. Mẫu request/response trong `content/examples/api/web/` (mẫu web giáo viên; mẫu game ở `content/examples/api/`).
+
+Các RPC đọc bên dưới chỉ dành cho giáo viên đăng nhập. Danh sách lớp và bộ đề lọc theo chủ sở hữu. Truy vấn đích danh lớp, bài hoặc contest của người khác trả `FORBIDDEN`. Vai trò `anon` không có quyền thực thi.
+
 | Tên | Loại | Request → Response | Lỗi riêng |
 | --- | --- | --- | --- |
 | `create_class` | RPC | `{name, timezone?}` → `{classId, regionId, slug}` | – |
 | `get_my_classes` | RPC | – → `[{classId, name, studentCount}]` | – |
+| `get_class` | RPC | `{classId}` → `{classId,name,slug,regionId,timezone,createdAt,studentCount,maxStudents}` | – |
+| `get_class_students` | RPC | `{classId}` → `[{studentId,displayName,username,status,online,lastSeenAt,islandName}]` (không trả PIN, online trong 30 giây) | – |
+| `get_class_assignments` | RPC | `{classId}` → `[{assignmentId,classId,kind,title,setVersionId,setTitle,versionNo,dueAt,createdAt,contestId,contestState,submittedCount,studentCount,startedCount,passedCount}]` | – |
+| `get_contest` | RPC | `{contestId}` → `{contestId,assignmentId,classId,title,state,durationMinutes,openedAt,closesAt,closedAt,serverNow,counts:{notStarted,inProgress,submitted}}` | – |
+| `get_class_rewards` | RPC | `{classId}` → `[{studentId,displayName,source,amount,at,contestTitle?,medal?,rank?}]` (mỗi lần phát thưởng một dòng) | – |
 | `accounts-create` | EF | `{classId, students:[{displayName, username?}], idempotencyKey}` → `[{studentId, username, pin}]` (PIN chỉ trả **một lần**) | `REGION_FULL` (> 16), `USERNAME_TAKEN` |
 | `accounts-reset-pin` | EF | `{studentId, idempotencyKey}` → `{pin}` | – |
-| `accounts-set-status` | EF | `{studentId, status: active|locked}` → `{status}` | – |
-| `content-import` | EF | `{file: <question-set JSON theo content/schema/question-set.schema.json>, idempotencyKey}` → `{setId, setVersionId, versionNo, created: bool, warnings[]}` | `CONTENT_INVALID` (`details.errors[]`: `{path, code}`), `NOT_APPROVED` (thiếu `approval`) |
-| `get_sets` | RPC | – → `[{setId, title, versions:[{setVersionId, versionNo, importedAt}]}]` | – |
+| `accounts-set-status` | EF | `{studentId, status: active hoặc locked, idempotencyKey}` → `{status}` | – |
+| `content-import` | EF | `{file: <question-set JSON theo content/schema/question-set.schema.json>, idempotencyKey}` → `{setId, setVersionId, versionNo, created: bool, warnings[]}` | `CONTENT_INVALID` (`details.errors[]`: `{path, code}`), `NOT_APPROVED` (thiếu `approval`), `VERSION_CONFLICT` (409) |
+| `get_sets` | RPC | – → `[{setId, code, title, versions:[{setVersionId, versionNo, importedAt, code, synthetic, requirementCount, questionCount, approvedBy?}]}]` | – |
 | `create_assignment` | RPC | `{classId, setVersionId, kind, title, dueAt?, contestDurationMinutes?}` → `{assignmentId, contestId?}` | `INVALID_DURATION` |
 | `contest_open` / `contest_close` | RPC | `{contestId}` → `{state, openedAt, closesAt}` | `INVALID_STATE` |
 | `rename_island` | RPC | `{studentId, name}` → `{name}` | `NAME_REJECTED` |
-| `report_assignment` | RPC | `{assignmentId}` → `{students:[{studentId, displayName, attempts, learningPassed, combatWon, requirements:[{code, outcome}]}], requirements:[{code, title, firstTryPct, afterRetryPct, notMetPct}]}` | – |
+| `report_assignment` | RPC | `{assignmentId}` → `{notAttemptedCount, students:[{studentId, displayName, attempts, learningPassed, combatWon, requirements:[{code, outcome}]}], requirements:[{code, title, firstTryPct, afterRetryPct, notMetPct, notAttemptedCount}]}` | – |
 | `report_flags` | RPC | `{classId}` → `[{attemptId, studentId, flags, at}]` | – |
 | `regrade` | EF | `{fromSetVersionId, toSetVersionId, idempotencyKey}` → `{jobId, affectedAttempts}` | `INVALID_STATE` |
+
+Web tự sinh mẫu Excel. EF `content-import` kiểm tra schema, gọi RPC nội bộ `teacher_import(p_user uuid,p jsonb)` chỉ cấp cho `service_role`. Đề thử (`synthetic`) luôn kèm cảnh báo `SYNTHETIC_SET`. Đề nháp hoặc đề chính thức thiếu duyệt trả `NOT_APPROVED`. Với khóa mới, cùng mã và phiên bản có nội dung JSON giống nhau (bỏ qua thứ tự khóa) trả lại phiên bản cũ với `created:false`. Nội dung khác trả `VERSION_CONFLICT`. Gửi lại cùng khóa tuân theo §1.3.
+
+Web dùng `practice` cho nhiệm vụ thường, lưu thành `mission`. Contest kéo dài 5–45 phút. Tiến độ và báo cáo chỉ xét lượt đúng chế độ của bài giao. Mỗi em được tính một lần, lấy kết quả gần nhất đã ghi cho từng yêu cầu, ưu tiên kết quả chấm lại. Phần trăm làm tròn trên số em đã có kết quả cho yêu cầu đó, bằng 0 nếu chưa ai làm. `notAttemptedCount` theo yêu cầu đếm em chưa có kết quả, ở cấp bài đếm em chưa bắt đầu. Đạt phần học và thắng trận tính độc lập qua các lượt.
 
 Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board`.
 

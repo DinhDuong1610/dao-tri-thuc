@@ -71,7 +71,7 @@ function AssignFlow({ onOpenChange, classId: presetClass, setVersionId: presetVe
     versionId: !versionId ? 'Chọn bộ đề.' : null,
     title: !effectiveTitle.trim() ? 'Nhập tên bài giao.' : [...effectiveTitle.trim()].length > 60 ? 'Tối đa 60 ký tự.' : null,
     due: kind === 'practice' && dueDate && (Number.isNaN(dueDate.getTime()) || dueDate.getTime() <= openedAt) ? 'Hạn chót phải ở tương lai.' : null,
-    duration: kind === 'contest' && !(/^\d+$/.test(duration) && Number(duration) >= 5 && Number(duration) <= 180) ? 'Thời lượng từ 5 đến 180 phút.' : null,
+    duration: kind === 'contest' && !(/^\d+$/.test(duration) && Number(duration) >= 5 && Number(duration) <= 45) ? 'Thời lượng từ 5 đến 45 phút.' : null,
   }
   const hasError = Object.values(errors).some(Boolean)
   const show = (k: keyof typeof errors) => (touched ? errors[k] : null)
@@ -174,7 +174,7 @@ function AssignFlow({ onOpenChange, classId: presetClass, setVersionId: presetVe
             ) : (
               <div>
                 <Label htmlFor="assign-duration">Thời lượng (phút)</Label>
-                <Input id="assign-duration" type="number" min={5} max={180} inputMode="numeric" value={duration} onChange={(e) => setDuration(e.target.value)} aria-invalid={Boolean(show('duration'))} />
+                <Input id="assign-duration" type="number" min={5} max={45} inputMode="numeric" value={duration} onChange={(e) => setDuration(e.target.value)} aria-invalid={Boolean(show('duration'))} />
                 <FieldError>{show('duration')}</FieldError>
                 <FieldHint>Contest tạo ở trạng thái Nháp; bấm Mở trên lớp để bắt đầu tính giờ.</FieldHint>
               </div>

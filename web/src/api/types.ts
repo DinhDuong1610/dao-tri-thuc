@@ -1,7 +1,6 @@
 /**
  * Lớp API web giáo viên — theo docs/tech/API_CONTRACT.md §7 (+ §4 get_contest_board).
  * Mọi màn chỉ gọi qua interface này; bản mock (web/src/api/mock) và bản Supabase (web/src/api/supabase).
- * Các hàm đánh dấu "GAP" chưa có trong hợp đồng — cần CL-1 bổ sung RPC đọc (ghi trong báo cáo T-501).
  */
 import type { QuestionSet } from '@/content/types'
 
@@ -20,22 +19,22 @@ export interface ClassSummary {
   studentCount: number
 }
 
-/** GAP: `get_class` — chi tiết một lớp (mã lớp/slug, múi giờ). */
 export interface ClassDetail extends ClassSummary {
   regionId: Uuid
   slug: string
+  maxStudents: number
   timezone: string
   createdAt: IsoTime
 }
 
 export type StudentStatus = 'active' | 'locked'
 
-/** GAP: `get_class_students` — danh sách tài khoản học sinh của lớp. */
 export interface StudentAccount {
   studentId: Uuid
   displayName: string
   username: string
   status: StudentStatus
+  islandName: string | null
   online: boolean
   lastSeenAt: IsoTime | null
 }
@@ -50,8 +49,10 @@ export interface SetVersionSummary {
   setVersionId: Uuid
   versionNo: number
   importedAt: IsoTime
-  /** GAP: số yêu cầu/câu (hợp đồng chỉ có setVersionId, versionNo, importedAt). */
   requirementCount: number
+  code: string
+  synthetic: boolean
+  approvedBy?: string
   questionCount: number
   status: QuestionSet['status']
 }
@@ -59,7 +60,6 @@ export interface SetVersionSummary {
 export interface SetSummary {
   setId: Uuid
   title: string
-  /** GAP: mã bộ đề. */
   code: string
   versions: SetVersionSummary[]
 }
@@ -83,7 +83,6 @@ export interface CreateAssignmentInput {
   contestDurationMinutes?: number
 }
 
-/** GAP: `get_class_assignments` — bài đã giao + tiến độ. */
 export interface AssignmentSummary {
   assignmentId: Uuid
   classId: Uuid
@@ -96,6 +95,8 @@ export interface AssignmentSummary {
   createdAt: IsoTime
   contestId: Uuid | null
   studentCount: number
+  contestState: ContestState | null
+  submittedCount: number
   startedCount: number
   passedCount: number
 }
@@ -108,7 +109,6 @@ export interface ContestStateResult {
   closesAt: IsoTime | null
 }
 
-/** GAP: `get_contest` — trạng thái contest cho màn theo dõi (polling 3–5 s). */
 export interface ContestDetail extends ContestStateResult {
   contestId: Uuid
   assignmentId: Uuid
@@ -139,6 +139,7 @@ export interface ContestBoard {
 export type RequirementOutcome = 'firstTry' | 'afterRetry' | 'notMet' | 'notAttempted'
 
 export interface AssignmentReport {
+  notAttemptedCount: number
   students: {
     studentId: Uuid
     displayName: string
@@ -147,10 +148,9 @@ export interface AssignmentReport {
     combatWon: boolean
     requirements: { code: string; outcome: RequirementOutcome }[]
   }[]
-  requirements: { code: string; title: string; firstTryPct: number; afterRetryPct: number; notMetPct: number }[]
+  requirements: { code: string; title: string; firstTryPct: number; afterRetryPct: number; notMetPct: number; notAttemptedCount: number }[]
 }
 
-/** GAP: `get_class_rewards` — thưởng đã phát (vật liệu, huy hiệu) theo học sinh. */
 export interface RewardRow {
   studentId: Uuid
   displayName: string
