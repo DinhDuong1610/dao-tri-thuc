@@ -93,6 +93,8 @@ insert into matrix(relation,audience) values
     ('client_errors','server'),('pilot_events','server'),('app_config','server'),
     ('v_region_islands','class'),('v_region_buildings','class'),('v_contest_board','class');
 update matrix set expected = 3 where relation = 'ledger_entries';
+-- 20261218001800_app_config seeds config_version next to island.catalog.
+update matrix set expected = 2 where relation = 'app_config';
 grant select on matrix to anon, authenticated, service_role;
 
 select ok(c.relrowsecurity, m.relation || ' enables RLS')

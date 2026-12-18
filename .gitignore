@@ -88,3 +88,4 @@ unity/Assets/_Project/Sandbox/Perf/PerfCrowd.unity.meta
 
 *.local.json
 *.local.json.meta
+/.env.dev-accounts
