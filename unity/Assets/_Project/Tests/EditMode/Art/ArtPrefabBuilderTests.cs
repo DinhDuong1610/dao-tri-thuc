@@ -26,7 +26,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
         public void BuildAssets()
         {
             models = Directory.GetFiles(Absolute(ArtImportRules.ModelFolder), "*.fbx", SearchOption.AllDirectories)
-                .Select(path => "Assets" + path.Substring(Application.dataPath.Length).Replace(Path.DirectorySeparatorChar, '/')).ToArray();
+                .Select(path => "Assets" + path.Substring(UnityEngine.Application.dataPath.Length).Replace(Path.DirectorySeparatorChar, '/')).ToArray();
             Assert.That(models, Is.Not.Empty);
             ArtPrefabBuilder.BuildAll();
         }
@@ -600,7 +600,7 @@ namespace DaoTriThuc.Tests.EditMode.Art
                 Assert.That(colliders, Is.Empty, model);
         }
 
-        private static string Absolute(string path) => Path.Combine(Application.dataPath, path.Substring("Assets/".Length));
+        private static string Absolute(string path) => Path.Combine(UnityEngine.Application.dataPath, path.Substring("Assets/".Length));
 
         private static string Hash(string path)
         {

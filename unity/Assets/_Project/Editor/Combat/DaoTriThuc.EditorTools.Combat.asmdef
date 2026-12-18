@@ -1,0 +1,14 @@
+{
+  "name": "DaoTriThuc.EditorTools.Combat",
+  "references": [
+    "DaoTriThuc.EditorTools",
+    "DaoTriThuc.Presentation",
+    "DaoTriThuc.Domain",
+    "DaoTriThuc.Sandbox.Perf",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

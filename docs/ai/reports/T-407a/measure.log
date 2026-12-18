@@ -1,0 +1,64 @@
+Mono path[0] = 'D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Builds/Combat/CombatPlayground_Data/Managed'
+Mono config path = 'D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Builds/Combat/MonoBleedingEdge/etc'
+Found 4 interfaces on host : 0) 172.28.144.1 1) 192.168.56.1 2) 172.18.16.1 3) 192.168.1.17
+Player connection [31460]  Target information:
+
+Player connection [31460]  * "[IP] 172.28.144.1 [Port] 55000 [Flags] 2 [Guid] 1849766904 [EditorId] 66829602 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-ASOVMJ9) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Dao Tri Thuc" 
+
+Player connection [31460]  * "[IP] 192.168.56.1 [Port] 55000 [Flags] 2 [Guid] 1849766904 [EditorId] 66829602 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-ASOVMJ9) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Dao Tri Thuc" 
+
+Player connection [31460]  * "[IP] 172.18.16.1 [Port] 55000 [Flags] 2 [Guid] 1849766904 [EditorId] 66829602 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-ASOVMJ9) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Dao Tri Thuc" 
+
+Player connection [31460]  * "[IP] 192.168.1.17 [Port] 55000 [Flags] 2 [Guid] 1849766904 [EditorId] 66829602 [Version] 1048832 [Id] WindowsPlayer(2,DESKTOP-ASOVMJ9) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Dao Tri Thuc" 
+
+Player connection [31460] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.85f1 (ee7790f1426a)
+[Subsystems] Discovering subsystems at path D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Builds/Combat/CombatPlayground_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) Iris(R) Xe Graphics (ID=0xa7a0)
+    Vendor:   Intel
+    VRAM:     8028 MB
+    Driver:   31.0.101.4887
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.136 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.783100 ms
+COMBAT wave=3 ticks=1093 simHash=b0cb734d998ec27b1926007a63743b4ab5064e324343d65afc0742149dc8a294
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:123)
+DaoTriThuc.Presentation.Combat.CombatPlayground:Finish () (at D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Assets/_Project/Scripts/Presentation/Combat/CombatPlayground.cs:300)
+DaoTriThuc.Presentation.Combat.CombatPlayground:Update () (at D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Assets/_Project/Scripts/Presentation/Combat/CombatPlayground.cs:244)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 123)
+
+NullReferenceException: Object reference not set to an instance of an object.
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00018] in C:\build\output\unity\unity\Runtime\Export\Scripting\BindingsHelpers.cs:62 
+  at UnityEngine.Component.get_gameObject () [0x00006] in <58068e6484f14a738517ad7a8ca0223a>:0 
+  at DaoTriThuc.Presentation.Combat.CombatView.Dispose () [0x0000d] in D:\IT\TRAINING\UNITY\dtt-wt\T-407a-combat\unity\Assets\_Project\Scripts\Presentation\Combat\CombatView.cs:240 
+  at DaoTriThuc.Presentation.Combat.CombatPlayground.OnDestroy () [0x00000] in D:\IT\TRAINING\UNITY\dtt-wt\T-407a-combat\unity\Assets\_Project\Scripts\Presentation\Combat\CombatPlayground.cs:332 
+
+(Filename: D:/IT/TRAINING/UNITY/dtt-wt/T-407a-combat/unity/Assets/_Project/Scripts/Presentation/Combat/CombatView.cs Line: 240)
+
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+PlayerConnection::Cleanup##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797576707349,"processId":12500,"allocatedMemory":213471,"memoryLabels":[{"Default":136},{"Manager":9581},{"VFX":-104},{"GfxDevice":72},{"Serialization":520},{"JobScheduler":32768},{"String":314},{"HashMap":3584},{"PoolAlloc":192},{"VR":1792},{"Video":144},{"NativeArray":164256},{"Subsystems":96},{"CoreBusinessMetrics":120}]}
