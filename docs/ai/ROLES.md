@@ -8,9 +8,9 @@ Cập nhật 28/11/2026. Quy trình phối hợp chi tiết: [WORKFLOW.md](WORKF
 | --- | --- | --- | --- | --- |
 | **CL-1 Lead** | Claude Code, `~/.claude` | Opus 5.5, effort medium | Quản lý, lập kế hoạch, quyết định kỹ thuật, giao việc, làm việc với PM, mua/tải asset qua trình duyệt | Lead |
 | **CL-2 Integrator** | Claude Code, `CLAUDE_CONFIG_DIR=~/.claude-acc2` | Opus 5.5, effort medium | Review code, chạy test xác minh, commit, mở PR, merge vào `dev`, kiểm tra Unity Editor | Review/Release |
-| **CX-1** | Codex CLI, `CODEX_HOME=~/.codex` | `gpt-6.2-sol`, reasoning medium (P-31) | Code chính: domain C# (nội dung, tiến trình câu hỏi, PvE sim, kinh tế/đảo preview, contest) + test; từ M5: web giáo viên | Core → Web |
-| **CX-2** | Codex CLI, `CODEX_HOME=~/.codex-2` | `gpt-6.2-sol`, reasoning medium (P-31) | Backend Supabase (SQL, RLS, RPC, Edge Functions TS: chấm, thưởng, contest) + test | Backend |
-| **CX-3** | Codex CLI, `CODEX_HOME=~/.codex-3` | `gpt-6.2-sol`, reasoning medium (P-31) | Unity client: presentation, gắn UI với logic, mạng, PlayMode test, build | Client |
+| **CX-1** | Codex CLI, `CODEX_HOME=~/.codex` | `gpt-6.3-astra`, reasoning medium (PM 18/12) | Code chính: domain C# (nội dung, tiến trình câu hỏi, PvE sim, kinh tế/đảo preview, contest) + test; từ M5: web giáo viên | Core → Web |
+| **CX-2** | Codex CLI, `CODEX_HOME=~/.codex-2` | `gpt-6.3-astra`, reasoning medium (PM 18/12) | Backend Supabase (SQL, RLS, RPC, Edge Functions TS: chấm, thưởng, contest) + test | Backend |
+| **CX-3** | Codex CLI, `CODEX_HOME=~/.codex-3` | `gpt-6.3-astra`, reasoning medium (PM 18/12) | Unity client: presentation, gắn UI với logic, mạng, PlayMode test, build | Client |
 | **GM-1 Art/UX** | Gemini trong **Antigravity** + **Blender MCP** (P-32) | Gemini 4 Neon Medium | Art direction, tuyển chọn và xử lý asset, Blender, thiết kế UX, viết UI (UXML/USS), mockup | Art/UX |
 
 Lane là **mặc định**, không phải tường cứng: CL-1 được giao chéo khi một lane rảnh hoặc hết hạn mức, nhưng phải ghi rõ vùng file sở hữu trong task.
