@@ -1412,7 +1412,7 @@
   },
   "island": {
     "schemaVersion": 1,
-    "configVersion": "0.3.0",
+    "configVersion": "0.3.1",
     "status": "pm-approved-2026-11-28; grid 24x14 pm-approved-2026-12-10",
     "docs": "docs/design/GAME_RULES.md#6",
     "grid": {
@@ -1752,8 +1752,7 @@
         "max": 1,
         "movable": true,
         "storable": true,
-        "edgeOnly": true,
-        "requiresBuilding": "dock",
+        "requiresAdjacentBuilding": "dock",
         "levels": [
           {
             "level": 1,

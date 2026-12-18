@@ -1,7 +1,7 @@
 -- D-30. Same standard layout and name blocklist as the previous snapshot.
 update public.app_config set value=$catalog${
   "schemaVersion": 1,
-  "configVersion": "0.3.0",
+  "configVersion": "0.3.1",
   "status": "pm-approved-2026-11-28; grid 24x14 pm-approved-2026-12-10",
   "docs": "docs/design/GAME_RULES.md#6",
   "grid": { "cols": 24, "rows": 14, "cellMm": 2000 },
@@ -33,7 +33,7 @@ update public.app_config set value=$catalog${
     { "type": "forge", "category": "prestige", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "minTownHallLevel": 2, "levels": [{ "level": 1, "cost": 60 }, { "level": 2, "cost": 50 }, { "level": 3, "cost": 90 }] },
     { "type": "windmill", "category": "prestige", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 45 }] },
     { "type": "fountain", "category": "decor", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 30 }] },
-    { "type": "dock_grand", "category": "prestige", "footprint": [2, 4], "max": 1, "movable": true, "storable": true, "edgeOnly": true, "requiresBuilding": "dock", "levels": [{ "level": 1, "cost": 90 }] },
+    { "type": "dock_grand", "category": "prestige", "footprint": [2, 4], "max": 1, "movable": true, "storable": true, "requiresAdjacentBuilding": "dock", "levels": [{ "level": 1, "cost": 90 }] },
     { "type": "statue", "category": "decor", "footprint": [1, 1], "max": 2, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 20 }] },
     { "type": "torch", "category": "decor", "footprint": [1, 1], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] },
     { "type": "fence_long", "category": "decor", "footprint": [1, 2], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] },
@@ -52,7 +52,7 @@ declare
     u uuid:=auth.uid(); cid uuid; k uuid; prior public.command_log; digest text;
     land public.islands; b public.buildings; cfg jsonb; spec jsonb;
     cmd jsonb:=p->'command'; op text:=cmd->>'kind'; price int:=0; funds int;
-    old_rank bigint; new_rank bigint; result jsonb; entry jsonb; name_in text;
+    old_rank bigint; new_rank bigint; result jsonb; entry jsonb; name_in text; missing_type text;
 begin
     perform from public.students where id=u for update;
     cid:=app.student_class();
@@ -101,10 +101,6 @@ begin
                 select from public.buildings where island_id=land.id and type='town_hall'
                     and level>=(spec->>'minTownHallLevel')::int
             ) then perform app.reject('LEVEL_CAP',null,price); end if;
-            -- Stored buildings still count as owned.
-            if spec->>'requiresBuilding' is not null and not exists(
-                select from public.buildings where island_id=land.id and type=spec->>'requiresBuilding'
-            ) then perform app.reject('MISSING_PREREQUISITE',spec->>'requiresBuilding',price); end if;
             insert into public.buildings(island_id,type,level,stored,invested)
                 values(land.id,b.type,1,true,price) returning * into b;
             cmd:=cmd||jsonb_build_object('buildingId',b.id);
@@ -131,6 +127,22 @@ begin
             perform app.place_buildings(land.id,cfg,jsonb_build_array(cmd),op,price);
         end if;
     else perform app.reject('VALIDATION_FAILED');
+    end if;
+    if op in ('build','store','place_stored','move','rotate','save_layout') then
+        -- Half-open ranges must touch on one axis and overlap on the other.
+        with placed as (
+            select t.type, c.item->>'requiresAdjacentBuilding' as required_type,
+                int4range(cell_x,cell_x+(c.item->'footprint'->>(rotation%2))::int) as xs,
+                int4range(cell_y,cell_y+(c.item->'footprint'->>(1-rotation%2))::int) as ys
+            from public.buildings t join jsonb_array_elements(cfg->'catalog') as c(item) on c.item->>'type'=t.type
+            where t.island_id=land.id and not t.stored
+        )
+        select a.required_type into missing_type from placed a
+        where a.required_type is not null and not exists (
+            select from placed d where d.type=a.required_type
+                and ((a.xs -|- d.xs and a.ys && d.ys) or (a.ys -|- d.ys and a.xs && d.xs))
+        ) limit 1;
+        if found then perform app.reject('MISSING_PREREQUISITE',missing_type,price); end if;
     end if;
     if funds<price then perform app.reject('INSUFFICIENT_MATERIALS',null,price); end if;
     if price>0 then

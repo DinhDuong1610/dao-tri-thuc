@@ -48,6 +48,9 @@ namespace DaoTriThuc.Tests.Island
                             command.GetProperty("rotation").GetInt32()),
                         "upgrade" => new Upgrade(Id()),
                         "repair" => new Repair(Id()),
+                        "place_stored" => new PlaceStored(new Placement(Id(),
+                            new GridCell(command.GetProperty("cell")[0].GetInt32(), command.GetProperty("cell")[1].GetInt32()),
+                            command.GetProperty("rotation").GetInt32())),
                         "store" => new Store(Id()),
                         _ => throw new FormatException(kind)
                     };
@@ -96,23 +99,24 @@ namespace DaoTriThuc.Tests.Island
         }
 
         [Test]
-        public void GrandDockNeedsOwnedDockAndFreeEdgeOnPlacement()
+        public void GrandDockNeedsAnEdgeSharedWithAPlacedDock()
         {
-            // The standard layout has only isolated one-cell gaps in its perimeter.
-            var config = Combat.CombatFixture.ReadConfig();
-            config["layouts"]![0]!["wallCells"]!.AsArray().Clear();
-            var rules = IslandRules.Parse(Read("config/island.json"), config.ToJsonString());
-            var state = rules.Starting;
-            IslandPreview Apply(IslandCommand command) => rules.Preview(state, _wallet, state.Version, command);
-            var grand = new Build("grand", "dock_grand", new GridCell(12, 0));
+            var state = _rules.Starting;
+            IslandPreview Apply(IslandCommand command) => _rules.Preview(state, _wallet, state.Version, command);
+            var grand = new Build("grand", "dock_grand", new GridCell(8, 2));
             Assert.That(Apply(grand).Error, Is.EqualTo("MISSING_PREREQUISITE"));
             state = Apply(new Build("dock", "dock", new GridCell(8, 0), 1)).Island;
-            state = Apply(new Store("dock")).Island;
             state = Apply(grand).Island;
             Assert.That(state.BuildScore, Is.EqualTo(170));
+            Assert.That(Apply(new Store("dock")).Error, Is.EqualTo("MISSING_PREREQUISITE"));
+            var layout = state.Buildings.Select(item => new Placement(item.Id,
+                item.Id == "grand" ? new GridCell(9, 2) : item.Cell!.Value, item.Rotation)).ToArray();
+            Assert.That(Apply(new SaveLayout(layout)).Error, Is.EqualTo("MISSING_PREREQUISITE"));
             state = Apply(new Store("grand")).Island;
-            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(12, 3), 1))).Reason, Is.EqualTo("not_edge"));
-            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(12, 0), 1))).Valid, Is.True);
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(9, 2), 1))).Reason, Is.EqualTo("dock"));
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(7, 2), 1))).Valid, Is.True);
+            state = Apply(new Store("dock")).Island;
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(8, 2), 0))).Reason, Is.EqualTo("dock"));
         }
 
         [Test]
