@@ -66,6 +66,9 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-604b | UI vòng 2: skeleton tải, màn lỗi server, ô PIN | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-604b.md | Done | PR #94; vòng 2 Codex tự chạy Unity (D-31): EditMode 286/1, Release đạt; CL-1 tự duyệt 19/12 |
 | T-601 | Hướng dẫn soạn đề + mẫu CSV + bộ list | subagent CL-1 | – | BACKLOG T-601 | Done | PR #93; unittest 31 OK, validator PASS |
 | T-606 | Gói zip Windows + hướng dẫn cài phòng máy + hotfix | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-606.md | Done | PR #95; chưa có ISCC (.exe); nợ: zip dùng `\` (CreateFromDirectory .NET Framework) |
+| T-430 | Đảo: chọn model, kéo-thả bằng chuột, tooltip thay nhãn | CX-3 (hồ sơ 1) | `dtt-wt/T-430-interact` | docs/ai/tasks/T-430.md | Assigned | D-32 |
+| T-431 | Camera tự do (đảo/khu vực/trận) + biển tên đảo ở khu vực | CX-2 (hồ sơ 2) | `dtt-wt/T-431-camera` | docs/ai/tasks/T-431.md | Assigned | D-32 |
+| T-432 | Trận: thuyền đổ bộ chở quái từ biển vào | sau T-431 | – | – | Planned | D-32 |
 | T-414 | Sự kiện pilot + lỗi client (RPC, hàng đợi client) | CX-2 (hồ sơ 2) | `dtt-wt/T-414-telemetry` | docs/ai/tasks/T-414.md | Done | PR #88; CI xanh; Unity EditMode 246/1; nối Presentation để sau; CL-1 tự duyệt 18/12 |
 | T-407a | Hiển thị trận v2 theo sim: cảnh `CombatPlayground` chơi được (triển khai tối giản, VAT đám đông, công trình hư, ảnh 3 đợt, simHash khớp vector) | CX-3 | `dtt-wt/T-407a-combat` | docs/ai/tasks/T-407a.md | Done | PR #70; EditMode 158/1 skip, PlayMode 1/1; simHash 3 đợt khớp vector; fps đợt 3 TB 1893/1% 455 (máy dev); CL-1 tự duyệt 18/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
