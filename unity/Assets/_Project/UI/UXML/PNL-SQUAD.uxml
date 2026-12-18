@@ -13,7 +13,7 @@
         </ui:VisualElement>
 
         <ui:VisualElement class="pnl-squad__identity">
-            <ui:VisualElement name="img-squad-portrait" class="pnl-squad__portrait pt-robot-archer-lv1" picking-mode="Ignore" />
+            <ui:VisualElement name="img-squad-portrait" class="pnl-squad__portrait pt-robot-guard-lv1" picking-mode="Ignore" />
             <ui:VisualElement class="pnl-squad__meta">
                 <ui:Label name="lbl-squad-name" text="Tiểu đội Cận vệ" class="t-h2 pnl-squad__name" />
                 <ui:Label name="lbl-squad-role" text="Cận chiến · Máu cao, giữ chân quái" class="t-caption pnl-squad__role" />
