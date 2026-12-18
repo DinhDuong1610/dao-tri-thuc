@@ -17,9 +17,9 @@
             </ui:VisualElement>
 
             <ui:VisualElement class="scr-login__field">
-                <ui:Label text="Mật khẩu / Mã PIN" class="t-caption scr-login__label" />
+                <ui:Label text="Mã PIN" class="t-caption scr-login__label" />
                 <ui:VisualElement class="scr-login__password-row">
-                    <ui:TextField name="txt-password" value="" password="true" placeholder-text="Nhập mật khẩu hoặc PIN" max-length="32" class="scr-login__input scr-login__password-input" />
+                    <ui:TextField name="txt-password" value="" password="true" placeholder-text="Nhập mã PIN gồm 4–6 chữ số" max-length="6" class="scr-login__input scr-login__password-input" />
                     <ui:Button name="btn-toggle-password" text="Hiện" class="c-btn c-btn--ghost scr-login__toggle-pw" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -34,7 +34,7 @@
             <ui:VisualElement class="scr-login__footer">
                 <ui:VisualElement class="scr-login__help-row">
                     <ui:VisualElement class="c-icon ic-info scr-login__help-icon" picking-mode="Ignore" />
-                    <ui:Label text="Quên mật khẩu? Em hỏi thầy cô để đặt lại nhé." class="t-caption scr-login__help-text" />
+                    <ui:Label text="Quên mã PIN? Em hỏi thầy cô để đặt lại nhé." class="t-caption scr-login__help-text" />
                 </ui:VisualElement>
                 <ui:Label name="lbl-version" text="Phiên bản 0.1.0" class="t-caption scr-login__version" />
             </ui:VisualElement>

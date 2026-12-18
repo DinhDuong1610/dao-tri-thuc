@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "file": "Assets/_Project/UI/UXML/Components/RegionLoading.uxml",
+      "elements": [
+        { "name": "region-loading", "type": "VisualElement" }
+      ]
+    },
+    {
       "file": "Assets/_Project/UI/UXML/Components/Hud.uxml",
       "elements": [
         { "name": "chip-material", "type": "VisualElement" },

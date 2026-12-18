@@ -37,6 +37,7 @@ namespace DaoTriThuc.Presentation.App
         PilotFlow pilot;
         Task signingOut = Task.CompletedTask;
         Label pendingLabel;
+        const int LoadingDelayMs = 200;
         int reconnectCount;
 
         Guid? CurrentStudent() => session.Load() != null && Guid.TryParse(student?.Id, out var id) ? id : null;
@@ -127,6 +128,8 @@ namespace DaoTriThuc.Presentation.App
             root.schedule.Execute(() => pilot?.Retry()).Every(60000);
             Page("SCR-BOOT");
             Show(page, "btn-retry", false);
+            Show(page, "bar-loading", false);
+            Show(page, "lbl-status", false);
             string combat = File.ReadAllText(Path.Combine(content, "config/combat.json"));
             config = CombatConfig.Parse(combat);
             rules = IslandRules.Parse(File.ReadAllText(Path.Combine(content, "config/island.json")), combat);
@@ -137,7 +140,7 @@ namespace DaoTriThuc.Presentation.App
                 : args.ElementAtOrDefault(index + 1);
             if (backend != "mock" && backend != "supabase")
             {
-                Set(page, "lbl-status", "Hãy chọn -backend mock hoặc -backend supabase.");
+                BootError("Hãy chọn -backend mock hoặc -backend supabase.");
                 return;
             }
             if (backend == "mock")
@@ -145,30 +148,52 @@ namespace DaoTriThuc.Presentation.App
             else
 #endif
             {
-                try
-                {
-                    var path = Path.Combine(Path.GetDirectoryName(UnityEngine.Application.dataPath), "supabase.json");
+                var path = Path.Combine(Path.GetDirectoryName(UnityEngine.Application.dataPath), "supabase.json");
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                    if (!File.Exists(path)) path = Path.Combine(UnityEngine.Application.streamingAssetsPath, "supabase.local.json");
+                if (!File.Exists(path)) path = Path.Combine(UnityEngine.Application.streamingAssetsPath, "supabase.local.json");
 #endif
-                    var settings = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
-                    api = new SupabaseBackendClient((string)settings["url"], (string)settings["anonKey"],
-                        ClientVersion, new UnityWebRequestTransport(), session, config.ConfigVersion);
-                }
-                catch (Exception ex) when (ex is InvalidCastException or IOException or JsonException or ArgumentException or UnauthorizedAccessException)
-                {
-                    Set(page, "lbl-status", "Thiếu hoặc sai supabase.json cạnh tệp chạy. Hãy kiểm tra url và anonKey.");
-                    return;
-                }
+                if (!ConfigureServer(path)) return;
             }
-            Run(async () =>
-            {
-                await api.GetAppConfigAsync(new(), Token);
-                Login();
-            });
+            Run(CheckServer);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (mock != null) BeginCapture();
 #endif
+        }
+
+        bool ConfigureServer(string path)
+        {
+            try
+            {
+                var settings = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
+                if (settings["url"]?.Type != Newtonsoft.Json.Linq.JTokenType.String ||
+                    settings["anonKey"]?.Type != Newtonsoft.Json.Linq.JTokenType.String)
+                    throw new JsonException();
+                api = new SupabaseBackendClient((string)settings["url"], (string)settings["anonKey"],
+                    ClientVersion, new UnityWebRequestTransport(), session, config.ConfigVersion);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or JsonException or ArgumentException or UnauthorizedAccessException)
+            {
+                ConfigurationError();
+                return false;
+            }
+        }
+
+        async Task CheckServer()
+        {
+            await api.GetAppConfigAsync(new(), Token);
+            Login();
+        }
+
+        void ConfigurationError() =>
+            BootError("Thiếu hoặc sai tệp supabase.json cạnh tệp chạy. Em nhờ thầy cô kiểm tra url và anonKey rồi mở lại game nhé.");
+
+        void BootError(string message)
+        {
+            Page("SCR-BOOT");
+            Show(page, "bar-loading", false);
+            Show(page, "btn-retry", false);
+            Set(page, "lbl-status", message);
         }
 
         void OnDestroy()
@@ -189,13 +214,13 @@ namespace DaoTriThuc.Presentation.App
             return element;
         }
 
-        VisualElement Tree(string id)
+        VisualElement Tree(string id, VisualElement parent = null)
         {
             var tree = Templates.Single(t => t.name == id).Instantiate();
             tree.name = id;
             tree.StretchToParentSize();
             tree.pickingMode = PickingMode.Ignore;
-            root.Add(tree);
+            (parent ?? root).Add(tree);
             return tree;
         }
 
@@ -300,14 +325,23 @@ namespace DaoTriThuc.Presentation.App
             if (Busy || !this) return;
             Busy = true;
             var waiting = pendingLabel = new Label("Đang lưu…");
-            if (polling) waiting.style.display = DisplayStyle.None;
-            else if (ScreenId == "SCR-LOGIN") waiting.text = "Đang vào đảo…";
+            waiting.style.display = DisplayStyle.None;
+            if (ScreenId == "SCR-LOGIN") waiting.text = "Đang vào đảo…";
             waiting.style.position = Position.Absolute;
             waiting.style.top = 12;
             waiting.style.left = Length.Percent(45);
             waiting.style.backgroundColor = Color.black;
             waiting.style.color = Color.white;
             root.Add(waiting);
+            if (!polling) waiting.schedule.Execute(() =>
+            {
+                if (ScreenId == "SCR-BOOT")
+                {
+                    Show(page, "bar-loading", true);
+                    Show(page, "lbl-status", true);
+                }
+                else waiting.style.display = DisplayStyle.Flex;
+            }).StartingIn(LoadingDelayMs);
             waiting.schedule.Execute(() => waiting.text = "Mạng hơi chậm, em chờ chút nhé.").StartingIn(8000);
             root.SetEnabled(false);
             try
@@ -331,13 +365,39 @@ namespace DaoTriThuc.Presentation.App
                 if (student == null) _ = AnonymousError(code);
                 else pilot?.Error(ScreenId, code);
                 if (route != "OVL-RECONNECT") finishing = false;
+                if (ScreenId == "SCR-BOOT" && route != "update")
+                {
+                    if (error?.HttpStatus is 401 or 403 or 404) { ConfigurationError(); return; }
+                    BootError(route == "OVL-RECONNECT"
+                        ? "Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé."
+                        : Message(code));
+                    Show(page, "btn-retry", true);
+                    Bind(page, "btn-retry", () =>
+                    {
+                        Show(page, "btn-retry", false);
+                        Show(page, "lbl-status", false);
+                        Set(page, "lbl-status", "Đang kiểm tra kết nối máy chủ…");
+                        Run(CheckServer);
+                    });
+                    return;
+                }
+                if (ScreenId == "SCR-LOGIN" && student == null && route == "OVL-TOAST" && error != null)
+                {
+                    LoginFailure(error);
+                    return;
+                }
                 switch (route)
                 {
                     case "OVL-RECONNECT":
                         if (ScreenId == "SCR-CONTEST") Set(page, "lbl-time-left", "Đang đồng bộ…");
                         var dialog = Tree(route);
+                        if (ScreenId == "SCR-LOGIN")
+                        {
+                            Need<Button>(dialog, "btn-retry-now").Q<Label>().text = "THỬ LẠI";
+                        }
                         Set(dialog, "lbl-reconnect-detail",
-                            $"Mất kết nối · Lần thử {++reconnectCount}. Bài em đã nộp vẫn được giữ.");
+                            ScreenId == "SCR-LOGIN" ? "Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé." :
+                                $"Mất kết nối · Lần thử {++reconnectCount}. Bài em đã nộp vẫn được giữ.");
                         var previous = overlay;
                         overlay = dialog;
                         page.SetEnabled(false);
@@ -365,9 +425,7 @@ namespace DaoTriThuc.Presentation.App
                         Show(page, "lbl-error", true);
                         break;
                     case "update":
-                        Page("SCR-BOOT");
-                        Set(page, "lbl-status", Message(code));
-                        Show(page, "btn-retry", false);
+                        BootError("Cần cập nhật. " + Message(code));
                         break;
                     case "reload":
                         root.schedule.Execute(() => { if (ScreenId == "SCR-PVE") Run(Resume); else Run(Island); });

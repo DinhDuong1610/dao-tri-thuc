@@ -41,7 +41,9 @@ namespace DaoTriThuc.Presentation.App
             }
         }
 
-        async Task LoadContest(string id)
+        Task LoadContest(string id) => WithLoading("SCR-CONTEST", "Đang tải contest…", () => LoadContestData(id));
+
+        async Task LoadContestData(string id)
         {
             var items = await api.GetMissionsAsync(new(), Token);
             var item = items.Items.Where(i => i.Contest != null && (id == null || i.Contest.ContestId == id))
