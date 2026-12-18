@@ -259,3 +259,5 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 - 18/12: PM yêu cầu chạy song song nhiều luồng; PM duyệt hồ sơ Codex 3 dùng `gpt-6.2-sol` (hồ sơ 1, 2 dùng astra). Luồng: hồ sơ 1 T-401 (client), hồ sơ 2 T-301 (backend, cần PM bấm Yes UAC), hồ sơ 3 T-501 (web), GM-1 việc riêng.
 - 18/12: PM: **không dùng hồ sơ Codex 3** (tài khoản chỉ có model cũ); **tập trung game Unity, web giáo viên để sau** (T-501 tạm dừng). Hồ sơ 1: T-205c; hồ sơ 2: T-301 backend.
 - 18/12: Đổi `content/config/*.json` → chạy `python tools/backend/sync-config.py` (bundle Edge Function) và chạy lại EditMode Unity (replay test).
+- 18/12: Build game: `tools/build/build.ps1 -Config Development|Release -Out <thư mục trống>` (xem `docs/tech/BUILD.md`); Release tự kiểm không có mock. Code tính năng thật không được bọc `#if UNITY_EDITOR || DEVELOPMENT_BUILD`.
+- 18/12: Nhánh Unity tạo trước khi nhánh khác merge → gộp `dev` và chạy lại EditMode + build Release trước khi merge.
