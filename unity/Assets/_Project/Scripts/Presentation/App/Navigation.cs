@@ -13,7 +13,10 @@ namespace DaoTriThuc.Presentation.App
     {
         void Login()
         {
-            session.Clear();
+            signingOut = EndPilot();
+            retry = null;
+            finishing = false;
+            reconnectCount = 0;
             replayOrigin = null;
             tutorialStep = 0;
             Result = null;
@@ -31,18 +34,33 @@ namespace DaoTriThuc.Presentation.App
             });
         }
 
-        public void SignIn(string name, string pin) => Run(async () =>
+        public void SignIn(string name, string pin)
         {
-            var login = await api.LoginAsync(new(name, pin, ClientVersion), Token);
-            session.Save(login.Session);
-            student = login.Student;
-            home = await api.GetIslandAsync(new(student.Id), Token);
+            bool authenticated = false;
+            Run(async () =>
+            {
+                await signingOut;
+                if (!authenticated)
+                {
+                    var login = await api.LoginAsync(new(name, pin, ClientVersion), Token);
+                    session.Save(login.Session);
+                    student = login.Student;
+                    authenticated = true;
+                    StartPilot();
+                }
+                await LoadHome();
+            });
+        }
+
+        async Task LoadHome()
+        {
+            if (!await ReadHome(() => Run(LoadHome))) return;
             if (home.Name != null) { await Region(); return; }
             var prompt = Open("OVL-ISLAND-NAME");
             Need<TextField>(prompt, "txt-island-name").value = "";
             Show(prompt, "lbl-name-error", false);
             Bind(prompt, "btn-save-name", () => Rename(Need<TextField>(prompt, "txt-island-name").value));
-        });
+        }
 
         public void Rename(string name) => SendIsland(new("rename", Name: name), Region);
 
@@ -156,6 +174,7 @@ namespace DaoTriThuc.Presentation.App
 
         async Task Region()
         {
+            pendingLabel.text = "Đang tải khu vực lớp…";
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
             Page("SCR-REGION");
             Ocean();
@@ -191,7 +210,10 @@ namespace DaoTriThuc.Presentation.App
                 BindRank(rank, row);
                 rank.RegisterCallback<ClickEvent>(_ => VisitIsland());
             }
+            if (!snapshot.Islands.Any(i => i.StudentId != student.Id))
+                ranks.Add(new Label(vi["scr-region.lbl-empty.text"]));
             var feed = Empty(page, "list-activity");
+            if (!snapshot.Events.Any()) feed.Add(new Label(vi["region.noActivity"]));
             foreach (var e in snapshot.Events.Reverse())
                 feed.Add(new Label(e.DisplayName + " · " + (e.Kind switch
                 {
@@ -241,7 +263,13 @@ namespace DaoTriThuc.Presentation.App
         MissionItem mission;
         async Task Missions()
         {
+            pendingLabel.text = "Đang tải nhiệm vụ…";
             var items = await api.GetMissionsAsync(new(), Token);
+            ShowMissions(items);
+        }
+
+        void ShowMissions(GetMissionsResponse items)
+        {
             Page("SCR-MISSIONS");
             page.Q<Label>(className: "scr-missions__title").text = "DANH SÁCH NHIỆM VỤ";
             page.Q<Label>(className: "c-chip__value").text = home.Balance.ToString();
@@ -264,7 +292,8 @@ namespace DaoTriThuc.Presentation.App
                     Set(card, "lbl-state", m.ActiveAttemptId != null ? "Tiếp tục" : done ? "Đã xong" : "Sẵn sàng");
                     Set(card, "lbl-reward-learn", m.LearningRewardClaimed ? "Đã nhận" : "Chưa nhận");
                     Set(card, "lbl-reward-combat", m.CombatRewardClaimed ? "Đã nhận" : "Chưa nhận");
-                    card.Q<Label>(className: "c-mission-card__practice").text = "";
+                    card.Q<Label>(className: "c-mission-card__practice").text =
+                        m.PracticeAvailable ? "Luyện tập" : "";
                     Bind(card, "btn-open", () => Preview(m));
                 }
                 foreach (var item in items.Items.Where(i => i.Contest != null &&
@@ -287,10 +316,11 @@ namespace DaoTriThuc.Presentation.App
                     Bind(card, "btn-open", () => Run(() => LoadContest(item.Contest.ContestId)));
                 }
                 Show(page, "lbl-empty", list.childCount == 0);
+                Show(page, "list-missions", list.childCount != 0);
             }
             Bind(page, "tab-open", () => Tab(false));
             Bind(page, "tab-done", () => Tab(true));
-            Tab(!items.Items.Any(i => i.Contest == null ? !i.LearningRewardClaimed :
+            Tab(items.Items.Count > 0 && !items.Items.Any(i => i.Contest == null ? !i.LearningRewardClaimed :
                 i.Contest.State != "finalized" || i.Contest.MakeupAvailable || i.ActiveAttemptId != null));
         }
 

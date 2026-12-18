@@ -34,6 +34,40 @@ namespace DaoTriThuc.Presentation.App
         FullMockBackend mock;
 #endif
         IBackendClient api;
+        PilotFlow pilot;
+        Task signingOut = Task.CompletedTask;
+        Label pendingLabel;
+        int reconnectCount;
+
+        Guid? CurrentStudent() => session.Load() != null && Guid.TryParse(student?.Id, out var id) ? id : null;
+
+        void StartPilot()
+        {
+            if (pilot != null || api is ITelemetry || CurrentStudent() is not Guid id) return;
+            try
+            {
+                pilot = PilotFlow.Create(Path.Combine(UnityEngine.Application.persistentDataPath, "pilot"),
+                    id, CurrentStudent, api);
+                pilot.StartSession();
+            }
+            catch (Exception) { pilot = null; }
+        }
+
+        async Task EndPilot()
+        {
+            var previous = pilot;
+            pilot = null;
+            if (previous != null) await previous.EndSession();
+            session.Clear();
+            student = null;
+        }
+
+        async Task AnonymousError(string code)
+        {
+            try { await api.LogClientErrorAsync(new(ClientVersion, ScreenId, code, ""), Token); }
+            catch (Exception) { }
+        }
+
         CombatConfig config;
         IslandRules rules;
         StudentProfile student;
@@ -90,6 +124,7 @@ namespace DaoTriThuc.Presentation.App
 #endif
             vi = JsonConvert.DeserializeObject<Dictionary<string, string>>(Vietnamese.text);
             InitializeOptions();
+            root.schedule.Execute(() => pilot?.Retry()).Every(60000);
             Page("SCR-BOOT");
             Show(page, "btn-retry", false);
             string combat = File.ReadAllText(Path.Combine(content, "config/combat.json"));
@@ -141,6 +176,7 @@ namespace DaoTriThuc.Presentation.App
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             UnityEngine.Application.logMessageReceived -= AbortCapture;
 #endif
+            _ = pilot?.EndSession(quit: true);
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -259,12 +295,13 @@ namespace DaoTriThuc.Presentation.App
         }
 
         void Run(Func<Task> work) => _ = Execute(work);
-        async Task Execute(Func<Task> work, bool polling = false)
+        async Task Execute(Func<Task> work, bool polling = false, bool recovering = false)
         {
             if (Busy || !this) return;
             Busy = true;
-            var waiting = new Label("Đang lưu…");
+            var waiting = pendingLabel = new Label("Đang lưu…");
             if (polling) waiting.style.display = DisplayStyle.None;
+            else if (ScreenId == "SCR-LOGIN") waiting.text = "Đang vào đảo…";
             waiting.style.position = Position.Absolute;
             waiting.style.top = 12;
             waiting.style.left = Length.Percent(45);
@@ -273,7 +310,16 @@ namespace DaoTriThuc.Presentation.App
             root.Add(waiting);
             waiting.schedule.Execute(() => waiting.text = "Mạng hơi chậm, em chờ chút nhé.").StartingIn(8000);
             root.SetEnabled(false);
-            try { await work(); }
+            try
+            {
+                await work();
+                if (recovering)
+                {
+                    reconnectCount = 0;
+                    pilot?.Reconnected();
+                    Toast("Đã kết nối lại.");
+                }
+            }
             catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
             catch (Exception ex)
             {
@@ -282,12 +328,16 @@ namespace DaoTriThuc.Presentation.App
                 string code = error?.Code ?? (ex is IOException or TimeoutException ? "NETWORK" : "CLIENT");
                 string route = error?.HttpStatus >= 500 ? "OVL-RECONNECT" : Route(code);
                 if (code == "CLIENT") Debug.LogException(ex);
-                _ = api.LogClientErrorAsync(new(ClientVersion, ScreenId, code, ""), Token);
+                if (student == null) _ = AnonymousError(code);
+                else pilot?.Error(ScreenId, code);
+                if (route != "OVL-RECONNECT") finishing = false;
                 switch (route)
                 {
                     case "OVL-RECONNECT":
                         if (ScreenId == "SCR-CONTEST") Set(page, "lbl-time-left", "Đang đồng bộ…");
                         var dialog = Tree(route);
+                        Set(dialog, "lbl-reconnect-detail",
+                            $"Mất kết nối · Lần thử {++reconnectCount}. Bài em đã nộp vẫn được giữ.");
                         var previous = overlay;
                         overlay = dialog;
                         page.SetEnabled(false);
@@ -303,13 +353,17 @@ namespace DaoTriThuc.Presentation.App
                         {
                             retry = null;
                             Dismiss();
-                            if (runner != null) Run(Resume);
-                            else Run(work);
+                            // A lost finish response may already have closed the attempt.
+                            _ = Execute(finishing ? FinishMission : runner != null ? Resume : work, recovering: true);
                         };
                         Bind(dialog, "btn-retry-now", RetryConnection);
                         Bind(dialog, "btn-quit", () => { Dismiss(); Login(); });
                         break;
-                    case "SCR-LOGIN": Login(); break;
+                    case "SCR-LOGIN":
+                        Login();
+                        Set(page, "lbl-error", vi["login.error.session_expired"]);
+                        Show(page, "lbl-error", true);
+                        break;
                     case "update":
                         Page("SCR-BOOT");
                         Set(page, "lbl-status", Message(code));
@@ -345,6 +399,7 @@ namespace DaoTriThuc.Presentation.App
             finally
             {
                 Busy = false;
+                pendingLabel = null;
                 waiting.RemoveFromHierarchy();
                 root.SetEnabled(true);
             }

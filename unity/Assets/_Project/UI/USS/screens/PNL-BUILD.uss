@@ -142,3 +142,45 @@
     font-size: 16px;
     -unity-text-align: middle-left;
 }
+
+.build-card {
+    height: auto;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.build-icon {
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.build-info {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.build-status {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-panel-inset);
+}
+
+.build-status .c-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+}
+
+.build-status Label {
+    font-size: 15px;
+    color: white;
+}
+
+.build-status--ready { background-color: var(--color-success-bg); }
+.build-status--short { background-color: var(--color-error-bg); }
+.build-status--locked Label { color: var(--color-warning); }
+.build-status--limit Label { color: var(--color-text-muted); }
