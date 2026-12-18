@@ -251,7 +251,8 @@ namespace DaoTriThuc.Infrastructure.Mock
             var rows = new List<ContestRow>();
             var a = Scored;
             if (a != null)
-                rows.Add(new ContestRow(0, Student, _names[0], _name, _contest.Result(a.Id).Score, _badges.SingleOrDefault()?.Tier));
+                rows.Add(new ContestRow(0, Student, _names[0], _name ?? "Đảo của " + _names[0],
+                    _contest.Result(a.Id).Score, _badges.SingleOrDefault()?.Tier));
             if (_peerAttempt != null)
                 rows.Add(new ContestRow(0, Id(2), _names[1], Island(2).Name, _contest.Result(_peerAttempt).Score, _peerBadge?.Tier));
             if (_demoPeers)

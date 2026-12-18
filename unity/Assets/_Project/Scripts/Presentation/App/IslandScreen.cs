@@ -152,12 +152,15 @@ namespace DaoTriThuc.Presentation.App
             b.Id, b.Type, b.Level, b.Stored ? null : new GridCell(b.Cell[0], b.Cell[1]), b.Rotation, 0,
             Enum.Parse<StructureRepairStatus>(b.Status, true), b.RepairCost)));
 
+        public static GetIslandResponse HomeAfterCommand(IslandCommandResponse response) =>
+            response.Island with { Balance = response.Balance };
+
         void SendIsland(Command command, Func<Task> next = null)
         {
             var request = new IslandCommandRequest(Key(), home.LayoutVersion, command);
             Run(async () =>
             {
-                home = (await api.IslandCommandAsync(request, Token)).Island;
+                home = HomeAfterCommand(await api.IslandCommandAsync(request, Token));
                 if (next != null) await next();
                 else RenderHome();
             });
@@ -374,7 +377,7 @@ namespace DaoTriThuc.Presentation.App
                 while (index < damaged.Length)
                 {
                     var req = new IslandCommandRequest(keys[index], home.LayoutVersion, new("repair", BuildingId: damaged[index].Id));
-                    home = (await api.IslandCommandAsync(req, Token)).Island;
+                    home = HomeAfterCommand(await api.IslandCommandAsync(req, Token));
                     index++;
                 }
                 RenderHome();
