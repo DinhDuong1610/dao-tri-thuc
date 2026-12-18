@@ -44,7 +44,8 @@ namespace DaoTriThuc.Presentation.App
             state = await api.GetAttemptStateAsync(new(start.AttemptId), Token);
             if (state.State != "active")
             {
-                if (start.Mode == "contest") await Contest();
+                if (start.Mode == "contest" && state.State == "locked") LockedContestResult();
+                else if (start.Mode == "contest") await LoadContest(mission.Contest.ContestId);
                 else await Island();
                 return;
             }

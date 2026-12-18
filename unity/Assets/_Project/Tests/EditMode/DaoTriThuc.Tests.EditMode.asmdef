@@ -7,6 +7,8 @@
     "DaoTriThuc.Infrastructure",
     "DaoTriThuc.Presentation",
     "DaoTriThuc.EditorTools",
+    "DaoTriThuc.EditorTools.Build",
+    "DaoTriThuc.Infrastructure.Mock",
     "DaoTriThuc.EditorTools.Beauty",
     "DaoTriThuc.Sandbox.Perf",
     "UnityEngine.TestRunner",

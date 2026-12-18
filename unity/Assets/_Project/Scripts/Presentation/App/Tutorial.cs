@@ -1,5 +1,4 @@
-﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace DaoTriThuc.Presentation.App
@@ -135,4 +134,3 @@ namespace DaoTriThuc.Presentation.App
         }
     }
 }
-#endif

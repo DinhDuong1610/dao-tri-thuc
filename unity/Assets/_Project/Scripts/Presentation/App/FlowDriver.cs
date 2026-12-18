@@ -268,6 +268,18 @@ namespace DaoTriThuc.Presentation.App
                 Run(Contest);
                 Expect("SCR-CONTEST");
                 yield return Frame("Contest");
+                mock.OpenContest(demoPeers: true);
+                Run(Contest);
+                Expect("SCR-CONTEST");
+                if (Need<Label>(page, "lbl-contest-state").text != "Đang mở")
+                    throw new InvalidOperationException("Contest did not open.");
+                yield return Frame("ContestOpen");
+                mock.CloseContest();
+                Run(Contest);
+                Expect("SCR-CONTEST");
+                if (Need<Label>(page, "lbl-contest-state").text != "Đã đóng · Đã chốt")
+                    throw new InvalidOperationException("Contest was not finalized.");
+                yield return Frame("ContestClosed");
                 GoHome();
                 Expect("SCR-ISLAND");
                 // Use earned materials and a confirmed upgrade to show a non-zero score.

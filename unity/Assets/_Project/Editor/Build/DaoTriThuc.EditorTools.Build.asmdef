@@ -1,0 +1,11 @@
+{
+  "name": "DaoTriThuc.EditorTools.Build",
+  "references": [
+    "DaoTriThuc.EditorTools.Combat",
+    "DaoTriThuc.Sandbox.Perf.Editor",
+    "DaoTriThuc.Domain",
+    "DaoTriThuc.Presentation"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}
