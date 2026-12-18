@@ -408,7 +408,11 @@ namespace DaoTriThuc.Tests.Combat
         [Test]
         public void NearbyBuildingIsStillTargetedOneCellBeforeHall()
         {
-            CombatConfig config = Arena("n", root => root["layouts"]![0]!["townHallCell"] = Pair(11, 7));
+            CombatConfig config = Arena("n", root =>
+            {
+                root["layouts"]![0]!["townHallCell"] = Pair(11, 7);
+                root["enemies"]![0]!["buildingAggroMm"] = 1000;
+            });
             CombatLayout layout = config.StandardLayout.WithIslandStructures(new[]
             {
                 new StructurePlacement("house", "house", 1, new GridCell(10, 8), 1, 1, StartingHp: 2),

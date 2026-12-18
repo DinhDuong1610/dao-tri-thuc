@@ -22,6 +22,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "InfrastructureMock", "Infra
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DaoTriThuc.Infrastructure.Mock", "InfrastructureMock\DaoTriThuc.Infrastructure.Mock.csproj", "{919BE433-2983-4A65-9EF6-7D2BA19292BD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BalanceRunner", "BalanceRunner\BalanceRunner.csproj", "{7116E197-1D85-48D8-9F64-12F1C220893A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -80,6 +82,18 @@ Global
 		{919BE433-2983-4A65-9EF6-7D2BA19292BD}.Release|x64.Build.0 = Release|Any CPU
 		{919BE433-2983-4A65-9EF6-7D2BA19292BD}.Release|x86.ActiveCfg = Release|Any CPU
 		{919BE433-2983-4A65-9EF6-7D2BA19292BD}.Release|x86.Build.0 = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|x64.Build.0 = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Debug|x86.Build.0 = Debug|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|x64.ActiveCfg = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|x64.Build.0 = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|x86.ActiveCfg = Release|Any CPU
+		{7116E197-1D85-48D8-9F64-12F1C220893A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
