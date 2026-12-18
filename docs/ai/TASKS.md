@@ -73,7 +73,10 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-435 | Đảo gợi ý bước tiếp, contest, panel xây/sửa, nền đăng nhập | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-435.md | Done | #103 · D-32 |
 | T-402b | Số dư sau lệnh đảo + mock khớp server | CX-3 (hồ sơ 1) | – | docs/ai/tasks/T-402b.md | Done | #97 (+ backend #96) |
 | T-502 | Web: thiết kế, token `--dtt-*`, logo, minh họa SVG | GM-1 | – | docs/ai/tasks/T-502.md | Done | #102 |
-| T-503 | Web: RPC đọc cho giáo viên (get_class, students, assignments, contest, rewards) + nối Supabase thật + áp bảng màu T-502 | – | – | – | Planned | câu hỏi mở trong reports/T-501.md |
+| T-503 | Web: RPC đọc cho giáo viên + nối Supabase thật + bảng màu T-502 | CX-2 (hồ sơ 2) | `dtt-wt/T-503-webapi` | docs/ai/tasks/T-503.md | Assigned | PM 19/12 |
+| T-436 | Biển khu vực + độ nhạy zoom | CX-3 (hồ sơ 1) | `dtt-wt/T-436-sea` | docs/ai/tasks/T-436.md | Assigned | PM 19/12 |
+| T-437 | Trận hợp lý: lối vào, đi theo ô, phá công trình trước Nhà chính, chia làn, lính đuổi quái | subagent Claude | `dtt-wt/T-437-combat` | docs/ai/tasks/T-437.md | Assigned | D-33 |
+| T-437b | Hiển thị trận theo D-33: cảnh vào cổng, Nhà chính 2×2, khe bãi biển | sau T-437 | – | – | Planned | D-33 |
 | T-414 | Sự kiện pilot + lỗi client (RPC, hàng đợi client) | CX-2 (hồ sơ 2) | `dtt-wt/T-414-telemetry` | docs/ai/tasks/T-414.md | Done | PR #88; CI xanh; Unity EditMode 246/1; nối Presentation để sau; CL-1 tự duyệt 18/12 |
 | T-407a | Hiển thị trận v2 theo sim: cảnh `CombatPlayground` chơi được (triển khai tối giản, VAT đám đông, công trình hư, ảnh 3 đợt, simHash khớp vector) | CX-3 | `dtt-wt/T-407a-combat` | docs/ai/tasks/T-407a.md | Done | PR #70; EditMode 158/1 skip, PlayMode 1/1; simHash 3 đợt khớp vector; fps đợt 3 TB 1893/1% 455 (máy dev); CL-1 tự duyệt 18/12 |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
