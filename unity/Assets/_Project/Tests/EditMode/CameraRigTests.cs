@@ -42,6 +42,32 @@ namespace DaoTriThuc.Tests.EditMode
             Assert.AreNotEqual(Vector3.zero, rig.Center);
         }
 
+        [TestCase(1f)]
+        [TestCase(120f)]
+        public void FiveTicksReachMiddleFromMaximumDistance(float delta)
+        {
+            rig.SetView(Vector3.zero, rig.Overview * 1.35f, 0);
+            float far = rig.Distance;
+            for (int i = 1; i <= 5; i++)
+            {
+                rig.Scroll(camera.pixelRect.center, delta);
+                rig.Step(.016f);
+                Assert.That(rig.Distance, Is.EqualTo(far * Mathf.Pow(.87f, i)).Within(.001f));
+            }
+            Assert.That(rig.Distance / rig.Overview, Is.InRange(.65f, .8f));
+        }
+
+        [TestCase(.25f, .25f)]
+        [TestCase(-120f, -1f)]
+        [TestCase(20f, 20f / 120f)]
+        [TestCase(960f, 4f)]
+        public void ScrollPreservesFractionalTicksAndCapsBursts(float delta, float ticks)
+        {
+            rig.Scroll(camera.pixelRect.center, delta);
+            rig.Step(.016f);
+            Assert.That(rig.Distance / rig.Overview, Is.EqualTo(Mathf.Pow(.87f, ticks)).Within(.001f));
+        }
+
         [Test]
         public void LimitsDistanceAndPan()
         {
