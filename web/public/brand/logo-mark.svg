@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="dtt-mark-title">
+  <title id="dtt-mark-title">Biểu trưng Đảo Tri Thức</title>
+  <defs>
+    <linearGradient id="dtt-m-sky" x1="12" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F8FA"/>
+      <stop offset="58%" stop-color="#B9ECF2"/>
+      <stop offset="100%" stop-color="#4FD6D2"/>
+    </linearGradient>
+    <linearGradient id="dtt-m-sea" x1="32" y1="40" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4FD6D2"/>
+      <stop offset="100%" stop-color="#1E8CC8"/>
+    </linearGradient>
+    <clipPath id="dtt-m-clip">
+      <rect x="4" y="4" width="56" height="56" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dtt-m-clip)">
+    <!-- Sky & soft sun -->
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#dtt-m-sky)"/>
+    <circle cx="47" cy="17" r="6" fill="#FFE8A3" opacity="0.9"/>
+
+    <!-- Sea -->
+    <path d="M4 42 C14 39, 24 44, 34 41 C44 38, 52 43, 60 40 L60 60 L4 60 Z" fill="url(#dtt-m-sea)"/>
+    <path d="M10 49 C18 46.5, 25 50.5, 33 48.5 C41 46.5, 48 50, 56 48" stroke="#F2FBFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M16 55 C23 53.5, 30 56, 38 54.5 C44 53.5, 49 55, 53 54" stroke="#F2FBFF" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Sand base & grass mound -->
+    <path d="M11 43 C15 35, 24 33, 33 33 C43 33, 50 36, 53 43 C45 45.5, 19 45.5, 11 43 Z" fill="#F1DCA2"/>
+    <path d="M15 41 C19 35.5, 25 33.5, 33 33.5 C41 33.5, 46 35.5, 49 41 C42 42.5, 22 42.5, 15 41 Z" fill="#86C845"/>
+    <path d="M17 41 C24 39.5, 40 39.5, 47 41" stroke="#4F9A2F" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Stylized palm on left -->
+    <path d="M22.5 37 C21 31, 19.5 26.5, 20.5 22.5" stroke="#8A5A34" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20.5 22.5 C16 20, 12 21.5, 10.5 24.5 C14.5 23.5, 17.5 23.5, 20.5 22.5 Z" fill="#4F9A2F"/>
+    <path d="M20.5 22.5 C17.5 18, 13.5 17.5, 11 19.5 C15 19.5, 18 20.5, 20.5 22.5 Z" fill="#86C845"/>
+    <path d="M20.5 22.5 C23 18, 27 18, 29.5 20.5 C26 20.5, 23 21.2, 20.5 22.5 Z" fill="#86C845"/>
+    <path d="M20.5 22.5 C24.5 21, 27.5 23, 28.5 26 C25.5 24.2, 23 23.5, 20.5 22.5 Z" fill="#4F9A2F"/>
+
+    <!-- Academy keep (cream wall + blue pitched roof + gold flag) -->
+    <rect x="29" y="27" width="16" height="12" rx="1.5" fill="#F0E2C4"/>
+    <rect x="29" y="36.5" width="16" height="2.5" rx="0.8" fill="#9CA4A8"/>
+    <path d="M35 39 L35 33.5 C35 32.1, 36.1 31, 37.5 31 C38.9 31, 40 32.1, 40 33.5 L40 39 Z" fill="#1E2240"/>
+    <path d="M26.5 28 L37 19.5 L47.5 28 Z" fill="#2F5DB5"/>
+    <path d="M27.5 28 L46.5 28" stroke="#E8B84A" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Golden flag -->
+    <line x1="37" y1="19.5" x2="37" y2="11.5" stroke="#1E2240" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M37 11.5 L45 14 L37 16.8 Z" fill="#E8B84A"/>
+  </g>
+
+  <!-- Crisp border -->
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15.25" stroke="#1E8CC8" stroke-opacity="0.22" stroke-width="1.5"/>
+</svg>
