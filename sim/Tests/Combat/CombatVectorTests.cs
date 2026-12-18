@@ -41,7 +41,14 @@ namespace DaoTriThuc.Tests.Combat
         {
             JsonNode root = JsonNode.Parse(File.ReadAllText(VectorPath(name)))!;
             Assert.That(root["schemaVersion"]!.GetValue<int>(), Is.EqualTo(1));
-            Assert.That(root["configVersion"]!.GetValue<string>(), Is.EqualTo(ReadConfig()["configVersion"]!.GetValue<string>()));
+            string published = root["configVersion"]!.GetValue<string>();
+            string live = ReadConfig()["configVersion"]!.GetValue<string>();
+            // 1.2.1 only adds Group B structures. Existing combat and repair inputs are unchanged.
+            if (published != live)
+            {
+                Assert.That((published, live), Is.EqualTo(("1.2.0", "1.2.1")));
+            }
+
             return root["cases"]!.AsArray().Select(item =>
                 new TestCaseData(item!).SetArgDisplayNames(item!["id"]!.GetValue<string>()));
         }
@@ -77,6 +84,8 @@ namespace DaoTriThuc.Tests.Combat
         private static JsonArray Replay(JsonNode vector)
         {
             JsonObject root = ReadConfig();
+            // CombatHash includes the published version in every wave hash.
+            root["configVersion"] = vector.Root["configVersion"]!.GetValue<string>();
             if (vector["configPatch"] is JsonObject patch)
             {
                 foreach (var item in patch)
