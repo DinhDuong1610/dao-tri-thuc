@@ -36,7 +36,7 @@ namespace DaoTriThuc.Presentation.App
             yield return null;
             yield return null;
             yield return new WaitForEndOfFrame();
-            if (id == "Island" || id == "Repair")
+            if (id is "Island" or "IslandGroupB" or "Repair")
             {
                 float right = id == "Repair" ? .64f : 1f;
                 foreach (var (_, anchor) in tags)
@@ -67,6 +67,7 @@ namespace DaoTriThuc.Presentation.App
         }
 
         public bool TutorialVerified { get; private set; }
+        public bool BuildCatalogVerified { get; private set; }
         public bool VisitVerified { get; private set; }
         public bool Recovered { get; private set; }
         public string RepairedId { get; private set; }
@@ -195,6 +196,17 @@ namespace DaoTriThuc.Presentation.App
             if (tags.Count != home.Buildings.Count(b => !b.Stored))
                 throw new InvalidOperationException("Missing island model");
             yield return Frame("Island");
+            BuildPanel(null, "dock_grand");
+            yield return null;
+            BuildCatalogVerified = !Need<Button>(overlay, "btn-confirm-build").enabledSelf &&
+                BuildingModels.PortraitTypes.All(type =>
+                {
+                    var card = Need<Button>(overlay, "build-" + type);
+                    var icon = card.Q<VisualElement>(className: "build-icon");
+                    return icon != null && icon.ClassListContains("pt-building-" + type.Replace('_', '-'));
+                });
+            if (!BuildCatalogVerified) throw new InvalidOperationException("Invalid group B catalog or dock preview");
+            Close();
             GoMissions();
             Expect("SCR-MISSIONS");
             yield return Frame("Missions");
@@ -288,6 +300,15 @@ namespace DaoTriThuc.Presentation.App
                 Expect("SCR-REGION");
                 if (home.BuildScore <= 0) throw new InvalidOperationException("Upgrade did not change score");
                 yield return Frame("RegionUpgraded");
+                mock.SeedShowcaseBuildings();
+                GoHome();
+                Expect("SCR-ISLAND");
+                yield return Frame("IslandGroupB");
+                BuildPanel(null, "dock_grand");
+                yield return null;
+                Need<ScrollView>(overlay, "list-catalog").ScrollTo(Need<Button>(overlay, "build-dock_grand"));
+                yield return Frame("BuildGroupB");
+                Close();
                 UnityEngine.Application.logMessageReceived -= AbortCapture;
                 ResetFlowPrefs();
                 UnityEngine.Application.Quit(0);

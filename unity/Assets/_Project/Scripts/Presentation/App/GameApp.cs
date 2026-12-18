@@ -65,6 +65,8 @@ namespace DaoTriThuc.Presentation.App
             IslandBase = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(dir + "Art/Prefabs/Environment/PF_Env_IslandBase.prefab");
             Buildings = Directory.GetFiles(dir + "Art/Prefabs/Buildings", "*.prefab")
                 .Concat(Directory.GetFiles(dir + "Art/Prefabs/Props", "PF_Ruin_Overlay_*.prefab"))
+                .Concat(Directory.GetFiles(dir + "Art/Prefabs/Props", "PF_Prop_*.prefab")
+                    .Where(path => BuildingModels.IsBuildingProp(Path.GetFileNameWithoutExtension(path))))
                 .Select(x => UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(x.Replace('\\', '/'))).ToArray();
         }
 #endif
@@ -180,6 +182,7 @@ namespace DaoTriThuc.Presentation.App
 
         void Close()
         {
+            if (OverlayId == "PNL-BUILD") FrameGrid();
             if (IsModal(OverlayId)) page?.SetEnabled(true);
             if (OverlayId == "OVL-CONFIRM") cancelConfirm = null;
             overlay?.RemoveFromHierarchy();

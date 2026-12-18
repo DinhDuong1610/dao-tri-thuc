@@ -1641,6 +1641,16 @@
 .av-robot-archer { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Archer.png"); }
 .av-robot-cannon { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Cannon.png"); }
 .av-robot-frost { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Frost.png"); }
+.pt-building-library { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_library.png"); }
+.pt-building-forge { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_forge.png"); }
+.pt-building-windmill { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_windmill.png"); }
+.pt-building-fountain { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_fountain.png"); }
+.pt-building-dock-grand { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_dock_grand.png"); }
+.pt-building-statue { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_statue.png"); }
+.pt-building-torch { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_torch.png"); }
+.pt-building-fence-long { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_fence_long.png"); }
+.pt-building-cart { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_cart.png"); }
+.pt-building-class-flag { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Building_class_flag.png"); }
 /* T-116 portrait classes: end */
 
 /* ============================================================================

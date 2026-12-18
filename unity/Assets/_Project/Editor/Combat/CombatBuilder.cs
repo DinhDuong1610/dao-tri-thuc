@@ -69,7 +69,8 @@ namespace DaoTriThuc.EditorTools.Combat
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Where(path => new[] { "PF_Proj_Arrow", "PF_Turret_", "PF_Robot_", "PF_Bld_", "PF_Monster_", "PF_Ruin_",
                     "PF_Env_Wall_Ruined", "PF_Env_Gate", "PF_Prop_LandingBoat" }
-                    .Any(prefix => Path.GetFileName(path).StartsWith(prefix)))
+                    .Any(prefix => Path.GetFileName(path).StartsWith(prefix))
+                    || DaoTriThuc.Presentation.BuildingModels.IsBuildingProp(Path.GetFileNameWithoutExtension(path)))
                 .OrderBy(path => path).Select(Load<GameObject>).ToArray();
             game.Landings = BuildLandings(terrain, config, game.Prefabs.Single(x => x.name == "PF_Prop_LandingBoat"));
             game.Fx = Load<FxCatalog>(Root + "Art/VFX/FxCatalog.asset");

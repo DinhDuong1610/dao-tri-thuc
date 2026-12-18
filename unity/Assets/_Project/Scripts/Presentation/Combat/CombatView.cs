@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using DaoTriThuc.Application.Ports;
 using DaoTriThuc.Domain.Combat.Core;
 using DaoTriThuc.Domain.Combat.Map;
 using UnityEngine;
@@ -43,11 +44,14 @@ namespace DaoTriThuc.Presentation.Combat
         private readonly Vector3 hall;
         private readonly Dictionary<string, GameObject> prefabs;
 
-        public CombatView(CombatPlayground scene, CombatRunner runner)
+        private readonly IReadOnlyList<IslandBuilding> buildings;
+
+        public CombatView(CombatPlayground scene, CombatRunner runner, IReadOnlyList<IslandBuilding> buildings = null)
         {
+            this.buildings = buildings;
             this.scene = scene;
             this.runner = runner;
-            prefabs = scene.Prefabs.ToDictionary(x => x.name);
+            prefabs = scene.Prefabs.Where(x => x).ToDictionary(x => x.name);
             root = new GameObject("Wave").transform;
             audio = root.gameObject.AddComponent<AudioSource>();
             bars = new CrowdHealthBars(scene.Bars, 256, scene.ViewCamera);
@@ -55,7 +59,8 @@ namespace DaoTriThuc.Presentation.Combat
             var state = runner.State;
             hall = Point(state.Layout.Grid.Center(state.Layout.TownHallCell));
             hallHp = state.TownHallHp;
-            Spawn("Bld_TownHall_L2", hall);
+            BuildingModels.Spawn(prefabs.Values, BuildingModels.Name("town_hall",
+                buildings?.FirstOrDefault(b => b.Type == "town_hall")?.Level ?? 2), hall, root);
             foreach (var item in state.Structures) Building(item);
             foreach (var tower in state.Towers)
                 Add(tower.EntityId, "Turret_" + Kind(tower.Type.Id) + "_Lv" + tower.Level,
@@ -97,25 +102,25 @@ namespace DaoTriThuc.Presentation.Combat
             if (structures.TryGetValue(id, out var previous)) Object.Destroy(previous);
             if (stage == 2)
             {
-                string ruin = wall ? "Env_Wall_Ruined" : type is "tree" or "crate" or "gate"
+                bool debris = type is "tree" or "crate" or "gate" ||
+                    BuildingModels.IsBuildingProp(BuildingModels.Name(type, item.Placement.Level) ?? "");
+                string ruin = wall ? "Env_Wall_Ruined" : debris
                     ? "Ruin_Overlay_Debris" : "Bld_House_Ruined";
-                structures[id] = Spawn(ruin, p, wall && (p.x < 2 || p.x > 46) ? 90 : 0);
+                structures[id] = BuildingModels.Spawn(prefabs.Values, "PF_" + ruin, p, root, wall && (p.x < 2 || p.x > 46) ? 90 : 0);
                 return;
             }
             // The intact perimeter is part of the G1 terrain mesh.
             if (wall && stage == 0) return;
-            var model = wall ? new GameObject("Wall") : Spawn(type switch
-            {
-                "gate" => "Env_Gate",
-                "barracks" or "storage" or "workshop" => "Bld_" + Kind(type) + "_L" + item.Placement.Level,
-                _ => "Bld_" + Kind(type)
-            }, p, type == "gate" ? -90 : 0);
+            int rotation = buildings?.FirstOrDefault(b => b.Id == item.Placement.Id)?.Rotation ?? 0;
+            var model = wall ? new GameObject("Wall") : type == "gate"
+                ? BuildingModels.Spawn(prefabs.Values, "PF_Env_Gate", p, root, -90)
+                : BuildingModels.Spawn(prefabs.Values, BuildingModels.Name(type, item.Placement.Level), p, root, rotation * 90);
             model.transform.SetParent(root, true);
             structures[id] = model;
             if (stage == 1)
             {
-                Spawn("Ruin_Overlay_Debris", p + Vector3.back * .8f).transform.SetParent(model.transform, true);
-                Spawn("Ruin_Overlay_Smoke", p + Vector3.up * 1.4f).transform.SetParent(model.transform, true);
+                BuildingModels.Spawn(prefabs.Values, "PF_Ruin_Overlay_Debris", p + Vector3.back * .8f, model.transform);
+                BuildingModels.Spawn(prefabs.Values, "PF_Ruin_Overlay_Smoke", p + Vector3.up * 1.4f, model.transform);
             }
         }
 

@@ -104,7 +104,7 @@ namespace DaoTriThuc.Presentation.App
             models = new GameObject("Region islands");
         }
 
-        void MapIsland(float u, float v)
+        void MapIsland(float u, float v, bool mine)
         {
             var cam = WorldCamera;
             var island = Instantiate(IslandBase, models.transform);
@@ -120,6 +120,20 @@ namespace DaoTriThuc.Presentation.App
             var size = BoundsOfIsland().size;
             island.transform.localScale *= Vector3.Distance(Point(0), Point(.16f)) / Mathf.Max(.01f, size.x, size.z);
             island.transform.position += Point(u) - BoundsOfIsland().center;
+            // Region summaries have no peer layouts. Only the student's full island is available here.
+            if (!mine || home == null) return;
+            var bounds = BoundsOfIsland();
+            var grid = new GameObject("Region buildings").transform;
+            grid.SetParent(island.transform, true);
+            float scale = Mathf.Min(bounds.size.x / rules.Grid.WidthMm, bounds.size.z / rules.Grid.HeightMm) * 1000f;
+            grid.position = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z)
+                - new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * (.0005f * scale);
+            foreach (var b in home.Buildings.Where(b => !b.Stored))
+            {
+                var model = BuildingModels.Spawn(Buildings, BuildingModels.Name(b.Type, b.Level),
+                    grid.position + BuildingPoint(b) * scale, grid, b.Rotation * 90);
+                model.transform.localScale *= scale;
+            }
         }
 
         static string Short(string text, int max) =>
@@ -167,7 +181,7 @@ namespace DaoTriThuc.Presentation.App
                 tag.style.position = Position.Absolute;
                 float x = .115f + (row.Slot - 1) * .20f;
                 float y = row.Slot % 2 == 0 ? .36f : .60f;
-                MapIsland(x, 1 - y);
+                MapIsland(x, 1 - y, mine);
                 tag.style.left = Length.Percent(100 * x - 9);
                 tag.style.width = Length.Percent(18);
                 tag.style.top = Length.Percent(100 * y + 6);

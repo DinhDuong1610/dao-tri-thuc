@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using DaoTriThuc.EditorTools.Art;
+using DaoTriThuc.Presentation;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -29,7 +30,7 @@ namespace DaoTriThuc.EditorTools.Portrait
         private const string StyleStart = "/* T-116 portrait classes: begin */";
         private const string StyleEnd = "/* T-116 portrait classes: end */";
 
-        private enum Framing { Robot, Monster, Tower, Avatar }
+        private enum Framing { Robot, Monster, Tower, Avatar, Building }
 
         private sealed class Shot
         {
@@ -41,7 +42,8 @@ namespace DaoTriThuc.EditorTools.Portrait
 
             public Shot(string prefab, Framing frame, string outputName = null, string pose = "Idle")
             {
-                string folder = frame == Framing.Tower ? "Turrets" : "Characters";
+                string folder = frame == Framing.Building ? BuildingModels.Folder("PF_" + prefab)
+                    : frame == Framing.Tower ? "Turrets" : "Characters";
                 Prefab = $"{PrefabFolder}/{folder}/PF_{prefab}.prefab";
                 Pose = pose;
                 Frame = frame;
@@ -75,6 +77,9 @@ namespace DaoTriThuc.EditorTools.Portrait
 
             foreach (string role in roles)
                 shots.Add(new Shot($"Robot_{role}_Lv1", Framing.Avatar, $"Robot_{role}"));
+
+            foreach (string type in BuildingModels.PortraitTypes)
+                shots.Add(new Shot(BuildingModels.Name(type, 1).Substring(3), Framing.Building, "Building_" + type));
 
             return shots.ToArray();
         }
@@ -186,7 +191,7 @@ namespace DaoTriThuc.EditorTools.Portrait
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
             try
             {
-                if (shot.Frame != Framing.Tower)
+                if (shot.Frame != Framing.Tower && shot.Frame != Framing.Building)
                     SampleIdle(instance, shot.Pose);
                 foreach (var group in instance.GetComponentsInChildren<LODGroup>())
                     group.ForceLOD(0);
@@ -358,9 +363,11 @@ namespace DaoTriThuc.EditorTools.Portrait
                 readback = new Texture2D(descriptor.width, descriptor.height, TextureFormat.RGBA32, false);
                 readback.ReadPixels(new Rect(0, 0, readback.width, readback.height), 0, 0, false);
                 Color32[] pixels = StraightAlpha(readback.GetPixels32(), multisampled, avatar);
+                // Open structures such as fences can have a transparent center.
+                bool empty = path.Contains("PT_Building_") ? pixels.Count(pixel => pixel.a > 128) <= Size
+                    : pixels[Size * (Size / 2) + Size / 2].a == 0;
                 if (pixels[0].a != 0 || pixels[Size - 1].a != 0 ||
-                    pixels[Size * (Size - 1)].a != 0 || pixels[pixels.Length - 1].a != 0 ||
-                    pixels[Size * (Size / 2) + Size / 2].a == 0)
+                    pixels[Size * (Size - 1)].a != 0 || pixels[pixels.Length - 1].a != 0 || empty)
                     throw new InvalidOperationException($"Unexpected portrait coverage in {path}. Check the frame and graphics device.");
 
                 return pixels;
