@@ -133,6 +133,24 @@ namespace DaoTriThuc.Presentation.App
             island.transform.position += Point(u) - BoundsOfIsland().center;
         }
 
+        static string Short(string text, int max) =>
+            text.Length <= max ? text : text.Substring(0, max - 1) + "…";
+
+        public static void BindRank(VisualElement rank, RegionIsland row)
+        {
+            string name = row.IslandName ?? "Chưa đặt tên";
+            var medal = Need<Label>(rank, "lbl-rank");
+            medal.text = "Hạng " + row.Rank;
+            medal.EnableInClassList("c-medal--gold", row.Rank == 1);
+            medal.EnableInClassList("c-medal--silver", row.Rank == 2);
+            medal.EnableInClassList("c-medal--bronze", row.Rank == 3);
+            Set(rank, "lbl-name", Short(row.DisplayName, 20));
+            Set(rank, "lbl-island", Short(name, 24));
+            rank.tooltip = name + " · " + row.DisplayName;
+            Set(rank, "lbl-score", row.BuildScore + " điểm");
+            Show(rank, "img-online", row.Online);
+        }
+
         async Task Region()
         {
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
@@ -151,8 +169,11 @@ namespace DaoTriThuc.Presentation.App
             {
                 bool mine = row.StudentId == student.Id;
                 void VisitIsland() { if (mine) Run(Island); else Run(() => Visit(row)); }
-                var tag = Choice(tagsHost, (mine ? "★ Đảo của em" : row.IslandName) + "\n" +
-                    row.DisplayName + " · Hạng " + row.Rank + (row.Online ? " · Đang chơi" : ""), VisitIsland);
+                string name = row.IslandName ?? "Chưa đặt tên";
+                var tag = Choice(tagsHost, (mine ? "★ " : "") + Short(name, 24) + "\n" +
+                    Short(row.DisplayName, 20) + "\nHạng " + row.Rank + (row.Online ? " · Đang chơi" : ""), VisitIsland);
+                tag.tooltip = name + " · " + row.DisplayName;
+                tag.style.fontSize = 15;
                 tag.style.position = Position.Absolute;
                 float x = .115f + (row.Slot - 1) * .20f;
                 float y = row.Slot % 2 == 0 ? .36f : .60f;
@@ -163,11 +184,7 @@ namespace DaoTriThuc.Presentation.App
                 tag.style.paddingTop = tag.style.paddingBottom = 14;
                 if (mine) tag.style.backgroundColor = new Color(.04f, .48f, .36f);
                 var rank = Component(ranks, "RankRow");
-                Set(rank, "lbl-rank", "Hạng " + row.Rank);
-                Set(rank, "lbl-name", row.DisplayName);
-                Set(rank, "lbl-island", row.IslandName);
-                Set(rank, "lbl-score", row.BuildScore + " điểm");
-                Show(rank, "img-online", row.Online);
+                BindRank(rank, row);
                 rank.RegisterCallback<ClickEvent>(_ => VisitIsland());
             }
             var feed = Empty(page, "list-activity");
@@ -296,6 +313,10 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-contest-state", board.State switch { "open" => "Đang mở", "scheduled" => "Chưa mở", _ => "Đã đóng" });
             Countdown("lbl-time-left", board.State == "open" ? m.Contest.ClosesAt : null, server.ServerTime);
             Set(page, "lbl-my-score", board.Rows.FirstOrDefault(r => r.StudentId == student.Id)?.Score.ToString() ?? "Chưa có điểm");
+            int maximum = config.BaseHp * (Result?.Contest != null ? start.BaseHpDisplayMultiplier : config.BaseHpDisplayMultiplier);
+            Set(page, "lbl-score-rule", $"10 × đạt ngay + 6 × đạt sau sửa + điểm máu Nhà chính (0–10, tối đa {maximum} máu) + 20 nếu thắng");
+            if (Result?.Contest != null)
+                Need<Label>(page, "lbl-my-score").text += " · " + HallHealth(Result.Combat.BaseHp);
             var rows = Empty(page, "list-contest-board");
             foreach (var row in board.Rows) rows.Add(new Label($"{row.Rank}. {row.DisplayName} · {row.Score} điểm"));
             Bind(page, "btn-back", () => Run(Island));

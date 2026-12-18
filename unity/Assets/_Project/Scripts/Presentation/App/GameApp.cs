@@ -56,6 +56,7 @@ namespace DaoTriThuc.Presentation.App
             Vietnamese = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(dir + "Data/Localization/vi.json");
             IslandBase = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(dir + "Art/Prefabs/Environment/PF_Env_IslandBase.prefab");
             Buildings = Directory.GetFiles(dir + "Art/Prefabs/Buildings", "*.prefab")
+                .Concat(Directory.GetFiles(dir + "Art/Prefabs/Props", "PF_Ruin_Overlay_*.prefab"))
                 .Select(x => UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(x.Replace('\\', '/'))).ToArray();
         }
 #endif
@@ -86,6 +87,7 @@ namespace DaoTriThuc.Presentation.App
 
         void OnDestroy()
         {
+            UnityEngine.Application.logMessageReceived -= AbortCapture;
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -115,6 +117,7 @@ namespace DaoTriThuc.Presentation.App
             view?.Dispose();
             view = null;
             runner = null;
+            refreshDeployment = null;
             paused = false;
             if (models) Destroy(models);
             tags.Clear();

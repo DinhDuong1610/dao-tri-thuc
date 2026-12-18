@@ -35,23 +35,26 @@ namespace DaoTriThuc.Presentation.App
             _ => "Nhà"
         };
 
+        // Fit the whole build grid. Keep the right side free while the repair panel is open.
+        void FrameGrid(bool repair = false)
+        {
+            var camera = WorldCamera;
+            if (!camera) return;
+            float width = rules.Grid.WidthMm * .001f;
+            float depth = rules.Grid.HeightMm * .001f;
+            float available = repair ? .63f : 1f;
+            var rotation = Quaternion.Euler(55, 0, 0);
+            camera.orthographic = true;
+            camera.orthographicSize = Mathf.Max(depth * .58f, (width + 8) / (2 * camera.aspect * available));
+            float shift = (1 - available) * camera.aspect * camera.orthographicSize;
+            var center = new Vector3(width / 2 + shift, 0, depth / 2);
+            camera.transform.SetPositionAndRotation(center - rotation * Vector3.forward * 52, rotation);
+        }
+
         void DrawIsland(GetIslandResponse data, bool mine)
         {
             models = new GameObject("Island buildings");
-            var camera = WorldCamera;
-            if (Stage)
-            {
-                var rotation = Quaternion.Euler(52, 315, 0);
-                camera.transform.SetPositionAndRotation(Stage.Focus + rotation * Stage.Offset, rotation);
-            }
-            else if (camera)
-            {
-                var center = new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * .0005f;
-                camera.transform.position = center + new Vector3(0, 18, -10);
-                camera.transform.LookAt(center);
-                camera.orthographic = true;
-                camera.orthographicSize = Mathf.Max(8, center.x * .85f);
-            }
+            FrameGrid();
             foreach (var b in (data?.Buildings ?? start.Buildings).Where(x => !x.Stored))
             {
                 string key = b.Type switch
@@ -60,12 +63,21 @@ namespace DaoTriThuc.Presentation.App
                     "watchtower" => "Watchtower",
                     _ => char.ToUpperInvariant(b.Type[0]) + b.Type.Substring(1)
                 };
-                var prefab = Buildings.First(x => x.name == "PF_Bld_" + key || x.name == $"PF_Bld_{key}_L{b.Level}");
+                var prefab = Buildings.FirstOrDefault(x => x.name == $"PF_Bld_{key}_L{b.Level}")
+                    ?? Buildings.First(x => x.name == "PF_Bld_" + key);
                 var point = CombatView.Point(rules.Grid.Center(new GridCell(b.Cell[0], b.Cell[1])));
                 var size = rules.Catalog[b.Type];
                 var offset = new Vector3(size.Width - 1, 0, size.Height - 1) * (rules.Grid.CellMm * .0005f);
                 point += b.Rotation % 2 == 0 ? offset : new Vector3(offset.z, 0, offset.x);
                 var model = Instantiate(prefab, point, Quaternion.Euler(0, 90 * b.Rotation, 0), models.transform);
+                if (b.Status is "damaged" or "ruined")
+                {
+                    void Overlay(string name, Vector3 offsetWorld) =>
+                        Instantiate(Buildings.First(x => x.name == "PF_Ruin_Overlay_" + name),
+                            point + offsetWorld, Quaternion.identity, model.transform);
+                    Overlay("Debris", Vector3.back * 1.2f);
+                    Overlay("Smoke", Vector3.up * (b.Status == "ruined" ? 2.5f : 1.4f));
+                }
                 if (data == null) continue;
                 var label = Choice(page, Title(b.Type) + " · " + b.Level +
                     (b.Status == "intact" ? "" : " · " + vi["repair.state." + b.Status]),
@@ -241,7 +253,8 @@ namespace DaoTriThuc.Presentation.App
         public void Repairs()
         {
             var panel = Open("PNL-REPAIR");
-            Bind(panel, "btn-close", Close);
+            FrameGrid(true);
+            Bind(panel, "btn-close", () => { Close(); FrameGrid(); });
             var list = Empty(panel, "list-repair-items");
             var damaged = home.Buildings.Where(b => b.Status != "intact").ToArray();
             int total = damaged.Sum(b => b.RepairCost);

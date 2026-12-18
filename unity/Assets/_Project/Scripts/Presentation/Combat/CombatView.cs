@@ -25,6 +25,9 @@ namespace DaoTriThuc.Presentation.Combat
         private readonly List<(int batch, Vector3 point, Quaternion rotation, float start)> deaths = new();
         private readonly Dictionary<int, float> impacts = new();
         private readonly HashSet<string> boats = new();
+        private readonly List<(Transform arrow, Vector3 from, Vector3 to, float start)> arrows = new();
+        private readonly Dictionary<int, Transform> shadows = new();
+        private Mesh shadowMesh;
         private readonly AudioSource audio;
         private int hallHp;
         private readonly Vector3 hall;
@@ -115,10 +118,45 @@ namespace DaoTriThuc.Presentation.Combat
             if (entry.Clips.Length > 0) audio.PlayOneShot(entry.Clips[0], entry.Volume);
         }
 
+        // PF_Monster_Flyer already has an elevated Model child. Keep its root on the grid.
+        public static Vector3 AimPoint(Vector3 ground, string type) =>
+            ground + Vector3.up * (type == "flyer" ? 2.5f : 1f);
+
+        private void PrepareFlyer(int id)
+        {
+            var pivot = actors[id].Pivot;
+            foreach (var collider in pivot.GetComponentsInChildren<Collider>()) collider.enabled = false;
+            var model = pivot.Find("Model");
+            if (model) model.localPosition = AimPoint(Vector3.zero, "flyer");
+
+            // A ground marker remains visible even when real-time shadows are disabled.
+            if (!shadowMesh)
+            {
+                shadowMesh = new Mesh { name = "Flyer shadow" };
+                var vertices = new Vector3[17];
+                var triangles = new int[48];
+                for (int i = 0; i < 16; i++)
+                {
+                    float angle = i * Mathf.PI / 8;
+                    vertices[i + 1] = new Vector3(.8f * Mathf.Cos(angle), 0, .48f * Mathf.Sin(angle));
+                    triangles[i * 3 + 1] = i + 1;
+                    triangles[i * 3 + 2] = (i + 1) % 16 + 1;
+                }
+                shadowMesh.vertices = vertices;
+                shadowMesh.colors32 = Enumerable.Repeat(new Color32(52, 69, 52, 255), vertices.Length).ToArray();
+                shadowMesh.triangles = triangles;
+            }
+            var marker = new GameObject("Flyer shadow");
+            marker.transform.SetParent(root, false);
+            marker.AddComponent<MeshFilter>().sharedMesh = shadowMesh;
+            marker.AddComponent<MeshRenderer>().sharedMaterial = scene.Bars;
+            shadows.Add(id, marker.transform);
+        }
+
         private void Fire(int id, CombatEnemy enemy)
         {
             if (!actors.TryGetValue(id, out var actor)) return;
-            Vector3 target = Point(enemy.Position) + Vector3.up;
+            Vector3 target = AimPoint(Point(enemy.Position), enemy.Type.Id);
             actor.Face(target - actor.Pivot.position);
             actor.Strike();
             impacts[enemy.EntityId] = runner.State.TickCount * runner.State.Config.TickMs * .001f;
@@ -131,6 +169,13 @@ namespace DaoTriThuc.Presentation.Combat
             bool cannon = weapon.StartsWith("cannon");
             bool frost = weapon.StartsWith("frost");
             Effect(cannon ? "FX-MUZZLE-CANNON" : "FX-MUZZLE-ARROW", actor.Muzzle.position);
+            if ((weapon is "bolt_tower" or "archer_squad") && prefabs.ContainsKey("PF_Proj_Arrow"))
+            {
+                var from = actor.Muzzle.position;
+                var arrow = Spawn("Proj_Arrow", from).transform;
+                if ((target - from).sqrMagnitude > .0001f) arrow.rotation = Quaternion.LookRotation(target - from);
+                arrows.Add((arrow, from, target, impacts[enemy.EntityId]));
+            }
             Effect(cannon ? "FX-EXPLODE" : frost ? "FX-HIT-FROST" : "FX-HIT-ARROW", target);
         }
 
@@ -158,6 +203,7 @@ namespace DaoTriThuc.Presentation.Combat
                     facing[id] = Quaternion.LookRotation(hall - Point(enemy.Position));
                     if (Batch(enemy.Type.Id) < 0)
                         Add(id, "Monster_" + Kind(enemy.Type.Id), Point(enemy.Position), enemy.Type.Id);
+                    if (enemy.Type.Id == "flyer") PrepareFlyer(id);
                     if (enemy.BoatGroupId != null && boats.Add(enemy.BoatGroupId))
                     {
                         var source = scene.Landings.Single(x => x.name == enemy.SpawnPointId);
@@ -174,7 +220,14 @@ namespace DaoTriThuc.Presentation.Combat
                 if (pair.Value.Hp == 0)
                 {
                     removed.Add(pair.Key);
-                    Effect("FX-MONSTER-DIE", Point(pair.Value.Position));
+                    var ground = Point(pair.Value.Position);
+                    if (shadows.TryGetValue(pair.Key, out var shadow))
+                    {
+                        Object.Destroy(shadow.gameObject);
+                        shadows.Remove(pair.Key);
+                        ground = AimPoint(ground, "flyer");
+                    }
+                    Effect("FX-MONSTER-DIE", ground);
                     if (actors.TryGetValue(pair.Key, out var actor)) actor.Die();
                     else deaths.Add((Batch(pair.Value.Type.Id), Point(pair.Value.Position), facing[pair.Key],
                         state.TickCount * state.Config.TickMs * .001f));
@@ -186,6 +239,17 @@ namespace DaoTriThuc.Presentation.Combat
         {
             var state = runner.State;
             float time = (state.TickCount + runner.Alpha) * state.Config.TickMs * .001f;
+            for (int i = arrows.Count - 1; i >= 0; i--)
+            {
+                var shot = arrows[i];
+                float progress = (time - shot.start) / .16f;
+                if (progress >= 1)
+                {
+                    Object.Destroy(shot.arrow.gameObject);
+                    arrows.RemoveAt(i);
+                }
+                else shot.arrow.position = Vector3.Lerp(shot.from, shot.to, .2f + .8f * progress);
+            }
             foreach (var tower in state.Towers)
             {
                 var actor = actors[tower.EntityId];
@@ -228,6 +292,11 @@ namespace DaoTriThuc.Presentation.Combat
             {
                 var actor = actors[id];
                 actor.Pivot.position = point;
+                if (shadows.TryGetValue(id, out var shadow))
+                {
+                    shadow.position = point;
+                    height = 4f;
+                }
                 if (moving) actor.Face(direction);
                 actor.Motion(moving, time, runner.DoubleSpeed ? 2 : 1);
             }
@@ -237,6 +306,11 @@ namespace DaoTriThuc.Presentation.Combat
         public void Dispose()
         {
             bars.Dispose();
+            if (shadowMesh)
+            {
+                if (UnityEngine.Application.isPlaying) Object.Destroy(shadowMesh);
+                else Object.DestroyImmediate(shadowMesh);
+            }
             root.gameObject.SetActive(false);
             if (UnityEngine.Application.isPlaying) Object.Destroy(root.gameObject);
             else Object.DestroyImmediate(root.gameObject);
