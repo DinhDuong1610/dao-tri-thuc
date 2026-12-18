@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "code": "py-lists",
+  "rewardScopeId": "py-lists",
+  "title": "Danh sách (list) trong Python",
+  "subject": "python",
+  "grade": 8,
+  "version": 1,
+  "passThreshold": 4,
+  "waveGroupSizes": [
+    2,
+    2,
+    1
+  ],
+  "mandatoryRequirementCodes": [],
+  "status": "synthetic",
+  "requirements": [
+    {
+      "code": "r01-index",
+      "title": "Chỉ số bắt đầu từ 0",
+      "waveGroup": 1,
+      "order": 1,
+      "questions": [
+        {
+          "code": "q01",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "a = [10, 20, 30, 40]\nprint(a[1])",
+          "acceptedAnswers": [
+            "20"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "explanation": "Chỉ số của danh sách bắt đầu từ 0: a[0] là 10, a[1] là 20."
+        },
+        {
+          "code": "q01v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "qua = [\"táo\", \"cam\", \"xoài\"]\nprint(qua[0])",
+          "options": [
+            {
+              "id": "a",
+              "text": "cam"
+            },
+            {
+              "id": "b",
+              "text": "táo"
+            },
+            {
+              "id": "c",
+              "text": "xoài"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "qua[0] là phần tử đầu tiên: \"táo\". print in chuỗi không kèm dấu nháy."
+        },
+        {
+          "code": "q01v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Chạy đoạn lệnh sau sẽ báo lỗi. Đúng hay sai?",
+          "codeBlock": "a = [5, 6, 7]\nprint(a[3])",
+          "correctAnswer": true,
+          "explanation": "Danh sách 3 phần tử chỉ có chỉ số 0, 1, 2; a[3] gây lỗi IndexError."
+        }
+      ]
+    },
+    {
+      "code": "r02-negative-index",
+      "title": "Chỉ số âm",
+      "waveGroup": 1,
+      "order": 2,
+      "questions": [
+        {
+          "code": "q02",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "a = [3, 6, 9, 12]\nprint(a[-1])",
+          "acceptedAnswers": [
+            "12"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "explanation": "Chỉ số -1 là phần tử cuối cùng của danh sách: 12."
+        },
+        {
+          "code": "q02v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "b = [1, 2, 3, 4, 5]\nprint(b[-2])",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "-2"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Đếm từ cuối: b[-1] là 5, b[-2] là 4."
+        },
+        {
+          "code": "q02v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 7. Đúng hay sai?",
+          "codeBlock": "c = [7, 8, 9]\nprint(c[-3])",
+          "correctAnswer": true,
+          "explanation": "Danh sách có 3 phần tử nên c[-3] chính là c[0], tức 7."
+        }
+      ]
+    },
+    {
+      "code": "r03-len",
+      "title": "Độ dài danh sách",
+      "waveGroup": 2,
+      "order": 3,
+      "questions": [
+        {
+          "code": "q03",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "a = [4, 8, 15, 16, 23, 42]\nprint(len(a))",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "explanation": "len(a) đếm số phần tử: danh sách a có 6 phần tử."
+        },
+        {
+          "code": "q03v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "b = []\nprint(len(b))",
+          "options": [
+            {
+              "id": "a",
+              "text": "0"
+            },
+            {
+              "id": "b",
+              "text": "1"
+            },
+            {
+              "id": "c",
+              "text": "Báo lỗi"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "[] là danh sách rỗng, không có phần tử nào nên len(b) bằng 0."
+        },
+        {
+          "code": "q03v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 2. Đúng hay sai?",
+          "codeBlock": "c = [1, 2, 3]\nprint(len(c))",
+          "correctAnswer": false,
+          "explanation": "Danh sách c có 3 phần tử nên len(c) bằng 3, không phải 2."
+        }
+      ]
+    },
+    {
+      "code": "r04-append",
+      "title": "Thêm phần tử bằng append",
+      "waveGroup": 2,
+      "order": 4,
+      "questions": [
+        {
+          "code": "q04",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra gì?",
+          "codeBlock": "a = [1, 2]\na.append(5)\nprint(a)",
+          "acceptedAnswers": [
+            "[1, 2, 5]",
+            "[1,2,5]"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "[1, 2, 5]",
+          "explanation": "append thêm 5 vào cuối danh sách, nên a thành [1, 2, 5]."
+        },
+        {
+          "code": "q04v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "b = [3]\nb.append(4)\nb.append(5)\nprint(b[-1])",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Sau hai lần append, b là [3, 4, 5]; phần tử cuối b[-1] là 5."
+        },
+        {
+          "code": "q04v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra y. Đúng hay sai?",
+          "codeBlock": "c = [\"x\"]\nc.append(\"y\")\nprint(c[0])",
+          "correctAnswer": false,
+          "explanation": "append thêm \"y\" vào cuối; c là [\"x\", \"y\"] nên c[0] vẫn là x."
+        }
+      ]
+    },
+    {
+      "code": "r05-loop",
+      "title": "Duyệt danh sách bằng for",
+      "waveGroup": 3,
+      "order": 5,
+      "questions": [
+        {
+          "code": "q05",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Lệnh sau in ra giá trị nào?",
+          "codeBlock": "a = [2, 4, 6]\ntong = 0\nfor x in a:\n    tong = tong + x\nprint(tong)",
+          "acceptedAnswers": [
+            "12"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "explanation": "Vòng lặp cộng lần lượt 2, 4, 6 vào tong: 0 + 2 + 4 + 6 = 12."
+        },
+        {
+          "code": "q05v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Chọn kết quả được in ra.",
+          "codeBlock": "s = 0\nfor x in [1, 3, 5, 7]:\n    s = s + x\nprint(s)",
+          "options": [
+            {
+              "id": "a",
+              "text": "4"
+            },
+            {
+              "id": "b",
+              "text": "7"
+            },
+            {
+              "id": "c",
+              "text": "15"
+            },
+            {
+              "id": "d",
+              "text": "16"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "s cộng dồn mọi phần tử: 1 + 3 + 5 + 7 = 16."
+        },
+        {
+          "code": "q05v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Lệnh sau in ra 2. Đúng hay sai?",
+          "codeBlock": "dem = 0\nfor x in [5, 0, 3]:\n    if x > 2:\n        dem = dem + 1\nprint(dem)",
+          "correctAnswer": true,
+          "explanation": "Chỉ 5 và 3 lớn hơn 2 nên dem tăng hai lần: in ra 2."
+        }
+      ]
+    }
+  ]
+}
