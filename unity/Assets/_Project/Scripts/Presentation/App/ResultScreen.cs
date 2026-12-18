@@ -14,6 +14,8 @@ namespace DaoTriThuc.Presentation.App
         void LockedContestResult()
         {
             Page("SCR-RESULT");
+            Set(page, "lbl-result-title", LearningDisplay.ResultTitle("locked"));
+            Show(page, "btn-repair-now", false);
             page.Q<Label>(className: "scr-result__subtitle").text = mission.Title;
             Need<VisualElement>(page, "panel-learning").Q<Label>(className: "c-badge--ready").text =
                 state.Learning.Passed ? "Đạt yêu cầu" : "Đã lưu";
@@ -41,6 +43,16 @@ namespace DaoTriThuc.Presentation.App
             Page("SCR-RESULT");
             var learn = Result.Learning;
             var battle = Result.Combat;
+            Set(page, "lbl-result-title", LearningDisplay.ResultTitle(battle.Outcome));
+            page[0].EnableInClassList("result-lost", battle.Outcome == "lost");
+            page[0].EnableInClassList("result-won", battle.Outcome == "won");
+            bool damaged = Result.Contest == null && Result.Repair.Count > 0;
+            Show(page, "btn-repair-now", damaged);
+            Bind(page, "btn-repair-now", () => ShowReward(true));
+            if (battle.Outcome == "lost")
+                Set(page, "lbl-no-loss-note", damaged
+                    ? "Em vẫn giữ công trình. Sửa rồi thử lại nhé!"
+                    : "Em vẫn giữ công trình. Thử lại nhiệm vụ nhé!");
             page.Q<Label>(className: "scr-result__subtitle").text = mission.Title;
             Need<VisualElement>(page, "panel-learning").Q<Label>(className: "c-badge--ready").text =
                 learn.Passed ? "Đạt yêu cầu" : "Cần ôn thêm";
@@ -53,7 +65,7 @@ namespace DaoTriThuc.Presentation.App
             int combat = Result.Rewards.Where(x => x.Kind == "combat_first").Sum(x => x.Amount);
             int total = Result.Rewards.Sum(x => x.Amount);
             Set(page, "lbl-learning-summary", $"Đạt {learn.Met}/{learn.Results.Count} yêu cầu");
-            int cleared = state.Waves.Count - (battle.Outcome == "lost" ? 1 : 0);
+            int cleared = battle.Outcome == "won" ? start.WaveCount : Math.Max(0, state.Waves.Count - 1);
             Set(page, "lbl-waves-cleared", $"Vượt qua {cleared}/{start.WaveCount} đợt");
             Set(page, "lbl-total-granted", $"Tổng nhận lượt này +{total} vật liệu");
             page.Q<Label>(className: "scr-result__btn-review-label").text = "XEM YÊU CẦU";
@@ -68,6 +80,7 @@ namespace DaoTriThuc.Presentation.App
                 Set(page, "lbl-no-loss-note", ContestView.Formula);
                 Need<Label>(page, "lbl-no-loss-note").style.whiteSpace = WhiteSpace.Normal;
             }
+            Show(page, "panel-damage", damaged);
             Set(page, "lbl-repair-cap", $"Trần mỗi lượt {config.Repair.MaxPerAttempt} vật liệu");
             Show(page, "lbl-damage-lead", Result.Repair.Count > 0);
             Show(page, "lbl-damage-empty", Result.Repair.Count == 0);
@@ -86,15 +99,69 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "btn-home", Reward);
         }
 
-        public void Reward()
+        public void Reward() => ShowReward(false);
+
+        void ShowReward(bool repair)
         {
             var dialog = Open("OVL-REWARD");
-            if (Result.Rewards.Sum(x => x.Amount) > 0) Cue("SFX-REWARD");
-            Set(dialog, "lbl-reward-amount", $"+{Result.Rewards.Sum(x => x.Amount)} vật liệu");
+            int amount = Result.Rewards.Sum(x => x.Amount);
+            var balance = Need<Label>(dialog, "lbl-reward-stock");
+            var amountLabel = Need<Label>(dialog, "lbl-reward-amount");
+            void Count(int n)
+            {
+                amountLabel.text = $"+{n} vật liệu";
+                balance.text = $"{Result.Balance - amount + n} vật liệu";
+            }
+            Count(amount);
+            if (amount > 0)
+            {
+                Cue("SFX-REWARD");
+                if (!options.reducedMotion)
+                {
+                    Count(0);
+                    float began = Time.unscaledTime;
+                    IVisualElementScheduledItem timer = null;
+                    timer = dialog.schedule.Execute(() =>
+                    {
+                        float t = Mathf.Clamp01((Time.unscaledTime - began) / .75f);
+                        Count(Mathf.RoundToInt(amount * t));
+                        if (t >= 1) timer.Pause();
+                    }).Every(16);
+                    FlyResource(dialog[0], Need<VisualElement>(dialog, "img-reward-icon"), balance, "ic-material");
+                }
+            }
             Set(dialog, "lbl-reward-title", Result.Contest == null ? "Thưởng thực nhận" :
                 $"{Result.Contest.Score} điểm · Hạng tạm thời {Result.Contest.ProvisionalRank}");
             Set(dialog, "lbl-reward-detail", $"Trong kho có {Result.Balance} vật liệu");
-            Bind(dialog, "btn-reward-ok", () => { if (Result.Contest != null) Run(() => LoadContest(mission.Contest.ContestId)); else GoHome(); });
+            Bind(dialog, "btn-reward-ok", () =>
+            {
+                if (Result.Contest != null) Run(() => LoadContest(mission.Contest.ContestId));
+                else if (repair) Run(async () => { await Island(); if (ScreenId == "SCR-ISLAND") Repairs(); });
+                else GoHome();
+            }).Q<Label>().text = repair ? "MỞ BẢNG SỬA" : "TIẾP TỤC";
+        }
+
+        void FlyResource(VisualElement host, VisualElement from, VisualElement to, string icon)
+        {
+            if (options.reducedMotion) return;
+            var sprite = new VisualElement { pickingMode = PickingMode.Ignore };
+            sprite.AddToClassList(icon);
+            sprite.style.position = Position.Absolute;
+            sprite.style.width = sprite.style.height = 34;
+            sprite.style.opacity = 0;
+            host.Add(sprite);
+            float startTime = -1;
+            sprite.schedule.Execute(() =>
+            {
+                if (from.layout.width <= 0 || to.layout.width <= 0) return;
+                if (startTime < 0) startTime = Time.unscaledTime;
+                float t = Mathf.Clamp01((Time.unscaledTime - startTime) / .7f);
+                var center = host.WorldToLocal(Vector2.Lerp(from.worldBound.center, to.worldBound.center, t));
+                sprite.style.left = center.x - 17;
+                sprite.style.top = center.y - 17 - 65 * Mathf.Sin(Mathf.PI * t);
+                sprite.style.opacity = 1;
+                if (t >= 1) sprite.RemoveFromHierarchy();
+            }).Every(16);
         }
     }
 }

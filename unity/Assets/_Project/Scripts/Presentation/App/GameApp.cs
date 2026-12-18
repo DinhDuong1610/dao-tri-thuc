@@ -250,7 +250,7 @@ namespace DaoTriThuc.Presentation.App
             page = Tree(id);
         }
 
-        static bool IsModal(string id) => id is "OVL-TUTORIAL" or "OVL-CREDITS" or "OVL-SETTINGS" or "OVL-CONFIRM";
+        static bool IsModal(string id) => id is "OVL-REWARD" or "OVL-TUTORIAL" or "OVL-CREDITS" or "OVL-SETTINGS" or "OVL-CONFIRM";
 
         void Close()
         {
@@ -294,8 +294,9 @@ namespace DaoTriThuc.Presentation.App
         void Toast(string message)
         {
             root.Q("OVL-TOAST")?.RemoveFromHierarchy();
-            var toast = Tree("OVL-TOAST");
-            toast.style.top = 96;
+            page?.Q("OVL-TOAST")?.RemoveFromHierarchy();
+            var toast = Tree("OVL-TOAST", ScreenId == "SCR-PVE" ? page : root);
+            if (ScreenId != "SCR-PVE") toast.style.top = 96;
             var list = Need<VisualElement>(toast, "list-toasts");
             list.Clear();
             var line = new Label(message);

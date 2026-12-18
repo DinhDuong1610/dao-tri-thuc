@@ -7,7 +7,7 @@
 
     <ui:VisualElement name="root-scr-result" class="u-full-screen scr-result">
         <ui:VisualElement class="scr-result__header" picking-mode="Ignore">
-            <ui:Label text="HOÀN THÀNH NHIỆM VỤ!" class="t-display scr-result__banner" picking-mode="Ignore" />
+            <ui:Label name="lbl-result-title" text="Kết quả lượt chơi" class="t-display scr-result__banner" picking-mode="Ignore" />
             <ui:Label text="Bài 3: Vòng lặp for trong Python · Lớp 7A1" class="t-body-lg scr-result__subtitle" picking-mode="Ignore" />
         </ui:VisualElement>
 
@@ -111,6 +111,7 @@
                 <ui:VisualElement class="c-btn__icon c-icon ic-mission" picking-mode="Ignore" />
                 <ui:Label text="ÔN YÊU CẦU (1)" class="scr-result__btn-review-label" picking-mode="Ignore" />
             </ui:Button>
+            <ui:Button name="btn-repair-now" text="Sửa ngay" class="c-btn c-btn--secondary scr-result__btn-review" />
             <ui:Button name="btn-home" class="c-btn c-btn--primary c-btn--primary-lg scr-result__btn-home">
                 <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
                 <ui:Label text="VỀ ĐẢO" class="scr-result__btn-home-label" picking-mode="Ignore" />
