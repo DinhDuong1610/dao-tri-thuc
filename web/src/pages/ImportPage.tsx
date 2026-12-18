@@ -25,7 +25,7 @@ type Source =
   | { kind: 'error'; name: string; message: string }
 
 const KIND_LABEL = { singleChoice: 'chọn', trueFalse: 'đúng sai', shortAnswer: 'ngắn' } as const
-const STATUS_LABEL = { draft: 'Nháp (chưa duyệt)', synthetic: 'Tổng hợp (dùng thử)', approved: 'Đã duyệt' } as const
+const STATUS_LABEL = { draft: 'Nháp (chưa duyệt)', synthetic: 'Đề thử', approved: 'Đã duyệt' } as const
 
 export function checkJson(data: unknown): ImportCheck {
   const issues = validateQuestionSet(data)

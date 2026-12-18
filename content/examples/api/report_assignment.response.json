@@ -1,0 +1,28 @@
+{
+  "notAttemptedCount": 0,
+  "students": [
+    {
+      "studentId": "10000000-0000-4000-8000-000000000003",
+      "displayName": "Học sinh mẫu",
+      "attempts": 1,
+      "learningPassed": true,
+      "combatWon": false,
+      "requirements": [
+        {
+          "code": "R1",
+          "outcome": "firstTry"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "code": "R1",
+      "title": "Biến",
+      "firstTryPct": 100,
+      "afterRetryPct": 0,
+      "notMetPct": 0,
+      "notAttemptedCount": 0
+    }
+  ]
+}

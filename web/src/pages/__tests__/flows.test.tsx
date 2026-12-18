@@ -90,7 +90,7 @@ describe('WEB-IMPORT', () => {
     await user.upload(input, new File([good], 'approved-minimal.json', { type: 'application/json' }))
     expect(await screen.findByText('Hợp lệ')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'LƯU BỘ ĐỀ' }))
-    expect(await screen.findByText(/Đã lưu thành phiên bản 2/)).toBeInTheDocument()
+    expect(await screen.findByText(/Đã lưu thành phiên bản 3/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /GIAO BỘ ĐỀ/ })).toBeInTheDocument()
   })
 })
@@ -110,7 +110,7 @@ describe('WEB-CONTEST / WEB-REPORTS', () => {
       const { contestId } = await api.createAssignment({ classId: CLASS_ID, setVersionId: set.versions[0].setVersionId, kind: 'contest', title: 'Contest thử', contestDurationMinutes: 15 })
       return `/classes/${CLASS_ID}/contests/${contestId}`
     })
-    expect(await screen.findByText('Nháp')).toBeInTheDocument()
+    expect(await screen.findByText('Theo lịch')).toBeInTheDocument()
     expect(screen.getByTestId('contest-clock')).toHaveTextContent('15:00')
     await user.click(screen.getByRole('button', { name: /MỞ CONTEST/ }))
     const confirmOpen = await screen.findByRole('alertdialog')

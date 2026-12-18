@@ -1,0 +1,10 @@
+{
+  "p": {
+    "classId": "10000000-0000-4000-8000-000000000001",
+    "setVersionId": "10000000-0000-4000-8000-000000000005",
+    "title": "Thi thử",
+    "kind": "contest",
+    "contestDurationMinutes": 15,
+    "idempotencyKey": "10000000-0000-4000-8000-000000000009"
+  }
+}

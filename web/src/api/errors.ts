@@ -16,13 +16,13 @@ const MESSAGES: Record<string, string> = {
   USERNAME_TAKEN: 'Tên đăng nhập đã có người dùng. Đổi tên đăng nhập khác.',
   CONTENT_INVALID: 'Bộ đề chưa hợp lệ. Xem danh sách lỗi theo dòng/cột.',
   NOT_APPROVED: 'Bộ đề chưa được duyệt (thiếu thông tin phê duyệt). Chỉ nhập file đã duyệt.',
-  INVALID_DURATION: 'Thời lượng contest phải từ 5 đến 180 phút.',
+  INVALID_DURATION: 'Thời lượng contest phải từ 5 đến 45 phút.',
   INVALID_STATE: 'Trạng thái contest đã thay đổi. Tải lại để xem trạng thái mới.',
-  NOT_IMPLEMENTED: 'Chức năng chưa nối máy chủ thật.',
+  CLIENT_OUTDATED: 'Phiên bản web đã cũ. Vui lòng tải lại trang.',
 }
 
 export function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) return MESSAGES[error.code] ?? `Có lỗi xảy ra (${error.code}).`
+  if (error instanceof ApiError) return Object.hasOwn(MESSAGES, error.code) ? MESSAGES[error.code] : MESSAGES.INTERNAL
   return 'Có lỗi không mong muốn. Thử lại sau.'
 }
 

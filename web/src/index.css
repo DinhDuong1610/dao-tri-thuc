@@ -11,31 +11,49 @@
  * Đặt tên --dtt-* để bảng màu của designer (docs/ux/WEB_VISUAL.md) thay vào được mà không sửa component.
  */
 :root {
-  --dtt-bg: #f6f7fb;
-  --dtt-surface: #ffffff;
-  --dtt-border: #e5e7ef;
-  --dtt-text: #1e2240;
-  --dtt-muted: #6b7194;
-  --dtt-primary: #5b4be8;
+  --dtt-bg: #F6F7FB;
+  --dtt-surface: #FFFFFF;
+  --dtt-border: #E5E7EF;
+  --dtt-text: #1E2240;
+  --dtt-muted: var(--dtt-text-muted);
+  --dtt-primary: #5B4BE8;
   --dtt-primary-fg: #ffffff;
-  --dtt-primary-hover: #4a3bd6;
-  --dtt-accent: #ecebff;
-  --dtt-accent-fg: #3f31c9;
-  --dtt-ring: #7c6df2;
-  --dtt-success: #16a34a;
-  --dtt-success-bg: #e7f7ee;
-  --dtt-warning: #d97706;
-  --dtt-warning-bg: #fef3e2;
-  --dtt-danger: #dc2626;
-  --dtt-danger-bg: #fdecec;
-  --dtt-info: #2563eb;
-  --dtt-info-bg: #e8f0fe;
+  --dtt-primary-hover: #4A3BD1;
+  --dtt-accent: var(--dtt-primary-soft);
+  --dtt-accent-fg: var(--dtt-primary-ink);
+  --dtt-ring: #7C6DF2;
+  --dtt-success: #16A34A;
+  --dtt-success-bg: #E7F7EE;
+  --dtt-warning: #D97706;
+  --dtt-warning-bg: #FEF3E2;
+  --dtt-danger: #DC2626;
+  --dtt-danger-bg: #FDECEC;
+  --dtt-info: #2563EB;
+  --dtt-info-bg: #E8F0FE;
   --dtt-stat-1: #eef0ff;
-  --dtt-stat-2: #e8f2ff;
+  --dtt-stat-2: #E8F4FA;
   --dtt-stat-3: #fff6e0;
-  --dtt-stat-4: #eaf0ff;
-  --dtt-radius: 12px;
-  --dtt-radius-control: 8px;
+  --dtt-stat-4: #E9F7EF;
+  --dtt-surface-subtle: #F0F3F9;
+  --dtt-border-strong: #CBD2E1;
+  --dtt-text-muted: #5B6282;
+  --dtt-text-subtle: #8A91AD;
+  --dtt-primary-soft: #ECEBFF;
+  --dtt-primary-ink: #3F31C9;
+  --dtt-success-border: #A7E3BF;
+  --dtt-warning-border: #F6CE8B;
+  --dtt-danger-border: #F7B4B4;
+  --dtt-sea: #4FD6D2;
+  --dtt-sea-deep: #1E8CC8;
+  --dtt-sand: #F1DCA2;
+  --dtt-flag: #E8B84A;
+  --dtt-island-green: #86C845;
+  --dtt-radius-sm: 6px;
+  --dtt-radius-md: 8px;
+  --dtt-radius-lg: 12px;
+  --dtt-radius-pill: 9999px;
+  --dtt-radius: var(--dtt-radius-lg);
+  --dtt-radius-control: var(--dtt-radius-md);
 }
 
 @theme inline {
