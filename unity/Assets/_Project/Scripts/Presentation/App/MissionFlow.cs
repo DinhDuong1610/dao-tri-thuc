@@ -1,0 +1,347 @@
+﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Presentation.Combat;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace DaoTriThuc.Presentation.App
+{
+    public sealed partial class GameApp
+    {
+        StartAttemptResponse start;
+        AttemptState state;
+        CombatRunner runner;
+        CombatView view;
+        bool paused;
+        string finishKey;
+        string checkpointKey;
+        int checkpointWave;
+        public AttemptState State => state;
+        public FinishAttemptResponse Result { get; private set; }
+        public bool Feedback { get; private set; }
+        public long Tick => runner?.State.TickCount ?? 0;
+        public bool FastForward { get; set; }
+
+        public void BeginMission()
+        {
+            var request = new StartAttemptRequest(mission.AssignmentId, false, Key());
+            Run(async () =>
+            {
+                start = await api.StartAttemptAsync(request, Token);
+                finishKey = Key();
+                checkpointWave = 0;
+                Result = null;
+                await Resume();
+            });
+        }
+
+        public void Recover() => Run(Resume);
+        async Task Resume()
+        {
+            state = await api.GetAttemptStateAsync(new(start.AttemptId), Token);
+            if (state.State != "active")
+            {
+                if (start.Mode == "contest") await Contest();
+                else await Island();
+                return;
+            }
+            if (state.Phase == "result")
+            {
+                Result = await api.FinishAttemptAsync(new(start.AttemptId, finishKey), Token);
+                Results();
+                return;
+            }
+            int balance = (await api.GetWalletAsync(new(1), Token)).Balance;
+            Page("SCR-PVE");
+            Feedback = false;
+            bool question = state.PendingQuestion != null;
+            bool deploy = state.Phase == "deploying";
+            if (question || deploy) DrawIsland(null, false);
+            Show(page, "panel-question", question);
+            Show(page, "panel-deploy", deploy);
+            Show(page, "panel-squad-hud", false);
+            Need<Label>(page, "lbl-paused").parent.style.display = question ? DisplayStyle.Flex : DisplayStyle.None;
+            Set(page, "lbl-wave-progress", $"Đợt {state.CurrentWave} / {start.WaveCount}");
+            var bar = Need<ProgressBar>(page, "bar-wave-progress");
+            bar.highValue = start.WaveCount;
+            bar.value = state.CurrentWave;
+            Set(page, "lbl-material", balance.ToString());
+            Set(page, "lbl-reinforce", state.Reinforcement.ToString());
+            Health(state.BaseHp);
+            Bind(page, "btn-pause", () => Pause(true));
+            Bind(page, "btn-resume", () => Pause(false));
+            Bind(page, "btn-pause-settings", Settings);
+            Bind(page, "btn-quit-mission", () => Confirm("Rời nhiệm vụ? Em có thể tiếp tục lượt đã lưu.", GoHome));
+            if (question) QuestionPanel(state.PendingQuestion);
+            else if (deploy) Deployment();
+            else
+            {
+                runner = new CombatRunner(BattleReplay.Restore(start, state, config, rules));
+                var rows = Empty(page, "list-squad-status");
+                Show(page, "panel-squad-hud", runner.State.Squads.Count != 0);
+                foreach (var squad in runner.State.Squads)
+                {
+                    var row = Component(rows, "SquadStatusRow");
+                    Set(row, "lbl-squad-name", $"{Unit(squad.Type.Id)} #{squad.SquadId}");
+                    Set(row, "lbl-squad-rally", "Điểm " + (char)('A' + squad.RallyPoint.Id - 1));
+                    void Alive() => Set(row, "lbl-squad-alive", $"{squad.Robots.Count(r => r.Hp > 0)}/{squad.Robots.Count} robot");
+                    Alive();
+                    row.schedule.Execute(Alive).Every(200);
+                }
+                if (Stage)
+                {
+                    var rot = Quaternion.Euler(52, 315, 0);
+                    Stage.ViewCamera.transform.SetPositionAndRotation(Stage.Focus + rot * Stage.Offset, rot);
+                    view = new CombatView(Stage, runner);
+                }
+            }
+        }
+
+        void Health(int hp)
+        {
+            Set(page, "lbl-base-hp", $"Nhà chính {hp * start.BaseHpDisplayMultiplier} / {config.BaseHp * start.BaseHpDisplayMultiplier}");
+            var bar = Need<ProgressBar>(page, "bar-base-hp");
+            bar.highValue = config.BaseHp;
+            bar.value = hp;
+        }
+
+        public void Pause(bool value)
+        {
+            paused = value;
+            Show(page, "panel-pause-menu", value);
+            Show(page, "panel-question", !value && state.PendingQuestion != null);
+            Show(page, "panel-deploy", !value && state.Phase == "deploying");
+        }
+
+        void QuestionPanel(PendingQuestion q)
+        {
+            Set(page, "lbl-question-meta", q.Role == "variant" ? "Thử lại" : state.Phase == "review" ? "Ôn tập" : "Python");
+            Set(page, "lbl-requirement-progress", $"Đạt {state.Learning.Met}/{start.RequirementCount}");
+            Set(page, "lbl-question-text", q.Prompt);
+            var code = Empty(page, "slot-code");
+            Show(page, "slot-code", !string.IsNullOrEmpty(q.CodeBlock));
+            var snippet = new Label(q.CodeBlock) { enableRichText = false };
+            snippet.AddToClassList("c-code__text");
+            snippet.style.color = Color.white;
+            snippet.style.fontSize = 18;
+            snippet.style.whiteSpace = WhiteSpace.Normal;
+            code.Add(snippet);
+            Show(page, "panel-feedback", false);
+            Show(page, "btn-continue", false);
+            Show(page, "btn-submit-answer", true);
+            Show(page, "txt-short-answer", q.Kind == "shortAnswer");
+            Answer choice = null;
+            var submit = Bind(page, "btn-submit-answer", () => Submit(choice));
+            submit.SetEnabled(false);
+            Button selected = null;
+            for (int i = 0; i < 4; i++)
+            {
+                string id = "btn-answer-" + "abcd"[i];
+                bool binary = q.Kind == "trueFalse";
+                bool visible = binary ? i < 2 : i < (q.Options?.Count ?? 0);
+                Show(page, id, visible);
+                if (!visible) continue;
+                var button = Need<Button>(page, id);
+                button.RemoveFromClassList("is-correct");
+                Need<VisualElement>(button, "img-answer-state").RemoveFromClassList("ic-check");
+                Set(button, "lbl-answer-text", binary ? i == 0 ? "Đúng" : "Sai" : q.Options[i].Text);
+                var answer = binary ? new Answer(Value: i == 0) : new Answer(OptionId: q.Options[i].Id);
+                button.RemoveFromClassList("is-selected");
+                button.clicked += () =>
+                {
+                    selected?.RemoveFromClassList("is-selected");
+                    selected = button;
+                    button.AddToClassList("is-selected");
+                    choice = answer;
+                    submit.SetEnabled(true);
+                };
+            }
+            Need<TextField>(page, "txt-short-answer").RegisterValueChangedCallback(e =>
+            {
+                choice = new Answer(Text: e.newValue);
+                submit.SetEnabled(!string.IsNullOrWhiteSpace(e.newValue));
+            });
+            Bind(page, "btn-continue", Recover);
+        }
+
+        public void Submit(Answer answer)
+        {
+            var req = new SubmitAnswerRequest(start.AttemptId, state.PendingQuestion.QuestionVersionId, answer, Key());
+            Run(async () =>
+            {
+                var response = await api.SubmitAnswerAsync(req, Token);
+                Feedback = true;
+                foreach (char letter in "abcd") Need<Button>(page, "btn-answer-" + letter).SetEnabled(false);
+                Need<TextField>(page, "txt-short-answer").SetEnabled(false);
+                Show(page, "btn-submit-answer", false);
+                Show(page, "btn-continue", true);
+                Show(page, "panel-feedback", true);
+                var feedback = Need<VisualElement>(page, "panel-feedback");
+                feedback.EnableInClassList("c-feedback--correct", response.Correct);
+                feedback.EnableInClassList("c-feedback--wrong", !response.Correct);
+                var icon = Need<VisualElement>(feedback, "img-feedback-icon");
+                icon.EnableInClassList("ic-check", response.Correct);
+                icon.EnableInClassList("ic-cross", !response.Correct);
+                page.Q<Label>(className: "scr-pve__btn-continue-label").text =
+                    response.Phase == "deploying" ? "TIẾP TỤC BỐ TRÍ" : "TIẾP TỤC";
+                Set(page, "lbl-requirement-progress", $"Đạt {response.Learning.Met}/{start.RequirementCount}");
+                Set(page, "lbl-feedback-title", response.Correct ? $"Chính xác! +{response.ReinforcementGranted} tiếp viện" : "Chưa đúng");
+                Set(page, "lbl-feedback-body", response.Explanation + (response.Correct ? "" : " " + response.CorrectAnswerDisplay));
+                Set(page, "lbl-reinforce", response.Reinforcement.ToString());
+                if (response.Rewards.Count > 0) Set(page, "lbl-material", response.Rewards.Last().BalanceAfter.ToString());
+            });
+        }
+
+        readonly List<DeploymentCommand> draft = new();
+        static string Unit(string id) => id.Split('_')[0] switch
+        {
+            "bolt" => "Nỏ",
+            "frost" => "Băng",
+            "guard" => "Cận chiến",
+            "archer" => "Cung",
+            _ => "Pháo"
+        };
+
+        void Card(VisualElement list, string type, int cost, int count, Action select)
+        {
+            bool squad = count > 0;
+            var card = Component(list, squad ? "SquadCard" : "UnitCard");
+            card.AddToClassList("scr-pve__card-slot");
+            Set(card, squad ? "lbl-squad-name" : "lbl-unit-name", Unit(type));
+            Set(card, squad ? "lbl-squad-cost" : "lbl-unit-cost", cost + " tiếp viện");
+            if (squad) Set(card, "lbl-squad-count", count + " robot");
+            var portrait = Need<VisualElement>(card, "img-portrait");
+            portrait.RemoveFromClassList("pt-robot-archer-lv1");
+            portrait.AddToClassList(type.StartsWith("cannon") ? "pt-robot-cannon-lv1" :
+                type.StartsWith("frost") ? "pt-robot-frost-lv1" : "pt-robot-archer-lv1");
+            card.RegisterCallback<ClickEvent>(_ => select());
+        }
+        void Deployment()
+        {
+            draft.Clear();
+            int slot = 1;
+            var confirmed = state.Waves.SelectMany(w => w.Commands).ToArray();
+            int last = confirmed.Where(c => c.Kind == "buySquad").Select(c => c.SquadId.Value).DefaultIfEmpty().Max();
+            int squad = last;
+            int Next() => state.ExpectedSeq + draft.Count;
+            int NewId() => last + draft.Count(c => c.Kind == "buySquad") + 1;
+            var towers = Empty(page, "list-tower-cards");
+            var squads = Empty(page, "list-squad-cards");
+            var owned = Empty(page, "list-owned-squads");
+            Set(page, "lbl-deploy-reinforce", state.Reinforcement + " tiếp viện");
+            void Refresh()
+            {
+                Set(page, "lbl-squad-cap", last + " đội đã mua");
+                Set(page, "lbl-rally-target", squad == 0 ? "Chọn tiểu đội" : "Đội " + squad);
+                string Summary(DeploymentCommand c) => c.Kind switch
+                {
+                    "placeTower" => $"{Unit(c.TowerType)} {c.SlotId}",
+                    "upgradeTower" => $"Nâng {c.SlotId}",
+                    "buySquad" => $"{Unit(c.SquadType)} #{c.SquadId}",
+                    _ => $"#{c.SquadId} → {(char)('A' + c.RallyPointId.Value - 1)}"
+                };
+                var hint = Need<Label>(page, "lbl-deploy-hint");
+                hint.tooltip = string.Join(" · ", draft.Select(Summary));
+                hint.text = draft.Count == 0 ? $"Đang chọn bệ {slot} · Chọn tháp hoặc tiểu đội" :
+                    $"Bệ {slot} · Chờ xác nhận ({draft.Count}) · " + string.Join(", ", draft.Skip(Math.Max(0, draft.Count - 3)).Select(Summary));
+                owned.Clear();
+                for (int i = 1; i < NewId(); i++)
+                {
+                    int id = i;
+                    Choice(owned, (id > last ? "Chờ · " : "") + "Đội " + id, () => { squad = id; Refresh(); });
+                }
+            }
+            void Add(DeploymentCommand command, string title)
+            {
+                draft.Add(command);
+                Refresh();
+                Toast("Chờ xác nhận · " + title);
+            }
+            void Tab(bool robots)
+            {
+                Need<Button>(page, "tab-deploy-squads").EnableInClassList("is-selected", robots);
+                Need<Button>(page, "tab-deploy-towers").EnableInClassList("is-selected", !robots);
+                Show(page, "list-squad-cards", robots);
+                Show(page, "list-tower-cards", !robots);
+                Show(page, "panel-tower-slots", !robots);
+                Show(page, "panel-rally-bar", robots);
+            }
+            Bind(page, "tab-deploy-towers", () => Tab(false));
+            Bind(page, "tab-deploy-squads", () => Tab(true)).text = $"Tiểu đội ({config.Squads.Types.Count})";
+            for (int i = 1; i <= 5; i++)
+            {
+                int id = i;
+                var b = Bind(page, "slot-" + (id - 1), () => { slot = id; Refresh(); });
+                if (confirmed.Any(c => c.SlotId == id)) b.text = $"Bệ {id} · Có tháp";
+            }
+            foreach (var t in config.Towers)
+                Card(towers, t.Id, t.Cost, 0, () =>
+                    Add(new(Next(), "placeTower", slot, t.Id), Unit(t.Id) + " ở bệ " + slot));
+            Choice(towers, "Nâng · " + config.Upgrade.Cost, () => Add(new(Next(), "upgradeTower", slot), "Nâng bệ " + slot));
+            foreach (var t in config.Squads.Types)
+                Card(squads, t.Id, t.Cost, t.RobotCount, () =>
+                {
+                    squad = NewId();
+                    Add(new(Next(), "buySquad", SquadId: squad, SquadType: t.Id), Unit(t.Id) + " · Đội " + squad);
+                });
+            foreach (var list in new[] { squads, towers })
+                Choice(list, "Xóa lệnh chờ", () => { draft.Clear(); squad = last; Refresh(); Show(page, "panel-deploy-error", false); });
+            for (int i = 0; i < 3; i++)
+            {
+                int id = i + 1;
+                Bind(page, "btn-rally-" + "abc"[i], () =>
+                {
+                    if (squad > 0) Add(new(Next(), "setRally", SquadId: squad, RallyPointId: id), $"Đội {squad} → {id}");
+                });
+            }
+            Bind(page, "btn-start-wave", Launch);
+            Tab(false);
+            Refresh();
+        }
+
+        public void Launch()
+        {
+            var request = new StartWaveRequest(start.AttemptId, state.CurrentWave, draft.ToArray(), Key());
+            Show(page, "overlay-deploy-pending", true);
+            Run(async () =>
+            {
+                var accepted = await api.StartWaveAsync(request, Token);
+                if (!accepted.Accepted) { Show(page, "overlay-deploy-pending", false); return; }
+                await Resume();
+            });
+        }
+
+        void Update()
+        {
+            if (Busy || overlay != null || paused) { view?.Render(); return; }
+            if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { Run(Region); return; }
+            if (runner == null) return;
+            runner.Advance(FastForward ? 5 : Time.deltaTime, s => view?.AfterTick(s));
+            view?.Render();
+            if (!runner.State.IsFinished)
+            {
+                Health(runner.State.TownHallHp);
+                return;
+            }
+            if (checkpointWave != state.CurrentWave)
+            {
+                checkpointWave = state.CurrentWave;
+                checkpointKey = Key();
+            }
+            var r = runner.State.GetResult();
+            var req = new ReportWaveRequest(start.AttemptId, state.CurrentWave, r.TownHallHpAfter, r.EnemyKillsByType,
+                r.RobotsAliveBySquad, r.LowestStructureHp, runner.State.TickCount, r.SimHash, checkpointKey);
+            Run(async () =>
+            {
+                var checkpoint = await api.ReportWaveAsync(req, Token);
+                if (!checkpoint.Accepted) throw new BackendException("IMPLAUSIBLE_RESULT", 409, null);
+                await Resume();
+            });
+        }
+    }
+}
+#endif

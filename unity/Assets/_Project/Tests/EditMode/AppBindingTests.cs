@@ -1,0 +1,62 @@
+﻿using DaoTriThuc.Presentation.App;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine.UIElements;
+
+namespace DaoTriThuc.Tests.EditMode
+{
+    public sealed class AppBindingTests
+    {
+        [TestCase("INTERNAL", "OVL-RECONNECT")]
+        [TestCase("UNAUTHENTICATED", "SCR-LOGIN")]
+        [TestCase("WRONG_PHASE", "reload")]
+        [TestCase("VERSION_CONFLICT", "reload")]
+        [TestCase("QUESTION_NOT_EXPECTED", "reload")]
+        [TestCase("SEQ_GAP", "reload")]
+        [TestCase("CONFIG_MISMATCH", "update")]
+        [TestCase("CLIENT_OUTDATED", "update")]
+        [TestCase("CONTEST_CLOSED", "SCR-CONTEST")]
+        [TestCase("INVALID_PLACEMENT", "OVL-TOAST")]
+        public void ErrorNavigation(string code, string target) => Assert.That(GameApp.Route(code), Is.EqualTo(target));
+
+        [TestCase("SCR-BOOT", "lbl-status btn-retry")]
+        [TestCase("SCR-LOGIN", "txt-username txt-password btn-login lbl-error btn-toggle-password lbl-version")]
+        [TestCase("OVL-ISLAND-NAME", "txt-island-name lbl-name-error btn-save-name")]
+        [TestCase("SCR-REGION", "slot-island-tags list-leaderboard list-activity tab-activity tab-leaderboard btn-open-contest btn-settings btn-back lbl-material lbl-sync-status")]
+        [TestCase("SCR-VISIT", "lbl-owner-name lbl-rank lbl-completed list-badges btn-back lbl-visit-banner")]
+        [TestCase("SCR-ISLAND", "lbl-island-name lbl-island-level btn-menu-build btn-menu-missions btn-menu-repair btn-menu-contest lbl-repair-badge btn-settings btn-back lbl-material")]
+        [TestCase("PNL-BUILD", "list-catalog lbl-preview-status btn-rotate btn-confirm-build btn-cancel-build btn-close lbl-cost lbl-balance-after")]
+        [TestCase("PNL-UPGRADE", "lbl-building-name lbl-damage-state lbl-level-current lbl-level-next lbl-cost lbl-effect btn-repair-building btn-upgrade btn-close")]
+        [TestCase("PNL-REPAIR", "list-repair-items lbl-repair-summary lbl-repair-total-cost lbl-repair-balance-after btn-repair-all btn-close")]
+        [TestCase("SCR-MISSIONS", "list-missions tab-open tab-done btn-back lbl-empty")]
+        [TestCase("SCR-MISSION-PREVIEW", "lbl-mission-title lbl-goal lbl-waves list-units lbl-reward-learn lbl-reward-combat btn-back btn-start")]
+        [TestCase("SCR-PVE", "btn-pause btn-resume btn-quit-mission btn-pause-settings panel-pause-menu panel-question lbl-question-text slot-code btn-answer-a btn-answer-b btn-answer-c btn-answer-d txt-short-answer btn-submit-answer btn-continue panel-feedback lbl-feedback-title lbl-feedback-body panel-deploy list-tower-cards list-squad-cards list-owned-squads slot-0 slot-1 slot-2 slot-3 slot-4 btn-rally-a btn-rally-b btn-rally-c btn-start-wave overlay-deploy-pending lbl-deploy-error bar-wave-progress bar-base-hp")]
+        [TestCase("SCR-RESULT", "panel-learning panel-combat lbl-learn-first lbl-learn-fixed lbl-learn-missed lbl-combat-outcome lbl-combat-base-hp lbl-combat-reward lbl-learn-reward list-damaged-buildings lbl-damage-total btn-review btn-home lbl-total-granted lbl-waves-cleared lbl-learning-summary")]
+        [TestCase("Components/MissionCard", "lbl-title lbl-threshold lbl-deadline lbl-state lbl-reward-learn lbl-reward-combat btn-open")]
+        [TestCase("Components/RankRow", "lbl-rank lbl-name lbl-island lbl-score img-online")]
+        [TestCase("Components/DamageRow", "lbl-building-name lbl-damage-state lbl-repair-cost")]
+        [TestCase("Components/RepairRow", "lbl-building-name lbl-damage-state lbl-repair-effect lbl-repair-cost btn-repair-one")]
+        [TestCase("Components/UnitCard", "lbl-unit-name lbl-unit-cost img-portrait")]
+        [TestCase("Components/SquadCard", "lbl-squad-name lbl-squad-count lbl-squad-cost img-portrait")]
+        [TestCase("Components/SquadStatusRow", "lbl-squad-name lbl-squad-alive lbl-squad-rally")]
+        [TestCase("SCR-CONTEST", "lbl-contest-state lbl-contest-name lbl-my-score lbl-time-left list-contest-board btn-start-attempt btn-back")]
+        [TestCase("OVL-REWARD", "lbl-reward-amount lbl-reward-title lbl-reward-detail btn-reward-ok")]
+        [TestCase("OVL-RECONNECT", "btn-retry-now btn-quit")]
+        [TestCase("OVL-CONFIRM", "lbl-confirm-title lbl-confirm-body btn-confirm btn-cancel")]
+        [TestCase("OVL-SETTINGS", "tgl-sfx sld-sfx btn-close btn-logout btn-quit lbl-account")]
+        [TestCase("OVL-TOAST", "list-toasts")]
+        public void TemplateAcceptsSampleData(string screen, string fields)
+        {
+            var tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Project/UI/UXML/" + screen + ".uxml");
+            var scope = tree.Instantiate();
+            scope.name = screen;
+            foreach (string id in fields.Split(' '))
+            {
+                var field = GameApp.Need<VisualElement>(scope, id);
+                if (id.StartsWith("btn-")) Assert.That(field, Is.InstanceOf<Button>(), id);
+                if (id.StartsWith("lbl-")) GameApp.Need<Label>(scope, id).text = "Đảo Sao · 12 vật liệu";
+                if (id.StartsWith("txt-")) GameApp.Need<TextField>(scope, id).value = "Đảo Sao";
+            }
+        }
+    }
+}

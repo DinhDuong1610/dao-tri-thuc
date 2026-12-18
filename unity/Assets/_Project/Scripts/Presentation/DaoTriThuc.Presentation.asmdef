@@ -3,6 +3,7 @@
   "rootNamespace": "DaoTriThuc.Presentation",
   "references": [
     "DaoTriThuc.Infrastructure",
+    "DaoTriThuc.Infrastructure.Mock",
     "DaoTriThuc.Application",
     "DaoTriThuc.Domain"
   ],
