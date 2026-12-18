@@ -51,7 +51,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-110b | UXML 16 màn/overlay còn lại + 8 Components — xong (PR #29), EditMode 47/47, PM duyệt 10/12 | GM-1 | — | docs/ai/tasks/T-110b.md | Done | Ảnh: docs/ai/reports/T-110b-shots |
 | T-117 | Kịch bản hướng dẫn lần đầu (TUTORIAL.md) + vi.json 336 khóa — xong (PR #30), check_strings pass | GM-1 | — | docs/ai/tasks/T-117.md | Done | Mở: API_CONTRACT chưa có endpoint lưu cờ đã xem hướng dẫn (CX-2) |
 | T-118 | Đường nhập art Unity + ArtCheck — xong (PR #33), EditMode 58/58; dự án chuyển Linear (P-36) | CX-3 | — | xem spec | Done | Ảnh Nhà dân trong Unity: docs/ai/reports/T-118/ |
-| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
+| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Done | PR #66; 88/88; DTO trận còn v1 → cập nhật sau T-205b; CL-1 tự duyệt 18/12 |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
 
