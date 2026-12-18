@@ -1,0 +1,9 @@
+﻿ĐẢO TRI THỨC — Windows 64 bit
+
+1. Giải nén toàn bộ ZIP vào thư mục riêng có quyền ghi, ví dụ trong Documents.
+   Nếu đã dùng bộ cài, mở thư mục %LOCALAPPDATA%\DaoTriThuc.
+2. Chép supabase.json do giáo viên cung cấp vào cạnh DaoTriThuc.exe.
+   Giáo viên có thể sao chép supabase.example.json thành supabase.json,
+   điền url HTTPS và anonKey công khai của trường. Không dùng khóa quản trị.
+3. Kết nối Internet, mở DaoTriThuc.exe và đăng nhập. Không cần quyền quản trị.
+   Nếu báo cần cập nhật, đóng game và xin bản mới từ giáo viên.
