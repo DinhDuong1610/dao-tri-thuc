@@ -14,6 +14,9 @@ namespace DaoTriThuc.Presentation.App
         void Login()
         {
             session.Clear();
+            replayOrigin = null;
+            tutorialStep = 0;
+            Result = null;
             Page("SCR-LOGIN");
             Show(page, "lbl-error", false);
             Set(page, "lbl-version", Debug.isDebugBuild ? ClientVersion + " · Dev" : ClientVersion);
@@ -43,35 +46,17 @@ namespace DaoTriThuc.Presentation.App
 
         public void Rename(string name) => SendIsland(new("rename", Name: name), Region);
 
-        void Confirm(string message, Action yes)
+        Action cancelConfirm;
+
+        void Confirm(string message, Action yes, Action cancel = null)
         {
             var dialog = Open("OVL-CONFIRM");
             Set(dialog, "lbl-confirm-title", "Xác nhận");
             Set(dialog, "lbl-confirm-body", message);
-            Bind(dialog, "btn-cancel", Close);
+            cancelConfirm = () => { Close(); cancel?.Invoke(); };
+            var back = Bind(dialog, "btn-cancel", cancelConfirm);
+            dialog.schedule.Execute(back.Focus);
             Bind(dialog, "btn-confirm", () => { Close(); yes(); });
-        }
-
-        void Settings()
-        {
-            var settings = Open("OVL-SETTINGS");
-            Set(settings, "lbl-account", student.DisplayName);
-            Bind(settings, "btn-close", Close);
-            Bind(settings, "btn-logout", Login);
-            Bind(settings, "btn-quit", () => Confirm("Thoát trò chơi?", () => UnityEngine.Application.Quit()));
-            foreach (var id in new[] {"tgl-music","sld-music","tgl-reduce-motion","btn-replay-tutorial","btn-credits",
-                "dd-quality","dd-resolution","dd-window-mode"}) Show(settings, id, false);
-            var volume = Need<Slider>(settings, "sld-sfx");
-            var sound = Need<Toggle>(settings, "tgl-sfx");
-            sound.label = "Âm lượng chung";
-            sound.value = AudioListener.volume > 0;
-            volume.value = AudioListener.volume * 100;
-            volume.RegisterValueChangedCallback(e => AudioListener.volume = sound.value ? e.newValue / 100 : 0);
-            sound.RegisterValueChangedCallback(e =>
-            {
-                if (e.newValue && volume.value == 0) volume.value = 75;
-                AudioListener.volume = e.newValue ? volume.value / 100 : 0;
-            });
         }
 
         void Hud(int balance, Action back)
@@ -83,7 +68,12 @@ namespace DaoTriThuc.Presentation.App
             page.Q<Label>(className: "c-hud__brand-sub").text = "Khu vực lớp";
             page.Q<Label>(className: "c-hud__back-label").text = "KHU VỰC";
             Bind(page, "btn-settings", Settings);
-            Bind(page, "btn-sound", () => AudioListener.volume = AudioListener.volume > 0 ? 0 : .75f);
+            Bind(page, "btn-sound", () =>
+            {
+                options.music = options.effects = !(options.music || options.effects);
+                ApplyAudio();
+                options.Save(OptionsKey);
+            });
             Bind(page, "btn-back", back);
         }
 
@@ -171,6 +161,7 @@ namespace DaoTriThuc.Presentation.App
                 string name = row.IslandName ?? "Chưa đặt tên";
                 var tag = Choice(tagsHost, (mine ? "★ " : "") + Short(name, 24) + "\n" +
                     Short(row.DisplayName, 20) + "\nHạng " + row.Rank + (row.Online ? " · Đang chơi" : ""), VisitIsland);
+                tag.name = mine ? "my-island" : "peer-" + row.Slot;
                 tag.tooltip = name + " · " + row.DisplayName;
                 tag.style.fontSize = 15;
                 tag.style.position = Position.Absolute;
@@ -206,6 +197,7 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "tab-activity", () => Tab(true));
             Bind(page, "tab-leaderboard", () => Tab(false));
             Tab(activity);
+            if (!Seen("tutorial")) Teach(1);
         }
 
         static VisualElement Empty(VisualElement parent, string id)
@@ -220,10 +212,13 @@ namespace DaoTriThuc.Presentation.App
             var island = await api.GetIslandAsync(new(row.StudentId), Token);
             Page("SCR-VISIT");
             DrawIsland(island, false);
-            Set(page, "lbl-owner-name", row.DisplayName + " · " + island.Name);
-            Set(page, "lbl-rank", "Hạng " + row.Rank);
-            Set(page, "lbl-completed", row.MissionsCompleted + " nhiệm vụ");
-            Set(page, "lbl-visit-banner", "Đang thăm đảo · Chỉ xem");
+            Set(page, "lbl-owner-name", vi["scr-visit.lbl-owner-name.format"].Replace("{name}", row.DisplayName)
+                .Replace("{island}", island.Name));
+            Set(page, "lbl-rank", vi["scr-visit.lbl-rank.format"].Replace("{rank}", row.Rank.ToString())
+                .Replace("{score}", row.BuildScore.ToString()));
+            Set(page, "lbl-completed", vi["scr-visit.lbl-completed.format"].Replace("{missions}", row.MissionsCompleted.ToString())
+                .Replace("{contests}", row.ContestsCompleted.ToString()));
+            Set(page, "lbl-visit-banner", vi["scr-visit.lbl-visit-banner.format"].Replace("{name}", row.DisplayName));
             var badges = Empty(page, "list-badges");
             foreach (var badge in row.Badges) badges.Add(new Label(badge));
             Bind(page, "btn-back", () => Run(Region));

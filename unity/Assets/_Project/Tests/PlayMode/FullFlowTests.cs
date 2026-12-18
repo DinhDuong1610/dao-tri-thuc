@@ -44,6 +44,8 @@ namespace DaoTriThuc.Tests.PlayMode
             var app = Object.FindFirstObjectByType<GameApp>();
             Assert.That(app, Is.Not.Null);
             yield return app.PlayThrough(interrupt);
+            Assert.That(app.TutorialVerified, Is.True);
+            Assert.That(app.VisitVerified, Is.True);
             Assert.That(app.Recovered, Is.EqualTo(interrupt));
             Assert.That(app.Result.Learning.Met, Is.EqualTo(8));
             Assert.That(app.State.Waves.Count, Is.GreaterThanOrEqualTo(2));

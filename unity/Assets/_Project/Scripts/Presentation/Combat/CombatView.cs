@@ -29,6 +29,16 @@ namespace DaoTriThuc.Presentation.Combat
         private readonly Dictionary<int, Transform> shadows = new();
         private Mesh shadowMesh;
         private readonly AudioSource audio;
+        private bool reducedMotion;
+        public void ConfigureEffects(float volume, bool reduce)
+        {
+            audio.volume = volume;
+            reducedMotion = reduce;
+            if (reduce)
+                foreach (var emitter in root.GetComponentsInChildren<ParticleSystem>())
+                    emitter.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
         private int hallHp;
         private readonly Vector3 hall;
         private readonly Dictionary<string, GameObject> prefabs;
@@ -75,7 +85,11 @@ namespace DaoTriThuc.Presentation.Combat
         {
             int stage = item.Hp == 0 ? 2 : item.Hp < item.MaxHp ? 1 : 0;
             int id = item.EntityId;
-            if (damage.TryGetValue(id, out int old) && old == stage) return;
+            if (damage.TryGetValue(id, out int old))
+            {
+                if (old == stage) return;
+                if (stage == 2) Effect("SFX-GATE", Point(item.Position));
+            }
             damage[id] = stage;
             string type = item.Placement.Type;
             bool wall = type == "wall";
@@ -108,7 +122,7 @@ namespace DaoTriThuc.Presentation.Combat
         public void Effect(string key, Vector3 point)
         {
             if (!scene.Fx.TryGet(key, out var entry)) return;
-            if (entry.Prefab)
+            if (entry.Prefab && !reducedMotion)
             {
                 var effect = Object.Instantiate(entry.Prefab, point, Quaternion.identity, root);
                 foreach (var emitter in effect.GetComponentsInChildren<ParticleSystem>())

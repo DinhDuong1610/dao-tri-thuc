@@ -58,6 +58,7 @@ namespace DaoTriThuc.Presentation.App
         public void Reward()
         {
             var dialog = Open("OVL-REWARD");
+            if (Result.Rewards.Sum(x => x.Amount) > 0) Cue("SFX-REWARD");
             Set(dialog, "lbl-reward-amount", $"+{Result.Rewards.Sum(x => x.Amount)} vật liệu");
             Set(dialog, "lbl-reward-title", Result.Contest == null ? "Thưởng thực nhận" :
                 $"{Result.Contest.Score} điểm · Hạng tạm thời {Result.Contest.ProvisionalRank}");
