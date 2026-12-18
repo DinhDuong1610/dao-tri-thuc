@@ -8,6 +8,37 @@ namespace DaoTriThuc.Tests.EditMode
     public sealed class AppBindingTests
     {
         [Test]
+        public void PreviewMatchesEconomy()
+        {
+            string json = System.IO.File.ReadAllText(System.IO.Path.Combine(
+                UnityEngine.Application.dataPath, "../../content/config/economy.json"));
+            var config = Newtonsoft.Json.Linq.JObject.Parse(json);
+            Assert.AreEqual(GameApp.LearningMaterials, (int)config["firstTimeRewards"]["learning"]);
+            Assert.AreEqual(GameApp.CombatMaterials, (int)config["firstTimeRewards"]["combat"]);
+            Assert.AreEqual(GameApp.PracticeMaterials, (int)config["practice"]["materialsPerPass"]);
+        }
+
+        [TestCase("won", "Chiến thắng!")]
+        [TestCase("lost", "Trận này chưa thắng")]
+        [TestCase("locked", "Contest đã đóng")]
+        [TestCase(null, "Kết quả lượt chơi")]
+        public void TitleMatchesOutcome(string outcome, string expected) =>
+            Assert.AreEqual(expected, LearningDisplay.ResultTitle(outcome));
+
+        [Test]
+        public void PythonPreservesIndentAndSeparatesStringsCommentsAndNumbers()
+        {
+            string code = LearningDisplay.Python("if x < 3.5:\r\n    print('#1') # return 2");
+            StringAssert.Contains("<color=#C792EA>if</color>", code);
+            StringAssert.Contains("<color=#F78C6C>3.5</color>", code);
+            StringAssert.Contains("\n<color=#8A97B8>2</color>      <color=#E0A8FF>print", code);
+            StringAssert.Contains("<color=#C3E88D>'#1'</color>", code);
+            StringAssert.EndsWith("<color=#8A97B8># return 2</color>", code);
+            StringAssert.DoesNotContain("<size=90>", LearningDisplay.Python("print(\"<size=90>\")"));
+            Assert.AreEqual("", LearningDisplay.Python(null));
+        }
+
+        [Test]
         public void SettingsRoundTripKeepsMutedLevelAndDisplay()
         {
             string key = "test." + System.Guid.NewGuid();

@@ -45,6 +45,7 @@ namespace DaoTriThuc.Presentation.App
             Run(async () =>
             {
                 start = await api.StartAttemptAsync(request, Token);
+                lastAssignment = mission.AssignmentId;
                 pilot?.Started(start.AttemptId, mission.AssignmentId, start.Mode, start.Resumed);
                 finishing = false;
                 finishKey = Key();
@@ -59,6 +60,7 @@ namespace DaoTriThuc.Presentation.App
         {
             StartPilot();
             state = await api.GetAttemptStateAsync(new(start.AttemptId), Token);
+            lastMet = state.Learning.Met;
             if (state.State != "active")
             {
                 if (start.Mode == "contest" && state.State == "locked") LockedContestResult();
@@ -185,16 +187,14 @@ namespace DaoTriThuc.Presentation.App
 
         void QuestionPanel(PendingQuestion q)
         {
-            Set(page, "lbl-question-meta", q.Role == "variant" ? "Thử lại" : state.Phase == "review" ? "Ôn tập" : "Python");
+            page[0].AddToClassList("is-answering");
+            Set(page, "lbl-question-meta", q.Role == "variant" ? "Lần 2" : state.Phase == "review" ? "Ôn tập" : "Python");
             Set(page, "lbl-requirement-progress", $"Đạt {state.Learning.Met}/{start.RequirementCount}");
             Set(page, "lbl-question-text", q.Prompt);
             var code = Empty(page, "slot-code");
             Show(page, "slot-code", !string.IsNullOrEmpty(q.CodeBlock));
-            var snippet = new Label(q.CodeBlock) { enableRichText = false };
+            var snippet = new Label(LearningDisplay.Python(q.CodeBlock)) { enableRichText = true };
             snippet.AddToClassList("c-code__text");
-            snippet.style.color = Color.white;
-            snippet.style.fontSize = 18;
-            snippet.style.whiteSpace = WhiteSpace.Normal;
             code.Add(snippet);
             Show(page, "panel-feedback", false);
             Show(page, "btn-continue", false);
@@ -202,7 +202,34 @@ namespace DaoTriThuc.Presentation.App
             Show(page, "txt-short-answer", q.Kind == "shortAnswer");
             Answer choice = null;
             var submit = Bind(page, "btn-submit-answer", () => Submit(choice));
-            submit.SetEnabled(false);
+            var field = Need<TextField>(page, "txt-short-answer");
+            bool typing = q.Kind == "shortAnswer";
+            Set(page, "lbl-question-grant", state.Phase == "review" ? "Ôn tập · Không cộng tiếp viện" :
+                $"Đúng: +{config.Reinforcement.PerRequirementMet}");
+            void Ready(bool ready)
+            {
+                submit.SetEnabled(ready);
+                Set(page, "lbl-answer-hint", ready ? typing ? "Enter để nộp" : "" :
+                    typing ? "Gõ câu trả lời" : "Chọn một đáp án");
+            }
+            Ready(false);
+            if (typing)
+            {
+                field.textEdition.placeholder = "Gõ kết quả, ví dụ 6";
+                field.textEdition.hidePlaceholderOnFocus = false;
+                field.schedule.Execute(() => { if (!Feedback && !paused && overlay == null) field.Focus(); });
+                field.RegisterValueChangedCallback(e =>
+                {
+                    choice = new Answer(Text: e.newValue);
+                    Ready(!string.IsNullOrWhiteSpace(e.newValue));
+                });
+                field.RegisterCallback<KeyDownEvent>(e =>
+                {
+                    if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
+                    e.StopPropagation();
+                    if (!Busy && !Feedback && !paused && overlay == null && submit.enabledInHierarchy) Submit(choice);
+                }, TrickleDown.TrickleDown);
+            }
             Button selected = null;
             for (int i = 0; i < 4; i++)
             {
@@ -223,14 +250,10 @@ namespace DaoTriThuc.Presentation.App
                     selected = button;
                     button.AddToClassList("is-selected");
                     choice = answer;
-                    submit.SetEnabled(true);
+                    Ready(true);
+                    Cue("SFX-UI-CLICK");
                 };
             }
-            Need<TextField>(page, "txt-short-answer").RegisterValueChangedCallback(e =>
-            {
-                choice = new Answer(Text: e.newValue);
-                submit.SetEnabled(!string.IsNullOrWhiteSpace(e.newValue));
-            });
             Bind(page, "btn-continue", Recover);
         }
 
@@ -240,10 +263,22 @@ namespace DaoTriThuc.Presentation.App
             Run(async () =>
             {
                 var response = await api.SubmitAnswerAsync(req, Token);
+                lastMet = response.Learning.Met;
                 Feedback = true;
-                foreach (char letter in "abcd") Need<Button>(page, "btn-answer-" + letter).SetEnabled(false);
+                foreach (char letter in "abcd")
+                {
+                    var button = Need<Button>(page, "btn-answer-" + letter);
+                    if (button.ClassListContains("is-selected"))
+                    {
+                        button.RemoveFromClassList("is-selected");
+                        button.AddToClassList(response.Correct ? "is-correct" : "is-wrong");
+                        Need<VisualElement>(button, "img-answer-state").AddToClassList(response.Correct ? "ic-check" : "ic-cross");
+                    }
+                    button.SetEnabled(false);
+                }
                 Need<TextField>(page, "txt-short-answer").SetEnabled(false);
                 Show(page, "btn-submit-answer", false);
+                Show(page, "question-tip", false);
                 Show(page, "btn-continue", true);
                 Show(page, "panel-feedback", true);
                 var feedback = Need<VisualElement>(page, "panel-feedback");
@@ -256,8 +291,21 @@ namespace DaoTriThuc.Presentation.App
                 page.Q<Label>(className: "scr-pve__btn-continue-label").text =
                     response.Phase == "deploying" ? "TIẾP TỤC BỐ TRÍ" : "TIẾP TỤC";
                 Set(page, "lbl-requirement-progress", $"Đạt {response.Learning.Met}/{start.RequirementCount}");
-                Set(page, "lbl-feedback-title", response.Correct ? $"Chính xác! +{response.ReinforcementGranted} tiếp viện" : "Chưa đúng");
-                Set(page, "lbl-feedback-body", response.Explanation + (response.Correct ? "" : " " + response.CorrectAnswerDisplay));
+                bool retrying = response.NextQuestion?.Role == "variant";
+                string title = response.Correct
+                    ? state.PendingQuestion.Role == "variant" ? "Đúng ở lần 2!" : "Chính xác!"
+                    : retrying ? "Chưa đúng · Thử lần 2 nhé!" : "Chưa đúng · Sẽ ôn lại sau";
+                if (response.ReinforcementGranted > 0)
+                {
+                    title += $" +{response.ReinforcementGranted} tiếp viện";
+                    FlyResource(page[0], icon, Need<Label>(page, "lbl-reinforce"), "ic-reinforce");
+                }
+                Set(page, "lbl-feedback-title", title);
+                string body = response.Explanation ?? "";
+                if (!response.Correct && !string.IsNullOrEmpty(response.CorrectAnswerDisplay))
+                    body = $"Đáp án: {response.CorrectAnswerDisplay}. " + body;
+                Set(page, "lbl-feedback-body", body.Trim());
+                feedback.schedule.Execute(() => feedback.GetFirstAncestorOfType<ScrollView>().ScrollTo(feedback));
                 Set(page, "lbl-reinforce", response.Reinforcement.ToString());
                 if (response.Rewards.Count > 0) Set(page, "lbl-material", response.Rewards.Last().BalanceAfter.ToString());
             });
@@ -265,12 +313,12 @@ namespace DaoTriThuc.Presentation.App
 
         Action refreshDeployment;
         readonly List<DeploymentCommand> draft = new();
-        static string Unit(string id) => id.Split('_')[0] switch
+        string Unit(string id) => id.Split('_')[0] switch
         {
-            "bolt" => "Nỏ",
+            "bolt" => vi["unit.bolt"],
             "frost" => "Băng",
-            "guard" => "Cận chiến",
-            "archer" => "Cung",
+            "guard" => vi["unit.guard"],
+            "archer" => vi["unit.archer"],
             _ => "Pháo"
         };
 

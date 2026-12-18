@@ -378,18 +378,48 @@ namespace DaoTriThuc.Presentation.App
             BeginMission();
             Expect("SCR-PVE");
             yield return Frame("Question");
+            void PressAction(string name)
+            {
+                var button = Need<Button>(Ui, name);
+                if (!button.enabledInHierarchy) throw new InvalidOperationException("Disabled " + name);
+                using var action = NavigationSubmitEvent.GetPooled();
+                action.target = button;
+                button.SendEvent(action);
+            }
+            if (capturePath != null || interrupt)
+            {
+                yield return Frame("QuestionShort");
+                var field = Need<TextField>(page, "txt-short-answer");
+                field.value = " ";
+                if (Need<Button>(page, "btn-submit-answer").enabledSelf)
+                    throw new InvalidOperationException("Blank answer enabled");
+                field.value = "7";
+                using var enter = KeyDownEvent.GetPooled(new Event { type = EventType.KeyDown, keyCode = KeyCode.Return });
+                enter.target = field;
+                field.SendEvent(enter);
+                if (!Feedback || !Need<VisualElement>(page, "panel-feedback").ClassListContains("c-feedback--wrong"))
+                    throw new InvalidOperationException("Enter did not submit wrong answer");
+                yield return Frame("FeedbackWrong");
+                Recover();
+                yield return Frame("QuestionCode");
+            }
             string[] answers = { "6", "5", "5", "4.0", "3", "1", "8", "14" };
             for (int step = 0; step < 24 && Result == null; step++)
             {
                 if (state.PendingQuestion is PendingQuestion q)
                 {
-                    Submit(q.Kind switch
+                    if (q.Kind == "shortAnswer") Submit(new Answer(Text: answers[state.Results.Count]));
+                    else
                     {
-                        "singleChoice" => new Answer(OptionId: "a"),
-                        "trueFalse" => new Answer(Value: true),
-                        _ => new Answer(Text: answers[state.Results.Count])
-                    });
+                        PressAction("btn-answer-a");
+                        PressAction("btn-submit-answer");
+                    }
                     if (!Feedback) throw new InvalidOperationException("Missing feedback");
+                    if (capturePath != null && step == 0)
+                    {
+                        yield return new WaitForSecondsRealtime(.25f);
+                        yield return Frame("FeedbackCorrect");
+                    }
                     Recover();
                 }
                 else if (state.Phase == "deploying")
@@ -433,11 +463,30 @@ namespace DaoTriThuc.Presentation.App
             FastForward = false;
             Expect("SCR-RESULT");
             yield return Frame("Result");
-            Reward();
+            if (capturePath != null)
+            {
+                if (Result.Combat.Outcome != "lost") throw new InvalidOperationException("Expected demo defeat");
+                yield return Frame("ResultLose");
+                // Preview the alternate outcome without changing the mock wallet or replay.
+                var actual = Result;
+                Result = actual with
+                {
+                    Combat = new FinishedCombat("won", config.BaseHp),
+                    Repair = Array.Empty<RepairQuote>(),
+                    Rewards = actual.Rewards.Append(new FinishedReward("combat_first", CombatMaterials)).ToArray(),
+                    Balance = actual.Balance + CombatMaterials
+                };
+                Results();
+                yield return Frame("ResultWin");
+                Result = actual;
+                Results();
+            }
+            PressAction(interrupt ? "btn-repair-now" : "btn-home");
             Expect("OVL-REWARD");
+            if (capturePath != null) yield return new WaitForSecondsRealtime(.9f);
             yield return Frame("Reward");
-            GoHome();
-            Repairs();
+            PressAction("btn-reward-ok");
+            if (!interrupt) Repairs();
             Expect("PNL-REPAIR");
             yield return Frame("Repair");
             var damaged = home.Buildings.First(b => b.RepairCost > 0);

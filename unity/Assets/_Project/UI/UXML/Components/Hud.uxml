@@ -22,7 +22,7 @@
 
             <ui:VisualElement name="chip-base" class="c-chip--resource c-hud__chip">
                 <ui:VisualElement class="c-chip__icon c-icon ic-base" picking-mode="Ignore" />
-                <ui:Label name="lbl-base-hp" text="Căn cứ 80 / 100" class="c-chip__value" picking-mode="Ignore" />
+                <ui:Label name="lbl-base-hp" text="Nhà chính 80 / 100" class="c-chip__value" picking-mode="Ignore" />
             </ui:VisualElement>
 
             <ui:VisualElement name="chip-material" class="c-chip--resource c-hud__chip">

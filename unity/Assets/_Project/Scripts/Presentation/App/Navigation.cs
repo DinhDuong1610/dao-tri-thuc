@@ -383,6 +383,22 @@ namespace DaoTriThuc.Presentation.App
         }
 
         MissionItem mission;
+        string lastAssignment;
+        int lastMet;
+
+        string MissionProgress(MissionItem item)
+        {
+            if (start == null || item.AssignmentId != lastAssignment) return "";
+            if (item.ActiveAttemptId == start.AttemptId || (item.ActiveAttemptId == null && Result != null))
+                return $"Đạt {lastMet}/{start.RequirementCount}";
+            return "";
+        }
+
+        static string Deadline(string raw) => DateTimeOffset.TryParse(raw, out var date)
+            ? $"Hạn {date.ToOffset(TimeSpan.FromHours(7)):dd/MM HH:mm}" : "";
+
+        // Release ships only island and combat configs. EditMode checks these estimates against economy.json.
+        public const int LearningMaterials = 80, CombatMaterials = 20, PracticeMaterials = 10;
         Task Missions() => WithLoading("SCR-MISSIONS", "Đang tải nhiệm vụ…", async () =>
             ShowMissions(await api.GetMissionsAsync(new(), Token)));
 
@@ -405,8 +421,9 @@ namespace DaoTriThuc.Presentation.App
                     var card = Component(list, "MissionCard");
                     card.AddToClassList("scr-missions__card-slot");
                     Set(card, "lbl-title", m.Title);
-                    Set(card, "lbl-threshold", "Python · 3 đợt");
-                    Set(card, "lbl-deadline", m.DueAt ?? "");
+                    string progress = MissionProgress(m);
+                    Set(card, "lbl-threshold", progress.Length > 0 ? progress : $"Python · {config.Waves.Count} đợt");
+                    Set(card, "lbl-deadline", Deadline(m.DueAt));
                     Set(card, "lbl-state", m.ActiveAttemptId != null ? "Tiếp tục" : done ? "Đã xong" : "Sẵn sàng");
                     Set(card, "lbl-reward-learn", m.LearningRewardClaimed ? "Đã nhận" : "Chưa nhận");
                     Set(card, "lbl-reward-combat", m.CombatRewardClaimed ? "Đã nhận" : "Chưa nhận");
@@ -426,7 +443,7 @@ namespace DaoTriThuc.Presentation.App
                         "scheduled" => "Chưa mở", "open" => "Đang mở", "closed" => "Đang chốt",
                         _ => item.Contest.MakeupAvailable ? "Làm bù" : "Đã chốt"
                     });
-                    Set(card, "lbl-deadline", "");
+                    Set(card, "lbl-deadline", Deadline(item.DueAt ?? item.Contest.ClosesAt));
                     Set(card, "lbl-reward-learn", item.LearningRewardClaimed ? "Đã nhận" : "Chưa nhận");
                     Set(card, "lbl-reward-combat", item.CombatRewardClaimed ? "Đã nhận" : "Chưa nhận");
                     card.Q<Label>(className: "c-mission-card__practice").text =
@@ -447,12 +464,36 @@ namespace DaoTriThuc.Presentation.App
             mission = item ?? mission;
             Page("SCR-MISSION-PREVIEW");
             Set(page, "lbl-mission-title", mission.Title);
-            Set(page, "lbl-goal", "Ôn toán tử Python và bảo vệ Nhà chính");
-            Set(page, "lbl-waves", "3 đợt");
-            Set(page, "lbl-reward-learn", mission.LearningRewardClaimed ? "Đã nhận thưởng học" : "Thưởng khi đạt yêu cầu học");
-            Set(page, "lbl-reward-combat", mission.CombatRewardClaimed ? "Đã nhận thưởng trận" : "Thưởng khi thắng trận");
+            string progress = MissionProgress(mission);
+            string deadline = Deadline(mission.DueAt ?? mission.Contest?.ClosesAt);
+            Set(page, "lbl-goal", progress.Length > 0 ? progress : "Ôn Python và bảo vệ Nhà chính");
+            Set(page, "lbl-waves", $"{config.Waves.Count} đợt" + (deadline.Length > 0 ? " · " + deadline : ""));
+            bool practice = mission.Contest == null ? mission.PracticeAvailable :
+                !mission.Contest.MakeupAvailable && mission.LearningRewardClaimed;
+            Set(page, "lbl-reward-learn", practice
+                ? mission.PracticeRewardsLeftToday > 0 ? $"Luyện tập: +{PracticeMaterials} vật liệu" : "Đã hết thưởng hôm nay"
+                : mission.LearningRewardClaimed ? "Đã nhận thưởng học" : $"Thưởng học: +{LearningMaterials} vật liệu");
+            Set(page, "lbl-reward-combat", practice ? "Luyện tập: +0 vật liệu" :
+                mission.CombatRewardClaimed ? "Đã nhận thưởng trận" : $"Thưởng trận: +{CombatMaterials} vật liệu");
+            Show(page, "lbl-combat-condition", !practice && !mission.CombatRewardClaimed);
+            Show(page, "lbl-learn-condition", !mission.LearningRewardClaimed || practice && mission.PracticeRewardsLeftToday > 0);
             var units = Empty(page, "list-units");
-            units.Add(new Label("Tháp nỏ · Pháo · Băng     |     Tiểu đội cận chiến · Cung · Pháo"));
+            var row = new VisualElement();
+            row.AddToClassList("scr-preview__units-row");
+            units.Add(row);
+            void Portrait(string id, string family)
+            {
+                var slot = new VisualElement();
+                slot.AddToClassList("scr-preview__unit-slot");
+                var picture = new VisualElement();
+                picture.AddToClassList("scr-preview__portrait");
+                picture.AddToClassList($"pt-{family}-{id.Split('_')[0]}-lv1");
+                slot.Add(picture);
+                slot.Add(new Label(Unit(id)));
+                row.Add(slot);
+            }
+            foreach (var tower in config.Towers) Portrait(tower.Id, "tower");
+            foreach (var squad in config.Squads.Types) Portrait(squad.Id, "robot");
             Bind(page, "btn-back", () =>
             {
                 if (mission.Contest == null) Run(Missions);
