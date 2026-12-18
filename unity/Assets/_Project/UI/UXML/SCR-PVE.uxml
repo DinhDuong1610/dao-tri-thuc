@@ -12,8 +12,7 @@
         <!-- Top Mission HUD Bar -->
         <ui:VisualElement class="c-panel--hud scr-pve__topbar">
             <ui:VisualElement class="scr-pve__brand" picking-mode="Ignore">
-                <ui:Label text="ĐẢO TRI THỨC" class="scr-pve__brand-title" picking-mode="Ignore" />
-                <ui:Label text="Bảo vệ bờ biển · Vòng lặp Python" class="t-caption scr-pve__brand-sub" picking-mode="Ignore" />
+                <ui:Label name="lbl-battle-island" text="Đảo của em" class="scr-pve__brand-title" picking-mode="Ignore" />
             </ui:VisualElement>
 
             <ui:VisualElement class="scr-pve__bars">
