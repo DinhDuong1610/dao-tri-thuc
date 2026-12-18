@@ -39,7 +39,8 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-145 | Model nhóm B vòng 1: phác khối A/B (quái Bay, trùm, Thư viện, Lò rèn, đài phun nước, cối xay gió, cầu cảng lớn, đạo cụ) — PM 12/12: giao ngay sau T-144 | GM-1 | `dtt-wt/GM1-slot` | docs/ai/tasks/T-145.md | Done | vòng 1 + vòng 2 (16 FBX); PM chọn B1-A, B2-A; nguồn trên nhánh art/T-145, FBX vào dev qua T-147 |
 | T-146 | Nhập model trận v2 nhóm A vào Unity: prefab Turrets, Animator Cận vệ/Phá thành + OnHit, cảnh BeautyV2 | CX-3 | `dtt-wt/T-146-v2art` | docs/ai/tasks/T-146.md | Done | PR #62, PM duyệt merge 12/12; EditMode 139/1 skip; ảnh `docs/ai/reports/T-146/r2-v2.webp` |
 | T-147 | Nhập model nhóm B vào Unity: prefab, Animator dơi máy/trùm + OnHit, cảnh xem thử đảo island-v2 | CX-3 | `dtt-wt/T-147-v2b` | docs/ai/tasks/T-147.md | Done | PR #63, PM duyệt merge 12/12; EditMode 152/1 skip; ảnh `docs/ai/reports/T-147/r2-island-v2.webp` |
-| T-205a | Sim trận v2: lõi tất định + log lệnh + simHash, lưới 24×14 + trường hướng, `combat.json` schema 2 (thay S-03 + T-205a v1) | CX-1 | `dtt-wt/T-205a-sim` | docs/ai/tasks/T-205a.md | Assigned | |
+| T-205a | Sim trận v2: lõi tất định + log lệnh + simHash, lưới 24×14 + trường hướng, `combat.json` schema 2 (thay S-03 + T-205a v1) | CX-1 | `dtt-wt/T-205a-sim` | docs/ai/tasks/T-205a.md | Done | PR #64; build/test 34/34/format đạt; CL-1 tự duyệt theo ủy quyền PM 18/12 |
+| T-205b | Sim trận v2: tháp, tiểu đội, quái đánh nhau, công trình hư + phí sửa, vector `sim-v2.json`/`repair.json` (thay T-205b/c v1) | CX-1 | `dtt-wt/T-205b-sim` (từ T-205a) | docs/ai/tasks/T-205b.md | Assigned | |
 | T-143 | Chốt tài liệu sau GC: UI (PR #31) + art (ART_BIBLE B2, khóa CONCEPT_BOARD trong PR #32) | CL-1 (+GM-1) | — | BACKLOG | Done | |
 | T-140 | Phỏng vấn PM → CONCEPT_BRIEF | GM-1 + PM | — | xem spec | Done | PR #10; phong cách B2 + Minifigure (D-26) |
 | T-141 | Concept asset 3D — V1 (PR #12–#17) + Vòng 2 gọn (PR #24); **PM chốt GC 10/12** (ảnh hiện có đủ để dựng; ảnh bổ sung làm theo lô khi tới món cần) | GM-1 | — | xem spec | Done | Gói VFX đã lấy (BATCH-01) |
@@ -50,7 +51,7 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-110b | UXML 16 màn/overlay còn lại + 8 Components — xong (PR #29), EditMode 47/47, PM duyệt 10/12 | GM-1 | — | docs/ai/tasks/T-110b.md | Done | Ảnh: docs/ai/reports/T-110b-shots |
 | T-117 | Kịch bản hướng dẫn lần đầu (TUTORIAL.md) + vi.json 336 khóa — xong (PR #30), check_strings pass | GM-1 | — | docs/ai/tasks/T-117.md | Done | Mở: API_CONTRACT chưa có endpoint lưu cờ đã xem hướng dẫn (CX-2) |
 | T-118 | Đường nhập art Unity + ArtCheck — xong (PR #33), EditMode 58/58; dự án chuyển Linear (P-36) | CX-3 | — | xem spec | Done | Ảnh Nhà dân trong Unity: docs/ai/reports/T-118/ |
-| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Ready | Chờ A-05 (UAC Codex hồ sơ 1) |
+| T-211 | Cổng backend + DTO + mock tĩnh | CX-1 | `dtt-wt/T-211-backend-ports` (`--code-only`) | xem spec | Done | PR #66; 88/88; DTO trận còn v1 → cập nhật sau T-205b; CL-1 tự duyệt 18/12 |
 
 ## Vòng thử đầu tiên (giao theo thứ tự khi hết "Còn chờ")
 

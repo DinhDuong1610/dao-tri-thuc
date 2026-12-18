@@ -1,0 +1,32 @@
+{
+  "region": {
+    "id": "00000000-0000-4000-8000-000000000021",
+    "name": "Lớp 7A"
+  },
+  "me": {
+    "studentId": "00000000-0000-4000-8000-000000000001",
+    "rank": 3,
+    "buildScore": 240,
+    "balance": 35
+  },
+  "islands": [
+    {
+      "studentId": "00000000-0000-4000-8000-000000000001",
+      "slot": 1,
+      "displayName": "Lam Vân",
+      "islandName": "Đảo Mây Lam",
+      "islandLevel": 2,
+      "buildScore": 240,
+      "rank": 3,
+      "missionsCompleted": 2,
+      "contestsCompleted": 1,
+      "badges": [
+        "gold"
+      ],
+      "online": true
+    }
+  ],
+  "activeContest": null,
+  "events": [],
+  "serverTime": "2026-11-28T08:00:00Z"
+}

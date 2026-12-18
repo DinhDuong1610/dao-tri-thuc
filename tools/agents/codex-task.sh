@@ -4,7 +4,7 @@
 #   tools/agents/codex-task.sh <hồ sơ ưu tiên 1|2|3> <worktree> <task.md> <file kết quả>
 #
 # Hồ sơ: 1 = ~/.codex (CX-1), 2 = ~/.codex-2 (CX-2), 3 = ~/.codex-3 (CX-3).
-# Model gpt-6.2-sol ("sol2"), reasoning medium (P-31). Sandbox workspace-write trong worktree, có mạng (restore NuGet/npm),
+# Model gpt-6.3-astra ("astra6.3"), reasoning medium (P-31 rev, PM 18/12). Sandbox workspace-write trong worktree, có mạng (restore NuGet/npm),
 # được ghi thêm thư mục NuGet ($NUGET_PACKAGES) và ~/.dotnet. Codex KHÔNG commit (sandbox cũng chặn ghi .git của worktree).
 # Tắt plugin trình duyệt / điều khiển máy và MCP node_repl, unityMCP cho phiên này:
 # worker không được chạm tới Chrome đã đăng nhập tài khoản PM hay Unity Editor tích hợp.
@@ -18,7 +18,7 @@ preferred="${1:?hồ sơ 1|2|3}"
 workdir="${2:?worktree}"
 task_file="${3:?task.md}"
 out_file="${4:?file kết quả}"
-model="${CODEX_MODEL:-gpt-6.2-sol}"
+model="${CODEX_MODEL:-gpt-6.3-astra}"
 effort="${CODEX_EFFORT:-medium}"
 limit_seconds="${CODEX_TIMEOUT:-7200}"
 cooldown_h="${CODEX_LIMIT_COOLDOWN_H:-5}"

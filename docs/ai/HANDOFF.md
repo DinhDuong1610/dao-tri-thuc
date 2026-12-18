@@ -251,3 +251,4 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 
 ## 18/12 — PM duyệt luật trận v2
 - PR #60 merge: GAME_RULES §3 v2 là luật chính thức (dòng trạng thái đầu file còn chữ "nháp" — sửa trong PR sim v2). Tiếp: spec sim v2 (CX-1), `combat.json` schema 2, xác thực C+ (CX-2), client trận v2 (CX-3).
+- 18/12: PM ủy quyền **CL-1 tự duyệt/merge và chuyển bước không cần hỏi** để hoàn thành game (không phải Codex tự duyệt); vẫn hỏi PM cho gate G2/G3, DECISIONS mới, thao tác tài khoản, xóa dữ liệu ngoài dự án. Codex đổi sang `gpt-6.3-astra` medium (PR #65). T-205a merge (PR #64).
