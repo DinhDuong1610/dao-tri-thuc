@@ -98,13 +98,74 @@ namespace DaoTriThuc.Presentation.App
         async Task Island()
         {
             if (!await ReadHome(GoHome)) return;
-            var items = await api.GetMissionsAsync(new(), Token);
-            contestAvailable = items.Items.Any(i => i.Contest != null &&
-                (i.Contest.State == "open" || i.Contest.MakeupAvailable || i.ActiveAttemptId != null));
+            await ReadGuide();
             RenderHome();
         }
 
+        async Task ReadGuide()
+        {
+            var items = await api.GetMissionsAsync(new(), Token);
+            pendingMissions = PendingMissions(items.Items);
+            contestAvailable = items.Items.Any(i => i.Contest != null &&
+                (i.Contest.State == "open" || i.Contest.MakeupAvailable || i.ActiveAttemptId != null));
+        }
+
         bool contestAvailable;
+        int pendingMissions;
+
+        public static int PendingMissions(IEnumerable<MissionItem> items) =>
+            items.Count(i => i.Kind == "mission" && !i.LearningRewardClaimed);
+
+        public static (string type, int cost, int level) NextGoal(IslandRules rules, IslandState island)
+        {
+            // Check eligibility independently of the current balance so we can show the shortfall.
+            var funds = new Wallet(int.MaxValue);
+            var candidates = new List<(string type, int cost, int level)>();
+            foreach (var b in island.Buildings.Where(b => !b.Stored))
+            {
+                var preview = rules.Preview(island, funds, island.Version, new Upgrade(b.Id));
+                if (preview.Valid) candidates.Add((b.Type, preview.Cost, b.Level + 1));
+            }
+            int hall = island.Buildings.Single(b => b.Type == "town_hall").Level;
+            foreach (var t in rules.Catalog.Values)
+                if (t.Category != "essential" && hall >= t.MinTownHallLevel &&
+                    !island.Buildings.Any(b => b.Type == t.Type) &&
+                    (t.RequiresAdjacentBuilding == null ||
+                     island.Buildings.Any(b => !b.Stored && b.Type == t.RequiresAdjacentBuilding)))
+                    candidates.Add((t.Type, t.Costs[1], 1));
+
+            foreach (var goal in candidates.OrderBy(g => g.cost).ThenBy(g => g.type, StringComparer.Ordinal))
+            {
+                if (goal.level > 1) return goal;
+                var type = rules.Catalog[goal.type];
+                for (int r = 0; r < (type.Width == type.Height ? 1 : 2); r++)
+                for (int y = 0; y < rules.Grid.Rows; y++)
+                for (int x = 0; x < rules.Grid.Columns; x++)
+                    if (rules.Preview(island, funds, island.Version,
+                        new Build("preview", goal.type, new GridCell(x, y), r)).Valid) return goal;
+            }
+            return default;
+        }
+
+        void Guide()
+        {
+            var badge = Need<Label>(page, "lbl-missions-badge");
+            badge.text = pendingMissions.ToString();
+            Show(page, badge.name, pendingMissions > 0);
+            if (pendingMissions > 0)
+                badge.schedule.Execute(() => badge.style.opacity = options.reducedMotion ? 1 :
+                    .86f + .14f * Mathf.Cos(Time.unscaledTime * 3)).Every(60);
+
+            var goal = NextGoal(rules, Snapshot());
+            int balance = home.Balance.Value;
+            string target = goal.type == null ? "Đảo đã đủ công trình" :
+                goal.level == 1 ? "Xây " + Title(goal.type) : $"Nâng {Title(goal.type)} lên cấp {goal.level}";
+            Set(page, "lbl-goal", "Mục tiêu · " + target);
+            Set(page, "lbl-goal-hint", balance == 0 ? "Làm nhiệm vụ để nhận vật liệu" :
+                goal.type == null ? "Tiếp tục ôn tập nhé!" :
+                balance < goal.cost ? $"Còn thiếu {goal.cost - balance} vật liệu" :
+                goal.level == 1 ? "Đủ vật liệu — bấm Xây dựng!" : "Đủ vật liệu — chọn công trình để nâng!");
+        }
 
         void RenderHome()
         {
@@ -113,7 +174,7 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-island-name", home.Name);
             Set(page, "lbl-island-level", $"Cấp {home.IslandLevel} · {home.BuildScore} điểm");
             Show(page, "bar-island-level", false);
-            Show(page, "lbl-missions-badge", false);
+            Guide();
             int count = home.Buildings.Count(b => b.Status != "intact");
             Show(page, "btn-menu-repair", count > 0);
             Set(page, "lbl-repair-badge", count.ToString());
@@ -162,8 +223,7 @@ namespace DaoTriThuc.Presentation.App
         {
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("build-icon");
-            icon.AddToClassList(BuildingModels.PortraitTypes.Contains(type)
-                ? "pt-building-" + type.Replace('_', '-') : "ic-build");
+            icon.AddToClassList("pt-building-" + type.Replace('_', '-'));
             icon.RegisterCallback<GeometryChangedEvent>(_ =>
             {
                 var image = icon.resolvedStyle.backgroundImage;
@@ -189,9 +249,17 @@ namespace DaoTriThuc.Presentation.App
             Show(panel, "btn-confirm-build", false);
             Need<Button>(panel, "btn-confirm-build").SetEnabled(false);
             var list = Empty(panel, "list-catalog");
+            VisualElement Grid()
+            {
+                var grid = new VisualElement();
+                grid.AddToClassList("pnl-build__grid");
+                list.Add(grid);
+                return grid;
+            }
+            var storedGrid = Grid();
             foreach (var b in home.Buildings.Where(b => b.Stored))
             {
-                var stored = Choice(list, "", () => BeginPlacement(b.Type, b));
+                var stored = Choice(storedGrid, "", () => BeginPlacement(b.Type, b));
                 stored.AddToClassList("build-card");
                 AddBuildingIcon(stored, b.Type);
                 stored.Add(new Label("Đặt lại · " + Title(b.Type)) { pickingMode = PickingMode.Ignore });
@@ -202,43 +270,37 @@ namespace DaoTriThuc.Presentation.App
                 var heading = new Label(vi["build.category." + group.Key]);
                 heading.AddToClassList("build-heading");
                 list.Add(heading);
+                var grid = Grid();
                 foreach (var entry in group)
                 {
                     int owned = home.Buildings.Count(b => b.Type == entry.Type);
-                    string detail = string.Format(vi["build.price"], entry.Costs[1], owned, entry.Max);
-                    if (entry.RequiresAdjacentBuilding != null)
-                        detail += "\n" + string.Format(vi["build.adjacent"], Title(entry.RequiresAdjacentBuilding));
-                    if (entry.MinTownHallLevel > 1)
-                        detail += "\n" + string.Format(vi["build.hall"], entry.MinTownHallLevel);
-                    if (entry.EdgeOnly) detail += "\n" + vi["build.edge"];
-                    var card = Choice(list, "", () => BeginPlacement(entry.Type));
+                    int price = entry.Costs[1];
+                    string adjacent = entry.RequiresAdjacentBuilding;
+                    bool unlocked = hall >= entry.MinTownHallLevel &&
+                        (adjacent == null || home.Buildings.Any(b => !b.Stored && b.Type == adjacent));
+                    string status = BuildStatus(owned, entry.Max, unlocked, home.Balance.Value, price);
+                    var card = Choice(grid, "", () => BeginPlacement(entry.Type));
                     card.name = "build-" + entry.Type;
                     card.AddToClassList("build-card");
                     AddBuildingIcon(card, entry.Type);
-                    bool unlocked = hall >= entry.MinTownHallLevel &&
-                        (entry.RequiresAdjacentBuilding == null ||
-                         home.Buildings.Any(b => !b.Stored && b.Type == entry.RequiresAdjacentBuilding));
-                    int price = entry.Costs[1];
-                    string status = BuildStatus(owned, entry.Max, unlocked, home.Balance.Value, price);
-                    var info = new VisualElement { pickingMode = PickingMode.Ignore };
-                    info.AddToClassList("build-info");
-                    card.Add(info);
-                    var label = new Label(Title(entry.Type) + "\n" + detail) { pickingMode = PickingMode.Ignore };
-                    label.AddToClassList("build-detail");
-                    info.Add(label);
-                    var badge = new VisualElement { pickingMode = PickingMode.Ignore };
-                    badge.AddToClassList("build-status");
-                    badge.AddToClassList("build-status--" + status);
-                    var symbol = new VisualElement { pickingMode = PickingMode.Ignore };
-                    symbol.AddToClassList("c-icon");
-                    symbol.AddToClassList(status switch
+                    void Line(string text, string style)
                     {
-                        "ready" => "ic-check", "short" => "ic-warning", _ => "ic-lock"
-                    });
-                    badge.Add(symbol);
-                    badge.Add(new Label(string.Format(vi["build." + status], price - home.Balance.Value))
-                        { pickingMode = PickingMode.Ignore });
-                    info.Add(badge);
+                        var label = new Label(text) { pickingMode = PickingMode.Ignore };
+                        label.AddToClassList(style);
+                        card.Add(label);
+                    }
+                    Line(Title(entry.Type), "build-detail");
+                    Line($"{price} vật liệu", price > home.Balance ? "building-error" : "build-price");
+                    string note = status == "limit" ? vi["build.limit"] :
+                        hall < entry.MinTownHallLevel ? $"Nhà chính cấp {entry.MinTownHallLevel}" :
+                        adjacent != null ? "Cạnh " + Title(adjacent) :
+                        entry.EdgeOnly ? vi["build.edge"] : $"Đã xây {owned}/{entry.Max}";
+                    Line(note, "build-status");
+                    if (status is "locked" or "limit")
+                    {
+                        card.AddToClassList("build-locked");
+                        card.SetEnabled(false);
+                    }
                 }
             }
         }
@@ -271,6 +333,9 @@ namespace DaoTriThuc.Presentation.App
             FocusGrid(true);
             Bind(panel, "btn-close", Close);
             var list = Empty(panel, "list-repair-items");
+            var scroll = (ScrollView)list;
+            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Auto;
             var damaged = home.Buildings.Where(b => b.Status != "intact").ToArray();
             int total = damaged.Sum(b => b.RepairCost);
             foreach (var b in damaged)
@@ -285,7 +350,7 @@ namespace DaoTriThuc.Presentation.App
             Show(panel, "lbl-repair-empty", damaged.Length == 0);
             Set(panel, "lbl-repair-summary", $"{damaged.Length} công trình cần sửa");
             Set(panel, "lbl-repair-cap-note", $"Trần mỗi lượt trận {config.Repair.MaxPerAttempt} vật liệu");
-            Set(panel, "lbl-repair-total-cost", $"Tổng phí {total} vật liệu");
+            Set(panel, "lbl-repair-total-cost", $"Tổng phí sửa · {total} vật liệu");
             Set(panel, "lbl-repair-balance-after", total <= home.Balance ? $"Còn lại {home.Balance - total}" : Message("INSUFFICIENT_MATERIALS"));
             int index = 0;
             var keys = damaged.Select(_ => Key()).ToArray();

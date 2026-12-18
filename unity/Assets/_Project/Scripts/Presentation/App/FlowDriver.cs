@@ -212,6 +212,7 @@ namespace DaoTriThuc.Presentation.App
             yield return new WaitUntil(() => !Busy && ScreenId == "SCR-LOGIN");
             Latency = 0;
             yield return Frame("Login");
+            yield return Frame("LoginScene");
             if (capturePath != null || interrupt)
             {
                 var pin = Need<TextField>(page, "txt-password");
@@ -287,13 +288,15 @@ namespace DaoTriThuc.Presentation.App
             Run(async () =>
             {
                 var region = await api.GetRegionSnapshotAsync(new(0), Token);
-                await Visit(region.Islands.First(i => i.StudentId != student.Id));
+                await Visit(region.Islands.First(i => i.StudentId != student.Id), tied: true);
             });
             Expect("SCR-VISIT");
-            VisitVerified = page.Query<Button>().ToList().Select(button => button.name).SequenceEqual(new[] { "btn-back" })
+            VisitVerified = page.Query<Button>().ToList().Select(button => button.name).SequenceEqual(new[] { "btn-back", "btn-praise" })
                 && page.Q("chip-material") == null && tags.Count > 0;
             if (!VisitVerified) throw new InvalidOperationException("Invalid public island");
+            Need<Label>(page, "lbl-badges-empty");
             yield return Frame("Visit");
+            yield return Frame("VisitEmpty");
             bool slowRegion = capturePath != null || interrupt;
             if (slowRegion) Latency = 1800;
             GoRegion();
@@ -313,7 +316,9 @@ namespace DaoTriThuc.Presentation.App
             Expect("SCR-REGION");
             captureHover = capturePath != null;
             hover = null;
+            Need<Label>(page, "lbl-region-empty");
             yield return Frame("Region");
+            yield return Frame("RegionAllZero");
             if (capturePath != null)
             {
                 nextPoll = Time.unscaledTime + 30;
@@ -332,6 +337,7 @@ namespace DaoTriThuc.Presentation.App
             if (tags.Count != home.Buildings.Count(b => !b.Stored))
                 throw new InvalidOperationException("Missing island model");
             yield return Frame("Island");
+            yield return Frame("IslandGoal");
             if (capturePath != null)
             {
                 rig.SetView(rig.Center, rig.Overview, 38);
@@ -343,7 +349,7 @@ namespace DaoTriThuc.Presentation.App
             BuildPanel();
             yield return null;
             BuildCatalogVerified = !Need<Button>(overlay, "btn-confirm-build").enabledSelf &&
-                BuildingModels.PortraitTypes.All(type =>
+                rules.Catalog.Values.Where(t => t.Category != "essential").Select(t => t.Type).All(type =>
                 {
                     var card = Need<Button>(overlay, "build-" + type);
                     var icon = card.Q<VisualElement>(className: "build-icon");
@@ -364,6 +370,7 @@ namespace DaoTriThuc.Presentation.App
                 if ((image.texture == null && image.sprite == null) || card.Q(className: "build-status") == null)
                     throw new InvalidOperationException("Missing build image or status: " + entry.Type);
             }
+            yield return Frame("BuildPanel");
             Need<ScrollView>(overlay, "list-catalog").ScrollTo(Need<Button>(overlay, "build-windmill"));
             yield return Frame("BuildPortraits");
             Close();
@@ -440,6 +447,7 @@ namespace DaoTriThuc.Presentation.App
             Repairs();
             Expect("PNL-REPAIR");
             yield return Frame("Repair");
+            yield return Frame("RepairPanel");
             var damaged = home.Buildings.First(b => b.RepairCost > 0);
             RepairedId = damaged.Id;
             RepairFee = damaged.RepairCost;
@@ -452,6 +460,7 @@ namespace DaoTriThuc.Presentation.App
                 Run(Contest);
                 Expect("SCR-CONTEST");
                 yield return Frame("Contest");
+                yield return Frame("ContestNotOpen");
                 mock.OpenContest(demoPeers: true);
                 Run(Contest);
                 Expect("SCR-CONTEST");

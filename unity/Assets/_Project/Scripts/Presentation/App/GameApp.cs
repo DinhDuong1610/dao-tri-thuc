@@ -206,6 +206,7 @@ namespace DaoTriThuc.Presentation.App
             ClearInteraction();
             if (hand) Destroy(hand);
             if (dustTint) Destroy(dustTint);
+            if (islandBackdrop) Destroy(islandBackdrop);
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -231,6 +232,7 @@ namespace DaoTriThuc.Presentation.App
         void Page(string id)
         {
             Close();
+            root.Q("OVL-TOAST")?.RemoveFromHierarchy();
             page?.RemoveFromHierarchy();
             view?.Dispose();
             view = null;
@@ -291,7 +293,9 @@ namespace DaoTriThuc.Presentation.App
 
         void Toast(string message)
         {
+            root.Q("OVL-TOAST")?.RemoveFromHierarchy();
             var toast = Tree("OVL-TOAST");
+            toast.style.top = 96;
             var list = Need<VisualElement>(toast, "list-toasts");
             list.Clear();
             var line = new Label(message);

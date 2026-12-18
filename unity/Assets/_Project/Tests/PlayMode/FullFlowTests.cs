@@ -15,7 +15,7 @@ namespace DaoTriThuc.Tests.PlayMode
     public sealed class FullFlowTests
     {
         [Test]
-        public void TiedScoresKeepServerRanks()
+        public void TiedScoresHideMedalsAndKeepOtherServerRanks()
         {
             var row = new VisualElement();
             foreach (string id in new[] { "lbl-name", "lbl-island", "lbl-rank", "lbl-score", "img-online" })
@@ -23,11 +23,11 @@ namespace DaoTriThuc.Tests.PlayMode
             foreach (var (slot, score, rank) in new[] { (1, 50, 1), (2, 50, 1), (3, 10, 3) })
             {
                 GameApp.BindRank(row, new RegionIsland(slot.ToString(), slot, "An", "Đảo " + slot,
-                    1, score, rank, 0, 0, System.Array.Empty<string>(), false));
-                Assert.That(row.Q<Label>("lbl-rank").text, Is.EqualTo("Hạng " + rank));
+                    1, score, rank, 0, 0, System.Array.Empty<string>(), false), tied: score == 50);
+                Assert.That(row.Q<Label>("lbl-rank").text, Is.EqualTo(score == 50 ? "—" : "Hạng " + rank));
                 Assert.That(row.Q<Label>("lbl-score").text, Is.EqualTo(score + " điểm"));
                 Assert.That(row.Q<Label>("lbl-island").text, Is.EqualTo("Đảo " + slot));
-                Assert.That(row.Q<Label>("lbl-rank").ClassListContains("c-medal--gold"), Is.EqualTo(rank == 1));
+                Assert.That(row.Q<Label>("lbl-rank").ClassListContains("c-medal--gold"), Is.False);
             }
         }
 

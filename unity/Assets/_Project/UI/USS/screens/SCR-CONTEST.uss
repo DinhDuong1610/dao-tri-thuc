@@ -156,3 +156,14 @@
     flex-grow: 1;
     min-height: 0;
 }
+
+.scr-contest__state.contest-neutral {
+    background-image: none;
+    background-color: var(--color-panel-inset);
+    border-color: var(--color-panel-border-light);
+    color: var(--color-text);
+}
+.contest-rule { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.contest-rule .c-icon { width: 20px; height: 20px; margin-right: 8px; }
+.contest-rule Label { margin-bottom: 0; flex-shrink: 1; }
+.contest-empty { white-space: normal; margin-top: 32px; -unity-text-align: middle-center; }

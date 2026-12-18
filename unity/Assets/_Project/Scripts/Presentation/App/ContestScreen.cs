@@ -59,24 +59,44 @@ namespace DaoTriThuc.Presentation.App
             var offset = ScreenId == "SCR-CONTEST" ? Need<ScrollView>(page, "list-contest-board").scrollOffset : Vector2.zero;
             Page("SCR-CONTEST");
             Set(page, "lbl-contest-name", item?.Title ?? "Contest của lớp");
-            Set(page, "lbl-contest-state", model.State);
+            bool scheduled = board?.State == "scheduled";
+            string opensAt = null; // MissionContest only supplies ClosesAt today.
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            opensAt = mock?.DemoOpensAt;
+#endif
+            Set(page, "lbl-contest-state", scheduled ? ContestView.OpeningTime(opensAt, TimeZoneInfo.Local) : model.State);
+            Need<Label>(page, "lbl-contest-state").EnableInClassList("contest-neutral", !model.CanPlay);
+            page.Q(className: "scr-contest__timer-box").style.display =
+                closesAt == null ? DisplayStyle.None : DisplayStyle.Flex;
             Set(page, "lbl-my-score", model.Detail);
-            Set(page, "lbl-score-rule", ContestView.Formula);
             Bind(page, "btn-back", () => Run(Island));
             var play = Bind(page, "btn-start-attempt", () => Preview(item));
-            Set(page, "lbl-contest-action", model.Action ?? "BẮT ĐẦU LƯỢT");
+            string reason = board?.State switch
+            {
+                "scheduled" => "CHƯA ĐẾN GIỜ MỞ",
+                "finalized" => "CONTEST ĐÃ ĐÓNG",
+                "open" when contest.Scored => "EM ĐÃ NỘP LƯỢT",
+                null => "CHƯA CÓ CONTEST",
+                _ => "ĐANG CHỐT ĐIỂM"
+            };
+            Set(page, "lbl-contest-action", model.Action ?? reason);
             play.SetEnabled(model.CanPlay);
-            Show(page, "btn-start-attempt", model.CanPlay);
+            play.Q(className: "ic-play").style.display = model.CanPlay ? DisplayStyle.Flex : DisplayStyle.None;
             Countdown("lbl-time-left", closesAt, now, () =>
             {
                 play.SetEnabled(false);
+                Set(page, "lbl-contest-action", "ĐANG CHỐT ĐIỂM");
                 Set(page, "lbl-contest-state", "Đang chốt contest…");
             });
 
             var rows = Empty(page, "list-contest-board");
             if (board == null || board.Rows.Count == 0)
             {
-                var empty = new Label(board == null ? "Chưa có bảng điểm." : "Chưa có lượt tính điểm.");
+                var empty = new Label(board == null ? "Thầy cô chưa giao contest nào." :
+                    scheduled ? "Khi các bạn nộp bài, điểm sẽ hiện ở đây." :
+                    model.CanPlay && board.State == "open" ? "Chưa ai ghi điểm. Em thử sức đầu tiên nhé!" :
+                    "Contest này chưa có lượt tính điểm.");
+                empty.AddToClassList("contest-empty");
                 empty.AddToClassList("t-body");
                 rows.Add(empty);
             }

@@ -5,7 +5,7 @@
 .pnl-build {
     position: absolute;
     right: var(--space-3);
-    top: 76px;
+    top: 96px;
     bottom: var(--space-3);
     width: 34%;
     min-width: 360px;
@@ -115,72 +115,24 @@
 }
 
 .build-card {
-    flex-direction: row;
-    flex-shrink: 0;
+    width: 48%;
+    margin: 0 0 8px 0;
+    flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding: 5px 8px;
+    padding: 4px;
     border-width: 2px;
-    border-color: transparent;
+    border-radius: 10px;
+    border-color: var(--color-panel-border-light);
 }
-
-.build-card.build-selected {
-    border-color: rgb(255, 210, 91);
-}
-
+.build-card:hover { border-color: var(--color-panel-border-gold); }
+.build-card Label { font-size: 16px; white-space: nowrap; }
+.build-card .build-detail { color: white; -unity-font-style: bold; }
+.build-card .build-status { color: var(--color-text-muted); font-size: 14px; }
+.build-locked .build-status { color: var(--color-warning); }
 .build-icon {
-    width: 58px;
-    height: 58px;
+    width: 90px;
+    height: 82px;
     flex-shrink: 0;
-    margin-right: 8px;
-}
-
-.build-detail {
-    white-space: normal;
-    flex-shrink: 1;
-    color: white;
-    font-size: 16px;
-    -unity-text-align: middle-left;
-}
-
-.build-card {
-    height: auto;
-    white-space: normal;
-    margin-bottom: 4px;
-}
-
-.build-icon {
     -unity-background-scale-mode: scale-to-fit;
 }
-
-.build-info {
-    flex-grow: 1;
-    flex-shrink: 1;
-    min-width: 0;
-    align-items: flex-start;
-}
-
-.build-status {
-    flex-direction: row;
-    align-items: center;
-    margin-top: 4px;
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-panel-inset);
-}
-
-.build-status .c-icon {
-    width: 16px;
-    height: 16px;
-    margin-right: 5px;
-}
-
-.build-status Label {
-    font-size: 15px;
-    color: white;
-}
-
-.build-status--ready { background-color: var(--color-success-bg); }
-.build-status--short { background-color: var(--color-error-bg); }
-.build-status--locked Label { color: var(--color-warning); }
-.build-status--limit Label { color: var(--color-text-muted); }
+.build-card .build-price { color: var(--color-text-accent); }

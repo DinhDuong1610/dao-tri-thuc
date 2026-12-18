@@ -19,6 +19,27 @@ namespace DaoTriThuc.Tests.EditMode
 
         static FullMockBackend Backend() => new(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../content"));
 
+        [Test]
+        public void GoalUsesCheapestUnownedTypeAndSkipsStoredItems()
+        {
+            string Config(string name) => System.IO.File.ReadAllText("../content/config/" + name + ".json");
+            var rules = DaoTriThuc.Domain.Island.IslandRules.Parse(Config("island"), Config("combat"));
+            var first = GameApp.NextGoal(rules, rules.Starting);
+            Assert.That(first, Is.EqualTo(("crate", 5, 1)));
+            var stored = new DaoTriThuc.Domain.Island.Building("stored", first.type, 1, null, 0, first.cost);
+            var next = new DaoTriThuc.Domain.Island.IslandState(1, rules.Starting.Buildings.Append(stored));
+            Assert.That(GameApp.NextGoal(rules, next), Is.EqualTo(("fence_long", 5, 1)));
+        }
+
+        [Test]
+        public void BadgeCountsUnfinishedMissionsIncludingActiveAttempts()
+        {
+            var item = new MissionItem("a", "mission", "Python", null, false, false, null, false, 0, null);
+            Assert.That(GameApp.PendingMissions(Array.Empty<MissionItem>()), Is.Zero);
+            Assert.That(GameApp.PendingMissions(new[] { item, item with { ActiveAttemptId = "active" },
+                item with { LearningRewardClaimed = true }, item with { Kind = "contest" } }), Is.EqualTo(2));
+        }
+
         [TestCase(null)]
         [TestCase(99)]
         public async Task HudUsesCommandBalanceEvenWhenNestedBalanceIsMissingOrStale(int? nested)

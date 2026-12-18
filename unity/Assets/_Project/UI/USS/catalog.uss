@@ -1,0 +1,8 @@
+/* Catalog portraits rendered from the original island prefabs. */
+.pt-building-workshop { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_workshop.png"); }
+.pt-building-dock { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_dock.png"); }
+.pt-building-watchtower { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_watchtower.png"); }
+.pt-building-house { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_house.png"); }
+.pt-building-crystal { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_crystal.png"); }
+.pt-building-tree { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_tree.png"); }
+.pt-building-crate { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Portraits/PT_Catalog_crate.png"); }
