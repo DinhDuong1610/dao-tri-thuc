@@ -40,7 +40,7 @@ insert into attempts(id,student_id,assignment_id,mode,seed,config_version,layout
                      buildings_snapshot,structures_snapshot,workshop_level,workshop_pct,
                      starting_reinforcement,reinforcement,starting_town_hall_hp,base_hp)
 values (pg_temp.uid('attempt'),pg_temp.uid('owner'),pg_temp.uid('assignment'),'contest',3160741461,
-        '1.1.0','standard','{}','[]','[]',0,0,6,1,60,48);
+        '1.2.0','standard','{}','[]','[]',0,0,6,1,60,48);
 insert into attempt_questions(attempt_id,requirement_id,question_version_id,served_role)
 values (pg_temp.uid('attempt'),pg_temp.uid('req'),pg_temp.uid('q'),'original');
 insert into answer_submissions(attempt_id,question_version_id,requirement_id,answer,is_correct)

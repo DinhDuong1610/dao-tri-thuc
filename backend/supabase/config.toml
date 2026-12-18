@@ -23,3 +23,25 @@ enable_anonymous_sign_ins = false
 
 [auth.email]
 enable_signup = false
+
+# Each game handler validates the bearer with GoTrue and returns contract errors.
+[functions.auth-login]
+verify_jwt = false
+
+[functions.attempt-start]
+verify_jwt = false
+
+[functions.get-attempt-state]
+verify_jwt = false
+
+[functions.answer-submit]
+verify_jwt = false
+
+[functions.wave-start]
+verify_jwt = false
+
+[functions.wave-checkpoint]
+verify_jwt = false
+
+[functions.attempt-finish]
+verify_jwt = false
