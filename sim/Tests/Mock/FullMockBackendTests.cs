@@ -213,6 +213,19 @@ namespace DaoTriThuc.Tests.Mock
         }
 
         [Test]
+        public async Task IslandCommandsUseGroupBCatalogPrices()
+        {
+            await Play(await Start(_mission), true);
+            var island = await Island();
+            var built = await _backend.IslandCommandAsync(new IslandCommandRequest(Key(), island.LayoutVersion,
+                new IslandCommand("build", "library", new[] { 12, 3 }, 0)), default);
+            Assert.That(built.Balance, Is.EqualTo(island.Balance - 70));
+            var saved = await Island();
+            Assert.That(saved.BuildScore, Is.EqualTo(70));
+            Assert.That(saved.Buildings.Single(item => item.Type == "library").Level, Is.EqualTo(1));
+        }
+
+        [Test]
         public async Task MissionConstructionContestPracticeAndRepairShareOneWallet()
         {
             var mission = await Play(await Start(_mission), true);

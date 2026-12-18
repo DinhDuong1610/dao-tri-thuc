@@ -1,3 +1,4 @@
+import { snapshot } from "./combat.ts";
 import { Funds, grade, rankReward, regrade, repair, rewards } from "./rules.ts";
 import config from "./config.json" with { type: "json" };
 function read(path: string) {
@@ -38,6 +39,7 @@ Deno.test("pgTAP runs the repository costs and contest vectors", () => {
     equal(
       sqlFixture("tests/" + file + ".sql", tag),
       read("test-vectors/" + tag),
+      "Run python backend/sync-test-vectors.py for " + tag,
     );
   }
   // The two damage steps stand in for attempt-finish in pgTAP.
@@ -72,7 +74,7 @@ Deno.test("pgTAP runs the repository costs and contest vectors", () => {
 
 Deno.test("SQL catalog and standard blocked cells match deployed config", () => {
   const { blocked, blockedWords, ...catalog } = sqlFixture(
-    "migrations/20261218001300_snapshots.sql",
+    "migrations/20261218001600_island_group_b.sql",
     "catalog",
   );
   equal(catalog, config.island);
@@ -112,6 +114,37 @@ Deno.test("SQL catalog and standard blocked cells match deployed config", () => 
     }
   }
   equal(blocked.map(String).sort(), [...mask].sort());
+});
+Deno.test("battle uses catalog footprints and combat HP at every buildable level", () => {
+  const hall = {
+    id: "hall",
+    type: "town_hall",
+    level: 2,
+    cell: [21, 6],
+    rotation: 0,
+    status: "intact",
+    stored: false,
+    repairCost: 0,
+  };
+  for (const { type, levels, footprint } of config.island.catalog) {
+    if (type === "town_hall") continue;
+    const hp = config.combat.structures.find((s) => s.id === type)!.hpByLevel;
+    for (const { level } of levels) {
+      const building = {
+        ...hall,
+        id: type,
+        type,
+        level,
+        cell: [8, 0],
+        rotation: 1,
+      };
+      const battle = snapshot([hall, building], false);
+      const { width, height } = battle.structures[0];
+      equal([width, height], [...footprint].reverse(), type);
+      if (!(hp[level - 1] > 0)) throw Error("Missing HP for " + type);
+      equal(battle.hp[type], hp[level - 1], type);
+    }
+  }
 });
 Deno.test("grading", () => {
   for (const t of read("test-vectors/grading").cases) {

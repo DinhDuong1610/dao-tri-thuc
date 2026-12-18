@@ -48,6 +48,9 @@ namespace DaoTriThuc.Tests.Island
                             command.GetProperty("rotation").GetInt32()),
                         "upgrade" => new Upgrade(Id()),
                         "repair" => new Repair(Id()),
+                        "place_stored" => new PlaceStored(new Placement(Id(),
+                            new GridCell(command.GetProperty("cell")[0].GetInt32(), command.GetProperty("cell")[1].GetInt32()),
+                            command.GetProperty("rotation").GetInt32())),
                         "store" => new Store(Id()),
                         _ => throw new FormatException(kind)
                     };
@@ -74,12 +77,54 @@ namespace DaoTriThuc.Tests.Island
 
         private IslandPreview Run(IslandState state, IslandCommand action) => _rules.Preview(state, _wallet, state.Version, action);
 
+        [TestCase("library", 70, 60, 100)]
+        [TestCase("forge", 60, 50, 90)]
+        public void PrestigeLevelsFollowHallAndStorageHealth(string type, int build, int second, int third)
+        {
+            var command = new Build(type, type, new GridCell(12, 3));
+            var lowHall = new IslandState(0, _rules.Starting.Buildings.Select(item =>
+                item.Type == "town_hall" ? item with { Level = 1 } : item));
+            Assert.That(Run(lowHall, command).Error, Is.EqualTo("LEVEL_CAP"));
+            var state = Run(_rules.Starting, command).Island;
+            Assert.That(state.BuildScore, Is.EqualTo(build));
+            state = Run(state, new Upgrade(type)).Island;
+            Assert.That(state.BuildScore, Is.EqualTo(build + second));
+            Assert.That(Run(state, new Upgrade(type)).Error, Is.EqualTo("LEVEL_CAP"));
+            state = Run(state, new Upgrade("town_hall")).Island;
+            var result = Run(state, new Upgrade(type));
+            Assert.That(result.Cost, Is.EqualTo(third));
+            var battle = _rules.ToBattle(result.Island);
+            Assert.That(battle.Options.WorkshopPct, Is.Zero);
+            Assert.That(battle.Layout.Structures.Single(item => item.Type == type).StartingHp, Is.EqualTo(115));
+        }
+
+        [Test]
+        public void GrandDockNeedsAnEdgeSharedWithAPlacedDock()
+        {
+            var state = _rules.Starting;
+            IslandPreview Apply(IslandCommand command) => _rules.Preview(state, _wallet, state.Version, command);
+            var grand = new Build("grand", "dock_grand", new GridCell(8, 2));
+            Assert.That(Apply(grand).Error, Is.EqualTo("MISSING_PREREQUISITE"));
+            state = Apply(new Build("dock", "dock", new GridCell(8, 0), 1)).Island;
+            state = Apply(grand).Island;
+            Assert.That(state.BuildScore, Is.EqualTo(170));
+            Assert.That(Apply(new Store("dock")).Error, Is.EqualTo("MISSING_PREREQUISITE"));
+            var layout = state.Buildings.Select(item => new Placement(item.Id,
+                item.Id == "grand" ? new GridCell(9, 2) : item.Cell!.Value, item.Rotation)).ToArray();
+            Assert.That(Apply(new SaveLayout(layout)).Error, Is.EqualTo("MISSING_PREREQUISITE"));
+            state = Apply(new Store("grand")).Island;
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(9, 2), 1))).Reason, Is.EqualTo("dock"));
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(7, 2), 1))).Valid, Is.True);
+            state = Apply(new Store("dock")).Island;
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(8, 2), 0))).Reason, Is.EqualTo("dock"));
+        }
+
         [Test]
         public void StoreKeepsInvestmentLevelAndLimit()
         {
             var start = _rules.Starting;
             Assert.That(start.BuildScore, Is.Zero);
-            Assert.That(_rules.Catalog.Count, Is.EqualTo(10));
+            Assert.That(_rules.Catalog.Count, Is.EqualTo(20));
             var built = Run(start, new Build("w", "workshop", new GridCell(12, 3))).Island;
             var upgraded = Run(built, new Upgrade("w")).Island;
             var stored = Run(upgraded, new Store("w"));
