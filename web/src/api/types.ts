@@ -40,10 +40,12 @@ export interface StudentAccount {
   lastSeenAt: IsoTime | null
 }
 
-export interface CreatedAccount {
+/** Phản hồi EF đặt lại PIN. Khi gửi lại cùng khóa, không mở hộp thoại in PIN mới. */
+export type AccountPinResponse = { pin: string; alreadyCreated?: false } | { pin: null; alreadyCreated: true }
+
+export type CreatedAccount = AccountPinResponse & {
   studentId: Uuid
   username: string
-  pin: string
 }
 
 export interface SetVersionSummary {
@@ -171,7 +173,7 @@ export interface TeacherApi {
   getStudents(classId: Uuid): Promise<StudentAccount[]>
   createAccounts(input: { classId: Uuid; students: { displayName: string; username?: string }[]; idempotencyKey: string }): Promise<CreatedAccount[]>
   resetPin(input: { studentId: Uuid; idempotencyKey: string }): Promise<{ pin: string }>
-  setStudentStatus(input: { studentId: Uuid; status: StudentStatus }): Promise<{ status: StudentStatus }>
+  setStudentStatus(input: { studentId: Uuid; status: StudentStatus; idempotencyKey?: string }): Promise<{ status: StudentStatus }>
 
   importContent(input: { file: QuestionSet; idempotencyKey: string }): Promise<ImportResult>
   getSets(): Promise<SetSummary[]>
