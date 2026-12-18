@@ -22,12 +22,21 @@ namespace DaoTriThuc.EditorTools.Combat
             string exe = args[index + 1];
             if (PlayerSettings.GetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone)
                 != ScriptingImplementation.Mono2x) throw new InvalidOperationException("Select Mono for Standalone.");
+            string output = PrepareScene();
+            var report = BuildPipeline.BuildPlayer(new[] { output }, exe, BuildTarget.StandaloneWindows64, BuildOptions.Development);
+            if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException(report.summary.result.ToString());
+            CopyContent(exe, true);
+        }
+
+        public static string PrepareScene()
+        {
             const string root = "Assets/_Project/";
             const string output = root + "Scenes/Dev/Boot.unity";
             CombatBuilder.Build();
             var arena = SceneManager.GetActiveScene();
             var stage = UnityEngine.Object.FindFirstObjectByType<CombatPlayground>();
             stage.enabled = false;
+            stage.Vectors = null;
             UnityEngine.Object.DestroyImmediate(stage.GetComponent<UIDocument>());
             var boot = EditorSceneManager.OpenScene(root + "Scenes/Boot.unity", OpenSceneMode.Additive);
             var objects = boot.GetRootGameObjects();
@@ -37,12 +46,16 @@ namespace DaoTriThuc.EditorTools.Combat
             app.Stage = stage;
             app.LoadEditorAssets();
             if (!EditorSceneManager.SaveScene(boot, output, true)) throw new IOException(output);
-            var report = BuildPipeline.BuildPlayer(new[] { output }, exe, BuildTarget.StandaloneWindows64, BuildOptions.Development);
-            if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException(report.summary.result.ToString());
+            return output;
+        }
+
+        public static void CopyContent(string exe, bool development)
+        {
             // Keep the answer key out of Assets and all release builds.
-            string folder = Path.Combine(Path.GetDirectoryName(exe), Path.GetFileNameWithoutExtension(exe) + "_Data", "StreamingAssets", "mock");
-            foreach (var file in new[] { "examples/sets/demo-python-operators.json","config/island.json","config/combat.json",
-                "config/economy.json","config/contest.json","config/learning.json","config/region.json","config/name-blocklist.txt" })
+            string folder = Path.Combine(Path.GetDirectoryName(exe), Path.GetFileNameWithoutExtension(exe) + "_Data", "StreamingAssets", development ? "mock" : "");
+            foreach (var file in development ? new[] { "examples/sets/demo-python-operators.json","config/island.json","config/combat.json",
+                "config/economy.json","config/contest.json","config/learning.json","config/region.json","config/name-blocklist.txt" }
+                : new[] { "config/island.json", "config/combat.json" })
             {
                 string target = Path.Combine(folder, file);
                 Directory.CreateDirectory(Path.GetDirectoryName(target));

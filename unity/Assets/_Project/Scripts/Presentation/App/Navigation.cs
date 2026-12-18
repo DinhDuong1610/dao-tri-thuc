@@ -151,7 +151,7 @@ namespace DaoTriThuc.Presentation.App
             Show(page, "panel-contest-banner", snapshot.ActiveContest?.State == "open");
             Set(page, "lbl-contest-name", snapshot.ActiveContest?.Title);
             Countdown("lbl-contest-time", snapshot.ActiveContest?.ClosesAt, snapshot.ServerTime);
-            Bind(page, "btn-open-contest", () => Run(Contest));
+            Bind(page, "btn-open-contest", () => Run(() => LoadContest(snapshot.ActiveContest?.ContestId)));
             var tagsHost = Need<VisualElement>(page, "slot-island-tags");
             var ranks = Empty(page, "list-leaderboard");
             foreach (var row in snapshot.Islands.OrderBy(i => i.Rank).ThenBy(i => i.DisplayName))
@@ -253,11 +253,31 @@ namespace DaoTriThuc.Presentation.App
                     card.Q<Label>(className: "c-mission-card__practice").text = "";
                     Bind(card, "btn-open", () => Preview(m));
                 }
+                foreach (var item in items.Items.Where(i => i.Contest != null &&
+                    (i.Contest.State == "finalized" && !i.Contest.MakeupAvailable && i.ActiveAttemptId == null) == done))
+                {
+                    var card = Component(list, "MissionCard");
+                    card.AddToClassList("scr-missions__card-slot");
+                    Set(card, "lbl-title", item.Title);
+                    Set(card, "lbl-threshold", item.Contest.MakeupAvailable ? ContestView.Makeup : "Contest");
+                    Set(card, "lbl-state", item.Contest.State switch
+                    {
+                        "scheduled" => "Chưa mở", "open" => "Đang mở", "closed" => "Đang chốt",
+                        _ => item.Contest.MakeupAvailable ? "Làm bù" : "Đã chốt"
+                    });
+                    Set(card, "lbl-deadline", "");
+                    Set(card, "lbl-reward-learn", item.LearningRewardClaimed ? "Đã nhận" : "Chưa nhận");
+                    Set(card, "lbl-reward-combat", item.CombatRewardClaimed ? "Đã nhận" : "Chưa nhận");
+                    card.Q<Label>(className: "c-mission-card__practice").text =
+                        item.Contest.State == "scheduled" ? "Thầy cô sẽ mở trên lớp" : "";
+                    Bind(card, "btn-open", () => Run(() => LoadContest(item.Contest.ContestId)));
+                }
                 Show(page, "lbl-empty", list.childCount == 0);
             }
             Bind(page, "tab-open", () => Tab(false));
             Bind(page, "tab-done", () => Tab(true));
-            Tab(!items.Items.Any(i => i.Kind == "mission" && !i.LearningRewardClaimed));
+            Tab(!items.Items.Any(i => i.Contest == null ? !i.LearningRewardClaimed :
+                i.Contest.State != "finalized" || i.Contest.MakeupAvailable || i.ActiveAttemptId != null));
         }
 
         public void Preview(MissionItem item = null)
@@ -271,60 +291,12 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-reward-combat", mission.CombatRewardClaimed ? "Đã nhận thưởng trận" : "Thưởng khi thắng trận");
             var units = Empty(page, "list-units");
             units.Add(new Label("Tháp nỏ · Pháo · Băng     |     Tiểu đội cận chiến · Cung · Pháo"));
-            Bind(page, "btn-back", () => Run(Missions));
-            Bind(page, "btn-start", BeginMission);
-        }
-
-        void Countdown(string id, string closesAt, string serverTime)
-        {
-            var label = Need<Label>(page, id);
-            if (closesAt == null)
+            Bind(page, "btn-back", () =>
             {
-                label.text = "—";
-                return;
-            }
-            var culture = System.Globalization.CultureInfo.InvariantCulture;
-            var remaining = DateTimeOffset.Parse(closesAt, culture) - DateTimeOffset.Parse(serverTime, culture);
-            double deadline = Time.realtimeSinceStartupAsDouble + remaining.TotalSeconds;
-            void Refresh()
-            {
-                int seconds = Math.Max(0, (int)Math.Ceiling(deadline - Time.realtimeSinceStartupAsDouble));
-                label.text = $"{seconds / 60:00} : {seconds % 60:00}";
-                if (seconds == 0 && !Busy && ScreenId == "SCR-CONTEST") Run(Contest);
-            }
-            Refresh();
-            label.schedule.Execute(Refresh).Every(1000);
-        }
-
-        async Task Contest()
-        {
-            var items = await api.GetMissionsAsync(new(), Token);
-            var m = items.Items.Single(i => i.Kind == "contest");
-            var server = await api.GetAppConfigAsync(new(), Token);
-            var board = await api.GetContestBoardAsync(new(m.Contest.ContestId), Token);
-            Page("SCR-CONTEST");
-            Set(page, "lbl-contest-name", m.Title);
-            Set(page, "lbl-contest-state", board.State switch { "open" => "Đang mở", "scheduled" => "Chưa mở", _ => "Đã đóng" });
-            Countdown("lbl-time-left", board.State == "open" ? m.Contest.ClosesAt : null, server.ServerTime);
-            Set(page, "lbl-my-score", board.Rows.FirstOrDefault(r => r.StudentId == student.Id)?.Score.ToString() ?? "Chưa có điểm");
-            int maximum = config.BaseHp * (Result?.Contest != null ? start.BaseHpDisplayMultiplier : config.BaseHpDisplayMultiplier);
-            Set(page, "lbl-score-rule", $"10 × đạt ngay + 6 × đạt sau sửa + điểm máu Nhà chính (0–10, tối đa {maximum} máu) + 20 nếu thắng");
-            if (Result?.Contest != null)
-                Need<Label>(page, "lbl-my-score").text += " · " + HallHealth(Result.Combat.BaseHp);
-            var rows = Empty(page, "list-contest-board");
-            foreach (var row in board.Rows) rows.Add(new Label($"{row.Rank}. {row.DisplayName} · {row.Score} điểm"));
-            Bind(page, "btn-back", () => Run(Island));
-            Bind(page, "btn-start-attempt", () => { mission = m; BeginMission(); })
-                .SetEnabled(board.State == "open" && (!m.Contest.Scored || m.ActiveAttemptId != null));
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (mock == null) return;
-            var dev = Choice(rows, "Dev · Mở contest", () => { mock.OpenContest(); Run(Contest); });
-            dev.style.display = DisplayStyle.None;
-            Need<Label>(page, "lbl-contest-name").RegisterCallback<ClickEvent>(e =>
-            {
-                if (e.clickCount >= 3 && board.State == "scheduled") dev.style.display = DisplayStyle.Flex;
+                if (mission.Contest == null) Run(Missions);
+                else Run(() => LoadContest(mission.Contest.ContestId));
             });
-#endif
+            Bind(page, "btn-start", BeginMission);
         }
 
         public void GoHome() => Run(Island);

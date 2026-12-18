@@ -193,6 +193,93 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2781527603148668076, guid: 972b90ec797f11e489e6c8f7b4fc3959, type: 3}
   m_PrefabInstance: {fileID: 33445413}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &53424644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 53424647}
+  - component: {fileID: 53424646}
+  - component: {fileID: 53424645}
+  m_Layer: 0
+  m_Name: VAT variant
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!23 &53424645
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53424644}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4a625336e661997459e7d2511a084163, type: 2}
+  - {fileID: 2100000, guid: 3bafa257cf2dd0649a98d9c1400ba517, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &53424646
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53424644}
+  m_Mesh: {fileID: 4300000, guid: 33a0494880a3a1a43b0654b1127b495f, type: 2}
+--- !u!4 &53424647
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53424644}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2000, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &95316447
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -816,6 +903,94 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3268268547568602479, guid: 8676edec106cb834889f74b52c2e16bd, type: 3}
   m_PrefabInstance: {fileID: 261402017}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &340234047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 340234050}
+  - component: {fileID: 340234049}
+  - component: {fileID: 340234048}
+  m_Layer: 0
+  m_Name: south_landing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!23 &340234048
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340234047}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
+  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &340234049
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340234047}
+  m_Mesh: {fileID: -6989282167128152099, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
+--- !u!4 &340234050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 340234047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17, y: -3, z: -23.88742}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1854021794}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &376261051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1149,6 +1324,93 @@ Transform:
   m_Children: []
   m_Father: {fileID: 169039985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &472652313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 472652314}
+  - component: {fileID: 472652316}
+  - component: {fileID: 472652315}
+  m_Layer: 0
+  m_Name: ramp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &472652314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472652313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09479094, y: -0, z: -0, w: 0.9954972}
+  m_LocalPosition: {x: 0, y: 0.42, z: 1.78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1611450279}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &472652315
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472652313}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
+  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &472652316
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 472652313}
+  m_Mesh: {fileID: -5864320914214940941, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
 --- !u!1001 &522063874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1644,690 +1906,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6299861151851091959, guid: 9dd4bfe8c83f54f4496eb762648655c7, type: 3}
   m_PrefabInstance: {fileID: 587220867}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &645106183
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 645106186}
-  - component: {fileID: 645106185}
-  m_Layer: 0
-  m_Name: Combat Playground
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &645106185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 645106183}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3379e2825e14eedb8362b0357804498, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ConfigJson: "{\n  \"schemaVersion\": 2,\n  \"configVersion\": \"1.2.0\",\n  \"status\":
-    \"balanced-T-205c\",\n  \"docs\": \"docs/design/GAME_RULES.md#3\",\n  \"tickMs\":
-    50,\n  \"baseHp\": 60,\n  \"baseHpDisplayMultiplier\": 10,\n  \"reinforcement\":
-    {\"initial\": 6, \"perRequirementMet\": 2},\n  \"upgrade\": {\"cost\": 3, \"damagePctPerLevel\":
-    50, \"maxLevel\": 3},\n  \"towers\": [\n    {\n      \"id\": \"bolt_tower\",\n     
-    \"cost\": 3,\n      \"hp\": 70,\n      \"attack\": {\"damage\": 10, \"rangeMm\":
-    6500, \"cooldownMs\": 800, \"canHitFlyer\": true}\n    },\n    {\n      \"id\":
-    \"cannon_tower\",\n      \"cost\": 4,\n      \"hp\": 90,\n      \"attack\": {\"damage\":
-    12, \"rangeMm\": 8500, \"cooldownMs\": 1600, \"splashRadiusMm\": 2200, \"armorPiercing\":
-    true}\n    },\n    {\n      \"id\": \"frost_tower\",\n      \"cost\": 3,\n     
-    \"hp\": 65,\n      \"attack\": {\"damage\": 4, \"rangeMm\": 5500, \"cooldownMs\":
-    1000, \"slowPct\": 50, \"slowDurationMs\": 1500}\n    }\n  ],\n  \"squads\":
-    {\n    \"leashMm\": 6000,\n    \"maxByBarracksLevel\": [2, 3, 4],\n    \"types\":
-    [\n      {\n        \"id\": \"guard_squad\",\n        \"cost\": 4,\n        \"robotCount\":
-    4,\n        \"hp\": 34,\n        \"speedMmPerS\": 2000,\n        \"attack\":
-    {\"damage\": 6, \"rangeMm\": 1000, \"cooldownMs\": 900}\n      },\n      {\n       
-    \"id\": \"archer_squad\",\n        \"cost\": 4,\n        \"robotCount\": 3,\n       
-    \"hp\": 18,\n        \"speedMmPerS\": 2200,\n        \"attack\": {\"damage\":
-    5, \"rangeMm\": 5000, \"cooldownMs\": 1000, \"canHitFlyer\": true}\n      },\n     
-    {\n        \"id\": \"cannon_squad\",\n        \"cost\": 5,\n        \"robotCount\":
-    2,\n        \"hp\": 22,\n        \"speedMmPerS\": 1600,\n        \"attack\":
-    {\"damage\": 9, \"rangeMm\": 4500, \"cooldownMs\": 1600, \"splashRadiusMm\":
-    1800, \"armorPiercing\": true}\n      },\n      {\n        \"id\": \"frost_squad\",\n       
-    \"cost\": 4,\n        \"robotCount\": 2,\n        \"hp\": 20,\n        \"speedMmPerS\":
-    1900,\n        \"attack\": {\"damage\": 3, \"rangeMm\": 4200, \"cooldownMs\":
-    1200, \"slowPct\": 40, \"slowDurationMs\": 1500}\n      }\n    ]\n  },\n  \"enemies\":
-    [\n    {\n      \"id\": \"normal\",\n      \"code\": \"n\",\n      \"enabled\":
-    true,\n      \"hp\": 18,\n      \"armor\": 0,\n      \"speedMmPerS\": 1200,\n     
-    \"damage\": 2,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 1000,\n     
-    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
-    100\n    },\n    {\n      \"id\": \"fast\",\n      \"code\": \"f\",\n      \"enabled\":
-    true,\n      \"hp\": 12,\n      \"armor\": 0,\n      \"speedMmPerS\": 1950,\n     
-    \"damage\": 2,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 800,\n      \"aggroMm\":
-    3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\": 100\n   
-    },\n    {\n      \"id\": \"tank\",\n      \"code\": \"t\",\n      \"enabled\":
-    true,\n      \"hp\": 100,\n      \"armor\": 4,\n      \"speedMmPerS\": 1050,\n     
-    \"damage\": 4,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 1400,\n     
-    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
-    100\n    },\n    {\n      \"id\": \"breaker\",\n      \"code\": \"b\",\n     
-    \"enabled\": true,\n      \"hp\": 24,\n      \"armor\": 1,\n      \"speedMmPerS\":
-    1050,\n      \"damage\": 3,\n      \"rangeMm\": 1000,\n      \"cooldownMs\":
-    1500,\n      \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
-    300\n    },\n    {\n      \"id\": \"flyer\",\n      \"code\": \"a\",\n      \"enabled\":
-    true,\n      \"hp\": 16,\n      \"armor\": 0,\n      \"speedMmPerS\": 2200,\n     
-    \"damage\": 2,\n      \"rangeMm\": 1500,\n      \"cooldownMs\": 1600,\n     
-    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
-    100\n    }\n  ],\n  \"waves\": [\n    {\n      \"index\": 1,\n      \"spawnIntervalMs\":
-    3200,\n      \"sequence\": \"nnnnfnnnnnfnfnnnnfnn\",\n      \"spawnGroups\":
-    [\n        {\"spawnPointId\": \"monster_gate\", \"count\": 8},\n        {\"spawnPointId\":
-    \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_1\"},\n        {\"spawnPointId\":
-    \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_1\"}\n      ]\n   
-    },\n    {\n      \"index\": 2,\n      \"spawnIntervalMs\": 1900,\n      \"sequence\":
-    \"nannnnnannnfnftfnnbfbnfnnfnnnf\",\n      \"spawnGroups\": [\n        {\"spawnPointId\":
-    \"monster_gate\", \"count\": 9},\n        {\"spawnPointId\": \"south_landing\",
-    \"count\": 6, \"boatGroupId\": \"south_1\"},\n        {\"spawnPointId\": \"monster_gate\",
-    \"count\": 3},\n        {\"spawnPointId\": \"north_landing\", \"count\": 6, \"boatGroupId\":
-    \"north_1\"},\n        {\"spawnPointId\": \"south_landing\", \"count\": 6, \"boatGroupId\":
-    \"south_2\"}\n      ]\n    },\n    {\n      \"index\": 3,\n      \"spawnIntervalMs\":
-    1250,\n      \"sequence\": \"tafnnafnftntfnftffnbbnafnfanfnfnnftttttt\",\n     
-    \"spawnGroups\": [\n        {\"spawnPointId\": \"monster_gate\", \"count\": 10},\n       
-    {\"spawnPointId\": \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_1\"},\n       
-    {\"spawnPointId\": \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_1\"},\n       
-    {\"spawnPointId\": \"monster_gate\", \"count\": 6},\n        {\"spawnPointId\":
-    \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_2\"},\n        {\"spawnPointId\":
-    \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_2\"}\n      ]\n   
-    }\n  ],\n  \"structures\": [\n    {\"id\": \"town_hall\", \"hpByLevel\": [60,
-    60, 60, 60]},\n    {\"id\": \"barracks\", \"hpByLevel\": [75, 100, 135]},\n   
-    {\"id\": \"storage\", \"hpByLevel\": [65, 90, 115]},\n    {\"id\": \"workshop\",
-    \"hpByLevel\": [70, 95, 130]},\n    {\"id\": \"dock\", \"hpByLevel\": [55]},\n   
-    {\"id\": \"watchtower\", \"hpByLevel\": [60]},\n    {\"id\": \"house\", \"hpByLevel\":
-    [40]},\n    {\"id\": \"crystal\", \"hpByLevel\": [30]},\n    {\"id\": \"tree\",
-    \"hpByLevel\": [25]},\n    {\"id\": \"crate\", \"hpByLevel\": [20]},\n    {\"id\":
-    \"wall\", \"hpByLevel\": [45]},\n    {\"id\": \"gate\", \"hpByLevel\": [65]}\n 
-    ],\n  \"flow\": {\"blockedCellCost\": 6},\n  \"repair\": {\n    \"damagedPct\":
-    5,\n    \"ruinedPct\": 15,\n    \"maxPerAttempt\": 20,\n    \"baseValue\": {\n     
-    \"town_hall\": 100,\n      \"barracks\": 50,\n      \"storage\": 40,\n      \"workshop\":
-    60,\n      \"dock\": 80,\n      \"watchtower\": 60,\n      \"house\": 25,\n     
-    \"crystal\": 15,\n      \"tree\": 10,\n      \"crate\": 5,\n      \"wall\": 0,\n     
-    \"gate\": 0\n    }\n  },\n  \"layouts\": [\n    {\n      \"id\": \"standard\",\n     
-    \"pathWaypointsMm\": [[0,7000],[502,7009],[1003,7046],[1500,7115],[1993,7208],[2486,7308],[2980,7395],[3479,7448],[3981,7450],[4480,7393],[4970,7284],[5450,7137],[5925,6974],[6401,6814],[6884,6678],[7377,6584],[7877,6546],[8379,6565],[8876,6631],[9370,6724],[9862,6823],[10356,6909],[10855,6969],[11356,6996],[11858,7008],[12356,7066],[12838,7206],[13295,7413],[13713,7689],[14086,8024],[14404,8412],[14658,8845],[14846,9309],[14958,9798],[15000,10298],[15028,10799],[15136,11289],[15295,11765],[15439,12246],[15488,12744],[15389,13234],[15178,13689],[14927,14124],[14693,14568],[14538,15044],[14525,15543],[14638,16031],[14799,16507],[14935,16990],[14996,17488],[15014,17990],[15099,18484],[15251,18962],[15481,19408],[15770,19817],[16122,20174],[16522,20477],[16964,20714],[17436,20881],[17928,20977],[18430,21001],[18931,21024],[19429,21089],[19920,21191],[20409,21307],[20901,21405],[21400,21453],[21901,21426],[22392,21321],[22867,21161],[23333,20974],[23801,20791],[24280,20642],[24774,20557],[25276,20552],[25774,20617],[26264,20724],[26753,20840],[27246,20934],[27745,20988],[28247,21000],[28746,20952],[29228,20814],[29677,20592],[30079,20293],[30421,19927],[30691,19505],[30881,19041],[30981,18549],[31000,18048],[31011,17546],[31096,17052],[31268,16581],[31522,16150],[31850,15771],[32241,15457],[32683,15220],[33161,15068],[33658,15005],[34160,14989],[34658,14931],[35149,14827],[35638,14712],[36133,14630],[36634,14628],[37126,14722],[37600,14886],[38065,15076],[38536,15250],[39024,15363],[39525,15380],[40022,15311],[40511,15197],[41001,15086],[41498,15017],[42000,15000]],\n     
-    \"pathCorridorMm\": 2000,\n      \"slots\": [\n        {\"id\": 1, \"posMm\":
-    [9000, 11000]},\n        {\"id\": 2, \"posMm\": [19000, 17000]},\n        {\"id\":
-    3, \"posMm\": [23000, 25000]},\n        {\"id\": 4, \"posMm\": [35000, 11000]},\n       
-    {\"id\": 5, \"posMm\": [37000, 19000]}\n      ],\n      \"grid\": {\"cols\":
-    24, \"rows\": 14, \"cellMm\": 2000},\n      \"townHallCell\": [21, 7],\n     
-    \"spawnPoints\": [\n        {\"id\": \"monster_gate\", \"kind\": \"gate\", \"cell\":
-    [1, 3], \"spreadMm\": 350},\n        {\"id\": \"south_landing\", \"kind\": \"landing\",
-    \"cell\": [8, 0], \"spreadMm\": 450},\n        {\"id\": \"north_landing\", \"kind\":
-    \"landing\", \"cell\": [19, 13], \"spreadMm\": 450}\n      ],\n      \"rallyPoints\":
-    [{\"id\": 1, \"cell\": [6, 3]}, {\"id\": 2, \"cell\": [10, 9]}, {\"id\": 3, \"cell\":
-    [17, 7]}],\n      \"wallCells\": [\n        [0, 0], [1, 0], [2, 0], [3, 0], [4,
-    0], [5, 0], [6, 0], [7, 0], [9, 0], [10, 0], [11, 0], [12, 0],\n        [13,
-    0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22,
-    0], [23, 0], [0, 1],\n        [23, 1], [0, 2], [23, 2], [23, 3], [0, 4], [23,
-    4], [0, 5], [23, 5], [0, 6], [23, 6], [0, 7], [23, 7],\n        [0, 8], [23,
-    8], [0, 9], [23, 9], [0, 10], [23, 10], [0, 11], [23, 11], [0, 12], [23, 12],
-    [0, 13], [1, 13],\n        [2, 13], [3, 13], [4, 13], [5, 13], [6, 13], [7, 13],
-    [8, 13], [9, 13], [10, 13], [11, 13], [12, 13], [13, 13],\n        [14, 13],
-    [15, 13], [16, 13], [17, 13], [18, 13], [20, 13], [21, 13], [22, 13], [23, 13]\n     
-    ],\n      \"structures\": [\n        {\"id\": \"west_gate\", \"type\": \"gate\",
-    \"level\": 1, \"cell\": [0, 3], \"footprint\": [1, 1]},\n        {\"id\": \"barracks\",
-    \"type\": \"barracks\", \"level\": 2, \"cell\": [1, 1], \"footprint\": [2, 2]},\n       
-    {\"id\": \"storage\", \"type\": \"storage\", \"level\": 1, \"cell\": [2, 7],
-    \"footprint\": [2, 1]},\n        {\"id\": \"workshop\", \"type\": \"workshop\",
-    \"level\": 1, \"cell\": [12, 3], \"footprint\": [2, 2]},\n        {\"id\": \"watchtower\",
-    \"type\": \"watchtower\", \"level\": 1, \"cell\": [22, 1], \"footprint\": [1,
-    1]},\n        {\"id\": \"house\", \"type\": \"house\", \"level\": 1, \"cell\":
-    [7, 6], \"footprint\": [1, 1]},\n        {\"id\": \"tree\", \"type\": \"tree\",
-    \"level\": 1, \"cell\": [13, 11], \"footprint\": [1, 1]},\n        {\"id\": \"crate\",
-    \"type\": \"crate\", \"level\": 1, \"cell\": [17, 5], \"footprint\": [1, 1]}\n     
-    ]\n    }\n  ]\n}\n"
-  Vectors: "{\n  \"schemaVersion\": 1,\n  \"configVersion\": \"1.2.0\",\n  \"cases\":
-    [\n    {\n      \"id\": \"no-deployment\",\n      \"seed\": 123,\n      \"waves\":
-    [\n        {\n          \"index\": 1,\n          \"reinforcement\": 6,\n         
-    \"commands\": []\n        }\n      ],\n      \"expected\": [\n        {\n         
-    \"waveIndex\": 1,\n          \"ticks\": 975,\n          \"townHallHpAfter\":
-    0,\n          \"enemyKillsByType\": {\n            \"normal\": 0,\n           
-    \"fast\": 1,\n            \"tank\": 0,\n            \"breaker\": 0,\n           
-    \"flyer\": 0\n          },\n          \"lowestStructureHp\": {\n            \"barracks\":
-    100,\n            \"crate\": 20,\n            \"house\": 40,\n            \"storage\":
-    65,\n            \"tree\": 25,\n            \"wall-0-0\": 45,\n            \"wall-0-1\":
-    45,\n            \"wall-0-10\": 45,\n            \"wall-0-11\": 45,\n           
-    \"wall-0-12\": 45,\n            \"wall-0-13\": 45,\n            \"wall-0-2\":
-    45,\n            \"wall-0-4\": 45,\n            \"wall-0-5\": 45,\n           
-    \"wall-0-6\": 45,\n            \"wall-0-7\": 45,\n            \"wall-0-8\": 45,\n           
-    \"wall-0-9\": 45,\n            \"wall-1-0\": 45,\n            \"wall-1-13\":
-    45,\n            \"wall-10-0\": 45,\n            \"wall-10-13\": 45,\n           
-    \"wall-11-0\": 45,\n            \"wall-11-13\": 45,\n            \"wall-12-0\":
-    45,\n            \"wall-12-13\": 45,\n            \"wall-13-0\": 45,\n           
-    \"wall-13-13\": 45,\n            \"wall-14-0\": 45,\n            \"wall-14-13\":
-    45,\n            \"wall-15-0\": 45,\n            \"wall-15-13\": 45,\n           
-    \"wall-16-0\": 45,\n            \"wall-16-13\": 45,\n            \"wall-17-0\":
-    45,\n            \"wall-17-13\": 45,\n            \"wall-18-0\": 45,\n           
-    \"wall-18-13\": 45,\n            \"wall-19-0\": 45,\n            \"wall-2-0\":
-    45,\n            \"wall-2-13\": 45,\n            \"wall-20-0\": 45,\n           
-    \"wall-20-13\": 21,\n            \"wall-21-0\": 45,\n            \"wall-21-13\":
-    45,\n            \"wall-22-0\": 45,\n            \"wall-22-13\": 45,\n           
-    \"wall-23-0\": 45,\n            \"wall-23-1\": 45,\n            \"wall-23-10\":
-    45,\n            \"wall-23-11\": 45,\n            \"wall-23-12\": 45,\n           
-    \"wall-23-13\": 45,\n            \"wall-23-2\": 45,\n            \"wall-23-3\":
-    45,\n            \"wall-23-4\": 45,\n            \"wall-23-5\": 45,\n           
-    \"wall-23-6\": 45,\n            \"wall-23-7\": 45,\n            \"wall-23-8\":
-    45,\n            \"wall-23-9\": 45,\n            \"wall-3-0\": 45,\n           
-    \"wall-3-13\": 45,\n            \"wall-4-0\": 45,\n            \"wall-4-13\":
-    45,\n            \"wall-5-0\": 45,\n            \"wall-5-13\": 45,\n           
-    \"wall-6-0\": 45,\n            \"wall-6-13\": 45,\n            \"wall-7-0\":
-    45,\n            \"wall-7-13\": 45,\n            \"wall-8-13\": 45,\n           
-    \"wall-9-0\": 0,\n            \"wall-9-13\": 45,\n            \"watchtower\":
-    60,\n            \"west_gate\": 0,\n            \"workshop\": 70\n          },\n         
-    \"robotsAliveBySquad\": {},\n          \"won\": false,\n          \"simHash\":
-    \"2b4e9de72983301ed09a1230cf86cbb54e14d76dfc61a54f9ed1d2157fc7bd34\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"towers-only\",\n      \"seed\": 745,\n     
-    \"waves\": [\n        {\n          \"index\": 1,\n          \"reinforcement\":
-    12,\n          \"commands\": [\n            {\n              \"type\": \"placeTower\",\n             
-    \"slotId\": 1,\n              \"towerId\": \"cannon_tower\"\n            },\n           
-    {\n              \"type\": \"placeTower\",\n              \"slotId\": 4,\n             
-    \"towerId\": \"bolt_tower\"\n            },\n            {\n              \"type\":
-    \"placeTower\",\n              \"slotId\": 5,\n              \"towerId\": \"frost_tower\"\n           
-    }\n          ]\n        }\n      ],\n      \"expected\": [\n        {\n         
-    \"waveIndex\": 1,\n          \"ticks\": 1769,\n          \"townHallHpAfter\":
-    0,\n          \"enemyKillsByType\": {\n            \"normal\": 15,\n           
-    \"fast\": 4,\n            \"tank\": 0,\n            \"breaker\": 0,\n           
-    \"flyer\": 0\n          },\n          \"lowestStructureHp\": {\n            \"barracks\":
-    100,\n            \"crate\": 20,\n            \"house\": 40,\n            \"storage\":
-    65,\n            \"tree\": 25,\n            \"wall-0-0\": 45,\n            \"wall-0-1\":
-    45,\n            \"wall-0-10\": 45,\n            \"wall-0-11\": 45,\n           
-    \"wall-0-12\": 45,\n            \"wall-0-13\": 45,\n            \"wall-0-2\":
-    45,\n            \"wall-0-4\": 45,\n            \"wall-0-5\": 45,\n           
-    \"wall-0-6\": 45,\n            \"wall-0-7\": 45,\n            \"wall-0-8\": 45,\n           
-    \"wall-0-9\": 45,\n            \"wall-1-0\": 45,\n            \"wall-1-13\":
-    45,\n            \"wall-10-0\": 45,\n            \"wall-10-13\": 45,\n           
-    \"wall-11-0\": 45,\n            \"wall-11-13\": 45,\n            \"wall-12-0\":
-    45,\n            \"wall-12-13\": 45,\n            \"wall-13-0\": 45,\n           
-    \"wall-13-13\": 45,\n            \"wall-14-0\": 45,\n            \"wall-14-13\":
-    45,\n            \"wall-15-0\": 45,\n            \"wall-15-13\": 45,\n           
-    \"wall-16-0\": 45,\n            \"wall-16-13\": 45,\n            \"wall-17-0\":
-    45,\n            \"wall-17-13\": 45,\n            \"wall-18-0\": 45,\n           
-    \"wall-18-13\": 0,\n            \"wall-19-0\": 45,\n            \"wall-2-0\":
-    45,\n            \"wall-2-13\": 45,\n            \"wall-20-0\": 45,\n           
-    \"wall-20-13\": 0,\n            \"wall-21-0\": 45,\n            \"wall-21-13\":
-    45,\n            \"wall-22-0\": 45,\n            \"wall-22-13\": 45,\n           
-    \"wall-23-0\": 45,\n            \"wall-23-1\": 45,\n            \"wall-23-10\":
-    45,\n            \"wall-23-11\": 45,\n            \"wall-23-12\": 45,\n           
-    \"wall-23-13\": 45,\n            \"wall-23-2\": 45,\n            \"wall-23-3\":
-    45,\n            \"wall-23-4\": 45,\n            \"wall-23-5\": 45,\n           
-    \"wall-23-6\": 45,\n            \"wall-23-7\": 45,\n            \"wall-23-8\":
-    45,\n            \"wall-23-9\": 45,\n            \"wall-3-0\": 45,\n           
-    \"wall-3-13\": 45,\n            \"wall-4-0\": 45,\n            \"wall-4-13\":
-    45,\n            \"wall-5-0\": 45,\n            \"wall-5-13\": 45,\n           
-    \"wall-6-0\": 45,\n            \"wall-6-13\": 45,\n            \"wall-7-0\":
-    0,\n            \"wall-7-13\": 45,\n            \"wall-8-13\": 45,\n           
-    \"wall-9-0\": 0,\n            \"wall-9-13\": 45,\n            \"watchtower\":
-    60,\n            \"west_gate\": 61,\n            \"workshop\": 70\n         
-    },\n          \"robotsAliveBySquad\": {},\n          \"won\": false,\n         
-    \"simHash\": \"bd4f9c79bb92e29cbd7d7dc24f2acf38c711a9447f10c67e9f7b7cd741a56f09\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"squads-only\",\n      \"seed\": 34,\n     
-    \"waves\": [\n        {\n          \"index\": 1,\n          \"reinforcement\":
-    12,\n          \"commands\": [\n            {\n              \"type\": \"buySquad\",\n             
-    \"squadId\": 1,\n              \"squadTypeId\": \"guard_squad\",\n             
-    \"rallyPointId\": 1\n            },\n            {\n              \"type\": \"buySquad\",\n             
-    \"squadId\": 2,\n              \"squadTypeId\": \"archer_squad\",\n             
-    \"rallyPointId\": 3\n            },\n            {\n              \"type\": \"buySquad\",\n             
-    \"squadId\": 3,\n              \"squadTypeId\": \"frost_squad\",\n             
-    \"rallyPointId\": 2\n            }\n          ]\n        }\n      ],\n      \"expected\":
-    [\n        {\n          \"waveIndex\": 1,\n          \"ticks\": 1739,\n         
-    \"townHallHpAfter\": 0,\n          \"enemyKillsByType\": {\n            \"normal\":
-    15,\n            \"fast\": 4,\n            \"tank\": 0,\n            \"breaker\":
-    0,\n            \"flyer\": 0\n          },\n          \"lowestStructureHp\":
-    {\n            \"barracks\": 100,\n            \"crate\": 20,\n            \"house\":
-    40,\n            \"storage\": 65,\n            \"tree\": 25,\n            \"wall-0-0\":
-    45,\n            \"wall-0-1\": 45,\n            \"wall-0-10\": 45,\n           
-    \"wall-0-11\": 45,\n            \"wall-0-12\": 45,\n            \"wall-0-13\":
-    45,\n            \"wall-0-2\": 45,\n            \"wall-0-4\": 45,\n           
-    \"wall-0-5\": 45,\n            \"wall-0-6\": 45,\n            \"wall-0-7\": 45,\n           
-    \"wall-0-8\": 45,\n            \"wall-0-9\": 45,\n            \"wall-1-0\": 45,\n           
-    \"wall-1-13\": 45,\n            \"wall-10-0\": 45,\n            \"wall-10-13\":
-    45,\n            \"wall-11-0\": 45,\n            \"wall-11-13\": 45,\n           
-    \"wall-12-0\": 45,\n            \"wall-12-13\": 45,\n            \"wall-13-0\":
-    45,\n            \"wall-13-13\": 45,\n            \"wall-14-0\": 45,\n           
-    \"wall-14-13\": 45,\n            \"wall-15-0\": 45,\n            \"wall-15-13\":
-    45,\n            \"wall-16-0\": 45,\n            \"wall-16-13\": 45,\n           
-    \"wall-17-0\": 45,\n            \"wall-17-13\": 45,\n            \"wall-18-0\":
-    45,\n            \"wall-18-13\": 0,\n            \"wall-19-0\": 45,\n           
-    \"wall-2-0\": 45,\n            \"wall-2-13\": 45,\n            \"wall-20-0\":
-    45,\n            \"wall-20-13\": 0,\n            \"wall-21-0\": 45,\n           
-    \"wall-21-13\": 45,\n            \"wall-22-0\": 45,\n            \"wall-22-13\":
-    45,\n            \"wall-23-0\": 45,\n            \"wall-23-1\": 45,\n           
-    \"wall-23-10\": 45,\n            \"wall-23-11\": 45,\n            \"wall-23-12\":
-    45,\n            \"wall-23-13\": 45,\n            \"wall-23-2\": 45,\n           
-    \"wall-23-3\": 45,\n            \"wall-23-4\": 45,\n            \"wall-23-5\":
-    45,\n            \"wall-23-6\": 45,\n            \"wall-23-7\": 45,\n           
-    \"wall-23-8\": 45,\n            \"wall-23-9\": 45,\n            \"wall-3-0\":
-    45,\n            \"wall-3-13\": 45,\n            \"wall-4-0\": 45,\n           
-    \"wall-4-13\": 45,\n            \"wall-5-0\": 45,\n            \"wall-5-13\":
-    45,\n            \"wall-6-0\": 45,\n            \"wall-6-13\": 45,\n           
-    \"wall-7-0\": 0,\n            \"wall-7-13\": 45,\n            \"wall-8-13\":
-    45,\n            \"wall-9-0\": 0,\n            \"wall-9-13\": 45,\n           
-    \"watchtower\": 60,\n            \"west_gate\": 0,\n            \"workshop\":
-    70\n          },\n          \"robotsAliveBySquad\": {\n            \"1\": 4,\n           
-    \"2\": 3,\n            \"3\": 2\n          },\n          \"won\": false,\n         
-    \"simHash\": \"a6d2bd669749ce91686280739c183102bf53f991811c009527ab1afc3016a463\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"mixed-deployment\",\n      \"seed\":
-    888,\n      \"workshopPct\": 25,\n      \"waves\": [\n        {\n          \"index\":
-    2,\n          \"reinforcement\": 17,\n          \"commands\": [\n           
-    {\n              \"type\": \"placeTower\",\n              \"slotId\": 1,\n             
-    \"towerId\": \"cannon_tower\"\n            },\n            {\n              \"type\":
-    \"upgradeTower\",\n              \"slotId\": 1\n            },\n            {\n             
-    \"type\": \"placeTower\",\n              \"slotId\": 5,\n              \"towerId\":
-    \"bolt_tower\"\n            },\n            {\n              \"type\": \"buySquad\",\n             
-    \"squadId\": 1,\n              \"squadTypeId\": \"archer_squad\",\n             
-    \"rallyPointId\": 2\n            },\n            {\n              \"type\": \"setRallyPoint\",\n             
-    \"squadId\": 1,\n              \"rallyPointId\": 3\n            }\n         
-    ]\n        }\n      ],\n      \"expected\": [\n        {\n          \"waveIndex\":
-    2,\n          \"ticks\": 1573,\n          \"townHallHpAfter\": 0,\n         
-    \"enemyKillsByType\": {\n            \"normal\": 16,\n            \"fast\": 7,\n           
-    \"tank\": 0,\n            \"breaker\": 0,\n            \"flyer\": 2\n         
-    },\n          \"lowestStructureHp\": {\n            \"barracks\": 100,\n           
-    \"crate\": 20,\n            \"house\": 40,\n            \"storage\": 65,\n           
-    \"tree\": 0,\n            \"wall-0-0\": 45,\n            \"wall-0-1\": 45,\n           
-    \"wall-0-10\": 45,\n            \"wall-0-11\": 45,\n            \"wall-0-12\":
-    45,\n            \"wall-0-13\": 45,\n            \"wall-0-2\": 45,\n           
-    \"wall-0-4\": 45,\n            \"wall-0-5\": 45,\n            \"wall-0-6\": 45,\n           
-    \"wall-0-7\": 45,\n            \"wall-0-8\": 45,\n            \"wall-0-9\": 45,\n           
-    \"wall-1-0\": 45,\n            \"wall-1-13\": 45,\n            \"wall-10-0\":
-    45,\n            \"wall-10-13\": 27,\n            \"wall-11-0\": 45,\n           
-    \"wall-11-13\": 0,\n            \"wall-12-0\": 45,\n            \"wall-12-13\":
-    0,\n            \"wall-13-0\": 45,\n            \"wall-13-13\": 0,\n           
-    \"wall-14-0\": 45,\n            \"wall-14-13\": 0,\n            \"wall-15-0\":
-    45,\n            \"wall-15-13\": 0,\n            \"wall-16-0\": 45,\n           
-    \"wall-16-13\": 0,\n            \"wall-17-0\": 45,\n            \"wall-17-13\":
-    0,\n            \"wall-18-0\": 45,\n            \"wall-18-13\": 0,\n           
-    \"wall-19-0\": 45,\n            \"wall-2-0\": 45,\n            \"wall-2-13\":
-    45,\n            \"wall-20-0\": 45,\n            \"wall-20-13\": 0,\n           
-    \"wall-21-0\": 45,\n            \"wall-21-13\": 45,\n            \"wall-22-0\":
-    45,\n            \"wall-22-13\": 45,\n            \"wall-23-0\": 45,\n           
-    \"wall-23-1\": 45,\n            \"wall-23-10\": 45,\n            \"wall-23-11\":
-    45,\n            \"wall-23-12\": 45,\n            \"wall-23-13\": 45,\n           
-    \"wall-23-2\": 45,\n            \"wall-23-3\": 45,\n            \"wall-23-4\":
-    45,\n            \"wall-23-5\": 45,\n            \"wall-23-6\": 45,\n           
-    \"wall-23-7\": 45,\n            \"wall-23-8\": 45,\n            \"wall-23-9\":
-    45,\n            \"wall-3-0\": 45,\n            \"wall-3-13\": 45,\n           
-    \"wall-4-0\": 45,\n            \"wall-4-13\": 45,\n            \"wall-5-0\":
-    45,\n            \"wall-5-13\": 45,\n            \"wall-6-0\": 45,\n           
-    \"wall-6-13\": 45,\n            \"wall-7-0\": 0,\n            \"wall-7-13\":
-    45,\n            \"wall-8-13\": 45,\n            \"wall-9-0\": 0,\n           
-    \"wall-9-13\": 45,\n            \"watchtower\": 60,\n            \"west_gate\":
-    63,\n            \"workshop\": 70\n          },\n          \"robotsAliveBySquad\":
-    {\n            \"1\": 3\n          },\n          \"won\": false,\n          \"simHash\":
-    \"87c2136284a299f570cc87a180705c9b535cd13cc573806e70f8bfa1c45b2685\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"breaker-ruins-wall\",\n      \"seed\":
-    1,\n      \"configPatch\": {\n        \"layouts/0/wallCells\": [],\n        \"layouts/0/structures\":
-    [],\n        \"layouts/0/spawnPoints/0/cell\": [\n          10,\n          7\n       
-    ],\n        \"layouts/0/spawnPoints/0/spreadMm\": 0,\n        \"layouts/0/rallyPoints/0/cell\":
-    [\n          10,\n          7\n        ],\n        \"layouts/0/rallyPoints/1/cell\":
-    [\n          11,\n          8\n        ],\n        \"waves/0/sequence\": \"b\",\n       
-    \"waves/0/spawnGroups\": [\n          {\n            \"spawnPointId\": \"monster_gate\",\n           
-    \"count\": 1\n          }\n        ],\n        \"layouts/0/townHallCell\": [\n         
-    12,\n          7\n        ],\n        \"flow/blockedCellCost\": 2\n      },\n     
-    \"structures\": [\n        {\n          \"id\": \"wall\",\n          \"type\":
-    \"wall\",\n          \"level\": 1,\n          \"column\": 11,\n          \"row\":
-    7,\n          \"startingHp\": 9\n        }\n      ],\n      \"waves\": [\n       
-    {\n          \"index\": 1,\n          \"reinforcement\": 6,\n          \"commands\":
-    []\n        }\n      ],\n      \"expected\": [\n        {\n          \"waveIndex\":
-    1,\n          \"ticks\": 240,\n          \"townHallHpAfter\": 0,\n          \"enemyKillsByType\":
-    {\n            \"normal\": 0,\n            \"fast\": 0,\n            \"tank\":
-    0,\n            \"breaker\": 0,\n            \"flyer\": 0\n          },\n         
-    \"lowestStructureHp\": {\n            \"wall\": 0\n          },\n          \"robotsAliveBySquad\":
-    {},\n          \"won\": false,\n          \"simHash\": \"af3f08ce0aad240604950b63ffa98f953748079caa3137de1cf8453d5bd7f695\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"boat-landing-splash\",\n      \"seed\":
-    99,\n      \"configPatch\": {\n        \"layouts/0/wallCells\": [],\n       
-    \"layouts/0/structures\": [],\n        \"layouts/0/spawnPoints/0/cell\": [\n         
-    10,\n          7\n        ],\n        \"layouts/0/spawnPoints/0/spreadMm\": 0,\n       
-    \"layouts/0/rallyPoints/0/cell\": [\n          10,\n          7\n        ],\n       
-    \"layouts/0/rallyPoints/1/cell\": [\n          11,\n          8\n        ],\n       
-    \"waves/0/sequence\": \"nfnf\",\n        \"waves/0/spawnGroups\": [\n         
-    {\n            \"spawnPointId\": \"south_landing\",\n            \"count\": 4,\n           
-    \"boatGroupId\": \"boat\"\n          }\n        ],\n        \"layouts/0/slots/0/posMm\":
-    [\n          17000,\n          1000\n        ],\n        \"towers/1/attack/damage\":
-    20\n      },\n      \"waves\": [\n        {\n          \"index\": 1,\n         
-    \"reinforcement\": 4,\n          \"commands\": [\n            {\n             
-    \"type\": \"placeTower\",\n              \"slotId\": 1,\n              \"towerId\":
-    \"cannon_tower\"\n            }\n          ]\n        }\n      ],\n      \"expected\":
-    [\n        {\n          \"waveIndex\": 1,\n          \"ticks\": 1,\n         
-    \"townHallHpAfter\": 60,\n          \"enemyKillsByType\": {\n            \"normal\":
-    2,\n            \"fast\": 2,\n            \"tank\": 0,\n            \"breaker\":
-    0,\n            \"flyer\": 0\n          },\n          \"lowestStructureHp\":
-    {},\n          \"robotsAliveBySquad\": {},\n          \"won\": true,\n         
-    \"simHash\": \"53a6890b22a9d911317c0ab660f586f43d97615997bcff0dcf6ec0708f25c835\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"barracks-ruined-across-waves\",\n     
-    \"seed\": 7,\n      \"configPatch\": {\n        \"layouts/0/wallCells\": [],\n       
-    \"layouts/0/structures\": [],\n        \"layouts/0/spawnPoints/0/cell\": [\n         
-    10,\n          7\n        ],\n        \"layouts/0/spawnPoints/0/spreadMm\": 0,\n       
-    \"layouts/0/rallyPoints/0/cell\": [\n          10,\n          7\n        ],\n       
-    \"layouts/0/rallyPoints/1/cell\": [\n          11,\n          8\n        ],\n       
-    \"waves/0/sequence\": \"b\",\n        \"waves/0/spawnGroups\": [\n          {\n           
-    \"spawnPointId\": \"monster_gate\",\n            \"count\": 1\n          }\n       
-    ],\n        \"waves/1/sequence\": \"n\",\n        \"waves/1/spawnGroups\": [\n         
-    {\n            \"spawnPointId\": \"monster_gate\",\n            \"count\": 1\n         
-    }\n        ],\n        \"layouts/0/slots/0/posMm\": [\n          23000,\n         
-    15000\n        ],\n        \"enemies/3/rangeMm\": 1200,\n        \"towers/0/attack/damage\":
-    100\n      },\n      \"structures\": [\n        {\n          \"id\": \"barracks\",\n         
-    \"type\": \"barracks\",\n          \"level\": 2,\n          \"column\": 10,\n         
-    \"row\": 6,\n          \"startingHp\": 9\n        }\n      ],\n      \"waves\":
-    [\n        {\n          \"index\": 1,\n          \"reinforcement\": 3,\n         
-    \"commands\": [\n            {\n              \"type\": \"placeTower\",\n             
-    \"slotId\": 1,\n              \"towerId\": \"bolt_tower\"\n            }\n         
-    ]\n        },\n        {\n          \"index\": 2,\n          \"reinforcement\":
-    4,\n          \"commands\": [\n            {\n              \"type\": \"buySquad\",\n             
-    \"squadId\": 1,\n              \"squadTypeId\": \"guard_squad\",\n             
-    \"rallyPointId\": 1\n            }\n          ]\n        }\n      ],\n      \"expected\":
-    [\n        {\n          \"waveIndex\": 1,\n          \"ticks\": 1,\n         
-    \"townHallHpAfter\": 60,\n          \"enemyKillsByType\": {\n            \"normal\":
-    0,\n            \"fast\": 0,\n            \"tank\": 0,\n            \"breaker\":
-    1,\n            \"flyer\": 0\n          },\n          \"lowestStructureHp\":
-    {\n            \"barracks\": 0\n          },\n          \"robotsAliveBySquad\":
-    {},\n          \"won\": true,\n          \"simHash\": \"3171abc494f4c925d78aff6008396979da55538129483ad4ba9ed4a09e71134a\"\n       
-    },\n        {\n          \"waveIndex\": 2,\n          \"ticks\": 1,\n         
-    \"townHallHpAfter\": 60,\n          \"enemyKillsByType\": {\n            \"normal\":
-    1,\n            \"fast\": 0,\n            \"tank\": 0,\n            \"breaker\":
-    0,\n            \"flyer\": 0\n          },\n          \"lowestStructureHp\":
-    {\n            \"barracks\": 0\n          },\n          \"robotsAliveBySquad\":
-    {\n            \"1\": 4\n          },\n          \"won\": true,\n          \"simHash\":
-    \"e12bf6351bbbe786c8684bfa2fe7e373f038edba29b855e58fd282809bca7674\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"repair-over-cap\",\n      \"seed\":
-    137,\n      \"configPatch\": {\n        \"layouts/0/wallCells\": [],\n       
-    \"layouts/0/structures\": [],\n        \"layouts/0/spawnPoints/0/cell\": [\n         
-    10,\n          7\n        ],\n        \"layouts/0/spawnPoints/0/spreadMm\": 0,\n       
-    \"layouts/0/rallyPoints/0/cell\": [\n          10,\n          7\n        ],\n       
-    \"layouts/0/rallyPoints/1/cell\": [\n          11,\n          8\n        ],\n       
-    \"waves/0/sequence\": \"b\",\n        \"waves/0/spawnGroups\": [\n          {\n           
-    \"spawnPointId\": \"monster_gate\",\n            \"count\": 1\n          }\n       
-    ],\n        \"enemies/3/rangeMm\": 1500\n      },\n      \"structures\": [\n       
-    {\n          \"id\": \"dock\",\n          \"type\": \"dock\",\n          \"level\":
-    1,\n          \"column\": 10,\n          \"row\": 6,\n          \"startingHp\":
-    9\n        },\n        {\n          \"id\": \"workshop\",\n          \"type\":
-    \"workshop\",\n          \"level\": 2,\n          \"column\": 11,\n         
-    \"row\": 7,\n          \"startingHp\": 9,\n          \"paidValue\": 200\n       
-    },\n        {\n          \"id\": \"house\",\n          \"type\": \"house\",\n         
-    \"level\": 1,\n          \"column\": 10,\n          \"row\": 8,\n          \"startingHp\":
-    20\n        }\n      ],\n      \"includeRepair\": true,\n      \"waves\": [\n       
-    {\n          \"index\": 1,\n          \"reinforcement\": 6,\n          \"commands\":
-    []\n        }\n      ],\n      \"expected\": [\n        {\n          \"waveIndex\":
-    1,\n          \"ticks\": 701,\n          \"townHallHpAfter\": 0,\n          \"enemyKillsByType\":
-    {\n            \"normal\": 0,\n            \"fast\": 0,\n            \"tank\":
-    0,\n            \"breaker\": 0,\n            \"flyer\": 0\n          },\n         
-    \"lowestStructureHp\": {\n            \"dock\": 0,\n            \"house\": 0,\n           
-    \"workshop\": 0\n          },\n          \"robotsAliveBySquad\": {},\n         
-    \"won\": false,\n          \"simHash\": \"5dfe6798db74490a08d8fd1f72e8a67c584a68cdd35eaa5247173567be7dcd25\",\n         
-    \"repair\": [\n            {\n              \"structureId\": \"dock\",\n             
-    \"status\": \"ruined\",\n              \"cost\": 5\n            },\n           
-    {\n              \"structureId\": \"house\",\n              \"status\": \"ruined\",\n             
-    \"cost\": 2\n            },\n            {\n              \"structureId\": \"workshop\",\n             
-    \"status\": \"ruined\",\n              \"cost\": 13\n            }\n         
-    ]\n        }\n      ]\n    },\n    {\n      \"id\": \"flyers-without-air-defense\",\n     
-    \"seed\": 42,\n      \"waves\": [\n        {\n          \"index\": 2,\n         
-    \"reinforcement\": 15,\n          \"commands\": [\n            {\n             
-    \"type\": \"placeTower\",\n              \"slotId\": 1,\n              \"towerId\":
-    \"frost_tower\"\n            },\n            {\n              \"type\": \"placeTower\",\n             
-    \"slotId\": 5,\n              \"towerId\": \"cannon_tower\"\n            },\n           
-    {\n              \"type\": \"buySquad\",\n              \"squadId\": 1,\n             
-    \"squadTypeId\": \"guard_squad\",\n              \"rallyPointId\": 3\n           
-    },\n            {\n              \"type\": \"placeTower\",\n              \"slotId\":
-    4,\n              \"towerId\": \"cannon_tower\"\n            }\n          ]\n       
-    }\n      ],\n      \"expected\": [\n        {\n          \"waveIndex\": 2,\n         
-    \"ticks\": 976,\n          \"townHallHpAfter\": 0,\n          \"enemyKillsByType\":
-    {\n            \"normal\": 13,\n            \"fast\": 5,\n            \"tank\":
-    0,\n            \"breaker\": 2,\n            \"flyer\": 0\n          },\n         
-    \"lowestStructureHp\": {\n            \"barracks\": 100,\n            \"crate\":
-    20,\n            \"house\": 40,\n            \"storage\": 65,\n            \"tree\":
-    25,\n            \"wall-0-0\": 45,\n            \"wall-0-1\": 45,\n           
-    \"wall-0-10\": 45,\n            \"wall-0-11\": 45,\n            \"wall-0-12\":
-    45,\n            \"wall-0-13\": 45,\n            \"wall-0-2\": 45,\n           
-    \"wall-0-4\": 45,\n            \"wall-0-5\": 45,\n            \"wall-0-6\": 45,\n           
-    \"wall-0-7\": 45,\n            \"wall-0-8\": 45,\n            \"wall-0-9\": 45,\n           
-    \"wall-1-0\": 45,\n            \"wall-1-13\": 45,\n            \"wall-10-0\":
-    41,\n            \"wall-10-13\": 45,\n            \"wall-11-0\": 45,\n           
-    \"wall-11-13\": 45,\n            \"wall-12-0\": 45,\n            \"wall-12-13\":
-    45,\n            \"wall-13-0\": 45,\n            \"wall-13-13\": 45,\n           
-    \"wall-14-0\": 45,\n            \"wall-14-13\": 45,\n            \"wall-15-0\":
-    45,\n            \"wall-15-13\": 45,\n            \"wall-16-0\": 45,\n           
-    \"wall-16-13\": 45,\n            \"wall-17-0\": 45,\n            \"wall-17-13\":
-    45,\n            \"wall-18-0\": 45,\n            \"wall-18-13\": 27,\n           
-    \"wall-19-0\": 45,\n            \"wall-2-0\": 45,\n            \"wall-2-13\":
-    45,\n            \"wall-20-0\": 45,\n            \"wall-20-13\": 21,\n           
-    \"wall-21-0\": 45,\n            \"wall-21-13\": 45,\n            \"wall-22-0\":
-    45,\n            \"wall-22-13\": 45,\n            \"wall-23-0\": 45,\n           
-    \"wall-23-1\": 45,\n            \"wall-23-10\": 45,\n            \"wall-23-11\":
-    45,\n            \"wall-23-12\": 45,\n            \"wall-23-13\": 45,\n           
-    \"wall-23-2\": 45,\n            \"wall-23-3\": 45,\n            \"wall-23-4\":
-    45,\n            \"wall-23-5\": 45,\n            \"wall-23-6\": 45,\n           
-    \"wall-23-7\": 45,\n            \"wall-23-8\": 45,\n            \"wall-23-9\":
-    45,\n            \"wall-3-0\": 45,\n            \"wall-3-13\": 45,\n           
-    \"wall-4-0\": 45,\n            \"wall-4-13\": 45,\n            \"wall-5-0\":
-    45,\n            \"wall-5-13\": 45,\n            \"wall-6-0\": 45,\n           
-    \"wall-6-13\": 45,\n            \"wall-7-0\": 0,\n            \"wall-7-13\":
-    45,\n            \"wall-8-13\": 45,\n            \"wall-9-0\": 0,\n           
-    \"wall-9-13\": 45,\n            \"watchtower\": 60,\n            \"west_gate\":
-    0,\n            \"workshop\": 70\n          },\n          \"robotsAliveBySquad\":
-    {\n            \"1\": 4\n          },\n          \"won\": false,\n          \"simHash\":
-    \"85b9bdda6d2e0806339d59bfeb4a434d868f40c498274ace2f5cdc0108a2950d\"\n       
-    }\n      ]\n    },\n    {\n      \"id\": \"flyers-with-bolt\",\n      \"seed\":
-    42,\n      \"waves\": [\n        {\n          \"index\": 3,\n          \"reinforcement\":
-    21,\n          \"commands\": [\n            {\n              \"type\": \"placeTower\",\n             
-    \"slotId\": 1,\n              \"towerId\": \"bolt_tower\"\n            },\n           
-    {\n              \"type\": \"placeTower\",\n              \"slotId\": 5,\n             
-    \"towerId\": \"cannon_tower\"\n            },\n            {\n              \"type\":
-    \"buySquad\",\n              \"squadId\": 1,\n              \"squadTypeId\":
-    \"guard_squad\",\n              \"rallyPointId\": 3\n            },\n           
-    {\n              \"type\": \"placeTower\",\n              \"slotId\": 4,\n             
-    \"towerId\": \"cannon_tower\"\n            },\n            {\n              \"type\":
-    \"upgradeTower\",\n              \"slotId\": 5\n            },\n            {\n             
-    \"type\": \"upgradeTower\",\n              \"slotId\": 4\n            }\n         
-    ]\n        }\n      ],\n      \"expected\": [\n        {\n          \"waveIndex\":
-    3,\n          \"ticks\": 1303,\n          \"townHallHpAfter\": 60,\n         
-    \"enemyKillsByType\": {\n            \"normal\": 12,\n            \"fast\": 12,\n           
-    \"tank\": 10,\n            \"breaker\": 2,\n            \"flyer\": 4\n         
-    },\n          \"lowestStructureHp\": {\n            \"barracks\": 100,\n           
-    \"crate\": 20,\n            \"house\": 40,\n            \"storage\": 65,\n           
-    \"tree\": 25,\n            \"wall-0-0\": 45,\n            \"wall-0-1\": 45,\n           
-    \"wall-0-10\": 45,\n            \"wall-0-11\": 45,\n            \"wall-0-12\":
-    45,\n            \"wall-0-13\": 45,\n            \"wall-0-2\": 45,\n           
-    \"wall-0-4\": 45,\n            \"wall-0-5\": 45,\n            \"wall-0-6\": 45,\n           
-    \"wall-0-7\": 45,\n            \"wall-0-8\": 45,\n            \"wall-0-9\": 45,\n           
-    \"wall-1-0\": 45,\n            \"wall-1-13\": 45,\n            \"wall-10-0\":
-    45,\n            \"wall-10-13\": 45,\n            \"wall-11-0\": 45,\n           
-    \"wall-11-13\": 45,\n            \"wall-12-0\": 45,\n            \"wall-12-13\":
-    45,\n            \"wall-13-0\": 45,\n            \"wall-13-13\": 45,\n           
-    \"wall-14-0\": 45,\n            \"wall-14-13\": 45,\n            \"wall-15-0\":
-    45,\n            \"wall-15-13\": 45,\n            \"wall-16-0\": 45,\n           
-    \"wall-16-13\": 45,\n            \"wall-17-0\": 45,\n            \"wall-17-13\":
-    45,\n            \"wall-18-0\": 45,\n            \"wall-18-13\": 0,\n           
-    \"wall-19-0\": 45,\n            \"wall-2-0\": 45,\n            \"wall-2-13\":
-    45,\n            \"wall-20-0\": 45,\n            \"wall-20-13\": 0,\n           
-    \"wall-21-0\": 45,\n            \"wall-21-13\": 45,\n            \"wall-22-0\":
-    45,\n            \"wall-22-13\": 45,\n            \"wall-23-0\": 45,\n           
-    \"wall-23-1\": 45,\n            \"wall-23-10\": 45,\n            \"wall-23-11\":
-    45,\n            \"wall-23-12\": 45,\n            \"wall-23-13\": 45,\n           
-    \"wall-23-2\": 45,\n            \"wall-23-3\": 45,\n            \"wall-23-4\":
-    45,\n            \"wall-23-5\": 45,\n            \"wall-23-6\": 45,\n           
-    \"wall-23-7\": 45,\n            \"wall-23-8\": 45,\n            \"wall-23-9\":
-    45,\n            \"wall-3-0\": 45,\n            \"wall-3-13\": 45,\n           
-    \"wall-4-0\": 45,\n            \"wall-4-13\": 45,\n            \"wall-5-0\":
-    45,\n            \"wall-5-13\": 45,\n            \"wall-6-0\": 45,\n           
-    \"wall-6-13\": 45,\n            \"wall-7-0\": 0,\n            \"wall-7-13\":
-    45,\n            \"wall-8-13\": 45,\n            \"wall-9-0\": 0,\n           
-    \"wall-9-13\": 45,\n            \"watchtower\": 60,\n            \"west_gate\":
-    0,\n            \"workshop\": 70\n          },\n          \"robotsAliveBySquad\":
-    {\n            \"1\": 4\n          },\n          \"won\": true,\n          \"simHash\":
-    \"76cc7ce677c72507dd5cca96406c348896b64a5c0459787e2c00c4512264ee51\"\n       
-    }\n      ]\n    }\n  ]\n}\n"
-  ViewCamera: {fileID: 551102889}
-  Focus: {x: 21.000002, y: 0, z: 15.773001}
-  Offset: {x: 5.981653, y: -6.6492553, z: -48.094906}
-  Feet:
-  - {x: 9, y: 0.5725, z: 11.000001}
-  - {x: 19, y: 0.5725, z: 17}
-  - {x: 23.000002, y: 0.5725, z: 25.000002}
-  - {x: 35, y: 0.5725, z: 11.000001}
-  - {x: 37, y: 0.5725, z: 19}
-  Landings:
-  - {fileID: 2102902840}
-  - {fileID: 1887950827}
-  Prefabs:
-  - {fileID: 5682108545422246175, guid: 595a0f88426d5ef438a42322feaaf60a, type: 3}
-  - {fileID: 568403538090132093, guid: b59f8df5f60ae7047aff46d850f040d4, type: 3}
-  - {fileID: 3610469877526305225, guid: bdbe5a69e2a5bdd42b216606855f8afa, type: 3}
-  - {fileID: 6557787912176671878, guid: 85b45623fed44894fba22632ea9f44f9, type: 3}
-  - {fileID: 7785665045068383722, guid: 94efb6016979b2b44bc45fd38eb6ba13, type: 3}
-  - {fileID: 6314134829375140876, guid: f8c5dd6b9f3d94a4b8687f344505f36c, type: 3}
-  - {fileID: 6426185762287446447, guid: bd6bf22f3f283a148bd4034d13192ee8, type: 3}
-  - {fileID: 15771999883266492, guid: 131517a406c7d994f8f3871157756347, type: 3}
-  - {fileID: 1609864941587420168, guid: 5aa21349e3144aa42a06904557efb2dc, type: 3}
-  - {fileID: 7866816929405206056, guid: d2753cda1eb85b54a9efe4de3e4ddcfa, type: 3}
-  - {fileID: 827707178308695624, guid: e2b49a56d3e1e6b4aa11dc22775d12cf, type: 3}
-  - {fileID: 376445150363583164, guid: 0f49e52380a8d864b8e6f911a53eee99, type: 3}
-  - {fileID: 2323726882529263511, guid: 57f7ce504a30fdd4ca53f0e11ae12797, type: 3}
-  - {fileID: 1955021917134013208, guid: 17b100e85a8ca1347bdf69073ee1cd73, type: 3}
-  - {fileID: 5182591597350693921, guid: 385eed9ea79b60046bfa73d6fab5bdd4, type: 3}
-  - {fileID: 8669381311049160794, guid: 8568030a59afbc04faafc0b264fc5494, type: 3}
-  - {fileID: 2066290357823199655, guid: ce35c232b226869499503f8c955ee2ac, type: 3}
-  - {fileID: 5351443868937350366, guid: ec0e040f92fbd6f47a7e6278441a8030, type: 3}
-  - {fileID: 8554988880906619242, guid: 878db3b12e5406a4582e7a95e2d92b96, type: 3}
-  - {fileID: 5947826839888339138, guid: 4b27ab2d58f785847b0d4708d14322aa, type: 3}
-  - {fileID: 1758392027934527334, guid: fff14958e4d07154bb1336856ed8ca68, type: 3}
-  - {fileID: 2888356880353826786, guid: d15891e5bb22d3040937fa1b06f993be, type: 3}
-  - {fileID: 9094497405986712335, guid: b053b1d2bcff533419cae864ee758d01, type: 3}
-  - {fileID: 1280454148725580596, guid: ac147145928b1fd4ca73ead7ce2bf480, type: 3}
-  - {fileID: 1901992710112330791, guid: ae12f5fd665802841bd976cc07bb89cd, type: 3}
-  - {fileID: 1443545447967595531, guid: f5c17f08a125ee44b84e939ffc5422ce, type: 3}
-  - {fileID: 3077516044231930638, guid: 11dddf92849891348b0674a108b66c22, type: 3}
-  - {fileID: 5964616033621468665, guid: 710cf51116d09da40a024f25b118a7f7, type: 3}
-  - {fileID: 3624895580895401309, guid: 275a9d34eeb1e5b4b9a84e8184a8d4f9, type: 3}
-  - {fileID: 1192762413438485747, guid: 7193b5b44e4ddda4f87eda3cd93f48ef, type: 3}
-  - {fileID: 2041686080470629610, guid: f2f39f635f425ac41853a41876046d60, type: 3}
-  - {fileID: 3803274359375649923, guid: 79b75bc2fe4490543943032cf17bba00, type: 3}
-  - {fileID: 5356451990514226843, guid: f6586da7e63a4004d981ed3e6e3f87d6, type: 3}
-  - {fileID: 3332584572430626760, guid: bc0d09d9a4e9f3a499e98993c9dca021, type: 3}
-  - {fileID: 3284883180089591470, guid: 63682e8665d20cf4e83404508aeb5347, type: 3}
-  - {fileID: 2529484406799464065, guid: 4e5b8e4cc4aee7546b30df96c91cb958, type: 3}
-  - {fileID: 368686356297900138, guid: 6ee71c3f88fe20a4a8bf6217902ce0cc, type: 3}
-  - {fileID: 1607471237737864827, guid: 15454be05d2183d40ada85bbc0ad8200, type: 3}
-  - {fileID: 1574088247331439676, guid: 2533e7bf4d1d80c4eab5c69f1ee180fd, type: 3}
-  - {fileID: 2356268254606817712, guid: 5b7509f78c252904f97654ff92fbac1e, type: 3}
-  - {fileID: 7476044944177816845, guid: f1246907911f0504e8798e0bdf51cdba, type: 3}
-  - {fileID: 8673091508760100193, guid: 5543f934117aac94c8b0643a035acc22, type: 3}
-  - {fileID: 483392614043552535, guid: 9815137aa2b285f4fa239f3494fe1f8e, type: 3}
-  - {fileID: 8146341107167889248, guid: cd0c708841e691242a26c630da3b9433, type: 3}
-  - {fileID: 5160049780242689547, guid: e4eadc7322ca2f8429a391a7ec919768, type: 3}
-  - {fileID: 9061940826261380793, guid: a75a1ff846faf4441820b5c0b5e19dce, type: 3}
-  - {fileID: 2880860170315176157, guid: 80b9889c638ffb047a868afe35bb00cb, type: 3}
-  - {fileID: 4378071877378469330, guid: 4db59fe09529a4545ae4924d58726bfb, type: 3}
-  - {fileID: 578078816711610428, guid: 8764b14e79a5e4948aba67bccc4c6045, type: 3}
-  - {fileID: 6210055862114430231, guid: 4de6315dc2a42654bbceea3d4586fe8f, type: 3}
-  - {fileID: 1865812836079595578, guid: f787e9c9ef6ea684eaad46920e959f66, type: 3}
-  - {fileID: 3680601800859077922, guid: 0f52a3cc3f48ab84bbe1c98a28bba255, type: 3}
-  - {fileID: 661181052380339591, guid: 448fee3438fb8fd4d90f68ff1b113995, type: 3}
-  - {fileID: 8785672106897441321, guid: 8c3044fc08ce59d48831a97b3f4c27d7, type: 3}
-  - {fileID: 6199431620078668179, guid: 3999d0bbf93abba46bd421efd0a1bebf, type: 3}
-  - {fileID: 4457581589811319680, guid: bbde1ef5f2e5ef34b85833197f3346e2, type: 3}
-  - {fileID: 6024853523167916962, guid: 3da3bddd8277cb34090d01dddcf51a17, type: 3}
-  - {fileID: 6064013151761227026, guid: 91aa1016f810f58439c014598e7f1beb, type: 3}
-  - {fileID: 7758823993209878470, guid: 384b384e3bffdf64e91651d3b9bb9a1a, type: 3}
-  - {fileID: 5278249461538189375, guid: f60f3ace911677943a7b1abd77a62059, type: 3}
-  - {fileID: 6858937175334688615, guid: 25e11037a208bdc42a3885416756d121, type: 3}
-  Fx: {fileID: 11400000, guid: 894ee6e7fddd08c43906e441bc28d0b1, type: 2}
-  Bars: {fileID: 2100000, guid: 6b39cee264708ab4f8dee73271c60c4c, type: 2}
-  Models:
-  - Prefab: {fileID: 5356451990514226843, guid: f6586da7e63a4004d981ed3e6e3f87d6, type: 3}
-    Height: 1.9039326
-    Speed: 1
-    Clips:
-    - StateHash: 81563449
-      FirstFrame: 0
-      FrameCount: 19
-      Duration: 0.76923084
-      Loop: 1
-    - StateHash: -1005802792
-      FirstFrame: 19
-      FrameCount: 9
-      Duration: 0.33333334
-      Loop: 0
-    - StateHash: -1482263730
-      FirstFrame: 28
-      FrameCount: 23
-      Duration: 0.90000004
-      Loop: 0
-    Surfaces:
-    - Mesh: {fileID: 4300000, guid: 33a0494880a3a1a43b0654b1127b495f, type: 2}
-      Materials:
-      - {fileID: 2100000, guid: 4a625336e661997459e7d2511a084163, type: 2}
-      - {fileID: 2100000, guid: 3bafa257cf2dd0649a98d9c1400ba517, type: 2}
-  - Prefab: {fileID: 2041686080470629610, guid: f2f39f635f425ac41853a41876046d60, type: 3}
-    Height: 1.6903226
-    Speed: 1
-    Clips:
-    - StateHash: 81563449
-      FirstFrame: 0
-      FrameCount: 12
-      Duration: 0.4796163
-      Loop: 1
-    - StateHash: -1005802792
-      FirstFrame: 12
-      FrameCount: 9
-      Duration: 0.33333334
-      Loop: 0
-    - StateHash: -1482263730
-      FirstFrame: 21
-      FrameCount: 23
-      Duration: 0.90000004
-      Loop: 0
-    Surfaces:
-    - Mesh: {fileID: 4300000, guid: 5f506ae7efd903e4f8593ffefd75c6ea, type: 2}
-      Materials:
-      - {fileID: 2100000, guid: a534bd455d9ac094792fa759b248f7a9, type: 2}
-      - {fileID: 2100000, guid: c4e50242ebff3134eba43cb0318153ed, type: 2}
-  - Prefab: {fileID: 3332584572430626760, guid: bc0d09d9a4e9f3a499e98993c9dca021, type: 3}
-    Height: 2.806745
-    Speed: 1
-    Clips:
-    - StateHash: 81563449
-      FirstFrame: 0
-      FrameCount: 37
-      Duration: 1.5384616
-      Loop: 1
-    - StateHash: -1005802792
-      FirstFrame: 37
-      FrameCount: 9
-      Duration: 0.33333334
-      Loop: 0
-    - StateHash: -1482263730
-      FirstFrame: 46
-      FrameCount: 25
-      Duration: 1
-      Loop: 0
-    Surfaces:
-    - Mesh: {fileID: 4300000, guid: f72007453faf8e844b263988ce42b2b3, type: 2}
-      Materials:
-      - {fileID: 2100000, guid: 6b2eca2cf487a8449921c3bba5545aa2, type: 2}
-      - {fileID: 2100000, guid: ab5cded1d153a294698d58376438f8fd, type: 2}
-  CorrectAnswers: 3
---- !u!4 &645106186
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 645106183}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &653773425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2476,93 +2054,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6299861151851091959, guid: 9dd4bfe8c83f54f4496eb762648655c7, type: 3}
   m_PrefabInstance: {fileID: 680082305}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &688725684
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 688725685}
-  - component: {fileID: 688725687}
-  - component: {fileID: 688725686}
-  m_Layer: 0
-  m_Name: ramp
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &688725685
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688725684}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.09479094, y: -0, z: -0, w: 0.9954972}
-  m_LocalPosition: {x: 0, y: 0.42, z: 1.78}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1887950830}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &688725686
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688725684}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
-  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &688725687
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688725684}
-  m_Mesh: {fileID: -5864320914214940941, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
 --- !u!1001 &801018104
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3302,93 +2793,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6299861151851091959, guid: 9dd4bfe8c83f54f4496eb762648655c7, type: 3}
   m_PrefabInstance: {fileID: 955486138}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &986050633
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 986050636}
-  - component: {fileID: 986050635}
-  - component: {fileID: 986050634}
-  m_Layer: 0
-  m_Name: VAT variant
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!23 &986050634
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 986050633}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 4a625336e661997459e7d2511a084163, type: 2}
-  - {fileID: 2100000, guid: 3bafa257cf2dd0649a98d9c1400ba517, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &986050635
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 986050633}
-  m_Mesh: {fileID: 4300000, guid: 33a0494880a3a1a43b0654b1127b495f, type: 2}
---- !u!4 &986050636
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 986050633}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2000, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &986986384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4744,6 +4148,94 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2781527603148668076, guid: 972b90ec797f11e489e6c8f7b4fc3959, type: 3}
   m_PrefabInstance: {fileID: 1542337650}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1611450276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1611450279}
+  - component: {fileID: 1611450278}
+  - component: {fileID: 1611450277}
+  m_Layer: 0
+  m_Name: north_landing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!23 &1611450277
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611450276}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
+  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1611450278
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611450276}
+  m_Mesh: {fileID: -6989282167128152099, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
+--- !u!4 &1611450279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611450276}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 39, y: -3, z: 47.595387}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 472652314}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1611694656
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5106,7 +4598,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6299861151851091959, guid: 9dd4bfe8c83f54f4496eb762648655c7, type: 3}
   m_PrefabInstance: {fileID: 1679429592}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1745166435
+--- !u!1 &1756756786
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5114,85 +4606,304 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1745166436}
-  - component: {fileID: 1745166438}
-  - component: {fileID: 1745166437}
+  - component: {fileID: 1756756789}
+  - component: {fileID: 1756756788}
   m_Layer: 0
-  m_Name: ramp
+  m_Name: Combat Playground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1745166436
+--- !u!114 &1756756788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756756786}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3379e2825e14eedb8362b0357804498, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ConfigJson: "{\n  \"schemaVersion\": 2,\n  \"configVersion\": \"1.2.0\",\n  \"status\":
+    \"balanced-T-205c\",\n  \"docs\": \"docs/design/GAME_RULES.md#3\",\n  \"tickMs\":
+    50,\n  \"baseHp\": 60,\n  \"baseHpDisplayMultiplier\": 10,\n  \"reinforcement\":
+    {\"initial\": 6, \"perRequirementMet\": 2},\n  \"upgrade\": {\"cost\": 3, \"damagePctPerLevel\":
+    50, \"maxLevel\": 3},\n  \"towers\": [\n    {\n      \"id\": \"bolt_tower\",\n     
+    \"cost\": 3,\n      \"hp\": 70,\n      \"attack\": {\"damage\": 10, \"rangeMm\":
+    6500, \"cooldownMs\": 800, \"canHitFlyer\": true}\n    },\n    {\n      \"id\":
+    \"cannon_tower\",\n      \"cost\": 4,\n      \"hp\": 90,\n      \"attack\": {\"damage\":
+    12, \"rangeMm\": 8500, \"cooldownMs\": 1600, \"splashRadiusMm\": 2200, \"armorPiercing\":
+    true}\n    },\n    {\n      \"id\": \"frost_tower\",\n      \"cost\": 3,\n     
+    \"hp\": 65,\n      \"attack\": {\"damage\": 4, \"rangeMm\": 5500, \"cooldownMs\":
+    1000, \"slowPct\": 50, \"slowDurationMs\": 1500}\n    }\n  ],\n  \"squads\":
+    {\n    \"leashMm\": 6000,\n    \"maxByBarracksLevel\": [2, 3, 4],\n    \"types\":
+    [\n      {\n        \"id\": \"guard_squad\",\n        \"cost\": 4,\n        \"robotCount\":
+    4,\n        \"hp\": 34,\n        \"speedMmPerS\": 2000,\n        \"attack\":
+    {\"damage\": 6, \"rangeMm\": 1000, \"cooldownMs\": 900}\n      },\n      {\n       
+    \"id\": \"archer_squad\",\n        \"cost\": 4,\n        \"robotCount\": 3,\n       
+    \"hp\": 18,\n        \"speedMmPerS\": 2200,\n        \"attack\": {\"damage\":
+    5, \"rangeMm\": 5000, \"cooldownMs\": 1000, \"canHitFlyer\": true}\n      },\n     
+    {\n        \"id\": \"cannon_squad\",\n        \"cost\": 5,\n        \"robotCount\":
+    2,\n        \"hp\": 22,\n        \"speedMmPerS\": 1600,\n        \"attack\":
+    {\"damage\": 9, \"rangeMm\": 4500, \"cooldownMs\": 1600, \"splashRadiusMm\":
+    1800, \"armorPiercing\": true}\n      },\n      {\n        \"id\": \"frost_squad\",\n       
+    \"cost\": 4,\n        \"robotCount\": 2,\n        \"hp\": 20,\n        \"speedMmPerS\":
+    1900,\n        \"attack\": {\"damage\": 3, \"rangeMm\": 4200, \"cooldownMs\":
+    1200, \"slowPct\": 40, \"slowDurationMs\": 1500}\n      }\n    ]\n  },\n  \"enemies\":
+    [\n    {\n      \"id\": \"normal\",\n      \"code\": \"n\",\n      \"enabled\":
+    true,\n      \"hp\": 18,\n      \"armor\": 0,\n      \"speedMmPerS\": 1200,\n     
+    \"damage\": 2,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 1000,\n     
+    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
+    100\n    },\n    {\n      \"id\": \"fast\",\n      \"code\": \"f\",\n      \"enabled\":
+    true,\n      \"hp\": 12,\n      \"armor\": 0,\n      \"speedMmPerS\": 1950,\n     
+    \"damage\": 2,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 800,\n      \"aggroMm\":
+    3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\": 100\n   
+    },\n    {\n      \"id\": \"tank\",\n      \"code\": \"t\",\n      \"enabled\":
+    true,\n      \"hp\": 100,\n      \"armor\": 4,\n      \"speedMmPerS\": 1050,\n     
+    \"damage\": 4,\n      \"rangeMm\": 1000,\n      \"cooldownMs\": 1400,\n     
+    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
+    100\n    },\n    {\n      \"id\": \"breaker\",\n      \"code\": \"b\",\n     
+    \"enabled\": true,\n      \"hp\": 24,\n      \"armor\": 1,\n      \"speedMmPerS\":
+    1050,\n      \"damage\": 3,\n      \"rangeMm\": 1000,\n      \"cooldownMs\":
+    1500,\n      \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
+    300\n    },\n    {\n      \"id\": \"flyer\",\n      \"code\": \"a\",\n      \"enabled\":
+    true,\n      \"hp\": 16,\n      \"armor\": 0,\n      \"speedMmPerS\": 2200,\n     
+    \"damage\": 2,\n      \"rangeMm\": 1500,\n      \"cooldownMs\": 1600,\n     
+    \"aggroMm\": 3000,\n      \"buildingAggroMm\": 750,\n      \"structureDamagePct\":
+    100\n    }\n  ],\n  \"waves\": [\n    {\n      \"index\": 1,\n      \"spawnIntervalMs\":
+    3200,\n      \"sequence\": \"nnnnfnnnnnfnfnnnnfnn\",\n      \"spawnGroups\":
+    [\n        {\"spawnPointId\": \"monster_gate\", \"count\": 8},\n        {\"spawnPointId\":
+    \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_1\"},\n        {\"spawnPointId\":
+    \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_1\"}\n      ]\n   
+    },\n    {\n      \"index\": 2,\n      \"spawnIntervalMs\": 1900,\n      \"sequence\":
+    \"nannnnnannnfnftfnnbfbnfnnfnnnf\",\n      \"spawnGroups\": [\n        {\"spawnPointId\":
+    \"monster_gate\", \"count\": 9},\n        {\"spawnPointId\": \"south_landing\",
+    \"count\": 6, \"boatGroupId\": \"south_1\"},\n        {\"spawnPointId\": \"monster_gate\",
+    \"count\": 3},\n        {\"spawnPointId\": \"north_landing\", \"count\": 6, \"boatGroupId\":
+    \"north_1\"},\n        {\"spawnPointId\": \"south_landing\", \"count\": 6, \"boatGroupId\":
+    \"south_2\"}\n      ]\n    },\n    {\n      \"index\": 3,\n      \"spawnIntervalMs\":
+    1250,\n      \"sequence\": \"tafnnafnftntfnftffnbbnafnfanfnfnnftttttt\",\n     
+    \"spawnGroups\": [\n        {\"spawnPointId\": \"monster_gate\", \"count\": 10},\n       
+    {\"spawnPointId\": \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_1\"},\n       
+    {\"spawnPointId\": \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_1\"},\n       
+    {\"spawnPointId\": \"monster_gate\", \"count\": 6},\n        {\"spawnPointId\":
+    \"south_landing\", \"count\": 6, \"boatGroupId\": \"south_2\"},\n        {\"spawnPointId\":
+    \"north_landing\", \"count\": 6, \"boatGroupId\": \"north_2\"}\n      ]\n   
+    }\n  ],\n  \"structures\": [\n    {\"id\": \"town_hall\", \"hpByLevel\": [60,
+    60, 60, 60]},\n    {\"id\": \"barracks\", \"hpByLevel\": [75, 100, 135]},\n   
+    {\"id\": \"storage\", \"hpByLevel\": [65, 90, 115]},\n    {\"id\": \"workshop\",
+    \"hpByLevel\": [70, 95, 130]},\n    {\"id\": \"dock\", \"hpByLevel\": [55]},\n   
+    {\"id\": \"watchtower\", \"hpByLevel\": [60]},\n    {\"id\": \"house\", \"hpByLevel\":
+    [40]},\n    {\"id\": \"crystal\", \"hpByLevel\": [30]},\n    {\"id\": \"tree\",
+    \"hpByLevel\": [25]},\n    {\"id\": \"crate\", \"hpByLevel\": [20]},\n    {\"id\":
+    \"wall\", \"hpByLevel\": [45]},\n    {\"id\": \"gate\", \"hpByLevel\": [65]}\n 
+    ],\n  \"flow\": {\"blockedCellCost\": 6},\n  \"repair\": {\n    \"damagedPct\":
+    5,\n    \"ruinedPct\": 15,\n    \"maxPerAttempt\": 20,\n    \"baseValue\": {\n     
+    \"town_hall\": 100,\n      \"barracks\": 50,\n      \"storage\": 40,\n      \"workshop\":
+    60,\n      \"dock\": 80,\n      \"watchtower\": 60,\n      \"house\": 25,\n     
+    \"crystal\": 15,\n      \"tree\": 10,\n      \"crate\": 5,\n      \"wall\": 0,\n     
+    \"gate\": 0\n    }\n  },\n  \"layouts\": [\n    {\n      \"id\": \"standard\",\n     
+    \"pathWaypointsMm\": [[0,7000],[502,7009],[1003,7046],[1500,7115],[1993,7208],[2486,7308],[2980,7395],[3479,7448],[3981,7450],[4480,7393],[4970,7284],[5450,7137],[5925,6974],[6401,6814],[6884,6678],[7377,6584],[7877,6546],[8379,6565],[8876,6631],[9370,6724],[9862,6823],[10356,6909],[10855,6969],[11356,6996],[11858,7008],[12356,7066],[12838,7206],[13295,7413],[13713,7689],[14086,8024],[14404,8412],[14658,8845],[14846,9309],[14958,9798],[15000,10298],[15028,10799],[15136,11289],[15295,11765],[15439,12246],[15488,12744],[15389,13234],[15178,13689],[14927,14124],[14693,14568],[14538,15044],[14525,15543],[14638,16031],[14799,16507],[14935,16990],[14996,17488],[15014,17990],[15099,18484],[15251,18962],[15481,19408],[15770,19817],[16122,20174],[16522,20477],[16964,20714],[17436,20881],[17928,20977],[18430,21001],[18931,21024],[19429,21089],[19920,21191],[20409,21307],[20901,21405],[21400,21453],[21901,21426],[22392,21321],[22867,21161],[23333,20974],[23801,20791],[24280,20642],[24774,20557],[25276,20552],[25774,20617],[26264,20724],[26753,20840],[27246,20934],[27745,20988],[28247,21000],[28746,20952],[29228,20814],[29677,20592],[30079,20293],[30421,19927],[30691,19505],[30881,19041],[30981,18549],[31000,18048],[31011,17546],[31096,17052],[31268,16581],[31522,16150],[31850,15771],[32241,15457],[32683,15220],[33161,15068],[33658,15005],[34160,14989],[34658,14931],[35149,14827],[35638,14712],[36133,14630],[36634,14628],[37126,14722],[37600,14886],[38065,15076],[38536,15250],[39024,15363],[39525,15380],[40022,15311],[40511,15197],[41001,15086],[41498,15017],[42000,15000]],\n     
+    \"pathCorridorMm\": 2000,\n      \"slots\": [\n        {\"id\": 1, \"posMm\":
+    [9000, 11000]},\n        {\"id\": 2, \"posMm\": [19000, 17000]},\n        {\"id\":
+    3, \"posMm\": [23000, 25000]},\n        {\"id\": 4, \"posMm\": [35000, 11000]},\n       
+    {\"id\": 5, \"posMm\": [37000, 19000]}\n      ],\n      \"grid\": {\"cols\":
+    24, \"rows\": 14, \"cellMm\": 2000},\n      \"townHallCell\": [21, 7],\n     
+    \"spawnPoints\": [\n        {\"id\": \"monster_gate\", \"kind\": \"gate\", \"cell\":
+    [1, 3], \"spreadMm\": 350},\n        {\"id\": \"south_landing\", \"kind\": \"landing\",
+    \"cell\": [8, 0], \"spreadMm\": 450},\n        {\"id\": \"north_landing\", \"kind\":
+    \"landing\", \"cell\": [19, 13], \"spreadMm\": 450}\n      ],\n      \"rallyPoints\":
+    [{\"id\": 1, \"cell\": [6, 3]}, {\"id\": 2, \"cell\": [10, 9]}, {\"id\": 3, \"cell\":
+    [17, 7]}],\n      \"wallCells\": [\n        [0, 0], [1, 0], [2, 0], [3, 0], [4,
+    0], [5, 0], [6, 0], [7, 0], [9, 0], [10, 0], [11, 0], [12, 0],\n        [13,
+    0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22,
+    0], [23, 0], [0, 1],\n        [23, 1], [0, 2], [23, 2], [23, 3], [0, 4], [23,
+    4], [0, 5], [23, 5], [0, 6], [23, 6], [0, 7], [23, 7],\n        [0, 8], [23,
+    8], [0, 9], [23, 9], [0, 10], [23, 10], [0, 11], [23, 11], [0, 12], [23, 12],
+    [0, 13], [1, 13],\n        [2, 13], [3, 13], [4, 13], [5, 13], [6, 13], [7, 13],
+    [8, 13], [9, 13], [10, 13], [11, 13], [12, 13], [13, 13],\n        [14, 13],
+    [15, 13], [16, 13], [17, 13], [18, 13], [20, 13], [21, 13], [22, 13], [23, 13]\n     
+    ],\n      \"structures\": [\n        {\"id\": \"west_gate\", \"type\": \"gate\",
+    \"level\": 1, \"cell\": [0, 3], \"footprint\": [1, 1]},\n        {\"id\": \"barracks\",
+    \"type\": \"barracks\", \"level\": 2, \"cell\": [1, 1], \"footprint\": [2, 2]},\n       
+    {\"id\": \"storage\", \"type\": \"storage\", \"level\": 1, \"cell\": [2, 7],
+    \"footprint\": [2, 1]},\n        {\"id\": \"workshop\", \"type\": \"workshop\",
+    \"level\": 1, \"cell\": [12, 3], \"footprint\": [2, 2]},\n        {\"id\": \"watchtower\",
+    \"type\": \"watchtower\", \"level\": 1, \"cell\": [22, 1], \"footprint\": [1,
+    1]},\n        {\"id\": \"house\", \"type\": \"house\", \"level\": 1, \"cell\":
+    [7, 6], \"footprint\": [1, 1]},\n        {\"id\": \"tree\", \"type\": \"tree\",
+    \"level\": 1, \"cell\": [13, 11], \"footprint\": [1, 1]},\n        {\"id\": \"crate\",
+    \"type\": \"crate\", \"level\": 1, \"cell\": [17, 5], \"footprint\": [1, 1]}\n     
+    ]\n    }\n  ]\n}\n"
+  Vectors: 
+  ViewCamera: {fileID: 551102889}
+  Focus: {x: 21.000002, y: 0, z: 15.773001}
+  Offset: {x: 5.981653, y: -6.6492553, z: -48.094906}
+  Feet:
+  - {x: 9, y: 0.5725, z: 11.000001}
+  - {x: 19, y: 0.5725, z: 17}
+  - {x: 23.000002, y: 0.5725, z: 25.000002}
+  - {x: 35, y: 0.5725, z: 11.000001}
+  - {x: 37, y: 0.5725, z: 19}
+  Landings:
+  - {fileID: 340234047}
+  - {fileID: 1611450276}
+  Prefabs:
+  - {fileID: 5682108545422246175, guid: 595a0f88426d5ef438a42322feaaf60a, type: 3}
+  - {fileID: 568403538090132093, guid: b59f8df5f60ae7047aff46d850f040d4, type: 3}
+  - {fileID: 3610469877526305225, guid: bdbe5a69e2a5bdd42b216606855f8afa, type: 3}
+  - {fileID: 6557787912176671878, guid: 85b45623fed44894fba22632ea9f44f9, type: 3}
+  - {fileID: 7785665045068383722, guid: 94efb6016979b2b44bc45fd38eb6ba13, type: 3}
+  - {fileID: 6314134829375140876, guid: f8c5dd6b9f3d94a4b8687f344505f36c, type: 3}
+  - {fileID: 6426185762287446447, guid: bd6bf22f3f283a148bd4034d13192ee8, type: 3}
+  - {fileID: 15771999883266492, guid: 131517a406c7d994f8f3871157756347, type: 3}
+  - {fileID: 1609864941587420168, guid: 5aa21349e3144aa42a06904557efb2dc, type: 3}
+  - {fileID: 7866816929405206056, guid: d2753cda1eb85b54a9efe4de3e4ddcfa, type: 3}
+  - {fileID: 827707178308695624, guid: e2b49a56d3e1e6b4aa11dc22775d12cf, type: 3}
+  - {fileID: 376445150363583164, guid: 0f49e52380a8d864b8e6f911a53eee99, type: 3}
+  - {fileID: 2323726882529263511, guid: 57f7ce504a30fdd4ca53f0e11ae12797, type: 3}
+  - {fileID: 1955021917134013208, guid: 17b100e85a8ca1347bdf69073ee1cd73, type: 3}
+  - {fileID: 5182591597350693921, guid: 385eed9ea79b60046bfa73d6fab5bdd4, type: 3}
+  - {fileID: 8669381311049160794, guid: 8568030a59afbc04faafc0b264fc5494, type: 3}
+  - {fileID: 2066290357823199655, guid: ce35c232b226869499503f8c955ee2ac, type: 3}
+  - {fileID: 5351443868937350366, guid: ec0e040f92fbd6f47a7e6278441a8030, type: 3}
+  - {fileID: 8554988880906619242, guid: 878db3b12e5406a4582e7a95e2d92b96, type: 3}
+  - {fileID: 5947826839888339138, guid: 4b27ab2d58f785847b0d4708d14322aa, type: 3}
+  - {fileID: 1758392027934527334, guid: fff14958e4d07154bb1336856ed8ca68, type: 3}
+  - {fileID: 2888356880353826786, guid: d15891e5bb22d3040937fa1b06f993be, type: 3}
+  - {fileID: 9094497405986712335, guid: b053b1d2bcff533419cae864ee758d01, type: 3}
+  - {fileID: 1280454148725580596, guid: ac147145928b1fd4ca73ead7ce2bf480, type: 3}
+  - {fileID: 1901992710112330791, guid: ae12f5fd665802841bd976cc07bb89cd, type: 3}
+  - {fileID: 1443545447967595531, guid: f5c17f08a125ee44b84e939ffc5422ce, type: 3}
+  - {fileID: 3077516044231930638, guid: 11dddf92849891348b0674a108b66c22, type: 3}
+  - {fileID: 5964616033621468665, guid: 710cf51116d09da40a024f25b118a7f7, type: 3}
+  - {fileID: 3624895580895401309, guid: 275a9d34eeb1e5b4b9a84e8184a8d4f9, type: 3}
+  - {fileID: 1192762413438485747, guid: 7193b5b44e4ddda4f87eda3cd93f48ef, type: 3}
+  - {fileID: 2041686080470629610, guid: f2f39f635f425ac41853a41876046d60, type: 3}
+  - {fileID: 3803274359375649923, guid: 79b75bc2fe4490543943032cf17bba00, type: 3}
+  - {fileID: 5356451990514226843, guid: f6586da7e63a4004d981ed3e6e3f87d6, type: 3}
+  - {fileID: 3332584572430626760, guid: bc0d09d9a4e9f3a499e98993c9dca021, type: 3}
+  - {fileID: 3284883180089591470, guid: 63682e8665d20cf4e83404508aeb5347, type: 3}
+  - {fileID: 2529484406799464065, guid: 4e5b8e4cc4aee7546b30df96c91cb958, type: 3}
+  - {fileID: 368686356297900138, guid: 6ee71c3f88fe20a4a8bf6217902ce0cc, type: 3}
+  - {fileID: 1607471237737864827, guid: 15454be05d2183d40ada85bbc0ad8200, type: 3}
+  - {fileID: 1574088247331439676, guid: 2533e7bf4d1d80c4eab5c69f1ee180fd, type: 3}
+  - {fileID: 2356268254606817712, guid: 5b7509f78c252904f97654ff92fbac1e, type: 3}
+  - {fileID: 7476044944177816845, guid: f1246907911f0504e8798e0bdf51cdba, type: 3}
+  - {fileID: 8673091508760100193, guid: 5543f934117aac94c8b0643a035acc22, type: 3}
+  - {fileID: 483392614043552535, guid: 9815137aa2b285f4fa239f3494fe1f8e, type: 3}
+  - {fileID: 8146341107167889248, guid: cd0c708841e691242a26c630da3b9433, type: 3}
+  - {fileID: 5160049780242689547, guid: e4eadc7322ca2f8429a391a7ec919768, type: 3}
+  - {fileID: 9061940826261380793, guid: a75a1ff846faf4441820b5c0b5e19dce, type: 3}
+  - {fileID: 2880860170315176157, guid: 80b9889c638ffb047a868afe35bb00cb, type: 3}
+  - {fileID: 4378071877378469330, guid: 4db59fe09529a4545ae4924d58726bfb, type: 3}
+  - {fileID: 578078816711610428, guid: 8764b14e79a5e4948aba67bccc4c6045, type: 3}
+  - {fileID: 6210055862114430231, guid: 4de6315dc2a42654bbceea3d4586fe8f, type: 3}
+  - {fileID: 1865812836079595578, guid: f787e9c9ef6ea684eaad46920e959f66, type: 3}
+  - {fileID: 3680601800859077922, guid: 0f52a3cc3f48ab84bbe1c98a28bba255, type: 3}
+  - {fileID: 661181052380339591, guid: 448fee3438fb8fd4d90f68ff1b113995, type: 3}
+  - {fileID: 8785672106897441321, guid: 8c3044fc08ce59d48831a97b3f4c27d7, type: 3}
+  - {fileID: 6199431620078668179, guid: 3999d0bbf93abba46bd421efd0a1bebf, type: 3}
+  - {fileID: 4457581589811319680, guid: bbde1ef5f2e5ef34b85833197f3346e2, type: 3}
+  - {fileID: 6024853523167916962, guid: 3da3bddd8277cb34090d01dddcf51a17, type: 3}
+  - {fileID: 6064013151761227026, guid: 91aa1016f810f58439c014598e7f1beb, type: 3}
+  - {fileID: 7758823993209878470, guid: 384b384e3bffdf64e91651d3b9bb9a1a, type: 3}
+  - {fileID: 5278249461538189375, guid: f60f3ace911677943a7b1abd77a62059, type: 3}
+  - {fileID: 6858937175334688615, guid: 25e11037a208bdc42a3885416756d121, type: 3}
+  Fx: {fileID: 11400000, guid: 894ee6e7fddd08c43906e441bc28d0b1, type: 2}
+  Bars: {fileID: 2100000, guid: 6b39cee264708ab4f8dee73271c60c4c, type: 2}
+  Models:
+  - Prefab: {fileID: 5356451990514226843, guid: f6586da7e63a4004d981ed3e6e3f87d6, type: 3}
+    Height: 1.9039326
+    Speed: 1
+    Clips:
+    - StateHash: 81563449
+      FirstFrame: 0
+      FrameCount: 19
+      Duration: 0.76923084
+      Loop: 1
+    - StateHash: -1005802792
+      FirstFrame: 19
+      FrameCount: 9
+      Duration: 0.33333334
+      Loop: 0
+    - StateHash: -1482263730
+      FirstFrame: 28
+      FrameCount: 23
+      Duration: 0.90000004
+      Loop: 0
+    Surfaces:
+    - Mesh: {fileID: 4300000, guid: 33a0494880a3a1a43b0654b1127b495f, type: 2}
+      Materials:
+      - {fileID: 2100000, guid: 4a625336e661997459e7d2511a084163, type: 2}
+      - {fileID: 2100000, guid: 3bafa257cf2dd0649a98d9c1400ba517, type: 2}
+  - Prefab: {fileID: 2041686080470629610, guid: f2f39f635f425ac41853a41876046d60, type: 3}
+    Height: 1.6903226
+    Speed: 1
+    Clips:
+    - StateHash: 81563449
+      FirstFrame: 0
+      FrameCount: 12
+      Duration: 0.4796163
+      Loop: 1
+    - StateHash: -1005802792
+      FirstFrame: 12
+      FrameCount: 9
+      Duration: 0.33333334
+      Loop: 0
+    - StateHash: -1482263730
+      FirstFrame: 21
+      FrameCount: 23
+      Duration: 0.90000004
+      Loop: 0
+    Surfaces:
+    - Mesh: {fileID: 4300000, guid: 5f506ae7efd903e4f8593ffefd75c6ea, type: 2}
+      Materials:
+      - {fileID: 2100000, guid: a534bd455d9ac094792fa759b248f7a9, type: 2}
+      - {fileID: 2100000, guid: c4e50242ebff3134eba43cb0318153ed, type: 2}
+  - Prefab: {fileID: 3332584572430626760, guid: bc0d09d9a4e9f3a499e98993c9dca021, type: 3}
+    Height: 2.806745
+    Speed: 1
+    Clips:
+    - StateHash: 81563449
+      FirstFrame: 0
+      FrameCount: 37
+      Duration: 1.5384616
+      Loop: 1
+    - StateHash: -1005802792
+      FirstFrame: 37
+      FrameCount: 9
+      Duration: 0.33333334
+      Loop: 0
+    - StateHash: -1482263730
+      FirstFrame: 46
+      FrameCount: 25
+      Duration: 1
+      Loop: 0
+    Surfaces:
+    - Mesh: {fileID: 4300000, guid: f72007453faf8e844b263988ce42b2b3, type: 2}
+      Materials:
+      - {fileID: 2100000, guid: 6b2eca2cf487a8449921c3bba5545aa2, type: 2}
+      - {fileID: 2100000, guid: ab5cded1d153a294698d58376438f8fd, type: 2}
+  CorrectAnswers: 3
+--- !u!4 &1756756789
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745166435}
+  m_GameObject: {fileID: 1756756786}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09527514, y: -0, z: -0, w: 0.995451}
-  m_LocalPosition: {x: 0, y: 0.42, z: 1.78}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2102902843}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1745166437
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745166435}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
-  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1745166438
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745166435}
-  m_Mesh: {fileID: -5864320914214940941, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
 --- !u!1001 &1782690772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5389,7 +5100,7 @@ MonoBehaviour:
   - {fileID: 9197481963319205126, guid: 1da7a5482f544a15a2a33e67dc7d1220, type: 3}
   - {fileID: 9197481963319205126, guid: 6b3c486737454f708019214a8a0edc82, type: 3}
   Vietnamese: {fileID: 4900000, guid: ee17b745ad06441b96eff20e0ea32e39, type: 3}
-  Stage: {fileID: 645106185}
+  Stage: {fileID: 1756756788}
   Buildings:
   - {fileID: 5682108545422246175, guid: 595a0f88426d5ef438a42322feaaf60a, type: 3}
   - {fileID: 568403538090132093, guid: b59f8df5f60ae7047aff46d850f040d4, type: 3}
@@ -5647,7 +5358,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2781527603148668076, guid: 972b90ec797f11e489e6c8f7b4fc3959, type: 3}
   m_PrefabInstance: {fileID: 1846531558}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1887950827
+--- !u!1 &1854021793
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5655,23 +5366,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1887950830}
-  - component: {fileID: 1887950829}
-  - component: {fileID: 1887950828}
+  - component: {fileID: 1854021794}
+  - component: {fileID: 1854021796}
+  - component: {fileID: 1854021795}
   m_Layer: 0
-  m_Name: north_landing
+  m_Name: ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!23 &1887950828
+  m_IsActive: 1
+--- !u!4 &1854021794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854021793}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09527514, y: -0, z: -0, w: 0.995451}
+  m_LocalPosition: {x: 0, y: 0.42, z: 1.78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 340234050}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1854021795
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1887950827}
+  m_GameObject: {fileID: 1854021793}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -5711,30 +5437,14 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1887950829
+--- !u!33 &1854021796
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1887950827}
-  m_Mesh: {fileID: -6989282167128152099, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
---- !u!4 &1887950830
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1887950827}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 39, y: -3, z: 47.595387}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 688725685}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 1854021793}
+  m_Mesh: {fileID: -5864320914214940941, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
 --- !u!1001 &1889433631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6229,101 +5939,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6299861151851091959, guid: 9dd4bfe8c83f54f4496eb762648655c7, type: 3}
   m_PrefabInstance: {fileID: 2055574405}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2102902840
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2102902843}
-  - component: {fileID: 2102902842}
-  - component: {fileID: 2102902841}
-  m_Layer: 0
-  m_Name: south_landing
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!23 &2102902841
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102902840}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3a368ea0aa3f24f4e8209435444acfc2, type: 2}
-  - {fileID: 2100000, guid: 58d08fea2f0421b4a8ddebc522e38002, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &2102902842
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102902840}
-  m_Mesh: {fileID: -6989282167128152099, guid: f64d16cf7bdf5f84eb4e63520c3efbef, type: 3}
---- !u!4 &2102902843
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102902840}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17, y: -3, z: -23.88742}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1745166436}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1839801769}
   - {fileID: 169039985}
-  - {fileID: 645106186}
-  - {fileID: 2102902843}
-  - {fileID: 1887950830}
-  - {fileID: 986050636}
+  - {fileID: 1756756789}
+  - {fileID: 340234050}
+  - {fileID: 1611450279}
+  - {fileID: 53424647}

@@ -1,5 +1,4 @@
-﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -81,4 +80,3 @@ namespace DaoTriThuc.Presentation.App
         }
     }
 }
-#endif

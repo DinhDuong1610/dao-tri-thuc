@@ -18,8 +18,11 @@ namespace DaoTriThuc.Tests.EditMode.Combat
         public void Load()
         {
             string content = Path.Combine(UnityEngine.Application.dataPath, "../../content");
-            config = CombatConfig.Parse(File.ReadAllText(Path.Combine(content, "config/combat.json")));
             vectors = File.ReadAllText(Path.Combine(content, "test-vectors/sim-v2.json"));
+            // CombatHash includes the published version; replay with the vectors' version like sim tests.
+            var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(content, "config/combat.json")));
+            root["configVersion"] = Newtonsoft.Json.Linq.JObject.Parse(vectors)["configVersion"];
+            config = CombatConfig.Parse(root.ToString());
         }
 
         [TestCase("flyer", 2.5f)]

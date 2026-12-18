@@ -118,6 +118,7 @@
 }
 
 .scr-contest__rule-text {
+    white-space: normal;
     color: var(--color-text);
     margin-bottom: var(--space-2);
 }
@@ -142,6 +143,7 @@
 }
 
 .scr-contest__my-score {
+    white-space: normal;
     color: var(--color-text-accent);
 }
 

@@ -1,5 +1,4 @@
-﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using System;
+﻿using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -40,7 +39,9 @@ namespace DaoTriThuc.Presentation.App
 
         void InitializeOptions()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (Environment.GetCommandLineArgs().Contains("-captureFlow")) preferenceScope = "capture.";
+#endif
             options = PlayerOptions.Load(OptionsKey);
             int quality = Array.IndexOf(QualitySettings.names, options.quality);
             if (quality >= 0) QualitySettings.SetQualityLevel(quality);
@@ -176,4 +177,3 @@ namespace DaoTriThuc.Presentation.App
         }
     }
 }
-#endif
