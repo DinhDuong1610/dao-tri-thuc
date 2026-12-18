@@ -13,13 +13,15 @@ namespace DaoTriThuc.Domain.Combat.Core
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8, leaveOpen: true);
-            writer.Write("combat-v2-core-1");
+            writer.Write("combat-v2-core-2");
             writer.Write(state.Config.ConfigVersion);
             writer.Write(state.WaveIndex);
             writer.Write(state.Seed);
             WriteLayout(writer, state.Layout);
             writer.Write(state.TickCount);
             writer.Write(state.TownHallHp);
+            writer.Write(state.WorkshopPct);
+            writer.Write(state.ReinforcementRemaining);
             writer.Write(state.RandomState);
             writer.Write(state.SpawnedCount);
             writer.Write(state.NextEntityId);
@@ -44,19 +46,49 @@ namespace DaoTriThuc.Domain.Combat.Core
                 writer.Write(structure.MaxHp);
                 writer.Write(structure.Hp);
                 writer.Write(structure.LowestHp);
+                writer.Write(placement.RuinedAtAttemptStart);
+                writer.Write(structure.ReadyAtTick);
+            }
+
+            writer.Write(state.Towers.Count);
+            foreach (CombatTower tower in state.Towers)
+            {
+                writer.Write(tower.EntityId);
+                writer.Write(tower.Slot.Id);
+                writer.Write(tower.Type.Id);
+                writer.Write(tower.Level);
+                writer.Write(tower.Hp);
+                writer.Write(tower.ReadyAtTick);
+            }
+
+            writer.Write(state.Squads.Count);
+            foreach (CombatSquad squad in state.Squads)
+            {
+                writer.Write(squad.SquadId);
+                writer.Write(squad.Type.Id);
+                writer.Write(squad.RallyPoint.Id);
+                writer.Write(squad.Robots.Count);
+                foreach (CombatRobot robot in squad.Robots)
+                {
+                    WriteUnit(writer, robot);
+                }
             }
 
             writer.Write(state.Enemies.Count);
             foreach (CombatEnemy enemy in state.Enemies)
             {
-                writer.Write(enemy.EntityId);
+                WriteUnit(writer, enemy);
                 writer.Write(enemy.Type.Id);
                 writer.Write(enemy.SpawnPointId);
                 writer.Write(enemy.BoatGroupId ?? string.Empty);
-                writer.Write(enemy.Position.X);
-                writer.Write(enemy.Position.Y);
-                WriteCell(writer, enemy.Destination);
-                writer.Write(enemy.MovementRemainder);
+                writer.Write(enemy.Destination.HasValue);
+                if (enemy.Destination is GridCell destination)
+                {
+                    WriteCell(writer, destination);
+                }
+
+                writer.Write(enemy.SlowPct);
+                writer.Write(enemy.SlowUntilTick);
             }
 
             writer.Write(state.EnemyKills.Count);
@@ -71,6 +103,16 @@ namespace DaoTriThuc.Domain.Combat.Core
             using var sha = SHA256.Create();
             byte[] digest = sha.ComputeHash(bytes);
             return BitConverter.ToString(digest).Replace("-", string.Empty).ToLowerInvariant();
+        }
+
+        private static void WriteUnit(BinaryWriter writer, CombatUnit unit)
+        {
+            writer.Write(unit.EntityId);
+            writer.Write(unit.Position.X);
+            writer.Write(unit.Position.Y);
+            writer.Write(unit.Hp);
+            writer.Write(unit.ReadyAtTick);
+            writer.Write(unit.MovementRemainder);
         }
 
         private static void WriteLayout(BinaryWriter writer, CombatLayout layout)

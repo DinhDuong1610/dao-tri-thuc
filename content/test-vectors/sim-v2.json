@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "1.0.0",
+  "cases": [
+    {
+      "id": "no-deployment",
+      "seed": 123,
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 6,
+          "commands": []
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 721,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 0,
+            "fast": 0,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0,
+            "crate": 20,
+            "house": 40,
+            "storage": 65,
+            "tree": 25,
+            "wall-0-0": 45,
+            "wall-0-1": 45,
+            "wall-0-10": 45,
+            "wall-0-11": 45,
+            "wall-0-12": 45,
+            "wall-0-13": 45,
+            "wall-0-2": 0,
+            "wall-0-4": 0,
+            "wall-0-5": 45,
+            "wall-0-6": 45,
+            "wall-0-7": 45,
+            "wall-0-8": 45,
+            "wall-0-9": 45,
+            "wall-1-0": 45,
+            "wall-1-13": 45,
+            "wall-10-0": 0,
+            "wall-10-13": 45,
+            "wall-11-0": 0,
+            "wall-11-13": 45,
+            "wall-12-0": 0,
+            "wall-12-13": 45,
+            "wall-13-0": 1,
+            "wall-13-13": 45,
+            "wall-14-0": 45,
+            "wall-14-13": 45,
+            "wall-15-0": 45,
+            "wall-15-13": 45,
+            "wall-16-0": 45,
+            "wall-16-13": 45,
+            "wall-17-0": 45,
+            "wall-17-13": 45,
+            "wall-18-0": 45,
+            "wall-18-13": 0,
+            "wall-19-0": 45,
+            "wall-2-0": 45,
+            "wall-2-13": 45,
+            "wall-20-0": 45,
+            "wall-20-13": 0,
+            "wall-21-0": 45,
+            "wall-21-13": 45,
+            "wall-22-0": 45,
+            "wall-22-13": 45,
+            "wall-23-0": 45,
+            "wall-23-1": 45,
+            "wall-23-10": 45,
+            "wall-23-11": 45,
+            "wall-23-12": 45,
+            "wall-23-13": 45,
+            "wall-23-2": 45,
+            "wall-23-3": 45,
+            "wall-23-4": 45,
+            "wall-23-5": 45,
+            "wall-23-6": 45,
+            "wall-23-7": 45,
+            "wall-23-8": 45,
+            "wall-23-9": 45,
+            "wall-3-0": 45,
+            "wall-3-13": 45,
+            "wall-4-0": 45,
+            "wall-4-13": 45,
+            "wall-5-0": 45,
+            "wall-5-13": 45,
+            "wall-6-0": 45,
+            "wall-6-13": 45,
+            "wall-7-0": 0,
+            "wall-7-13": 45,
+            "wall-8-13": 45,
+            "wall-9-0": 0,
+            "wall-9-13": 45,
+            "watchtower": 60,
+            "west_gate": 0,
+            "workshop": 11
+          },
+          "robotsAliveBySquad": {},
+          "won": false,
+          "simHash": "037af7871e3aef474db41938357a31fb91e2be1e659cdefd6653e6e27126c394"
+        }
+      ]
+    },
+    {
+      "id": "towers-only",
+      "seed": 745,
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 12,
+          "commands": [
+            {
+              "type": "placeTower",
+              "slotId": 1,
+              "towerId": "cannon_tower"
+            },
+            {
+              "type": "placeTower",
+              "slotId": 4,
+              "towerId": "bolt_tower"
+            },
+            {
+              "type": "placeTower",
+              "slotId": 5,
+              "towerId": "frost_tower"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 929,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 10,
+            "fast": 2,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0,
+            "crate": 20,
+            "house": 40,
+            "storage": 65,
+            "tree": 25,
+            "wall-0-0": 45,
+            "wall-0-1": 45,
+            "wall-0-10": 45,
+            "wall-0-11": 45,
+            "wall-0-12": 45,
+            "wall-0-13": 45,
+            "wall-0-2": 0,
+            "wall-0-4": 0,
+            "wall-0-5": 45,
+            "wall-0-6": 45,
+            "wall-0-7": 45,
+            "wall-0-8": 45,
+            "wall-0-9": 45,
+            "wall-1-0": 45,
+            "wall-1-13": 45,
+            "wall-10-0": 0,
+            "wall-10-13": 45,
+            "wall-11-0": 0,
+            "wall-11-13": 45,
+            "wall-12-0": 0,
+            "wall-12-13": 45,
+            "wall-13-0": 0,
+            "wall-13-13": 45,
+            "wall-14-0": 0,
+            "wall-14-13": 45,
+            "wall-15-0": 1,
+            "wall-15-13": 45,
+            "wall-16-0": 45,
+            "wall-16-13": 45,
+            "wall-17-0": 45,
+            "wall-17-13": 45,
+            "wall-18-0": 45,
+            "wall-18-13": 0,
+            "wall-19-0": 45,
+            "wall-2-0": 45,
+            "wall-2-13": 45,
+            "wall-20-0": 45,
+            "wall-20-13": 0,
+            "wall-21-0": 45,
+            "wall-21-13": 45,
+            "wall-22-0": 45,
+            "wall-22-13": 45,
+            "wall-23-0": 45,
+            "wall-23-1": 45,
+            "wall-23-10": 45,
+            "wall-23-11": 45,
+            "wall-23-12": 45,
+            "wall-23-13": 45,
+            "wall-23-2": 45,
+            "wall-23-3": 45,
+            "wall-23-4": 45,
+            "wall-23-5": 45,
+            "wall-23-6": 45,
+            "wall-23-7": 45,
+            "wall-23-8": 45,
+            "wall-23-9": 45,
+            "wall-3-0": 45,
+            "wall-3-13": 45,
+            "wall-4-0": 45,
+            "wall-4-13": 45,
+            "wall-5-0": 45,
+            "wall-5-13": 45,
+            "wall-6-0": 45,
+            "wall-6-13": 45,
+            "wall-7-0": 0,
+            "wall-7-13": 45,
+            "wall-8-13": 45,
+            "wall-9-0": 0,
+            "wall-9-13": 45,
+            "watchtower": 60,
+            "west_gate": 0,
+            "workshop": 70
+          },
+          "robotsAliveBySquad": {},
+          "won": false,
+          "simHash": "e9404e2d0ed5f6bb7f4612ed00db04423b77aa757a2be1d979d563ec5e4f83e5"
+        }
+      ]
+    },
+    {
+      "id": "squads-only",
+      "seed": 34,
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 12,
+          "commands": [
+            {
+              "type": "buySquad",
+              "squadId": 1,
+              "squadTypeId": "guard_squad",
+              "rallyPointId": 1
+            },
+            {
+              "type": "buySquad",
+              "squadId": 2,
+              "squadTypeId": "archer_squad",
+              "rallyPointId": 3
+            },
+            {
+              "type": "buySquad",
+              "squadId": 3,
+              "squadTypeId": "frost_squad",
+              "rallyPointId": 2
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 804,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 9,
+            "fast": 2,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0,
+            "crate": 20,
+            "house": 40,
+            "storage": 65,
+            "tree": 25,
+            "wall-0-0": 45,
+            "wall-0-1": 45,
+            "wall-0-10": 45,
+            "wall-0-11": 45,
+            "wall-0-12": 45,
+            "wall-0-13": 45,
+            "wall-0-2": 0,
+            "wall-0-4": 0,
+            "wall-0-5": 45,
+            "wall-0-6": 45,
+            "wall-0-7": 45,
+            "wall-0-8": 45,
+            "wall-0-9": 45,
+            "wall-1-0": 45,
+            "wall-1-13": 45,
+            "wall-10-0": 0,
+            "wall-10-13": 45,
+            "wall-11-0": 0,
+            "wall-11-13": 45,
+            "wall-12-0": 0,
+            "wall-12-13": 45,
+            "wall-13-0": 0,
+            "wall-13-13": 45,
+            "wall-14-0": 7,
+            "wall-14-13": 45,
+            "wall-15-0": 45,
+            "wall-15-13": 45,
+            "wall-16-0": 45,
+            "wall-16-13": 45,
+            "wall-17-0": 45,
+            "wall-17-13": 45,
+            "wall-18-0": 45,
+            "wall-18-13": 0,
+            "wall-19-0": 45,
+            "wall-2-0": 45,
+            "wall-2-13": 45,
+            "wall-20-0": 45,
+            "wall-20-13": 0,
+            "wall-21-0": 45,
+            "wall-21-13": 45,
+            "wall-22-0": 45,
+            "wall-22-13": 45,
+            "wall-23-0": 45,
+            "wall-23-1": 45,
+            "wall-23-10": 45,
+            "wall-23-11": 45,
+            "wall-23-12": 45,
+            "wall-23-13": 45,
+            "wall-23-2": 45,
+            "wall-23-3": 45,
+            "wall-23-4": 45,
+            "wall-23-5": 45,
+            "wall-23-6": 45,
+            "wall-23-7": 45,
+            "wall-23-8": 45,
+            "wall-23-9": 45,
+            "wall-3-0": 45,
+            "wall-3-13": 45,
+            "wall-4-0": 45,
+            "wall-4-13": 45,
+            "wall-5-0": 45,
+            "wall-5-13": 45,
+            "wall-6-0": 45,
+            "wall-6-13": 45,
+            "wall-7-0": 0,
+            "wall-7-13": 45,
+            "wall-8-13": 45,
+            "wall-9-0": 0,
+            "wall-9-13": 45,
+            "watchtower": 60,
+            "west_gate": 0,
+            "workshop": 70
+          },
+          "robotsAliveBySquad": {
+            "1": 4,
+            "2": 3,
+            "3": 2
+          },
+          "won": false,
+          "simHash": "ff665d2a6d0436022057301188c4d37cc3803bc87b964d8b9f7a1fbdeba08004"
+        }
+      ]
+    },
+    {
+      "id": "mixed-deployment",
+      "seed": 888,
+      "workshopPct": 25,
+      "waves": [
+        {
+          "index": 2,
+          "reinforcement": 17,
+          "commands": [
+            {
+              "type": "placeTower",
+              "slotId": 1,
+              "towerId": "cannon_tower"
+            },
+            {
+              "type": "upgradeTower",
+              "slotId": 1
+            },
+            {
+              "type": "placeTower",
+              "slotId": 5,
+              "towerId": "bolt_tower"
+            },
+            {
+              "type": "buySquad",
+              "squadId": 1,
+              "squadTypeId": "archer_squad",
+              "rallyPointId": 2
+            },
+            {
+              "type": "setRallyPoint",
+              "squadId": 1,
+              "rallyPointId": 3
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 2,
+          "ticks": 1521,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 12,
+            "fast": 9,
+            "tank": 1,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0,
+            "crate": 20,
+            "house": 40,
+            "storage": 0,
+            "tree": 25,
+            "wall-0-0": 45,
+            "wall-0-1": 45,
+            "wall-0-10": 9,
+            "wall-0-11": 45,
+            "wall-0-12": 45,
+            "wall-0-13": 45,
+            "wall-0-2": 0,
+            "wall-0-4": 0,
+            "wall-0-5": 0,
+            "wall-0-6": 0,
+            "wall-0-7": 0,
+            "wall-0-8": 0,
+            "wall-0-9": 0,
+            "wall-1-0": 45,
+            "wall-1-13": 45,
+            "wall-10-0": 0,
+            "wall-10-13": 45,
+            "wall-11-0": 0,
+            "wall-11-13": 18,
+            "wall-12-0": 0,
+            "wall-12-13": 0,
+            "wall-13-0": 0,
+            "wall-13-13": 0,
+            "wall-14-0": 0,
+            "wall-14-13": 0,
+            "wall-15-0": 0,
+            "wall-15-13": 0,
+            "wall-16-0": 0,
+            "wall-16-13": 0,
+            "wall-17-0": 0,
+            "wall-17-13": 0,
+            "wall-18-0": 0,
+            "wall-18-13": 0,
+            "wall-19-0": 0,
+            "wall-2-0": 45,
+            "wall-2-13": 45,
+            "wall-20-0": 0,
+            "wall-20-13": 0,
+            "wall-21-0": 0,
+            "wall-21-13": 45,
+            "wall-22-0": 0,
+            "wall-22-13": 45,
+            "wall-23-0": 45,
+            "wall-23-1": 45,
+            "wall-23-10": 45,
+            "wall-23-11": 45,
+            "wall-23-12": 45,
+            "wall-23-13": 45,
+            "wall-23-2": 45,
+            "wall-23-3": 45,
+            "wall-23-4": 45,
+            "wall-23-5": 45,
+            "wall-23-6": 45,
+            "wall-23-7": 45,
+            "wall-23-8": 45,
+            "wall-23-9": 45,
+            "wall-3-0": 45,
+            "wall-3-13": 45,
+            "wall-4-0": 45,
+            "wall-4-13": 45,
+            "wall-5-0": 45,
+            "wall-5-13": 45,
+            "wall-6-0": 45,
+            "wall-6-13": 45,
+            "wall-7-0": 0,
+            "wall-7-13": 45,
+            "wall-8-13": 45,
+            "wall-9-0": 0,
+            "wall-9-13": 45,
+            "watchtower": 0,
+            "west_gate": 0,
+            "workshop": 70
+          },
+          "robotsAliveBySquad": {
+            "1": 3
+          },
+          "won": false,
+          "simHash": "e4c4b3fdaca58a4571edc60aabc6b7fce0da56745a71bef037e93a560e641140"
+        }
+      ]
+    },
+    {
+      "id": "breaker-ruins-wall",
+      "seed": 1,
+      "configPatch": {
+        "layouts/0/wallCells": [],
+        "layouts/0/structures": [],
+        "layouts/0/spawnPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/spawnPoints/0/spreadMm": 0,
+        "layouts/0/rallyPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/rallyPoints/1/cell": [
+          11,
+          8
+        ],
+        "waves/0/sequence": "b",
+        "waves/0/spawnGroups": [
+          {
+            "spawnPointId": "monster_gate",
+            "count": 1
+          }
+        ],
+        "layouts/0/townHallCell": [
+          12,
+          7
+        ],
+        "flow/blockedCellCost": 2
+      },
+      "structures": [
+        {
+          "id": "wall",
+          "type": "wall",
+          "level": 1,
+          "column": 11,
+          "row": 7,
+          "startingHp": 9
+        }
+      ],
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 6,
+          "commands": []
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 240,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 0,
+            "fast": 0,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "wall": 0
+          },
+          "robotsAliveBySquad": {},
+          "won": false,
+          "simHash": "782245ac40a110a718793ad02a72ca23341d2448170ebabf03ee3b0413ef1387"
+        }
+      ]
+    },
+    {
+      "id": "boat-landing-splash",
+      "seed": 99,
+      "configPatch": {
+        "layouts/0/wallCells": [],
+        "layouts/0/structures": [],
+        "layouts/0/spawnPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/spawnPoints/0/spreadMm": 0,
+        "layouts/0/rallyPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/rallyPoints/1/cell": [
+          11,
+          8
+        ],
+        "waves/0/sequence": "nfnf",
+        "waves/0/spawnGroups": [
+          {
+            "spawnPointId": "south_landing",
+            "count": 4,
+            "boatGroupId": "boat"
+          }
+        ],
+        "layouts/0/slots/0/posMm": [
+          17000,
+          1000
+        ],
+        "towers/1/attack/damage": 20
+      },
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 4,
+          "commands": [
+            {
+              "type": "placeTower",
+              "slotId": 1,
+              "towerId": "cannon_tower"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 1,
+          "townHallHpAfter": 60,
+          "enemyKillsByType": {
+            "normal": 2,
+            "fast": 2,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {},
+          "robotsAliveBySquad": {},
+          "won": true,
+          "simHash": "796d3134b9b1a9e2293da8bcdedbbb2ec329c7ff9ead44acfe262c2fd4dd65db"
+        }
+      ]
+    },
+    {
+      "id": "barracks-ruined-across-waves",
+      "seed": 7,
+      "configPatch": {
+        "layouts/0/wallCells": [],
+        "layouts/0/structures": [],
+        "layouts/0/spawnPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/spawnPoints/0/spreadMm": 0,
+        "layouts/0/rallyPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/rallyPoints/1/cell": [
+          11,
+          8
+        ],
+        "waves/0/sequence": "b",
+        "waves/0/spawnGroups": [
+          {
+            "spawnPointId": "monster_gate",
+            "count": 1
+          }
+        ],
+        "waves/1/sequence": "n",
+        "waves/1/spawnGroups": [
+          {
+            "spawnPointId": "monster_gate",
+            "count": 1
+          }
+        ],
+        "layouts/0/slots/0/posMm": [
+          23000,
+          15000
+        ],
+        "enemies/3/rangeMm": 1200,
+        "towers/0/attack/damage": 100
+      },
+      "structures": [
+        {
+          "id": "barracks",
+          "type": "barracks",
+          "level": 2,
+          "column": 10,
+          "row": 6,
+          "startingHp": 9
+        }
+      ],
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 3,
+          "commands": [
+            {
+              "type": "placeTower",
+              "slotId": 1,
+              "towerId": "bolt_tower"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "reinforcement": 4,
+          "commands": [
+            {
+              "type": "buySquad",
+              "squadId": 1,
+              "squadTypeId": "guard_squad",
+              "rallyPointId": 1
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 1,
+          "townHallHpAfter": 60,
+          "enemyKillsByType": {
+            "normal": 0,
+            "fast": 0,
+            "tank": 0,
+            "breaker": 1,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0
+          },
+          "robotsAliveBySquad": {},
+          "won": true,
+          "simHash": "bfd906b7cb4e6dd72d1ad4c395f0290e8f9a6dc7e580dbc0b96803df31cbef60"
+        },
+        {
+          "waveIndex": 2,
+          "ticks": 1,
+          "townHallHpAfter": 60,
+          "enemyKillsByType": {
+            "normal": 1,
+            "fast": 0,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 0
+          },
+          "robotsAliveBySquad": {
+            "1": 4
+          },
+          "won": true,
+          "simHash": "b5287dc3fe1878992f59fa866c1e4891b973f959d48c1c0b8d1674a044e2755b"
+        }
+      ]
+    },
+    {
+      "id": "repair-over-cap",
+      "seed": 137,
+      "configPatch": {
+        "layouts/0/wallCells": [],
+        "layouts/0/structures": [],
+        "layouts/0/spawnPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/spawnPoints/0/spreadMm": 0,
+        "layouts/0/rallyPoints/0/cell": [
+          10,
+          7
+        ],
+        "layouts/0/rallyPoints/1/cell": [
+          11,
+          8
+        ],
+        "waves/0/sequence": "b",
+        "waves/0/spawnGroups": [
+          {
+            "spawnPointId": "monster_gate",
+            "count": 1
+          }
+        ],
+        "enemies/3/rangeMm": 1500
+      },
+      "structures": [
+        {
+          "id": "dock",
+          "type": "dock",
+          "level": 1,
+          "column": 10,
+          "row": 6,
+          "startingHp": 9
+        },
+        {
+          "id": "workshop",
+          "type": "workshop",
+          "level": 2,
+          "column": 11,
+          "row": 7,
+          "startingHp": 9,
+          "paidValue": 200
+        },
+        {
+          "id": "house",
+          "type": "house",
+          "level": 1,
+          "column": 10,
+          "row": 8,
+          "startingHp": 20
+        }
+      ],
+      "includeRepair": true,
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 6,
+          "commands": []
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 701,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 0,
+            "fast": 0,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "dock": 0,
+            "house": 0,
+            "workshop": 0
+          },
+          "robotsAliveBySquad": {},
+          "won": false,
+          "simHash": "0ac324e33773da48f28bde7ea85eb875fba2de22ed824a2d3cab6fea99497f59",
+          "repair": [
+            {
+              "structureId": "dock",
+              "status": "ruined",
+              "cost": 5
+            },
+            {
+              "structureId": "house",
+              "status": "ruined",
+              "cost": 2
+            },
+            {
+              "structureId": "workshop",
+              "status": "ruined",
+              "cost": 13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

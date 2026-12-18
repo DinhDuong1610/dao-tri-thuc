@@ -7,21 +7,41 @@ using DaoTriThuc.Domain.Common;
 
 namespace DaoTriThuc.Domain.Combat.Core
 {
-    public sealed class CombatState
+    public sealed partial class CombatState
     {
         private readonly List<CombatEnemy> _enemies = new List<CombatEnemy>();
-        private readonly List<CombatEnemy> _arrived = new List<CombatEnemy>();
+        private readonly List<CombatTower> _towers = new List<CombatTower>();
+        private readonly List<CombatSquad> _squads = new List<CombatSquad>();
         private readonly Dictionary<string, int> _enemyKills;
         private readonly XorShift32Random _random;
         private readonly FlowField _flow;
+        private readonly CombatStructure?[] _blockers;
         private readonly List<SpawnEntry> _spawnSchedule = new List<SpawnEntry>();
+        private readonly CombatStructure? _barracks;
+        private readonly CombatStructure[] _watchtowers;
+        private readonly AttackConfig _watchtowerAttack;
+        private readonly PositionMm _hallPosition;
+        private readonly CombatAttemptOptions _options;
         private int _nextSpawn;
         private int _nextEntityId = 1;
+        private bool _terrainChanged;
 
-        public CombatState(CombatConfig config, CombatLayout layout, uint seed, IEnumerable<DeployCommand> commands, int waveIndex)
+        public CombatState(CombatConfig config, CombatLayout layout, uint seed, IEnumerable<DeployCommand> commands,
+            int waveIndex, CombatAttemptOptions? options = null)
+            : this(config, layout, seed, commands, waveIndex, options ?? new CombatAttemptOptions(), null, 0)
+        {
+        }
+
+        private CombatState(CombatConfig config, CombatLayout layout, uint seed, IEnumerable<DeployCommand> commands,
+            int waveIndex, CombatAttemptOptions options, CombatState? previous, int granted)
         {
             Config = config ?? throw new ArgumentNullException(nameof(config));
-            Layout = layout ?? throw new ArgumentNullException(nameof(layout));
+            if (layout is null)
+            {
+                throw new ArgumentNullException(nameof(layout));
+            }
+
+            Layout = options.IsContest ? config.StandardLayout : layout;
             WaveConfig wave = config.Waves.SingleOrDefault(item => item.Index == waveIndex)
                 ?? throw new ArgumentOutOfRangeException(nameof(waveIndex));
             if (commands is null)
@@ -31,14 +51,44 @@ namespace DaoTriThuc.Domain.Combat.Core
 
             WaveIndex = waveIndex;
             CommandLog = Array.AsReadOnly(commands.Where(command => command.WaveIndex == waveIndex).ToArray());
-            TownHallHp = config.BaseHp;
+            TownHallHp = previous?.TownHallHp ?? (options.IsContest ? config.BaseHp : options.StartingTownHallHp ?? config.BaseHp);
+            if (TownHallHp <= 0 || TownHallHp > config.BaseHp)
+            {
+                throw new ArgumentOutOfRangeException(nameof(options), "Initial Town Hall HP must be between 1 and baseHp.");
+            }
+
+            ReinforcementRemaining = previous is null
+                ? options.StartingReinforcement ?? config.Reinforcement.Initial
+                : checked(previous.ReinforcementRemaining + granted);
+            if (options.WorkshopPct < 0 || ReinforcementRemaining < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(options), "Workshop bonus and reinforcement must be nonnegative.");
+            }
+
+            _options = options;
             Seed = seed;
-            _random = new XorShift32Random(seed);
-            RandomState = seed == 0 ? 1u : seed;
+            RandomState = previous?.RandomState ?? (seed == 0 ? 1u : seed);
+            _random = new XorShift32Random(RandomState);
+            _nextEntityId = previous?.NextEntityId ?? 1;
             Enemies = _enemies.AsReadOnly();
+            Towers = _towers.AsReadOnly();
+            Squads = _squads.AsReadOnly();
             _enemyKills = config.Enemies.ToDictionary(enemy => enemy.Id, _ => 0, StringComparer.Ordinal);
-            _flow = new FlowField(layout.Grid, layout.TownHallCell, config.BlockedCellCost);
-            Structures = CreateStructures();
+            _flow = new FlowField(Layout.Grid, Layout.TownHallCell, config.BlockedCellCost);
+            _blockers = new CombatStructure?[Layout.Grid.CellCount];
+            _hallPosition = Layout.Grid.Center(Layout.TownHallCell);
+            Structures = CreateStructures(previous);
+            WorkshopPct = previous?.WorkshopPct ?? InitialWorkshopBonus(options);
+            _barracks = Structures.FirstOrDefault(item => item.Placement.Type == "barracks");
+            _watchtowers = Structures.Where(item => item.Placement.Type == "watchtower" && !item.Placement.RuinedAtAttemptStart).ToArray();
+            AttackConfig bolt = config.Towers.Single(item => item.Id == "bolt_tower").Attack;
+            _watchtowerAttack = bolt with { RangeMm = config.WatchtowerRangeMm ?? Math.Max(1, bolt.RangeMm / 2) };
+            if (previous is not null)
+            {
+                RestoreDeployment(previous);
+            }
+
+            ApplyDeployment();
             BuildSchedule(wave);
         }
 
@@ -48,16 +98,49 @@ namespace DaoTriThuc.Domain.Combat.Core
         public int WaveIndex { get; }
         public long TickCount { get; private set; }
         public int TownHallHp { get; private set; }
+        public int WorkshopPct { get; }
+        public int ReinforcementRemaining { get; private set; }
         public bool IsFinished => TownHallHp == 0 || (_nextSpawn == _spawnSchedule.Count && _enemies.Count == 0);
         public IReadOnlyList<DeployCommand> CommandLog { get; }
         public IReadOnlyList<CombatStructure> Structures { get; }
         public IReadOnlyList<CombatEnemy> Enemies { get; }
+        public IReadOnlyList<CombatTower> Towers { get; }
+        public IReadOnlyList<CombatSquad> Squads { get; }
         internal uint RandomState { get; private set; }
         internal int NextEntityId => _nextEntityId;
         internal int SpawnedCount => _nextSpawn;
         internal IReadOnlyDictionary<string, int> EnemyKills => _enemyKills;
 
         public long FlowDistanceAt(GridCell cell) => _flow.DistanceAt(cell);
+
+        /// <summary>Carries the finished wave's state forward, with an additional server-granted balance.</summary>
+        public CombatState StartNextWave(IEnumerable<DeployCommand> commands, int reinforcementGranted = 0)
+        {
+            if (!IsFinished || TownHallHp == 0 || !Config.Waves.Any(wave => wave.Index == WaveIndex + 1))
+            {
+                throw new InvalidOperationException("The next wave requires a completed, won wave and a following wave in config.");
+            }
+
+            if (reinforcementGranted < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(reinforcementGranted));
+            }
+
+            return new CombatState(Config, Layout, Seed, commands, WaveIndex + 1, _options, this, reinforcementGranted);
+        }
+
+        private int InitialWorkshopBonus(CombatAttemptOptions options)
+        {
+            if (options.IsContest || options.WorkshopPct == 0)
+            {
+                return 0;
+            }
+
+            CombatStructure[] workshops = Structures.Where(item => item.Placement.Type == "workshop").ToArray();
+            return workshops.Length == 0 || workshops.Any(item => item.Hp > 0 && !item.Placement.RuinedAtAttemptStart)
+                ? options.WorkshopPct
+                : 0;
+        }
 
         /// <summary>Advances one config tick. Commands are closed once a wave starts.</summary>
         public void Tick()
@@ -69,12 +152,21 @@ namespace DaoTriThuc.Domain.Combat.Core
 
             SpawnDueEnemies();
             _flow.Refresh();
+            if (_terrainChanged)
+            {
+                foreach (CombatEnemy enemy in _enemies)
+                {
+                    enemy.Destination = null;
+                }
+
+                _terrainChanged = false;
+            }
+
             MoveEnemies();
-            // Robot movement, separation, and attack cooldowns are the T-205b phases between movement and damage.
-            ApplyContactDamage();
-            RemoveArrivals();
+            MoveRobots();
+            SeparateUnits();
+            ResolveAttacks();
             TickCount++;
-            // The terminal condition is evaluated on the state after all removals.
         }
 
         public CombatWaveResult GetResult()
@@ -88,28 +180,27 @@ namespace DaoTriThuc.Domain.Combat.Core
                 new ReadOnlyDictionary<string, int>(new Dictionary<string, int>(_enemyKills, StringComparer.Ordinal)),
                 new ReadOnlyDictionary<string, int>(Structures.ToDictionary(
                     structure => structure.Placement.Id, structure => structure.LowestHp, StringComparer.Ordinal)),
+                new ReadOnlyDictionary<int, int>(_squads.ToDictionary(squad => squad.SquadId,
+                    squad => squad.Robots.Count(robot => robot.Hp > 0))),
                 CombatHash.Compute(this));
         }
 
-        internal void DamageStructure(CombatStructure structure, int damage)
+        private void DamageStructure(CombatStructure structure, long damage)
         {
-            if (damage < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(damage));
-            }
-
             bool wasStanding = structure.Hp > 0;
             structure.ApplyDamage(damage);
             if (wasStanding && structure.Hp == 0)
             {
+                _terrainChanged = true;
                 foreach (GridCell cell in StructureCells.For(structure.Placement))
                 {
+                    _blockers[Layout.Grid.IndexOf(cell)] = null;
                     _flow.SetBlocked(cell, false);
                 }
             }
         }
 
-        private IReadOnlyList<CombatStructure> CreateStructures()
+        private IReadOnlyList<CombatStructure> CreateStructures(CombatState? previous)
         {
             var byType = Config.Structures.ToDictionary(item => item.Id, StringComparer.Ordinal);
             var occupied = new HashSet<GridCell> { Layout.TownHallCell };
@@ -123,7 +214,10 @@ namespace DaoTriThuc.Domain.Combat.Core
                     throw new ArgumentException($"Invalid combat structure '{placement.Id}'.", nameof(Layout));
                 }
 
-                var structure = new CombatStructure(_nextEntityId++, placement, definition.GetHp(placement.Level));
+                int maxHp = definition.GetHp(placement.Level);
+                var structure = previous is null
+                    ? new CombatStructure(_nextEntityId++, placement, maxHp, Layout.Grid)
+                    : new CombatStructure(previous.Structures[result.Count], Layout.Grid);
                 foreach (GridCell cell in StructureCells.For(placement))
                 {
                     if (!occupied.Add(cell))
@@ -131,7 +225,11 @@ namespace DaoTriThuc.Domain.Combat.Core
                         throw new ArgumentException($"Overlapping combat structure '{placement.Id}'.", nameof(Layout));
                     }
 
-                    _flow.SetBlocked(cell, structure.Hp > 0);
+                    if (structure.Hp > 0)
+                    {
+                        _blockers[Layout.Grid.IndexOf(cell)] = structure;
+                        _flow.SetBlocked(cell, true);
+                    }
                 }
 
                 result.Add(structure);
@@ -165,34 +263,6 @@ namespace DaoTriThuc.Domain.Combat.Core
                 RandomState = _random.NextUInt();
                 int offset = (int)(RandomState % (uint)(2 * spawn.Point.SpreadMm + 1)) - spawn.Point.SpreadMm;
                 _enemies.Add(new CombatEnemy(_nextEntityId++, spawn.Type, spawn.Point, spawn.BoatGroupId, Layout.Grid, offset));
-            }
-        }
-
-        private void MoveEnemies()
-        {
-            foreach (CombatEnemy enemy in _enemies)
-            {
-                if (enemy.Move(Config.TickMs, Layout.Grid, _flow))
-                {
-                    _arrived.Add(enemy);
-                }
-            }
-        }
-
-        private void ApplyContactDamage()
-        {
-            foreach (CombatEnemy enemy in _arrived)
-            {
-                TownHallHp = Math.Max(0, TownHallHp - enemy.Type.Damage);
-            }
-        }
-
-        private void RemoveArrivals()
-        {
-            if (_arrived.Count > 0)
-            {
-                _enemies.RemoveAll(_arrived.Contains);
-                _arrived.Clear();
             }
         }
 
