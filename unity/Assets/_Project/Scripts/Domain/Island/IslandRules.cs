@@ -9,7 +9,8 @@ using DaoTriThuc.Domain.Economy;
 namespace DaoTriThuc.Domain.Island
 {
     public sealed record BuildingType(string Type, string Category, int Width, int Height, int Max, bool Movable,
-        bool Storable, bool EdgeOnly, IReadOnlyDictionary<int, int> Costs, int DamagePctPerLevel);
+        bool Storable, bool EdgeOnly, IReadOnlyDictionary<int, int> Costs, int DamagePctPerLevel,
+        int MinTownHallLevel = 1, string? RequiresBuilding = null);
 
     public sealed partial class IslandRules
     {
@@ -70,7 +71,8 @@ namespace DaoTriThuc.Domain.Island
                 item.Get("max").Int(1), item.Get("movable").Bool(), item.Get("storable").Bool(),
                 item.Optional("edgeOnly")?.Bool() ?? false,
                 new ReadOnlyDictionary<int, int>(levels.ToDictionary(level => level.Level, level => level.Cost)),
-                item.Optional("effect")?.Get("damagePctPerLevel").Int() ?? 0);
+                item.Optional("effect")?.Get("damagePctPerLevel").Int() ?? 0,
+                item.Optional("minTownHallLevel")?.Int(1) ?? 1, item.Optional("requiresBuilding")?.String());
         }
 
         public IslandPreview Preview(IslandState state, Wallet wallet, int expectedVersion, IslandCommand command)
@@ -94,6 +96,16 @@ namespace DaoTriThuc.Domain.Island
                 if (next.Count(item => item.Type == build.Type) >= type.Max || !type.Costs.TryGetValue(1, out cost))
                 {
                     return Reject("LIMIT_REACHED");
+                }
+
+                if (type.MinTownHallLevel > 1 && next.Single(item => item.Type == "town_hall").Level < type.MinTownHallLevel)
+                {
+                    return Reject("LEVEL_CAP");
+                }
+
+                if (type.RequiresBuilding != null && !next.Any(item => item.Type == type.RequiresBuilding))
+                {
+                    return Reject("MISSING_PREREQUISITE", type.RequiresBuilding);
                 }
 
                 next.Add(new Building(build.Id, build.Type, 1, build.Cell, build.Rotation, cost));

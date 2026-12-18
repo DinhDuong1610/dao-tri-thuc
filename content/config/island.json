@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "configVersion": "0.2.0",
+  "configVersion": "0.3.0",
   "status": "pm-approved-2026-11-28; grid 24x14 pm-approved-2026-12-10",
   "docs": "docs/design/GAME_RULES.md#6",
   "grid": { "cols": 24, "rows": 14, "cellMm": 2000 },
@@ -27,7 +27,17 @@
     { "type": "house", "category": "decor", "footprint": [1, 1], "max": 3, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 25 }] },
     { "type": "crystal", "category": "decor", "footprint": [1, 1], "max": 3, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 15 }] },
     { "type": "tree", "category": "decor", "footprint": [1, 1], "max": 4, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 10 }] },
-    { "type": "crate", "category": "decor", "footprint": [1, 1], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] }
+    { "type": "crate", "category": "decor", "footprint": [1, 1], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] },
+    { "type": "library", "category": "prestige", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "minTownHallLevel": 2, "levels": [{ "level": 1, "cost": 70 }, { "level": 2, "cost": 60 }, { "level": 3, "cost": 100 }] },
+    { "type": "forge", "category": "prestige", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "minTownHallLevel": 2, "levels": [{ "level": 1, "cost": 60 }, { "level": 2, "cost": 50 }, { "level": 3, "cost": 90 }] },
+    { "type": "windmill", "category": "prestige", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 45 }] },
+    { "type": "fountain", "category": "decor", "footprint": [2, 2], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 30 }] },
+    { "type": "dock_grand", "category": "prestige", "footprint": [2, 4], "max": 1, "movable": true, "storable": true, "edgeOnly": true, "requiresBuilding": "dock", "levels": [{ "level": 1, "cost": 90 }] },
+    { "type": "statue", "category": "decor", "footprint": [1, 1], "max": 2, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 20 }] },
+    { "type": "torch", "category": "decor", "footprint": [1, 1], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] },
+    { "type": "fence_long", "category": "decor", "footprint": [1, 2], "max": 6, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 5 }] },
+    { "type": "cart", "category": "decor", "footprint": [1, 1], "max": 2, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 10 }] },
+    { "type": "class_flag", "category": "decor", "footprint": [1, 1], "max": 1, "movable": true, "storable": true, "levels": [{ "level": 1, "cost": 10 }] }
   ],
   "islandLevelThresholds": [0, 100, 250, 450, 700, 1000]
 }

@@ -30,7 +30,7 @@ namespace DaoTriThuc.Tests.Combat
             CombatLayout layout = config.StandardLayout;
 
             Assert.That(config.SchemaVersion, Is.EqualTo(2));
-            Assert.That(config.ConfigVersion, Is.EqualTo("1.2.0"));
+            Assert.That(config.ConfigVersion, Is.EqualTo("1.2.1"));
             Assert.That(config.Waves.Select(wave => wave.Sequence.Length), Is.EqualTo(new[] { 20, 30, 40 }));
             EnemyConfig flyer = config.Enemies.Single(enemy => enemy.Id == "flyer");
             Assert.That(flyer.Enabled, Is.True);

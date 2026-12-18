@@ -1,7 +1,7 @@
 {
   "combat": {
     "schemaVersion": 2,
-    "configVersion": "1.2.0",
+    "configVersion": "1.2.1",
     "status": "balanced-T-205c",
     "docs": "docs/design/GAME_RULES.md#3",
     "tickMs": 50,
@@ -347,6 +347,70 @@
         ]
       },
       {
+        "id": "library",
+        "hpByLevel": [
+          65,
+          90,
+          115
+        ]
+      },
+      {
+        "id": "forge",
+        "hpByLevel": [
+          65,
+          90,
+          115
+        ]
+      },
+      {
+        "id": "windmill",
+        "hpByLevel": [
+          65
+        ]
+      },
+      {
+        "id": "fountain",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
+        "id": "dock_grand",
+        "hpByLevel": [
+          55
+        ]
+      },
+      {
+        "id": "statue",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
+        "id": "torch",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
+        "id": "fence_long",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
+        "id": "cart",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
+        "id": "class_flag",
+        "hpByLevel": [
+          40
+        ]
+      },
+      {
         "id": "wall",
         "hpByLevel": [
           45
@@ -377,6 +441,16 @@
         "crystal": 15,
         "tree": 10,
         "crate": 5,
+        "library": 70,
+        "forge": 60,
+        "windmill": 45,
+        "fountain": 30,
+        "dock_grand": 90,
+        "statue": 20,
+        "torch": 5,
+        "fence_long": 5,
+        "cart": 10,
+        "class_flag": 10,
         "wall": 0,
         "gate": 0
       }
@@ -1338,7 +1412,7 @@
   },
   "island": {
     "schemaVersion": 1,
-    "configVersion": "0.2.0",
+    "configVersion": "0.3.0",
     "status": "pm-approved-2026-11-28; grid 24x14 pm-approved-2026-12-10",
     "docs": "docs/design/GAME_RULES.md#6",
     "grid": {
@@ -1579,6 +1653,196 @@
           {
             "level": 1,
             "cost": 5
+          }
+        ]
+      },
+      {
+        "type": "library",
+        "category": "prestige",
+        "footprint": [
+          2,
+          2
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "minTownHallLevel": 2,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 70
+          },
+          {
+            "level": 2,
+            "cost": 60
+          },
+          {
+            "level": 3,
+            "cost": 100
+          }
+        ]
+      },
+      {
+        "type": "forge",
+        "category": "prestige",
+        "footprint": [
+          2,
+          2
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "minTownHallLevel": 2,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 60
+          },
+          {
+            "level": 2,
+            "cost": 50
+          },
+          {
+            "level": 3,
+            "cost": 90
+          }
+        ]
+      },
+      {
+        "type": "windmill",
+        "category": "prestige",
+        "footprint": [
+          2,
+          2
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 45
+          }
+        ]
+      },
+      {
+        "type": "fountain",
+        "category": "decor",
+        "footprint": [
+          2,
+          2
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 30
+          }
+        ]
+      },
+      {
+        "type": "dock_grand",
+        "category": "prestige",
+        "footprint": [
+          2,
+          4
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "edgeOnly": true,
+        "requiresBuilding": "dock",
+        "levels": [
+          {
+            "level": 1,
+            "cost": 90
+          }
+        ]
+      },
+      {
+        "type": "statue",
+        "category": "decor",
+        "footprint": [
+          1,
+          1
+        ],
+        "max": 2,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 20
+          }
+        ]
+      },
+      {
+        "type": "torch",
+        "category": "decor",
+        "footprint": [
+          1,
+          1
+        ],
+        "max": 6,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 5
+          }
+        ]
+      },
+      {
+        "type": "fence_long",
+        "category": "decor",
+        "footprint": [
+          1,
+          2
+        ],
+        "max": 6,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 5
+          }
+        ]
+      },
+      {
+        "type": "cart",
+        "category": "decor",
+        "footprint": [
+          1,
+          1
+        ],
+        "max": 2,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 10
+          }
+        ]
+      },
+      {
+        "type": "class_flag",
+        "category": "decor",
+        "footprint": [
+          1,
+          1
+        ],
+        "max": 1,
+        "movable": true,
+        "storable": true,
+        "levels": [
+          {
+            "level": 1,
+            "cost": 10
           }
         ]
       }
