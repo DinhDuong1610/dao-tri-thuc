@@ -218,9 +218,9 @@ namespace DaoTriThuc.Presentation.App
             Set(card, squad ? "lbl-squad-cost" : "lbl-unit-cost", cost + " tiếp viện");
             if (squad) Set(card, "lbl-squad-count", count + " robot");
             var portrait = Need<VisualElement>(card, "img-portrait");
-            portrait.RemoveFromClassList("pt-robot-archer-lv1");
-            portrait.AddToClassList(type.StartsWith("cannon") ? "pt-robot-cannon-lv1" :
-                type.StartsWith("frost") ? "pt-robot-frost-lv1" : "pt-robot-archer-lv1");
+            portrait.RemoveFromClassList(squad ? "pt-robot-guard-lv1" : "pt-tower-bolt-lv1");
+            string family = squad ? "robot" : "tower";
+            portrait.AddToClassList($"pt-{family}-{type.Split('_')[0]}-lv1");
             card.RegisterCallback<ClickEvent>(_ => select());
         }
         void Deployment()
