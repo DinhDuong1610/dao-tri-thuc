@@ -114,11 +114,18 @@ namespace DaoTriThuc.Presentation.App
         async Task LoadHome()
         {
             if (!await ReadHome(() => Run(LoadHome))) return;
-            if (home.Name != null) { await Region(); return; }
-            var prompt = Open("OVL-ISLAND-NAME");
+            var prompt = OpenNamePrompt(home, Open);
+            if (prompt == null) { await Region(); return; }
+            Bind(prompt, "btn-save-name", () => Rename(Need<TextField>(prompt, "txt-island-name").value));
+        }
+
+        public static VisualElement OpenNamePrompt(GetIslandResponse island, Func<string, VisualElement> open)
+        {
+            if (island.Name != null) return null;
+            var prompt = open("OVL-ISLAND-NAME");
             Need<TextField>(prompt, "txt-island-name").value = "";
             Show(prompt, "lbl-name-error", false);
-            Bind(prompt, "btn-save-name", () => Rename(Need<TextField>(prompt, "txt-island-name").value));
+            return prompt;
         }
 
         public void Rename(string name) => SendIsland(new("rename", Name: name), Region);
@@ -136,12 +143,15 @@ namespace DaoTriThuc.Presentation.App
             Bind(dialog, "btn-confirm", () => { Close(); yes(); });
         }
 
+        public static void BindMaterials(VisualElement page, int balance) =>
+            Set(page, "lbl-material", balance + " vật liệu");
+
         void Hud(int balance, Action back)
         {
             Show(page, "chip-wave", false);
             Show(page, "chip-base", false);
             Show(page, "chip-reinforce", false);
-            Set(page, "lbl-material", balance + " vật liệu");
+            BindMaterials(page, balance);
             page.Q<Label>(className: "c-hud__brand-sub").text = "Khu vực lớp";
             page.Q<Label>(className: "c-hud__back-label").text = "KHU VỰC";
             Bind(page, "btn-settings", Settings);
@@ -353,6 +363,13 @@ namespace DaoTriThuc.Presentation.App
             var island = await api.GetIslandAsync(new(row.StudentId), Token);
             Page("SCR-VISIT");
             DrawIsland(island, false);
+            BindVisit(page, row, island, vi);
+            Bind(page, "btn-back", () => Run(Region));
+        }
+
+        public static void BindVisit(VisualElement page, RegionIsland row, GetIslandResponse island,
+            IReadOnlyDictionary<string, string> vi)
+        {
             Set(page, "lbl-owner-name", vi["scr-visit.lbl-owner-name.format"].Replace("{name}", row.DisplayName)
                 .Replace("{island}", island.Name));
             Set(page, "lbl-rank", vi["scr-visit.lbl-rank.format"].Replace("{rank}", row.Rank.ToString())
@@ -362,7 +379,6 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-visit-banner", vi["scr-visit.lbl-visit-banner.format"].Replace("{name}", row.DisplayName));
             var badges = Empty(page, "list-badges");
             foreach (var badge in row.Badges) badges.Add(new Label(badge));
-            Bind(page, "btn-back", () => Run(Region));
         }
 
         MissionItem mission;
