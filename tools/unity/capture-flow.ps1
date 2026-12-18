@@ -1,7 +1,7 @@
 ﻿param(
     [string]$ProjectPath = "$PSScriptRoot/../../unity",
     [string]$Unity = 'D:/6000.0.85f1/Editor/Unity.exe',
-    [string]$Out = "$PSScriptRoot/../../docs/ai/reports/T-409",
+    [string]$Out = "$PSScriptRoot/../../docs/ai/reports/T-432",
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -49,7 +49,7 @@ foreach ($size in '1920x1080','1366x768','1440x900','1280x1024','1280x720') {
     $start = [DateTime]::UtcNow
     Invoke-FlowProcess $exe @('-screen-fullscreen','0','-screen-width',"$width",'-screen-height',"$height",
         '-force-d3d11','-captureFlow',$target) (Join-Path $player "capture-$size.log") 'Normal'
-    foreach ($screen in 'Login','LoginError','Tutorial1','Tutorial3','Settings','Credits','Visit','RegionLoading','Region','RegionFar','RegionZoom','RegionHover','IslandRotated','IslandZoomClose','BattleOverview','Island','Hover','Selected','DragValid','DragInvalid','PlaceNew','BuildPortraits','MissionsEmpty','Missions','Preview','Reconnect','Question','Deploy','Archers','Battle','Battle2','Result','Reward','Repair','Contest','ContestOpen','ContestClosed','RegionUpgraded','IslandGroupB','BuildGroupB') {
+    foreach ($screen in 'Login','LoginError','Tutorial1','Tutorial3','Settings','Credits','Visit','RegionLoading','Region','RegionFar','RegionZoom','RegionHover','IslandRotated','IslandZoomClose','BattleOverview','Island','Hover','Selected','DragValid','DragInvalid','PlaceNew','BuildPortraits','MissionsEmpty','Missions','Preview','Reconnect','Question','DeployPads','BoatsArriving','BoatsLanded','BoatsDisembarking','BattleHud','BaseHit','WaveBanner','Deploy','Archers','Battle','Battle2','Result','Reward','Repair','Contest','ContestOpen','ContestClosed','RegionUpgraded','IslandGroupB','BuildGroupB') {
         ConvertTo-FlowPng (Join-Path $target "$screen.rgb") $start $width $height
         $png = Get-Item -LiteralPath (Join-Path $target "$screen.png")
         if ($png.LastWriteTimeUtc -lt $start -or $png.Length -lt 1024) { throw "Missing frame $screen" }

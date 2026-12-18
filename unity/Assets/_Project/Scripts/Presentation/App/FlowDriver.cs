@@ -84,27 +84,86 @@ namespace DaoTriThuc.Presentation.App
         // The first two grants total 18. Spend 11 first, then 7 with the carry-over.
         void PlanDefense()
         {
-            int seq = state.ExpectedSeq;
+            void Press(string name)
+            {
+                var button = Need<Button>(page, name);
+                if (!button.enabledInHierarchy) throw new InvalidOperationException("Unavailable " + name);
+                using var submit = NavigationSubmitEvent.GetPooled();
+                submit.target = button;
+                button.SendEvent(submit);
+            }
+            void Pick(string type)
+            {
+                var card = Need<VisualElement>(page, type);
+                using var click = ClickEvent.GetPooled();
+                click.target = card;
+                card.SendEvent(click);
+            }
+            if (state.CurrentWave > 2) return;
+            Pick("bolt_tower");
+            Press(state.CurrentWave == 1 ? "slot-1" : "slot-4");
             if (state.CurrentWave == 1)
             {
-                draft.Add(new(seq++, "placeTower", 2, "bolt_tower"));
-                draft.Add(new(seq++, "placeTower", 4, "cannon_tower"));
-                draft.Add(new(seq++, "buySquad", SquadId: 1, SquadType: "archer_squad"));
-                draft.Add(new(seq, "setRally", SquadId: 1, RallyPointId: 1));
+                Pick("cannon_tower");
+                Press("slot-3");
             }
-            else if (state.CurrentWave == 2)
+            Press("tab-deploy-squads");
+            Pick(state.CurrentWave == 1 ? "archer_squad" : "guard_squad");
+            Press("btn-rally-a");
+            Press("tab-deploy-towers");
+            if (draft.Count != (state.CurrentWave == 1 ? 4 : 3))
+                throw new InvalidOperationException("Missing map deployment");
+        }
+
+        // A separate unguarded replay guarantees a real hall hit even when the planned defense is perfect.
+        // No commands or checkpoints from this replay are sent to the backend.
+        IEnumerator CaptureLanding()
+        {
+            paused = true;
+            view.Dispose();
+            var empty = state.Waves[0] with { Commands = Array.Empty<DeploymentCommand>() };
+            runner = new CombatRunner(BattleReplay.Restore(start, state with { Waves = new[] { empty } }, config, rules));
+            view = new CombatView(Stage, runner, start.Buildings);
+            ApplyAudio();
+            var sim = runner.State;
+            var landing = timeline.Landings[0];
+            var dock = Stage.Landings.Single(x => x.name == landing.point).transform;
+            Show(page, "panel-squad-hud", false);
+            Set(page, "lbl-reinforce", sim.ReinforcementRemaining.ToString());
+            rig.SetView(dock.position - dock.forward, 24, 0);
+            long approach = landing.tick - 1400 / config.TickMs;
+            while (!sim.IsFinished && (Tick < landing.tick || sim.TownHallHp == state.BaseHp))
             {
-                draft.Add(new(seq++, "placeTower", 5, "bolt_tower"));
-                draft.Add(new(seq++, "buySquad", SquadId: 2, SquadType: "guard_squad"));
-                draft.Add(new(seq, "setRally", SquadId: 2, RallyPointId: 1));
+                runner.Advance(config.TickMs / 1000d, view.AfterTick);
+                if (Tick == approach || Tick == landing.tick)
+                {
+                    Health(sim.TownHallHp);
+                    yield return Frame(Tick == approach ? "BoatsArriving" : "BoatsLanded");
+                    if (Tick == landing.tick)
+                    {
+                        runner.Advance(.45, view.AfterTick);
+                        yield return Frame("BoatsDisembarking");
+                        rig.ResetView();
+                    }
+                }
+                if (Tick % 60 == 0) yield return null;
             }
-            refreshDeployment();
+            if (sim.TownHallHp >= state.BaseHp) throw new InvalidOperationException("Missing hall hit");
+            rig.SetView(CombatView.Point(sim.Layout.Grid.Center(sim.Layout.TownHallCell)), 38, 0);
+            Health(sim.TownHallHp);
+            yield return Frame("BaseHit");
+            rig.ResetView();
         }
 
         // Stop on a real contact, keeping Update from stepping past it during ReadPixels.
         IEnumerator CaptureFight(int wave)
         {
             paused = true;
+            if (wave == 1 && capturePath != null)
+            {
+                yield return Frame("WaveBanner");
+                Need<Label>(page, "lbl-wave-banner").parent.style.display = DisplayStyle.None;
+            }
             long robot = -100, tower = -100;
             bool archers = false;
             var sim = runner.State;
@@ -128,7 +187,17 @@ namespace DaoTriThuc.Presentation.App
                 if (Tick - Math.Min(tower, robot) <= 4 && sim.Enemies.Count >= 4)
                 {
                     Health(sim.TownHallHp);
-                    if (wave == 1) yield return Frame("BattleOverview");
+                    if (wave == 1)
+                    {
+                        yield return Frame("BattleOverview");
+                        if (capturePath != null)
+                        {
+                            var target = sim.Enemies.OrderBy(e => e.Position.X).First();
+                            rig.SetView(CombatView.Point(target.Position), 42, 0);
+                            yield return Frame("BattleHud");
+                            rig.ResetView();
+                        }
+                    }
                     yield return Frame(wave == 1 ? "Battle" : "Battle2");
                     paused = false;
                     yield break;
@@ -326,6 +395,14 @@ namespace DaoTriThuc.Presentation.App
                 else if (state.Phase == "deploying")
                 {
                     FastForward = false;
+                    if (state.CurrentWave == 1)
+                    {
+                        var card = Need<VisualElement>(page, "bolt_tower");
+                        using var click = ClickEvent.GetPooled();
+                        click.target = card;
+                        card.SendEvent(click);
+                        yield return Frame("DeployPads");
+                    }
                     PlanDefense();
                     if (state.CurrentWave == 1) yield return Frame("Deploy");
                     Launch();
@@ -338,6 +415,7 @@ namespace DaoTriThuc.Presentation.App
                     if (state.CurrentWave <= 2) yield return CaptureFight(state.CurrentWave);
                     if (interrupt && !Recovered)
                     {
+                        if (capturePath != null) yield return CaptureLanding();
                         string id = state.AttemptId;
                         int wave = state.CurrentWave;
                         FailNext();

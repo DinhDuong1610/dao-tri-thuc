@@ -236,6 +236,7 @@ namespace DaoTriThuc.Presentation.App
             view = null;
             runner = null;
             refreshDeployment = null;
+            positionPads = null;
             paused = false;
             if (models) Destroy(models);
             ClearInteraction();

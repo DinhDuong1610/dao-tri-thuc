@@ -71,7 +71,6 @@ namespace DaoTriThuc.Presentation.App
                 await FinishMission();
                 return;
             }
-            int balance = (await api.GetWalletAsync(new(1), Token)).Balance;
             Page("SCR-PVE");
             Feedback = false;
             bool question = state.PendingQuestion != null;
@@ -81,11 +80,12 @@ namespace DaoTriThuc.Presentation.App
             Show(page, "panel-deploy", deploy);
             Show(page, "panel-squad-hud", false);
             Need<Label>(page, "lbl-paused").parent.style.display = question ? DisplayStyle.Flex : DisplayStyle.None;
-            Set(page, "lbl-wave-progress", $"Đợt {state.CurrentWave} / {start.WaveCount}");
-            var bar = Need<ProgressBar>(page, "bar-wave-progress");
-            bar.highValue = start.WaveCount;
-            bar.value = state.CurrentWave;
-            Set(page, "lbl-material", balance.ToString());
+            timeline = new BattleTimeline(config.Waves.Single(w => w.Index == state.CurrentWave), config.TickMs);
+            displayedKills = -1;
+            displayedHp = state.BaseHp;
+            Set(page, "lbl-battle-island", Short(home?.Name ?? vi["battle.island"], 18));
+            Need<Label>(page, "lbl-material").parent.style.display = DisplayStyle.None;
+            Progress();
             Set(page, "lbl-reinforce", state.Reinforcement.ToString());
             Health(state.BaseHp);
             Bind(page, "btn-pause", () => Pause(true));
@@ -97,6 +97,7 @@ namespace DaoTriThuc.Presentation.App
             else
             {
                 runner = new CombatRunner(BattleReplay.Restore(start, state, config, rules));
+                Banner(string.Format(vi["battle.start"], state.CurrentWave));
                 var rows = Empty(page, "list-squad-status");
                 Show(page, "panel-squad-hud", runner.State.Squads.Count != 0);
                 foreach (var squad in runner.State.Squads)
@@ -110,7 +111,12 @@ namespace DaoTriThuc.Presentation.App
                 }
                 if (Stage)
                 {
-                    FocusGrid();
+                    // The grid ends at the walls. Include both beaches and the boats' approach.
+                    var extent = new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * .001f;
+                    var bounds = new Bounds(extent / 2, extent + new Vector3(4, 0, 4));
+                    foreach (var dock in Stage.Landings)
+                        bounds.Encapsulate(dock.transform.position - dock.transform.forward * 5);
+                    ConfigureCamera(bounds, 0);
                     view = new CombatView(Stage, runner, start.Buildings);
                     ApplyAudio();
                 }
@@ -120,8 +126,49 @@ namespace DaoTriThuc.Presentation.App
         string HallHealth(int hp) =>
             $"Nhà chính {hp * start.BaseHpDisplayMultiplier} / {config.BaseHp * start.BaseHpDisplayMultiplier}";
 
+        BattleTimeline timeline;
+        int displayedKills, displayedHp;
+        float hitAt;
+        Label damageText;
+
+        void Progress()
+        {
+            int kills = runner == null ? 0 : timeline.Defeated(Tick, runner.State.Enemies.Count);
+            if (kills == displayedKills) return;
+            displayedKills = kills;
+            Set(page, "lbl-wave-progress", string.Format(vi["battle.progress"],
+                state.CurrentWave, start.WaveCount, kills, timeline.Total));
+            var bar = Need<ProgressBar>(page, "bar-wave-progress");
+            bar.highValue = timeline.Total;
+            bar.value = kills;
+        }
+
+        void Banner(string text)
+        {
+            var title = Need<Label>(page, "lbl-wave-banner");
+            title.text = text;
+            title.parent.EnableInClassList("c-wave-banner--won", text == vi["battle.complete"]);
+            title.parent.style.display = DisplayStyle.Flex;
+            title.schedule.Execute(() => title.parent.style.display = DisplayStyle.None).StartingIn(1600);
+        }
+
         void Health(int hp)
         {
+            Progress();
+            if (hp < displayedHp)
+            {
+                hitAt = Time.unscaledTime;
+                if (damageText == null || damageText.panel == null)
+                {
+                    damageText = new Label { pickingMode = PickingMode.Ignore };
+                    damageText.AddToClassList("battle-damage");
+                    page[0].Add(damageText);
+                }
+                damageText.text = "−" + ((displayedHp - hp) * start.BaseHpDisplayMultiplier);
+                damageText.style.display = DisplayStyle.Flex;
+                Need<Label>(page, "lbl-base-hp").AddToClassList("battle-hit");
+            }
+            displayedHp = hp;
             Set(page, "lbl-base-hp", HallHealth(hp));
             var bar = Need<ProgressBar>(page, "bar-base-hp");
             bar.highValue = config.BaseHp;
@@ -227,10 +274,11 @@ namespace DaoTriThuc.Presentation.App
             _ => "Pháo"
         };
 
-        void Card(VisualElement list, string type, int cost, int count, Action select)
+        VisualElement Card(VisualElement list, string type, int cost, int count, Action select)
         {
             bool squad = count > 0;
             var card = Component(list, squad ? "SquadCard" : "UnitCard");
+            card.name = type;
             card.AddToClassList("scr-pve__card-slot");
             Set(card, squad ? "lbl-squad-name" : "lbl-unit-name", Unit(type));
             Set(card, squad ? "lbl-squad-cost" : "lbl-unit-cost", cost + " tiếp viện");
@@ -239,120 +287,186 @@ namespace DaoTriThuc.Presentation.App
             portrait.RemoveFromClassList(squad ? "pt-robot-guard-lv1" : "pt-tower-bolt-lv1");
             string family = squad ? "robot" : "tower";
             portrait.AddToClassList($"pt-{family}-{type.Split('_')[0]}-lv1");
-            card.RegisterCallback<ClickEvent>(_ => select());
+            card.RegisterCallback<ClickEvent>(_ => { if (card.enabledInHierarchy) { Cue("SFX-UI-CLICK"); select(); } });
+            return card;
         }
+        Action positionPads;
+
         void Deployment()
         {
             draft.Clear();
-            int slot = 1;
+            string selected = null;
             bool first = start.Mode != "contest" && !Seen("deploy") && state.CurrentWave == 1;
             bool squadTab = false;
             var confirmed = state.Waves.SelectMany(w => w.Commands).ToArray();
             int last = confirmed.Where(c => c.Kind == "buySquad").Select(c => c.SquadId.Value).DefaultIfEmpty().Max();
-            int squad = last;
+            int squad = 0;
             int Next() => state.ExpectedSeq + draft.Count;
             int NewId() => last + draft.Count(c => c.Kind == "buySquad") + 1;
             var towers = Empty(page, "list-tower-cards");
             var squads = Empty(page, "list-squad-cards");
             var owned = Empty(page, "list-owned-squads");
-            Set(page, "lbl-deploy-reinforce", state.Reinforcement + " tiếp viện");
+            var cards = new List<(VisualElement card, string type, int cost, string label)>();
+            var markers = new List<(Button button, Vector3 point, int id, bool rally)>();
+            var previews = new Dictionary<int, GameObject>();
+            var hint = Need<Label>(page, "lbl-deploy-hint");
+            var dismiss = Choice(hint.parent, vi["battle.dismiss"], () =>
+            {
+                first = false;
+                Remember("deploy");
+                refreshDeployment();
+            });
+            dismiss.style.marginLeft = 18;
+            dismiss.style.paddingLeft = dismiss.style.paddingRight = 12;
+            dismiss.style.borderTopLeftRadius = dismiss.style.borderTopRightRadius = 14;
+            dismiss.style.borderBottomLeftRadius = dismiss.style.borderBottomRightRadius = 14;
+            var layout = config.StandardLayout;
+            Show(page, "panel-tower-slots", false);
+            int Cost(DeploymentCommand command) => command.Kind switch
+            {
+                "placeTower" => config.Towers.Single(t => t.Id == command.TowerType).Cost,
+                "upgradeTower" => config.Upgrade.Cost,
+                "buySquad" => config.Squads.Types.Single(t => t.Id == command.SquadType).Cost,
+                _ => 0
+            };
+            int Level(int id) => confirmed.Concat(draft).Count(c => c.SlotId == id);
             void Refresh()
             {
-                int pending = NewId() - last - 1;
-                Set(page, "lbl-squad-cap", pending == 0 ? last + " đội đã mua" : $"{last} đội · chờ {pending}");
+                int remaining = state.Reinforcement - draft.Sum(Cost);
+                Set(page, "lbl-deploy-reinforce", remaining + " tiếp viện");
+                Set(page, "lbl-reinforce", remaining.ToString());
+                Set(page, "lbl-squad-cap", (NewId() - 1) + " đội");
                 Set(page, "lbl-rally-target", squad == 0 ? "Chọn tiểu đội" : "Đội " + squad);
-                string Summary(DeploymentCommand c) => c.Kind switch
+                foreach (var (card, type, cost, label) in cards)
                 {
-                    "placeTower" => $"{Unit(c.TowerType)} {c.SlotId}",
-                    "upgradeTower" => $"Nâng {c.SlotId}",
-                    "buySquad" => $"{Unit(c.SquadType)} #{c.SquadId}",
-                    _ => $"#{c.SquadId} → {(char)('A' + c.RallyPointId.Value - 1)}"
-                };
-                var hint = Need<Label>(page, "lbl-deploy-hint");
-                hint.tooltip = string.Join(" · ", draft.Select(Summary));
-                hint.text = draft.Count == 0 ? $"Đang chọn bệ {slot} · Chọn tháp hoặc tiểu đội" :
-                    $"Bệ {slot} · Chờ xác nhận ({draft.Count}) · " + string.Join(", ", draft.Skip(Math.Max(0, draft.Count - 3)).Select(Summary));
-                if (first)
-                {
-                    bool rally = squadTab && squad > 0 && !draft.Any(c => c.Kind == "setRally" && c.SquadId == squad);
-                    string key = rally ? "rally" : squadTab && squad == 0 ? "squad" :
-                        draft.Count == 0 ? "tower" : "ready";
-                    hint.text = vi["tutorial.deploy." + key].Replace("{slot}", slot.ToString());
-                    hint.style.color = new Color(.49f, .9f, 1);
-                    foreach (string id in new[] { "list-tower-cards", "list-squad-cards", "panel-rally-bar", "btn-start-wave" })
-                    {
-                        var item = Need<VisualElement>(page, id);
-                        bool highlight = id == (key switch
-                        {
-                            "tower" => "list-tower-cards", "squad" => "list-squad-cards",
-                            "rally" => "panel-rally-bar", _ => "btn-start-wave"
-                        });
-                        item.style.borderBottomWidth = highlight ? 3 : 0;
-                        item.style.borderBottomColor = new Color(.49f, .9f, 1);
-                    }
+                    bool enough = remaining >= cost;
+                    card.SetEnabled(enough);
+                    card.style.opacity = enough ? 1 : .5f;
+                    card.EnableInClassList("battle-selected", type == selected);
+                    string price = enough ? cost + " tiếp viện" : string.Format(vi["battle.short"], cost - remaining);
+                    if (label == null) ((Button)card).text = "Nâng · " + (enough ? cost.ToString() : price);
+                    else Set(card, label, price);
                 }
+                int available = 0;
+                foreach (var (button, point, id, rally) in markers)
+                {
+                    bool active = rally == squadTab && (rally ? squad > 0 || selected != null :
+                        selected != null && BattleTimeline.CanUsePad(config, id, Level(id), selected == "upgrade"));
+                    button.SetEnabled(active);
+                    if (active) available++;
+                    if (rally || !Stage) continue;
+                    int level = Level(id);
+                    if (previews.TryGetValue(id, out var old) && old)
+                    {
+                        if (old.name == level.ToString()) continue;
+                        Destroy(old);
+                    }
+                    if (level == 0) continue;
+                    var type = confirmed.Concat(draft).First(c => c.SlotId == id).TowerType;
+                    string prefab = "PF_Turret_" + char.ToUpperInvariant(type[0]) + type.Split('_')[0].Substring(1) + "_Lv" + level;
+                    var preview = Instantiate(Stage.Prefabs.Single(p => p && p.name == prefab), point, Quaternion.identity, models.transform);
+                    preview.name = level.ToString();
+                    previews[id] = preview;
+                }
+                positionPads();
+                dismiss.style.display = first ? DisplayStyle.Flex : DisplayStyle.None;
+                hint.text = selected != null && available == 0 ? vi["battle.none"] :
+                    squadTab && (selected != null || squad > 0) ? vi["tutorial.deploy.rally"] :
+                    selected == "upgrade" ? vi["battle.upgrade"] :
+                    selected != null ? vi[first ? "tutorial.deploy.pad" : "battle.pad"] :
+                    draft.Count > 0 ? first ? vi["tutorial.deploy.ready"] : string.Format(vi["battle.pending"], draft.Count) :
+                    squadTab ? vi["tutorial.deploy.squad"] : vi[first ? "tutorial.deploy.tower" : "battle.choose"];
                 owned.Clear();
                 for (int i = 1; i < NewId(); i++)
                 {
                     int id = i;
-                    Choice(owned, (id > last ? "Chờ · " : "") + "Đội " + id, () => { squad = id; Refresh(); });
+                    var rally = confirmed.Concat(draft).LastOrDefault(c => c.SquadId == id && c.Kind == "setRally");
+                    Choice(owned, $"Đội {id} · {(char)('A' + (rally?.RallyPointId ?? 1) - 1)}",
+                        () => { selected = null; squad = id; Refresh(); });
                 }
             }
-            void Add(DeploymentCommand command, string title)
+            void Select(string type)
             {
-                draft.Add(command);
+                selected = type;
+                squad = 0;
                 Refresh();
-                Toast("Chờ xác nhận · " + title);
             }
+            void Mark(string name, int id, Vector3 point, bool rally)
+            {
+                var button = Bind(page, name, () =>
+                {
+                    if (paused || Busy || overlay != null) return;
+                    if (rally)
+                    {
+                        if (selected != null)
+                        {
+                            squad = NewId();
+                            draft.Add(new(Next(), "buySquad", SquadId: squad, SquadType: selected));
+                        }
+                        draft.Add(new(Next(), "setRally", SquadId: squad, RallyPointId: id));
+                    }
+                    else if (selected == "upgrade") draft.Add(new(Next(), "upgradeTower", id));
+                    else draft.Add(new(Next(), "placeTower", id, selected));
+                    Select(null);
+                });
+                button.ClearClassList();
+                button.AddToClassList("battle-pad");
+                button.text = rally ? ((char)('A' + id - 1)).ToString() : id.ToString();
+                page[0].Insert(0, button);
+                markers.Add((button, point, id, rally));
+            }
+            foreach (var slot in layout.Slots)
+                Mark("slot-" + (slot.Id - 1), slot.Id, Stage ? Stage.Feet[slot.Id - 1] : CombatView.Point(slot.Position), false);
+            foreach (var rally in layout.RallyPoints)
+                Mark("btn-rally-" + "abc"[rally.Id - 1], rally.Id, CombatView.Point(layout.Grid.Center(rally.Cell)), true);
+            positionPads = () =>
+            {
+                foreach (var (button, point, id, rally) in markers)
+                {
+                    bool visible = button.enabledSelf && !paused && WorldCamera && root.panel != null;
+                    if (visible)
+                    {
+                        var world = point + Vector3.up * (!rally && selected == "upgrade" ? 2 : .35f);
+                        var v = WorldCamera.WorldToViewportPoint(world);
+                        visible = v.z > 0 && v.x > 0 && v.x < 1 && v.y > 0 && v.y < 1;
+                        var pos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, world, WorldCamera);
+                        button.style.left = pos.x - 22;
+                        button.style.top = pos.y - 22;
+                    }
+                    button.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+                }
+            };
             void Tab(bool robots)
             {
                 Need<Button>(page, "tab-deploy-squads").EnableInClassList("is-selected", robots);
                 Need<Button>(page, "tab-deploy-towers").EnableInClassList("is-selected", !robots);
                 Show(page, "list-squad-cards", robots);
                 Show(page, "list-tower-cards", !robots);
-                Show(page, "panel-tower-slots", !robots);
                 Show(page, "panel-rally-bar", robots);
                 squadTab = robots;
-                Refresh();
+                Select(null);
             }
             Bind(page, "tab-deploy-towers", () => Tab(false));
             Bind(page, "tab-deploy-squads", () => Tab(true)).text = $"Tiểu đội ({config.Squads.Types.Count})";
-            for (int i = 1; i <= 5; i++)
-            {
-                int id = i;
-                var b = Bind(page, "slot-" + (id - 1), () => { slot = id; Refresh(); });
-                if (confirmed.Any(c => c.SlotId == id))
-                {
-                    b.text = $"Bệ {id} •";
-                    b.tooltip = "Đã đặt tháp";
-                }
-            }
             foreach (var t in config.Towers)
-                Card(towers, t.Id, t.Cost, 0, () =>
-                    Add(new(Next(), "placeTower", slot, t.Id), Unit(t.Id) + " ở bệ " + slot));
-            void DeployAction(VisualElement list, string text, Action click)
+                cards.Add((Card(towers, t.Id, t.Cost, 0, () => Select(t.Id)), t.Id, t.Cost, "lbl-unit-cost"));
+            foreach (var t in config.Squads.Types)
+                cards.Add((Card(squads, t.Id, t.Cost, t.RobotCount, () => Select(t.Id)), t.Id, t.Cost, "lbl-squad-cost"));
+            Button DeployAction(VisualElement list, string text, Action click)
             {
                 var button = Choice(list, text, click);
                 button.AddToClassList("scr-pve__deploy-action");
                 button.style.whiteSpace = WhiteSpace.NoWrap;
+                return button;
             }
-            DeployAction(towers, "Nâng · " + config.Upgrade.Cost, () => Add(new(Next(), "upgradeTower", slot), "Nâng bệ " + slot));
-            foreach (var t in config.Squads.Types)
-                Card(squads, t.Id, t.Cost, t.RobotCount, () =>
-                {
-                    squad = NewId();
-                    Add(new(Next(), "buySquad", SquadId: squad, SquadType: t.Id), Unit(t.Id) + " · Đội " + squad);
-                });
+            cards.Add((DeployAction(towers, "", () => Select("upgrade")), "upgrade", config.Upgrade.Cost, null));
             foreach (var list in new[] { squads, towers })
-                DeployAction(list, "Xóa lệnh chờ", () => { draft.Clear(); squad = last; Refresh(); Show(page, "panel-deploy-error", false); });
-            for (int i = 0; i < 3; i++)
-            {
-                int id = i + 1;
-                Bind(page, "btn-rally-" + "abc"[i], () =>
+                DeployAction(list, "Xóa lệnh chờ", () =>
                 {
-                    if (squad > 0) Add(new(Next(), "setRally", SquadId: squad, RallyPointId: id), $"Đội {squad} → {id}");
+                    draft.Clear();
+                    Select(null);
+                    Show(page, "panel-deploy-error", false);
                 });
-            }
             Bind(page, "btn-start-wave", Launch);
             refreshDeployment = Refresh;
             Tab(false);
@@ -374,6 +488,24 @@ namespace DaoTriThuc.Presentation.App
         void Update()
         {
             UpdateMusic();
+            if (runner != null && WorldCamera && damageText?.panel != null)
+            {
+                float age = Time.unscaledTime - hitAt;
+                if (age > .45f) Need<Label>(page, "lbl-base-hp").RemoveFromClassList("battle-hit");
+                if (age > 1)
+                {
+                    damageText.RemoveFromHierarchy();
+                    damageText = null;
+                }
+                else
+                {
+                    var layout = runner.State.Layout;
+                    var world = CombatView.Point(layout.Grid.Center(layout.TownHallCell)) + Vector3.up * 3;
+                    var p = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, world, WorldCamera);
+                    damageText.style.left = p.x - 24;
+                    damageText.style.top = p.y - (options.reducedMotion ? 0 : age * 55);
+                }
+            }
             if (Busy || overlay != null || paused) { view?.Render(); return; }
             if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { _ = Execute(Region, polling: true); return; }
             if (runner == null) return;
@@ -398,6 +530,7 @@ namespace DaoTriThuc.Presentation.App
                 if (!checkpoint.Accepted) throw new BackendException("IMPLAUSIBLE_RESULT", 409, null);
                 Cue(r.TownHallHpAfter > 0 ? "SFX-WIN" : "SFX-LOSE");
                 await Resume();
+                if (r.TownHallHpAfter > 0 && ScreenId == "SCR-PVE") Banner(vi["battle.complete"]);
             });
         }
     }
