@@ -24,7 +24,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement class="scr-preview__summary-box">
                     <ui:Label text="TRẬN PHÒNG THỦ" class="t-caption scr-preview__box-kicker" />
-                    <ui:Label name="lbl-waves" text="3 đợt quái · 5 bệ đặt quân · Căn cứ 100 máu" class="t-body-lg scr-preview__box-value" />
+                    <ui:Label name="lbl-waves" text="3 đợt quái · 5 bệ đặt quân · Nhà chính 100 máu" class="t-body-lg scr-preview__box-value" />
                 </ui:VisualElement>
             </ui:VisualElement>
 
@@ -46,14 +46,14 @@
                         <ui:VisualElement class="c-icon ic-material scr-preview__reward-icon" picking-mode="Ignore" />
                         <ui:VisualElement class="scr-preview__reward-text">
                             <ui:Label name="lbl-reward-learn" text="Thưởng học: +80 vật liệu" class="t-body-lg t-accent" />
-                            <ui:Label text="Nhận ngay khi đạt 6/8 yêu cầu (dù thắng hay thua trận)" class="t-caption" />
+                            <ui:Label name="lbl-learn-condition" text="Đạt yêu cầu học, kể cả khi thua trận" class="t-caption" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="scr-preview__reward-box scr-preview__reward-box--combat">
                         <ui:VisualElement class="c-icon ic-material scr-preview__reward-icon" picking-mode="Ignore" />
                         <ui:VisualElement class="scr-preview__reward-text">
-                            <ui:Label name="lbl-reward-combat" text="Thưởng chiến đấu: +40 vật liệu" class="t-body-lg t-accent" />
-                            <ui:Label text="Nhận thêm khi bảo vệ thành công Nhà chính qua 3 đợt" class="t-caption" />
+                            <ui:Label name="lbl-reward-combat" text="Thưởng chiến đấu: +20 vật liệu" class="t-body-lg t-accent" />
+                            <ui:Label name="lbl-combat-condition" text="Bảo vệ Nhà chính đến hết trận" class="t-caption" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

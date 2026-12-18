@@ -5,10 +5,14 @@
     <Style src="project://database/Assets/_Project/UI/USS/screens/OVL-REWARD.uss" />
 
     <ui:VisualElement name="root-ovl-reward" class="c-modal-scrim ovl-reward">
+        <ui:VisualElement class="c-chip--resource ovl-reward__stock">
+            <ui:VisualElement class="c-chip__icon c-icon ic-material" />
+            <ui:Label name="lbl-reward-stock" class="c-chip__value" />
+        </ui:VisualElement>
         <ui:VisualElement class="c-panel c-reward ovl-reward__card">
             <ui:VisualElement class="ovl-reward__hero" picking-mode="Ignore">
                 <ui:VisualElement class="ovl-reward__sunburst" picking-mode="Ignore" />
-                <ui:VisualElement name="img-reward-icon" class="ovl-reward__icon ic-trophy" picking-mode="Ignore" />
+                <ui:VisualElement name="img-reward-icon" class="ovl-reward__icon ic-material" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="lbl-reward-amount" text="+120 vật liệu" class="c-reward__amount ovl-reward__amount" />
             <ui:Label name="lbl-reward-title" text="Huy hiệu Vàng — Hạng 1 contest!" class="c-reward__title ovl-reward__title" />

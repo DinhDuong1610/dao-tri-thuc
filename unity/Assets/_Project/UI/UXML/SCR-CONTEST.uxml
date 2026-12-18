@@ -33,7 +33,7 @@
 
                 <ui:VisualElement class="scr-contest__rule-box">
                     <ui:Label text="CÔNG THỨC TÍNH ĐIỂM" class="t-caption scr-contest__rule-heading" />
-                    <ui:Label name="lbl-score-rule" text="10 × đạt ngay + 6 × đạt sau sửa + máu căn cứ (0–10) + 20 nếu thắng" class="t-body-lg scr-contest__rule-text" />
+                    <ui:Label name="lbl-score-rule" text="10 × đạt ngay + 6 × đạt sau sửa + máu Nhà chính (0–10) + 20 nếu thắng" class="t-body-lg scr-contest__rule-text" />
                     <ui:Label text="Không tính điểm tốc độ — em cứ đọc kỹ đề và làm chắc chắn nhé!" class="t-caption scr-contest__rule-note" />
                 </ui:VisualElement>
 

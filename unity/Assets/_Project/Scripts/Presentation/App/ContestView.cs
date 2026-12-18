@@ -7,7 +7,7 @@ namespace DaoTriThuc.Presentation.App
 {
     public sealed class ContestView
     {
-        public const string Formula = "10 × đạt ngay + 6 × đạt sau sửa + máu căn cứ (0–10) + 20 nếu thắng";
+        public const string Formula = "10 × đạt ngay + 6 × đạt sau sửa + máu Nhà chính (0–10) + 20 nếu thắng";
         public const string Makeup = "Làm bù — không tính xếp hạng contest";
         public string State { get; }
         public string Detail { get; }
