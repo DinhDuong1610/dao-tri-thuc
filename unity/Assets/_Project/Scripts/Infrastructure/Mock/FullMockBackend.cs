@@ -17,8 +17,15 @@ using DaoTriThuc.Domain.Learning;
 
 namespace DaoTriThuc.Infrastructure.Mock
 {
-    public sealed partial class FullMockBackend : MockBackendBase, IBackendClient
+    public sealed partial class FullMockBackend : MockBackendBase, IBackendClient, ITelemetry
     {
+        void ITelemetry.StartSession() { }
+        void ITelemetry.EndSession() { }
+        void ITelemetry.MissionComplete(Guid assignmentId) { }
+        void ITelemetry.PracticeReturn(Guid assignmentId) { }
+        void ITelemetry.ClientError(string clientVersion, string scene, string errorCode) { }
+        Task ITelemetry.FlushAsync(CancellationToken ct) => Task.CompletedTask;
+
         private sealed class SystemClock : IClock
         {
             public long UtcNowUnixMs => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

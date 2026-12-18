@@ -2,5 +2,6 @@
   "clientVersion": "0.1.0",
   "scene": "Region",
   "message": "Mất kết nối khi tải khu vực",
-  "stack": "at RegionController.LoadAsync()"
+  "stack": "at RegionController.LoadAsync()",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000062"
 }

@@ -1,14 +1,7 @@
 {
-  "kind": "mission_completed",
+  "kind": "mission_complete",
   "payload": {
-    "assignmentId": "00000000-0000-4000-8000-000000000022",
-    "learningPassed": true,
-    "combatOutcome": "won",
-    "waves": [
-      1,
-      2,
-      3
-    ],
-    "extra": null
-  }
+    "assignmentId": "00000000-0000-4000-8000-000000000022"
+  },
+  "idempotencyKey": "00000000-0000-4000-8000-000000000061"
 }
