@@ -1,5 +1,4 @@
-﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -17,7 +16,7 @@ namespace DaoTriThuc.Presentation.App
             session.Clear();
             Page("SCR-LOGIN");
             Show(page, "lbl-error", false);
-            Set(page, "lbl-version", "0.1.0 · Dev");
+            Set(page, "lbl-version", Debug.isDebugBuild ? ClientVersion + " · Dev" : ClientVersion);
             var pin = Need<TextField>(page, "txt-password");
             pin.isPasswordField = true;
             Bind(page, "btn-toggle-password", () => pin.isPasswordField = !pin.isPasswordField);
@@ -31,7 +30,7 @@ namespace DaoTriThuc.Presentation.App
 
         public void SignIn(string name, string pin) => Run(async () =>
         {
-            var login = await api.LoginAsync(new(name, pin, "0.1.0"), Token);
+            var login = await api.LoginAsync(new(name, pin, ClientVersion), Token);
             session.Save(login.Session);
             student = login.Student;
             home = await api.GetIslandAsync(new(student.Id), Token);
@@ -322,12 +321,15 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "btn-back", () => Run(Island));
             Bind(page, "btn-start-attempt", () => { mission = m; BeginMission(); })
                 .SetEnabled(board.State == "open" && (!m.Contest.Scored || m.ActiveAttemptId != null));
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (mock == null) return;
             var dev = Choice(rows, "Dev · Mở contest", () => { mock.OpenContest(); Run(Contest); });
             dev.style.display = DisplayStyle.None;
             Need<Label>(page, "lbl-contest-name").RegisterCallback<ClickEvent>(e =>
             {
                 if (e.clickCount >= 3 && board.State == "scheduled") dev.style.display = DisplayStyle.Flex;
             });
+#endif
         }
 
         public void GoHome() => Run(Island);
@@ -335,4 +337,3 @@ namespace DaoTriThuc.Presentation.App
         public void GoRegion() => Run(Region);
     }
 }
-#endif
