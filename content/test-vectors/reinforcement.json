@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "attempts": [
+    {"attemptId":"attempt-0","initial":6,"perRequirementMet":2,
+      "steps":[
+        {"action":"spend","input":1,"result":false,"balance":6,"grantedThisWave":0},
+        {"action":"met","input":"r1","result":2,"balance":8,"grantedThisWave":2},
+        {"action":"met","input":"r1","result":0,"balance":8,"grantedThisWave":2},
+        {"action":"met","input":"r2","result":2,"balance":10,"grantedThisWave":4},
+        {"action":"enter","input":"Deploying","result":true,"balance":10,"grantedThisWave":4},
+        {"action":"met","input":"r3","result":0,"balance":10,"grantedThisWave":4},
+        {"action":"spend","input":-1,"result":false,"balance":10,"grantedThisWave":4},
+        {"action":"spend","input":0,"result":false,"balance":10,"grantedThisWave":4},
+        {"action":"spend","input":11,"result":false,"balance":10,"grantedThisWave":4},
+        {"action":"spend","input":3,"result":true,"balance":7,"grantedThisWave":4},
+        {"action":"enter","input":"WaveRunning","result":true,"balance":7,"grantedThisWave":0},
+        {"action":"spend","input":1,"result":false,"balance":7,"grantedThisWave":0},
+        {"action":"met","input":"r3","result":0,"balance":7,"grantedThisWave":0},
+        {"action":"enter","input":"Questions","result":true,"balance":7,"grantedThisWave":0},
+        {"action":"met","input":"r1","result":0,"balance":7,"grantedThisWave":0},
+        {"action":"met","input":"r3","result":2,"balance":9,"grantedThisWave":2},
+        {"action":"enter","input":"Deploying","result":true,"balance":9,"grantedThisWave":2},
+        {"action":"spend","input":9,"result":true,"balance":0,"grantedThisWave":2},
+        {"action":"enter","input":"WaveRunning","result":true,"balance":0,"grantedThisWave":0},
+        {"action":"enter","input":"Review","result":true,"balance":0,"grantedThisWave":0},
+        {"action":"met","input":"r4","result":0,"balance":0,"grantedThisWave":0},
+        {"action":"spend","input":1,"result":false,"balance":0,"grantedThisWave":0},
+        {"action":"enter","input":"Ended","result":true,"balance":0,"grantedThisWave":0}
+      ]
+    },
+    {"attemptId":"attempt-1","initial":6,"perRequirementMet":2,
+      "steps":[
+        {"action":"met","input":"r1","result":2,"balance":8,"grantedThisWave":2},
+        {"action":"enter","input":"Ended","result":true,"balance":0,"grantedThisWave":0},
+        {"action":"met","input":"r2","result":0,"balance":0,"grantedThisWave":0},
+        {"action":"spend","input":1,"result":false,"balance":0,"grantedThisWave":0}
+      ]
+    }
+  ]
+}
