@@ -64,12 +64,12 @@ namespace DaoTriThuc.Presentation.App
             rig.Placing = null;
         }
 
-        void AddSign(VisualElement host, RegionIsland row, bool mine, Transform model, Vector3 point, Action visit)
+        void AddSign(VisualElement host, RegionIsland row, bool mine, Transform model, Vector3 point, Action visit, bool tied)
         {
             var plate = new Button(visit)
             {
                 name = mine ? "my-island" : "peer-" + row.Slot,
-                text = Short(row.IslandName ?? "Chưa đặt tên", 17) + "\nHạng " + row.Rank + "  ·  Cấp " + row.IslandLevel
+                text = Short(row.IslandName ?? "Chưa đặt tên", 17) + "\n" + (tied ? "—" : "Hạng " + row.Rank) + "  ·  Cấp " + row.IslandLevel
             };
             plate.AddToClassList("island-sign");
             VisualElement flag = null;

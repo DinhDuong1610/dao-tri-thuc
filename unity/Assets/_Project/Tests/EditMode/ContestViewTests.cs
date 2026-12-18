@@ -43,6 +43,16 @@ namespace DaoTriThuc.Tests.EditMode
             Assert.That(model.CanPlay, Is.False);
         }
 
+        [TestCase("2031-01-01T07:03:00Z", "Mở lúc 14:03")]
+        [TestCase("2031-01-01T20:05:00+02:00", "Mở lúc 01:05")]
+        [TestCase(null, "Chờ thầy cô mở")]
+        [TestCase("invalid", "Chờ thầy cô mở")]
+        public void OpeningUsesLocalTime(string instant, string expected)
+        {
+            var zone = TimeZoneInfo.CreateCustomTimeZone("Test", TimeSpan.FromHours(7), "Test", "Test");
+            Assert.That(ContestView.OpeningTime(instant, zone), Is.EqualTo(expected));
+        }
+
         [TestCase(0, 61)]
         [TestCase(1.2, 60)]
         [TestCase(100, 0)]

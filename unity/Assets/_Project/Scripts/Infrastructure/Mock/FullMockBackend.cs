@@ -70,6 +70,7 @@ namespace DaoTriThuc.Infrastructure.Mock
         private static string Competition => Id(23);
         private static string Iso(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms).UtcDateTime
             .ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        public string DemoOpensAt { get; } = "2031-01-01T07:00:00Z";
         private string Now => Iso(_clock.UtcNowUnixMs);
         private DateTime Day => DateTimeOffset.FromUnixTimeMilliseconds(_clock.UtcNowUnixMs).UtcDateTime.AddHours(7).Date;
         private string? Closing => _contest.ClosesAtUnixMs is long ms ? Iso(ms) : null;

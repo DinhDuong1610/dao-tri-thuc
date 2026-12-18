@@ -2,6 +2,7 @@
     <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/catalog.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-BUILD.uss" />
     <ui:Template name="CatalogItem" src="project://database/Assets/_Project/UI/UXML/Components/CatalogItem.uxml" />
 

@@ -18,6 +18,9 @@ function Invoke-FlowProcess([string]$Program, [string[]]$Arguments, [string]$Log
         $process.Kill()
         throw "Timeout. See $Log"
     }
+    if (Select-String -LiteralPath $Log -SimpleMatch 'ReadPixels was called to read pixels from system frame buffer' -Quiet) {
+        throw "Unity did not render the requested frames. See $Log"
+    }
     if ($process.ExitCode -ne 0) { throw "Exit $($process.ExitCode). See $Log" }
 }
 

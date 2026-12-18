@@ -61,6 +61,13 @@ namespace DaoTriThuc.Presentation.App
             }
         }
 
+        public static string OpeningTime(string opensAt, TimeZoneInfo zone)
+        {
+            if (!DateTimeOffset.TryParse(opensAt, CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal, out var instant)) return "Chờ thầy cô mở";
+            return "Mở lúc " + TimeZoneInfo.ConvertTime(instant, zone).ToString("HH:mm", CultureInfo.InvariantCulture);
+        }
+
         public static int Remaining(string closesAt, string serverTime, double elapsed)
         {
             if (closesAt == null) return 0;

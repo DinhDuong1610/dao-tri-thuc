@@ -3,6 +3,7 @@
     <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-REGION.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-ISLAND.uss" />
     <ui:Template name="Hud" src="project://database/Assets/_Project/UI/UXML/Components/Hud.uxml" />
     <ui:Template name="RankRow" src="project://database/Assets/_Project/UI/UXML/Components/RankRow.uxml" />
     <ui:Template name="ActivityRow" src="project://database/Assets/_Project/UI/UXML/Components/ActivityRow.uxml" />
@@ -11,7 +12,18 @@
         <ui:VisualElement name="slot-island-tags" class="u-full-screen scr-region__tags" picking-mode="Ignore" />
 
         <ui:VisualElement class="scr-region__topbar" picking-mode="Ignore">
-            <ui:Instance template="Hud" class="scr-region__hud" />
+            <ui:VisualElement class="c-panel--hud scr-island__profile">
+                <ui:VisualElement name="img-avatar" class="scr-island__avatar av-robot-archer" picking-mode="Ignore" />
+                <ui:VisualElement class="scr-island__profile-info">
+                    <ui:Label name="lbl-island-name" text="Đảo của An" class="scr-island__name" />
+                    <ui:VisualElement class="scr-island__level-row">
+                        <ui:Label name="lbl-island-level" text="Cấp 4 · 320/400 điểm" class="t-caption scr-island__level-text" />
+                    </ui:VisualElement>
+                    <ui:ProgressBar name="bar-island-level" value="80" low-value="0" high-value="100" title="" class="c-progress-bar scr-island__level-bar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:Instance template="Hud" class="scr-region__hud scr-island__hud" />
         </ui:VisualElement>
 
         <ui:VisualElement class="scr-region__body" picking-mode="Ignore">

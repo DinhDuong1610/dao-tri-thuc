@@ -11,6 +11,45 @@ namespace DaoTriThuc.Presentation.App
 {
     public sealed partial class GameApp
     {
+        RenderTexture islandBackdrop;
+
+        void SceneBackdrop(VisualElement host, bool map)
+        {
+            if (!islandBackdrop)
+            {
+                var cam = WorldCamera;
+                if (!cam || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
+                var target = cam.targetTexture;
+                var position = cam.transform.position;
+                var rotation = cam.transform.rotation;
+                var active = RenderTexture.active;
+                var source = RenderTexture.GetTemporary(768, 432, 24);
+                try
+                {
+                    // Render the existing island once. Downsample to soften distant details.
+                    var center = new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * .0005f;
+                    var view = Quaternion.Euler(47, 24, 0);
+                    cam.transform.SetPositionAndRotation(center - view * Vector3.forward * 72, view);
+                    cam.targetTexture = source;
+                    cam.Render();
+                    islandBackdrop = new RenderTexture(192, 108, 0) { filterMode = FilterMode.Bilinear };
+                    Graphics.Blit(source, islandBackdrop);
+                }
+                finally
+                {
+                    cam.transform.SetPositionAndRotation(position, rotation);
+                    cam.targetTexture = target;
+                    RenderTexture.active = active;
+                    RenderTexture.ReleaseTemporary(source);
+                }
+            }
+            var image = new Image { image = islandBackdrop, scaleMode = ScaleMode.ScaleAndCrop,
+                pickingMode = PickingMode.Ignore };
+            image.StretchToParentSize();
+            image.style.opacity = map ? .15f : .8f;
+            host.Insert(0, image);
+        }
+
         void Login()
         {
             signingOut = EndPilot();
@@ -21,6 +60,7 @@ namespace DaoTriThuc.Presentation.App
             tutorialStep = 0;
             Result = null;
             Page("SCR-LOGIN");
+            SceneBackdrop(Need<VisualElement>(page, "root-scr-login"), false);
             Show(page, "lbl-error", false);
             Set(page, "lbl-version", Debug.isDebugBuild ? ClientVersion + " · Dev" : ClientVersion);
             var pin = Need<TextField>(page, "txt-password");
@@ -114,6 +154,7 @@ namespace DaoTriThuc.Presentation.App
         async Task LoadHome()
         {
             if (!await ReadHome(() => Run(LoadHome))) return;
+            if (!Seen("tutorial")) await ReadGuide();
             var prompt = OpenNamePrompt(home, Open);
             if (prompt == null) { await Region(); return; }
             Bind(prompt, "btn-save-name", () => Rename(Need<TextField>(prompt, "txt-island-name").value));
@@ -153,7 +194,7 @@ namespace DaoTriThuc.Presentation.App
             Show(page, "chip-reinforce", false);
             BindMaterials(page, balance);
             page.Q<Label>(className: "c-hud__brand-sub").text = "Khu vực lớp";
-            page.Q<Label>(className: "c-hud__back-label").text = "KHU VỰC";
+            page.Q<Label>(className: "c-hud__back-label").text = ScreenId == "SCR-REGION" ? "VỀ ĐẢO" : "KHU VỰC";
             Bind(page, "btn-settings", Settings);
             Bind(page, "btn-sound", () =>
             {
@@ -225,14 +266,14 @@ namespace DaoTriThuc.Presentation.App
         static string Short(string text, int max) =>
             text.Length <= max ? text : text.Substring(0, max - 1) + "…";
 
-        public static void BindRank(VisualElement rank, RegionIsland row)
+        public static void BindRank(VisualElement rank, RegionIsland row, bool tied = false)
         {
             string name = row.IslandName ?? "Chưa đặt tên";
             var medal = Need<Label>(rank, "lbl-rank");
-            medal.text = "Hạng " + row.Rank;
-            medal.EnableInClassList("c-medal--gold", row.Rank == 1);
-            medal.EnableInClassList("c-medal--silver", row.Rank == 2);
-            medal.EnableInClassList("c-medal--bronze", row.Rank == 3);
+            medal.text = tied ? "—" : "Hạng " + row.Rank;
+            medal.EnableInClassList("c-medal--gold", !tied && row.Rank == 1);
+            medal.EnableInClassList("c-medal--silver", !tied && row.Rank == 2);
+            medal.EnableInClassList("c-medal--bronze", !tied && row.Rank == 3);
             Set(rank, "lbl-name", Short(row.DisplayName, 20));
             Set(rank, "lbl-island", Short(name, 24));
             rank.tooltip = name + " · " + row.DisplayName;
@@ -292,9 +333,13 @@ namespace DaoTriThuc.Presentation.App
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
             bool refresh = ScreenId == "SCR-REGION" && rig;
             Page("SCR-REGION");
+            SceneBackdrop(Need<VisualElement>(page, "root-scr-region"), true);
             Ocean();
             nextPoll = Time.unscaledTime + 4;
-            Hud(snapshot.Me.Balance, () => Confirm("Đăng xuất?", Login));
+            Hud(snapshot.Me.Balance, GoHome);
+            Set(page, "lbl-island-name", home.Name);
+            Set(page, "lbl-island-level", $"Cấp {home.IslandLevel} · {snapshot.Me.BuildScore} điểm");
+            Show(page, "bar-island-level", false);
             Set(page, "lbl-sync-status", snapshot.Region.Name + " · Vừa cập nhật");
             Show(page, "panel-contest-banner", snapshot.ActiveContest?.State == "open");
             Set(page, "lbl-contest-name", snapshot.ActiveContest?.Title);
@@ -317,13 +362,24 @@ namespace DaoTriThuc.Presentation.App
             if (!refresh) ConfigureCamera(sea, .34f);
             else BindCamera();
             var ranks = Empty(page, "list-leaderboard");
+            var ties = snapshot.Islands.GroupBy(i => i.Rank).Where(g => g.Count() > 1)
+                .Select(g => g.Key).ToHashSet();
+            bool allZero = snapshot.Islands.All(i => i.BuildScore == 0);
+            if (allZero)
+            {
+                var hint = new Label("Chưa ai ghi điểm — làm nhiệm vụ để dẫn đầu!") { name = "lbl-region-empty" };
+                hint.AddToClassList("t-body");
+                hint.AddToClassList("region-empty");
+                ranks.Add(hint);
+            }
             foreach (var row in snapshot.Islands.OrderBy(i => i.Rank).ThenBy(i => i.DisplayName))
             {
                 bool mine = row.StudentId == student.Id;
-                void VisitIsland() { if (mine) Run(Island); else Run(() => Visit(row)); }
-                AddSign(tagsHost, row, mine, MapIsland(points[row.Slot], mine), points[row.Slot], VisitIsland);
+                bool tied = allZero || ties.Contains(row.Rank);
+                void VisitIsland() { if (mine) Run(Island); else Run(() => Visit(row, tied)); }
+                AddSign(tagsHost, row, mine, MapIsland(points[row.Slot], mine), points[row.Slot], VisitIsland, tied);
                 var rank = Component(ranks, "RankRow");
-                BindRank(rank, row);
+                BindRank(rank, row, tied);
                 rank.RegisterCallback<ClickEvent>(_ => VisitIsland());
             }
             if (!snapshot.Islands.Any(i => i.StudentId != student.Id))
@@ -359,12 +415,20 @@ namespace DaoTriThuc.Presentation.App
             return host;
         }
 
-        async Task Visit(RegionIsland row)
+        async Task Visit(RegionIsland row, bool tied = false)
         {
             var island = await api.GetIslandAsync(new(row.StudentId), Token);
             Page("SCR-VISIT");
             DrawIsland(island, false);
             BindVisit(page, row, island, vi);
+            if (tied) Set(page, "lbl-rank", $"— · {row.BuildScore} điểm");
+            var praise = Need<Button>(page, "btn-praise");
+            praise.clicked += () =>
+            {
+                praise.Q<Label>().text = "Đảo đẹp quá!";
+                praise.SetEnabled(false);
+                Toast("Em vừa khen đảo bạn trên máy này.");
+            };
             Bind(page, "btn-back", () => Run(Region));
         }
 
@@ -379,7 +443,20 @@ namespace DaoTriThuc.Presentation.App
                 .Replace("{contests}", row.ContestsCompleted.ToString()));
             Set(page, "lbl-visit-banner", vi["scr-visit.lbl-visit-banner.format"].Replace("{name}", row.DisplayName));
             var badges = Empty(page, "list-badges");
-            foreach (var badge in row.Badges) badges.Add(new Label(badge));
+            if (row.Badges.Count == 0)
+            {
+                var empty = new Label("Bạn chưa có huy hiệu nào.") { name = "lbl-badges-empty" };
+                empty.AddToClassList("t-body");
+                badges.Add(empty);
+            }
+            foreach (var badge in row.Badges)
+            {
+                string medal = ContestView.Medal(badge);
+                var chip = new Label(medal.Length > 0 ? medal : badge);
+                chip.AddToClassList("scr-visit__badge-chip");
+                chip.AddToClassList("t-body");
+                badges.Add(chip);
+            }
         }
 
         MissionItem mission;

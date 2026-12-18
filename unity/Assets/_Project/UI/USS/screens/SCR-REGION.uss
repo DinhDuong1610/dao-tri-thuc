@@ -22,11 +22,10 @@
     flex-grow: 1;
 }
 
-/* Hide combat-only chips and back button inside embedded shared Hud on root region map */
+/* Hide combat-only chips inside embedded shared Hud on root region map */
 .scr-region__hud #chip-wave,
 .scr-region__hud #chip-base,
-.scr-region__hud #chip-reinforce,
-.scr-region__hud #btn-back {
+.scr-region__hud #chip-reinforce {
     display: none;
 }
 
@@ -196,4 +195,10 @@
     background-color: rgb(12, 53, 77);
     border-color: rgb(144, 231, 223);
     font-size: 14px;
+}
+
+.region-empty {
+    white-space: normal;
+    color: var(--color-text-accent);
+    margin-bottom: 10px;
 }
