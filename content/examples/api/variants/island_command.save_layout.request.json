@@ -1,0 +1,17 @@
+{
+  "idempotencyKey": "00000000-0000-4000-8000-000000000085",
+  "expectedVersion": 12,
+  "command": {
+    "kind": "save_layout",
+    "placements": [
+      {
+        "buildingId": "00000000-0000-4000-8000-000000000601",
+        "cell": [
+          7,
+          4
+        ],
+        "rotation": 0
+      }
+    ]
+  }
+}

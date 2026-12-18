@@ -1,0 +1,8 @@
+{
+  "idempotencyKey": "00000000-0000-4000-8000-000000000085",
+  "expectedVersion": 12,
+  "command": {
+    "kind": "upgrade",
+    "buildingId": "00000000-0000-4000-8000-000000000601"
+  }
+}

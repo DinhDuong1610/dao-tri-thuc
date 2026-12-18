@@ -1,0 +1,13 @@
+{
+  "attemptId": "00000000-0000-4000-8000-000000000040",
+  "wave": 1,
+  "baseHpAfter": 9,
+  "leaked": {
+    "normal": 1,
+    "fast": 0,
+    "tank": 0
+  },
+  "ticks": 812,
+  "simHash": "9f2c8710",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000083"
+}

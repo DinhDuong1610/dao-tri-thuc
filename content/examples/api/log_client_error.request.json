@@ -1,0 +1,6 @@
+{
+  "clientVersion": "0.1.0",
+  "scene": "Region",
+  "message": "Mất kết nối khi tải khu vực",
+  "stack": "at RegionController.LoadAsync()"
+}

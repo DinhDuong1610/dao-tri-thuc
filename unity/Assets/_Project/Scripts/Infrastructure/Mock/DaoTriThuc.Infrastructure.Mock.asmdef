@@ -1,0 +1,9 @@
+{
+  "name": "DaoTriThuc.Infrastructure.Mock",
+  "rootNamespace": "DaoTriThuc.Infrastructure.Mock",
+  "references": [
+    "DaoTriThuc.Application",
+    "DaoTriThuc.Domain"
+  ],
+  "noEngineReferences": true
+}

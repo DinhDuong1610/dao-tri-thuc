@@ -1,0 +1,12 @@
+{
+  "accepted": true,
+  "reinforcement": 6,
+  "units": [
+    {
+      "slotId": 2,
+      "unitType": "archer",
+      "level": 2
+    }
+  ],
+  "phase": "wave_running"
+}

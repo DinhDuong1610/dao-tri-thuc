@@ -1,0 +1,65 @@
+{
+  "learning": {
+    "met": 6,
+    "threshold": 6,
+    "passed": true,
+    "results": [
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000100",
+        "title": "Phép nhân",
+        "outcome": "after_retry"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000101",
+        "title": "Phép cộng",
+        "outcome": "first_try"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000102",
+        "title": "So sánh",
+        "outcome": "first_try"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000103",
+        "title": "Phép nhân",
+        "outcome": "first_try"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000104",
+        "title": "Phép nhân",
+        "outcome": "first_try"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000105",
+        "title": "Phép nhân",
+        "outcome": "first_try"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000106",
+        "title": "Phép nhân",
+        "outcome": "not_met"
+      },
+      {
+        "requirementId": "00000000-0000-4000-8000-000000000107",
+        "title": "Phép nhân",
+        "outcome": "not_met"
+      }
+    ]
+  },
+  "combat": {
+    "outcome": "won",
+    "baseHp": 7
+  },
+  "rewards": [
+    {
+      "kind": "learning_first",
+      "amount": 80
+    },
+    {
+      "kind": "combat_first",
+      "amount": 20
+    }
+  ],
+  "balance": 135,
+  "contest": null
+}
