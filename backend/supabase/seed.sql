@@ -1,0 +1,1 @@
+-- Test fixtures live in rollback-only pgTAP transactions.
