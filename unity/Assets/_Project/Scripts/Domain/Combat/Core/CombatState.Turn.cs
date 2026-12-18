@@ -41,6 +41,11 @@ namespace DaoTriThuc.Domain.Combat.Core
         private EnemyTarget ChooseEnemyTarget(CombatEnemy enemy, out GridCell? route)
         {
             route = null;
+            if (enemy.Type.Id == "flyer")
+            {
+                return new EnemyTarget(TownHall: true);
+            }
+
             PositionMm position = enemy.Position;
             CombatRobot? robot = NearestRobot(position, enemy.Type.AggroMm);
             if (robot is not null)
@@ -199,7 +204,14 @@ namespace DaoTriThuc.Domain.Combat.Core
                 }
             }
 
-            _mobileUnits.AddRange(_enemies);
+            // Ground separation must not deflect a flight or push units below it.
+            foreach (CombatEnemy enemy in _enemies)
+            {
+                if (enemy.Type.Id != "flyer")
+                {
+                    _mobileUnits.Add(enemy);
+                }
+            }
         }
 
         private CombatEnemy? ChooseDefenderTarget(PositionMm position, AttackConfig attack, PositionMm? rally = null, long leashSquared = 0)

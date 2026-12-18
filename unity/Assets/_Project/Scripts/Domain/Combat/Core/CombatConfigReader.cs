@@ -41,9 +41,15 @@ namespace DaoTriThuc.Domain.Combat.Core
             }
 
             if (enemies.Select(item => item.Code).Distinct().Count() != enemies.Count ||
-                enemies.Any(item => item.Enabled == (item.Id == "flyer")))
+                enemies.Any(item => !item.Enabled && item.Id != "flyer"))
             {
-                throw root.Get("enemies").Error("requires unique codes and only flyer disabled");
+                throw root.Get("enemies").Error("requires unique codes and enabled ground enemies");
+            }
+
+            if (towers.Any(item => item.Attack.CanHitFlyer != (item.Id == "bolt_tower")) ||
+                squadTypes.Any(item => item.Attack.CanHitFlyer != (item.Id == "archer_squad")))
+            {
+                throw root.Error("only bolt_tower and archer_squad must have canHitFlyer");
             }
 
             ValidateWaves(root.Get("waves"), waves, enemies, layouts);

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "configVersion": "1.1.0",
+  "configVersion": "1.2.0",
   "cases": [
     {
       "id": "thresholds-rounding-and-perimeter",
