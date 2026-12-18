@@ -166,32 +166,6 @@ namespace DaoTriThuc.Infrastructure.Mock
             return Array.AsReadOnly(cell.ToArray());
         }
 
-        private static bool IslandRequestsMatch(IslandCommandRequest saved, IslandCommandRequest current)
-        {
-            var oldCommand = saved.Command;
-            var command = current.Command;
-            return saved.ExpectedVersion == current.ExpectedVersion && saved.IdempotencyKey == current.IdempotencyKey &&
-                (oldCommand with { Cell = command.Cell, Placements = command.Placements }) == command &&
-                SameCell(oldCommand.Cell, command.Cell) && SamePlacements();
-
-            bool SamePlacements()
-            {
-                if (oldCommand.Placements == null || command.Placements == null)
-                {
-                    return oldCommand.Placements == command.Placements;
-                }
-
-                return oldCommand.Placements.Count == command.Placements.Count &&
-                    oldCommand.Placements.Zip(command.Placements, (left, right) =>
-                        left.BuildingId == right.BuildingId && left.Rotation == right.Rotation &&
-                        SameCell(left.Cell, right.Cell)).All(equal => equal);
-            }
-        }
-
-        private static bool SameCell(IReadOnlyList<int>? left,
-            IReadOnlyList<int>? right) =>
-            left == null || right == null ? left == right : left.SequenceEqual(right);
-
         private static GetIslandResponse CreateIsland(int slot)
         {
             var buildings = Array.AsReadOnly(new[]

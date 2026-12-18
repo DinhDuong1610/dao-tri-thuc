@@ -2,11 +2,11 @@
   "attemptId": "00000000-0000-4000-8000-000000000040",
   "resumed": false,
   "mode": "mission",
-  "seed": 2918273,
-  "configVersion": "0.1.0",
+  "seed": 3160741461,
+  "configVersion": "1.1.0",
   "layoutId": "standard",
-  "workshopLevel": 1,
-  "baseHp": 10,
+  "workshopLevel": 0,
+  "baseHp": 60,
   "reinforcement": 6,
   "waveCount": 3,
   "passThreshold": 6,
@@ -17,44 +17,35 @@
       "wave": 1,
       "requirements": [
         {
-          "requirementId": "00000000-0000-4000-8000-000000000100",
+          "requirementId": "00000000-0000-4000-8000-000000001000",
           "title": "Phép nhân",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000200",
+            "questionVersionId": "00000000-0000-4000-8000-000000001001",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
+            "prompt": "Lệnh sau in ra giá trị nào?",
             "codeBlock": "print(3 * 2)",
             "options": null
           }
         },
         {
-          "requirementId": "00000000-0000-4000-8000-000000000101",
+          "requirementId": "00000000-0000-4000-8000-000000001004",
           "title": "Phép cộng",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000202",
-            "kind": "singleChoice",
-            "prompt": "Kết quả của 4 + 3 là gì?",
-            "codeBlock": "print(4 + 3)",
-            "options": [
-              {
-                "id": "a",
-                "text": "7"
-              },
-              {
-                "id": "b",
-                "text": "8"
-              }
-            ]
+            "questionVersionId": "00000000-0000-4000-8000-000000001005",
+            "kind": "shortAnswer",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(3 + 2)",
+            "options": null
           }
         },
         {
-          "requirementId": "00000000-0000-4000-8000-000000000102",
-          "title": "So sánh",
+          "requirementId": "00000000-0000-4000-8000-000000001008",
+          "title": "Phép trừ",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000204",
-            "kind": "trueFalse",
-            "prompt": "Biểu thức 5 > 3 có đúng không?",
-            "codeBlock": "print(5 > 3)",
+            "questionVersionId": "00000000-0000-4000-8000-000000001009",
+            "kind": "shortAnswer",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(7 - 2)",
             "options": null
           }
         }
@@ -64,35 +55,35 @@
       "wave": 2,
       "requirements": [
         {
-          "requirementId": "00000000-0000-4000-8000-000000000103",
-          "title": "Phép nhân",
+          "requirementId": "00000000-0000-4000-8000-000000001012",
+          "title": "Phép chia",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000206",
+            "questionVersionId": "00000000-0000-4000-8000-000000001013",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
-            "codeBlock": "print(6 * 2)",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(8 / 2)",
             "options": null
           }
         },
         {
-          "requirementId": "00000000-0000-4000-8000-000000000104",
-          "title": "Phép nhân",
+          "requirementId": "00000000-0000-4000-8000-000000001016",
+          "title": "Chia lấy phần nguyên",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000208",
+            "questionVersionId": "00000000-0000-4000-8000-000000001017",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
-            "codeBlock": "print(7 * 2)",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(7 // 2)",
             "options": null
           }
         },
         {
-          "requirementId": "00000000-0000-4000-8000-000000000105",
-          "title": "Phép nhân",
+          "requirementId": "00000000-0000-4000-8000-000000001020",
+          "title": "Chia lấy phần dư",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000210",
+            "questionVersionId": "00000000-0000-4000-8000-000000001021",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
-            "codeBlock": "print(8 * 2)",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(7 % 3)",
             "options": null
           }
         }
@@ -102,24 +93,24 @@
       "wave": 3,
       "requirements": [
         {
-          "requirementId": "00000000-0000-4000-8000-000000000106",
-          "title": "Phép nhân",
+          "requirementId": "00000000-0000-4000-8000-000000001024",
+          "title": "Lũy thừa",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000212",
+            "questionVersionId": "00000000-0000-4000-8000-000000001025",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
-            "codeBlock": "print(9 * 2)",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(2 ** 3)",
             "options": null
           }
         },
         {
-          "requirementId": "00000000-0000-4000-8000-000000000107",
-          "title": "Phép nhân",
+          "requirementId": "00000000-0000-4000-8000-000000001028",
+          "title": "Thứ tự phép tính",
           "question": {
-            "questionVersionId": "00000000-0000-4000-8000-000000000214",
+            "questionVersionId": "00000000-0000-4000-8000-000000001029",
             "kind": "shortAnswer",
-            "prompt": "Chương trình in ra giá trị nào?",
-            "codeBlock": "print(10 * 2)",
+            "prompt": "Lệnh sau in ra giá trị nào?",
+            "codeBlock": "print(2 + 3 * 4)",
             "options": null
           }
         }
@@ -132,18 +123,19 @@
     "phase": "questions",
     "currentWave": 1,
     "reinforcement": 6,
-    "baseHp": 10,
+    "baseHp": 60,
     "results": [],
     "pendingQuestion": {
-      "requirementId": "00000000-0000-4000-8000-000000000100",
-      "questionVersionId": "00000000-0000-4000-8000-000000000200",
+      "requirementId": "00000000-0000-4000-8000-000000001000",
+      "questionVersionId": "00000000-0000-4000-8000-000000001001",
+      "role": "original",
       "kind": "shortAnswer",
-      "prompt": "Chương trình in ra giá trị nào?",
+      "prompt": "Lệnh sau in ra giá trị nào?",
       "codeBlock": "print(3 * 2)",
-      "options": null,
-      "role": "original"
+      "options": null
     },
-    "units": [],
+    "waves": [],
+    "expectedSeq": 1,
     "learning": {
       "met": 0,
       "threshold": 6,
@@ -152,5 +144,48 @@
     },
     "combatOutcome": "pending",
     "contestClosesAt": null
-  }
+  },
+  "baseHpDisplayMultiplier": 10,
+  "workshopPct": 0,
+  "buildings": [
+    {
+      "id": "00000000-0000-4000-8000-000000000601",
+      "type": "town_hall",
+      "level": 2,
+      "cell": [
+        21,
+        6
+      ],
+      "rotation": 0,
+      "stored": false,
+      "status": "intact",
+      "repairCost": 0
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000602",
+      "type": "barracks",
+      "level": 1,
+      "cell": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "stored": false,
+      "status": "intact",
+      "repairCost": 0
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000603",
+      "type": "storage",
+      "level": 1,
+      "cell": [
+        2,
+        7
+      ],
+      "rotation": 0,
+      "stored": false,
+      "status": "intact",
+      "repairCost": 0
+    }
+  ]
 }
