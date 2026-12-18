@@ -1,0 +1,268 @@
+===== layout=standard strategy=none-direct wave=2 =====
+-- wave 2: ticks=854 (42s) hallHp=0/60 ground enemies=22
+   spawn per point: monster_gate=10, north_landing=6, south_landing=6
+   first cell inside wall ring=10, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9690, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=121
+   enemy hits by target: gate=28, town_hall=30, wall=64
+   structures destroyed: wall-18-13,wall-20-13,wall-7-0,wall-9-0
+   path from [1,3] (id 78): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5 16,6 17,6 18,6 19,6 20,6 21,6 21,7
+   path from [8,0] (id 87): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1 21,1 21,2
+   path from [19,13] (id 96): 19,13 18,13
+===== layout=standard strategy=none-direct wave=3 =====
+-- wave 3: ticks=654 (32s) hallHp=0/60 ground enemies=23
+   spawn per point: monster_gate=11, north_landing=6, south_landing=6
+   first cell inside wall ring=11, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8259, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=254
+   enemy hits by target: building=19, gate=18, town_hall=31, wall=62
+   structures destroyed: wall-17-13,wall-18-13,wall-20-13,wall-7-0,west_gate
+   path from [1,3] (id 78): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5
+   path from [8,0] (id 88): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1
+   path from [19,13] (id 94): 19,13 19,12 19,11 19,10 19,9 19,8 19,7 20,7 21,7
+===== layout=starter-island strategy=none-direct wave=2 =====
+-- wave 2: ticks=854 (42s) hallHp=0/60 ground enemies=22
+   spawn per point: monster_gate=10, north_landing=6, south_landing=6
+   first cell inside wall ring=10, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9744, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=121
+   enemy hits by target: gate=28, town_hall=30, wall=64
+   structures destroyed: wall-18-13,wall-20-13,wall-7-0,wall-9-0
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3 19,3 20,3 21,3 21,4 21,5 21,6 21,7
+   path from [8,0] (id 79): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1 21,1 21,2
+   path from [19,13] (id 88): 19,13 18,13
+===== layout=starter-island strategy=none-direct wave=3 =====
+-- wave 3: ticks=648 (32s) hallHp=0/60 ground enemies=23
+   spawn per point: monster_gate=11, north_landing=6, south_landing=6
+   first cell inside wall ring=11, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8229, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=252
+   enemy hits by target: gate=18, town_hall=30, wall=60
+   structures destroyed: wall-17-13,wall-18-13,wall-20-13,wall-7-0,west_gate
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3
+   path from [8,0] (id 80): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1
+   path from [19,13] (id 86): 19,13 19,12 19,11 19,10 19,9 19,8 19,7 20,7 21,7
+===== layout=typical-island strategy=none-direct wave=2 =====
+-- wave 2: ticks=882 (44s) hallHp=0/60 ground enemies=22
+   spawn per point: monster_gate=10, north_landing=6, south_landing=6
+   first cell inside wall ring=10, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9731, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=204; enemy-ticks inside 4x4m hall model square=94
+   enemy hits by target: building=5, gate=29, town_hall=30, wall=66
+   structures destroyed: wall-18-13,wall-20-13,wall-7-0,wall-9-0
+   path from [1,3] (id 82): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5 17,5 18,5
+   path from [8,0] (id 91): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1 21,1 21,2 21,3
+   path from [19,13] (id 100): 19,13 18,13
+===== layout=typical-island strategy=none-direct wave=3 =====
+-- wave 3: ticks=675 (33s) hallHp=0/60 ground enemies=23
+   spawn per point: monster_gate=11, north_landing=6, south_landing=6
+   first cell inside wall ring=11, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8491, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=72; enemy-ticks inside 4x4m hall model square=242
+   enemy hits by target: building=11, gate=18, town_hall=30, wall=64
+   structures destroyed: wall-17-13,wall-18-13,wall-20-13,wall-7-0,wall-9-0,west_gate
+   path from [1,3] (id 82): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5 17,5
+   path from [8,0] (id 92): 8,0 8,1 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1
+   path from [19,13] (id 98): 19,13 19,12 19,11 20,11 20,10 20,9 20,8 20,7 21,7
+===== layout=dock-on-landing+house-on-rally3 strategy=none-direct wave=2 =====
+-- wave 2: ticks=850 (42s) hallHp=0/60 ground enemies=22
+   spawn per point: monster_gate=10, north_landing=6, south_landing=6
+   first cell inside wall ring=10, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9656, in live blocked cell=384 (wall/gate 0), enemies ever inside blocked=6, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=159
+   enemy hits by target: building=25, gate=28, town_hall=30, wall=35
+   structures destroyed: d1,wall-18-13,wall-20-13,wall-7-0
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3 19,3 20,3 21,3 21,4 21,5 21,6 21,7
+   path from [8,0] (id 79): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1
+   path from [19,13] (id 88): 19,13 18,13
+===== layout=dock-on-landing+house-on-rally3 strategy=none-direct wave=3 =====
+-- wave 3: ticks=647 (32s) hallHp=0/60 ground enemies=23
+   spawn per point: monster_gate=11, north_landing=6, south_landing=6
+   first cell inside wall ring=11, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8206, in live blocked cell=360 (wall/gate 0), enemies ever inside blocked=6, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=251
+   enemy hits by target: building=22, gate=18, town_hall=30, wall=39
+   structures destroyed: d1,wall-17-13,wall-18-13,wall-20-13,wall-7-0,west_gate
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3
+   path from [8,0] (id 80): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1
+   path from [19,13] (id 86): 19,13 19,12 19,11 19,10 19,9 19,8 19,7 20,7 21,7
+===== layout=standard strategy=none seed=42 met=8 =====
+-- wave 1: ticks=947 (47s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8576, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=555
+   enemy hits by target: building=12, town_hall=30, wall=56
+   structures destroyed: wall-9-0
+   path from [1,3] (id 78): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5 16,6 17,6 18,6 19,6 20,6 21,6 21,7
+   path from [8,0] (id 86): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1
+   path from [19,13] (id 92): 19,13 19,12 19,11
+===== layout=standard strategy=mixed seed=42 met=8 =====
+-- wave 1: ticks=1430 (71s) hallHp=58/60 ground enemies=19
+   spawn per point: monster_gate=8, north_landing=5, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=11; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4074, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=18
+   enemy hits by target: town_hall=1, wall=58
+   structures destroyed: wall-7-0,wall-9-0
+   robots: robot-ticks=5720, moving ticks=1230 (21%), max dist from rally mm: 30397,30362,30359,30337, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=16693mm, ticks with enemy within leash=0/1138
+-- wave 2: ticks=1438 (71s) hallHp=58/60 ground enemies=24
+   spawn per point: monster_gate=10, north_landing=2, south_landing=12
+   first cell inside wall ring=10, on ring line (gap)=14; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4872, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=0
+   enemy hits by target: gate=33, wall=27
+   structures destroyed: wall-10-0,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=5752, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=17540mm, ticks with enemy within leash=0/1316
+-- wave 3: ticks=1260 (63s) hallHp=58/60 ground enemies=32
+   spawn per point: monster_gate=12, north_landing=8, south_landing=12
+   first cell inside wall ring=12, on ring line (gap)=20; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9173, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=12
+   enemy hits by target: robot=1, wall=5
+   structures destroyed: wall-10-0,wall-18-13,wall-20-13,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=5040, moving ticks=44 (0%), max dist from rally mm: 312,247,72,36, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=13514mm, ticks with enemy within leash=193/1259
+===== layout=standard strategy=squads seed=42 met=8 =====
+-- wave 1: ticks=1209 (60s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=6177, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=548
+   enemy hits by target: town_hall=31, wall=86
+   structures destroyed: wall-18-13,wall-7-0,wall-9-0
+   robots: robot-ticks=8463, moving ticks=1658 (19%), max dist from rally mm: 30430,30376,30373,30351,7091,7068,7055, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=12927mm, ticks with enemy within leash=426/2400
+===== layout=starter-island strategy=none seed=42 met=8 =====
+-- wave 1: ticks=941 (47s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8580, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=554
+   enemy hits by target: town_hall=30, wall=55
+   structures destroyed: wall-9-0
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3 19,3 20,3 21,3 21,4 21,5 21,6 21,7
+   path from [8,0] (id 78): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1
+   path from [19,13] (id 84): 19,13 19,12
+===== layout=starter-island strategy=mixed seed=42 met=8 =====
+-- wave 1: ticks=1636 (81s) hallHp=48/60 ground enemies=19
+   spawn per point: monster_gate=8, north_landing=5, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=11; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4971, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=148
+   enemy hits by target: town_hall=6, wall=58
+   structures destroyed: wall-7-0,wall-9-0
+   robots: robot-ticks=6544, moving ticks=1309 (20%), max dist from rally mm: 32245,32209,32207,32185, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=15065mm, ticks with enemy within leash=0/1344
+-- wave 2: ticks=1438 (71s) hallHp=48/60 ground enemies=24
+   spawn per point: monster_gate=10, north_landing=2, south_landing=12
+   first cell inside wall ring=10, on ring line (gap)=14; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4966, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=0
+   enemy hits by target: gate=33, wall=27
+   structures destroyed: wall-10-0,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=5752, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=17087mm, ticks with enemy within leash=0/1316
+-- wave 3: ticks=1081 (54s) hallHp=44/60 ground enemies=32
+   spawn per point: monster_gate=12, north_landing=8, south_landing=12
+   first cell inside wall ring=12, on ring line (gap)=20; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8216, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=44
+   enemy hits by target: town_hall=1, wall=5
+   structures destroyed: wall-10-0,wall-18-13,wall-20-13,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=4324, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=14790mm, ticks with enemy within leash=29/1080
+===== layout=starter-island strategy=squads seed=42 met=8 =====
+-- wave 1: ticks=1144 (57s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=6032, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=519
+   enemy hits by target: town_hall=30, wall=83
+   structures destroyed: wall-18-13,wall-7-0,wall-9-0
+   robots: robot-ticks=8008, moving ticks=1752 (21%), max dist from rally mm: 32278,32223,32240,32198,8823,8797,8786, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=13128mm, ticks with enemy within leash=368/2270
+===== layout=typical-island strategy=none seed=42 met=8 =====
+-- wave 1: ticks=1144 (57s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=10404, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=225; enemy-ticks inside 4x4m hall model square=519
+   enemy hits by target: building=22, town_hall=30, wall=83
+   structures destroyed: wall-18-13,wall-7-0,wall-9-0
+   path from [1,3] (id 82): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 11,4 11,5 12,5 13,5 14,5 15,5 16,5 17,5 18,5
+   path from [8,0] (id 90): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1 19,1 20,1
+   path from [19,13] (id 96): 19,13 19,12 19,11 20,11 20,10 20,9 20,8 20,7 21,7
+===== layout=typical-island strategy=mixed seed=42 met=8 =====
+-- wave 1: ticks=1636 (81s) hallHp=48/60 ground enemies=19
+   spawn per point: monster_gate=8, north_landing=5, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=11; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4971, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=148
+   enemy hits by target: town_hall=6, wall=58
+   structures destroyed: wall-7-0,wall-9-0
+   robots: robot-ticks=6544, moving ticks=1135 (17%), max dist from rally mm: 28007,27958,27972,27949, robot-ticks in blocked cell=162; avg nearest ground enemy to rally=15066mm, ticks with enemy within leash=0/1344
+-- wave 2: ticks=1438 (71s) hallHp=48/60 ground enemies=24
+   spawn per point: monster_gate=10, north_landing=2, south_landing=12
+   first cell inside wall ring=10, on ring line (gap)=14; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4966, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=0
+   enemy hits by target: gate=33, wall=27
+   structures destroyed: wall-10-0,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=5752, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=17087mm, ticks with enemy within leash=0/1316
+-- wave 3: ticks=1255 (62s) hallHp=44/60 ground enemies=32
+   spawn per point: monster_gate=12, north_landing=8, south_landing=12
+   first cell inside wall ring=12, on ring line (gap)=20; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9839, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=141; enemy-ticks inside 4x4m hall model square=46
+   enemy hits by target: tower=5, town_hall=1, wall=5
+   structures destroyed: wall-10-0,wall-18-13,wall-20-13,wall-7-0,wall-9-0,west_gate
+   robots: robot-ticks=5020, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=0; avg nearest ground enemy to rally=13318mm, ticks with enemy within leash=209/1254
+===== layout=typical-island strategy=squads seed=42 met=8 =====
+-- wave 1: ticks=1144 (57s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=6037, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=518
+   enemy hits by target: town_hall=30, wall=83
+   structures destroyed: wall-18-13,wall-7-0,wall-9-0
+   robots: robot-ticks=8008, moving ticks=1663 (20%), max dist from rally mm: 28010,27960,27975,27951,11523,11494,11515, robot-ticks in blocked cell=185; avg nearest ground enemy to rally=13221mm, ticks with enemy within leash=270/2270
+===== layout=dock-on-landing+house-on-rally3 strategy=none seed=42 met=8 =====
+-- wave 1: ticks=962 (48s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=9000, in live blocked cell=480 (wall/gate 0), enemies ever inside blocked=6, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=580
+   enemy hits by target: building=32, town_hall=30, wall=31
+   structures destroyed: d1
+   path from [1,3] (id 70): 1,3 2,3 3,3 4,3 5,3 6,3 7,3 8,3 9,3 10,3 11,3 12,3 13,3 14,3 15,3 16,3 17,3 18,3 19,3 20,3 21,3 21,4 21,5 21,6 21,7
+   path from [8,0] (id 78): 8,0 9,0 9,1 10,1 11,1 12,1 13,1 14,1 15,1 16,1 17,1 18,1
+   path from [19,13] (id 84): 19,13 19,12 19,11
+===== layout=dock-on-landing+house-on-rally3 strategy=mixed seed=42 met=8 =====
+-- wave 1: ticks=1738 (86s) hallHp=52/60 ground enemies=19
+   spawn per point: monster_gate=8, north_landing=5, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=11; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4778, in live blocked cell=480 (wall/gate 0), enemies ever inside blocked=6, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=108
+   enemy hits by target: building=32, town_hall=4, wall=28
+   structures destroyed: d1,wall-7-0
+   robots: robot-ticks=6952, moving ticks=1309 (18%), max dist from rally mm: 32245,32209,32207,32185, robot-ticks in blocked cell=5693; avg nearest ground enemy to rally=15932mm, ticks with enemy within leash=0/1446
+-- wave 2: ticks=1438 (71s) hallHp=52/60 ground enemies=24
+   spawn per point: monster_gate=10, north_landing=2, south_landing=12
+   first cell inside wall ring=10, on ring line (gap)=14; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=4966, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=0
+   enemy hits by target: gate=33, wall=27
+   structures destroyed: d1,wall-10-0,wall-7-0,west_gate
+   robots: robot-ticks=5752, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=5752; avg nearest ground enemy to rally=17087mm, ticks with enemy within leash=0/1316
+-- wave 3: ticks=1082 (54s) hallHp=48/60 ground enemies=32
+   spawn per point: monster_gate=12, north_landing=8, south_landing=12
+   first cell inside wall ring=12, on ring line (gap)=20; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=8237, in live blocked cell=0 (wall/gate 0), enemies ever inside blocked=0, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=44
+   enemy hits by target: town_hall=1, wall=11
+   structures destroyed: d1,wall-10-0,wall-18-13,wall-20-13,wall-7-0,west_gate
+   robots: robot-ticks=4328, moving ticks=0 (0%), max dist from rally mm: 36,26,12,26, robot-ticks in blocked cell=4328; avg nearest ground enemy to rally=14805mm, ticks with enemy within leash=23/1081
+===== layout=dock-on-landing+house-on-rally3 strategy=squads seed=42 met=8 =====
+-- wave 1: ticks=1179 (58s) hallHp=0/60 ground enemies=20
+   spawn per point: monster_gate=8, north_landing=6, south_landing=6
+   first cell inside wall ring=8, on ring line (gap)=12; distinct first cells: [1,3] [8,0] [19,13]
+   enemy-ticks=6452, in live blocked cell=480 (wall/gate 0), enemies ever inside blocked=6, diagonal cell changes=0, corner-cuts past live blocker=0
+   enemy-ticks within 1m of a tower pedestal centre=0; enemy-ticks inside 4x4m hall model square=528
+   enemy hits by target: building=32, town_hall=30, wall=61
+   structures destroyed: d1,wall-18-13,wall-7-0
+   robots: robot-ticks=8253, moving ticks=1752 (21%), max dist from rally mm: 32278,32223,32240,32198,8823,8797,8786, robot-ticks in blocked cell=3456; avg nearest ground enemy to rally=13266mm, ticks with enemy within leash=378/2340
