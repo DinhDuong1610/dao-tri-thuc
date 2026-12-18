@@ -16,7 +16,7 @@ namespace DaoTriThuc.Presentation.App
     public sealed partial class GameApp
     {
         GameObject models;
-        readonly List<(VisualElement label, Transform anchor)> tags = new();
+        readonly List<(IslandBuilding building, Transform anchor)> tags = new();
         Camera WorldCamera => Stage ? Stage.ViewCamera : Camera.main;
         public GetIslandResponse Home => home;
 
@@ -67,40 +67,14 @@ namespace DaoTriThuc.Presentation.App
                     Overlay("Smoke", Vector3.up * (b.Status == "ruined" ? 2.5f : 1.4f));
                 }
                 if (data == null) continue;
-                string caption = Title(b.Type) + " · " + b.Level +
-                    (b.Status == "intact" ? "" : " · " + vi["repair.state." + b.Status]);
-                VisualElement label;
-                if (mine) label = Choice(page, caption, () => { if (overlay == null) UpgradePanel(b); });
-                else
+                tags.Add((b, model.transform));
+                if (mine && b.Type == "town_hall")
                 {
-                    label = new Label(caption) { pickingMode = PickingMode.Ignore };
-                    label.style.backgroundColor = new Color(.04f, .27f, .38f, .96f);
-                    label.style.color = Color.white;
-                    label.style.paddingLeft = label.style.paddingRight = 8;
-                    label.style.unityTextAlign = TextAnchor.MiddleCenter;
-                    page.Add(label);
+                    hallTarget = new VisualElement { name = "town-hall-tag", pickingMode = PickingMode.Ignore };
+                    hallTarget.style.position = Position.Absolute;
+                    hallTarget.style.width = hallTarget.style.height = 96;
+                    page.Add(hallTarget);
                 }
-                if (b.Type == "town_hall") label.name = "town-hall-tag";
-                if (b.Status != "intact") label.style.backgroundColor = new Color(.67f, .23f, .09f);
-                label.style.position = Position.Absolute;
-                label.style.fontSize = 14;
-                label.style.minHeight = 28;
-                tags.Add((label, model.transform));
-            }
-        }
-
-        void LateUpdate()
-        {
-            if (tags.Count == 0 || !WorldCamera) return;
-            foreach (var (label, anchor) in tags)
-            {
-                var world = anchor.position + Vector3.up * 1.2f;
-                var v = WorldCamera.WorldToViewportPoint(world);
-                label.style.display = v.z > 0 && v.x >= 0 && v.x <= 1 && v.y >= 0 && v.y <= 1
-                    ? DisplayStyle.Flex : DisplayStyle.None;
-                var point = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, world, WorldCamera);
-                label.style.left = point.x - label.layout.width / 2;
-                label.style.top = point.y;
             }
         }
 
@@ -144,7 +118,7 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "btn-menu-missions", GoMissions);
             Show(page, "btn-menu-contest", contestAvailable);
             Bind(page, "btn-menu-contest", () => Run(Contest));
-            Bind(page, "btn-menu-build", () => BuildPanel(null));
+            Bind(page, "btn-menu-build", () => BuildPanel());
             DrawIsland(home, true);
         }
 
@@ -160,16 +134,28 @@ namespace DaoTriThuc.Presentation.App
             var request = new IslandCommandRequest(Key(), home.LayoutVersion, command);
             Run(async () =>
             {
+                var before = home;
                 home = HomeAfterCommand(await api.IslandCommandAsync(request, Token));
                 if (next != null) await next();
-                else RenderHome();
+                else
+                {
+                    RenderHome();
+                    if (command.Kind is "upgrade" or "build")
+                    {
+                        var changed = tags.FirstOrDefault(t => command.Kind == "upgrade"
+                            ? t.building.Id == command.BuildingId
+                            : !before.Buildings.Any(old => old.Id == t.building.Id));
+                        if (changed.anchor && !options.reducedMotion)
+                            StartCoroutine(BuildFeedback(changed.anchor, before.Balance.Value - home.Balance.Value));
+                    }
+                }
             });
         }
 
         public static string BuildStatus(int owned, int limit, bool prerequisites, int balance, int price) =>
             owned >= limit ? "limit" : !prerequisites ? "locked" : balance < price ? "short" : "ready";
 
-        static void AddBuildingIcon(Button card, string type)
+        static void AddBuildingIcon(VisualElement card, string type)
         {
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("build-icon");
@@ -187,140 +173,71 @@ namespace DaoTriThuc.Presentation.App
             card.Add(icon);
         }
 
-        void BuildPanel(IslandBuilding moving, string initialType = "workshop")
+        void BuildPanel()
         {
+            ClearInteraction();
             var panel = Open("PNL-BUILD");
             FrameGrid(true);
             Bind(panel, "btn-close", Close);
             Bind(panel, "btn-cancel-build", Close);
+            Set(panel, "lbl-preview-status", vi["place.catalog"]);
+            panel.Q(className: "pnl-build__cost-box").style.display = DisplayStyle.None;
+            Show(panel, "btn-rotate", false);
+            Show(panel, "btn-confirm-build", false);
+            Need<Button>(panel, "btn-confirm-build").SetEnabled(false);
             var list = Empty(panel, "list-catalog");
-            var marker = new Label { pickingMode = PickingMode.Ignore };
-            marker.style.position = Position.Absolute;
-            marker.style.fontSize = 18;
-            marker.style.color = Color.white;
-            marker.style.paddingLeft = marker.style.paddingRight = 8;
-            marker.style.paddingTop = marker.style.paddingBottom = 6;
-            panel.Insert(0, marker);
-            var snapshot = Snapshot();
-            int x = moving?.Cell?[0] ?? 4, y = moving?.Cell?[1] ?? 1, rotation = moving?.Rotation ?? 0;
-            string type = moving?.Type ?? initialType;
-            Command command = null;
-            var confirm = Bind(panel, "btn-confirm-build", () => SendIsland(command));
-            var cards = new Dictionary<string, Button>();
-            void PreviewCell()
+            foreach (var b in home.Buildings.Where(b => b.Stored))
             {
-                var cell = new GridCell(x, y);
-                var pair = new[] { x, y };
-                DaoTriThuc.Domain.Island.IslandCommand preview;
-                if (moving == null)
-                {
-                    preview = new Build("preview", type, cell, rotation);
-                    command = new("build", type, pair, rotation);
-                }
-                else if (moving.Stored)
-                {
-                    preview = new PlaceStored(new Placement(moving.Id, cell, rotation));
-                    command = new("place_stored", Cell: pair, Rotation: rotation, BuildingId: moving.Id);
-                }
-                else
-                {
-                    var placements = home.Buildings.Where(b => !b.Stored).Select(b => b.Id == moving.Id
-                        ? new BuildingPlacement(b.Id, pair, rotation) : new BuildingPlacement(b.Id, b.Cell, b.Rotation)).ToArray();
-                    preview = new SaveLayout(placements.Select(p => new Placement(p.BuildingId,
-                        new GridCell(p.Cell[0], p.Cell[1]), p.Rotation)).ToArray());
-                    command = new("save_layout", Placements: placements);
-                }
-                var result = rules.Preview(snapshot, new Wallet(home.Balance.Value), home.LayoutVersion, preview);
-                var position = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel,
-                    CombatView.Point(rules.Grid.Center(cell)), WorldCamera);
-                marker.style.left = position.x - 50;
-                marker.style.top = position.y - 16;
-                marker.style.backgroundColor = result.Valid ? new Color(.02f, .45f, .25f) : new Color(.72f, .16f, .12f);
-                marker.text = (result.Valid ? "Đặt được" : "Bị chặn") + $" · {rotation * 90}°";
-                var hint = Need<Label>(panel, "lbl-preview-status");
-                string error = result.Error == "MISSING_PREREQUISITE" && result.Reason == "dock"
-                    ? string.Format(vi["build.adjacent"], Title("dock")) : null;
-                hint.text = $"Xem trước · {Title(type)} ({x}, {y}) · {90 * rotation}°\n" +
-                    (result.Valid ? "Có thể đặt" : error ?? Message(result.Error));
-                hint.style.whiteSpace = WhiteSpace.Normal;
-                hint.style.color = result.Valid ? new Color(.12f, .85f, .44f) : new Color(1, .38f, .28f);
-                Set(panel, "lbl-cost", result.Valid ? $"Chi phí {result.Cost}" : "Chưa thể đặt");
-                Set(panel, "lbl-balance-after", result.Valid ? $"Còn lại {home.Balance - result.Cost}" : "");
-                confirm.SetEnabled(result.Valid);
-                foreach (var card in cards)
-                    card.Value.EnableInClassList("build-selected", card.Key == type);
+                var stored = Choice(list, "", () => BeginPlacement(b.Type, b));
+                stored.AddToClassList("build-card");
+                AddBuildingIcon(stored, b.Type);
+                stored.Add(new Label("Đặt lại · " + Title(b.Type)) { pickingMode = PickingMode.Ignore });
             }
-            void Move(int dx, int dy)
+            int hall = home.Buildings.Single(b => b.Type == "town_hall").Level;
+            foreach (var group in rules.Catalog.Values.Where(t => t.Category != "essential").GroupBy(t => t.Category))
             {
-                x = Mathf.Clamp(x + dx, 0, rules.Grid.Columns - 1);
-                y = Mathf.Clamp(y + dy, 0, rules.Grid.Rows - 1);
-                PreviewCell();
-            }
-            var arrows = new VisualElement();
-            arrows.style.flexDirection = FlexDirection.Row;
-            list.parent.Insert(list.parent.IndexOf(list), arrows);
-            Choice(arrows, "←", () => Move(-1, 0));
-            Choice(arrows, "→", () => Move(1, 0));
-            Choice(arrows, "↑", () => Move(0, 1));
-            Choice(arrows, "↓", () => Move(0, -1));
-            Bind(panel, "btn-rotate", () => { rotation = (rotation + 1) % 4; PreviewCell(); });
-            if (moving == null)
-            {
-                foreach (var b in home.Buildings.Where(b => b.Stored))
+                var heading = new Label(vi["build.category." + group.Key]);
+                heading.AddToClassList("build-heading");
+                list.Add(heading);
+                foreach (var entry in group)
                 {
-                    var stored = Choice(list, "", () => BuildPanel(b));
-                    stored.AddToClassList("build-card");
-                    AddBuildingIcon(stored, b.Type);
-                    stored.Add(new Label("Đặt lại · " + Title(b.Type)) { pickingMode = PickingMode.Ignore });
-                }
-                int hall = home.Buildings.Single(b => b.Type == "town_hall").Level;
-                foreach (var group in rules.Catalog.Values.Where(t => t.Category != "essential").GroupBy(t => t.Category))
-                {
-                    var heading = new Label(vi["build.category." + group.Key]);
-                    heading.AddToClassList("build-heading");
-                    list.Add(heading);
-                    foreach (var entry in group)
+                    int owned = home.Buildings.Count(b => b.Type == entry.Type);
+                    string detail = string.Format(vi["build.price"], entry.Costs[1], owned, entry.Max);
+                    if (entry.RequiresAdjacentBuilding != null)
+                        detail += "\n" + string.Format(vi["build.adjacent"], Title(entry.RequiresAdjacentBuilding));
+                    if (entry.MinTownHallLevel > 1)
+                        detail += "\n" + string.Format(vi["build.hall"], entry.MinTownHallLevel);
+                    if (entry.EdgeOnly) detail += "\n" + vi["build.edge"];
+                    var card = Choice(list, "", () => BeginPlacement(entry.Type));
+                    card.name = "build-" + entry.Type;
+                    card.AddToClassList("build-card");
+                    AddBuildingIcon(card, entry.Type);
+                    bool unlocked = hall >= entry.MinTownHallLevel &&
+                        (entry.RequiresAdjacentBuilding == null ||
+                         home.Buildings.Any(b => !b.Stored && b.Type == entry.RequiresAdjacentBuilding));
+                    int price = entry.Costs[1];
+                    string status = BuildStatus(owned, entry.Max, unlocked, home.Balance.Value, price);
+                    var info = new VisualElement { pickingMode = PickingMode.Ignore };
+                    info.AddToClassList("build-info");
+                    card.Add(info);
+                    var label = new Label(Title(entry.Type) + "\n" + detail) { pickingMode = PickingMode.Ignore };
+                    label.AddToClassList("build-detail");
+                    info.Add(label);
+                    var badge = new VisualElement { pickingMode = PickingMode.Ignore };
+                    badge.AddToClassList("build-status");
+                    badge.AddToClassList("build-status--" + status);
+                    var symbol = new VisualElement { pickingMode = PickingMode.Ignore };
+                    symbol.AddToClassList("c-icon");
+                    symbol.AddToClassList(status switch
                     {
-                        int owned = home.Buildings.Count(b => b.Type == entry.Type);
-                        string detail = string.Format(vi["build.price"], entry.Costs[1], owned, entry.Max);
-                        if (entry.RequiresAdjacentBuilding != null)
-                            detail += "\n" + string.Format(vi["build.adjacent"], Title(entry.RequiresAdjacentBuilding));
-                        if (entry.MinTownHallLevel > 1)
-                            detail += "\n" + string.Format(vi["build.hall"], entry.MinTownHallLevel);
-                        if (entry.EdgeOnly) detail += "\n" + vi["build.edge"];
-                        var card = Choice(list, "", () => { type = entry.Type; PreviewCell(); });
-                        cards.Add(entry.Type, card);
-                        card.name = "build-" + entry.Type;
-                        card.AddToClassList("build-card");
-                        AddBuildingIcon(card, entry.Type);
-                        bool unlocked = hall >= entry.MinTownHallLevel &&
-                            (entry.RequiresAdjacentBuilding == null ||
-                             home.Buildings.Any(b => !b.Stored && b.Type == entry.RequiresAdjacentBuilding));
-                        int price = entry.Costs[1];
-                        string status = BuildStatus(owned, entry.Max, unlocked, home.Balance.Value, price);
-                        var info = new VisualElement { pickingMode = PickingMode.Ignore };
-                        info.AddToClassList("build-info");
-                        card.Add(info);
-                        var label = new Label(Title(entry.Type) + "\n" + detail) { pickingMode = PickingMode.Ignore };
-                        label.AddToClassList("build-detail");
-                        info.Add(label);
-                        var badge = new VisualElement { pickingMode = PickingMode.Ignore };
-                        badge.AddToClassList("build-status");
-                        badge.AddToClassList("build-status--" + status);
-                        var symbol = new VisualElement { pickingMode = PickingMode.Ignore };
-                        symbol.AddToClassList("c-icon");
-                        symbol.AddToClassList(status switch
-                        {
-                            "ready" => "ic-check", "short" => "ic-warning", _ => "ic-lock"
-                        });
-                        badge.Add(symbol);
-                        badge.Add(new Label(string.Format(vi["build." + status], price - home.Balance.Value))
-                            { pickingMode = PickingMode.Ignore });
-                        info.Add(badge);
-                    }
+                        "ready" => "ic-check", "short" => "ic-warning", _ => "ic-lock"
+                    });
+                    badge.Add(symbol);
+                    badge.Add(new Label(string.Format(vi["build." + status], price - home.Balance.Value))
+                        { pickingMode = PickingMode.Ignore });
+                    info.Add(badge);
                 }
             }
-            PreviewCell();
         }
 
         void UpgradePanel(IslandBuilding b)
@@ -342,9 +259,6 @@ namespace DaoTriThuc.Presentation.App
             Set(panel, "lbl-repair-btn", "Sửa · " + b.RepairCost);
             Bind(panel, "btn-repair-building", () => RepairOne(b.Id));
             Bind(panel, "btn-upgrade", () => SendIsland(new("upgrade", BuildingId: b.Id))).SetEnabled(result.Valid);
-            var host = Need<VisualElement>(panel, "panel-upgrade");
-            if (rules.Catalog[b.Type].Movable) Choice(host, "Di chuyển / Xoay", () => BuildPanel(b));
-            if (rules.Catalog[b.Type].Storable) Choice(host, "Cất", () => SendIsland(new("store", BuildingId: b.Id)));
         }
 
         public void RepairOne(string id) => SendIsland(new("repair", BuildingId: id));

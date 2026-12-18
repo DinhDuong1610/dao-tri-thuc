@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Domain.Combat.Map;
 using DaoTriThuc.Presentation.Combat;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -246,7 +247,7 @@ namespace DaoTriThuc.Presentation.App
             if (tags.Count != home.Buildings.Count(b => !b.Stored))
                 throw new InvalidOperationException("Missing island model");
             yield return Frame("Island");
-            BuildPanel(null, "dock_grand");
+            BuildPanel();
             yield return null;
             BuildCatalogVerified = !Need<Button>(overlay, "btn-confirm-build").enabledSelf &&
                 BuildingModels.PortraitTypes.All(type =>
@@ -373,7 +374,40 @@ namespace DaoTriThuc.Presentation.App
                 GoHome();
                 Expect("SCR-ISLAND");
                 yield return Frame("IslandGroupB");
-                BuildPanel(null, "dock_grand");
+                var library = tags.Single(t => t.building.Type == "library");
+                var pointer = WorldCamera.WorldToScreenPoint(library.anchor.position + Vector3.up * .5f);
+                if (IslandUiBlocks(pointer)) throw new InvalidOperationException("UI blocks library");
+                var ray = WorldCamera.ScreenPointToRay(pointer);
+                if (Hit(ray) != library.building) throw new InvalidOperationException("Library ray missed");
+                Highlight(library.building, false);
+                yield return Frame("Hover");
+                selected = library.building;
+                Highlight(selected, true);
+                yield return Frame("Selected");
+                BeginPlacement(selected.Type, selected, true);
+                placement.Preview(new GridCell(9, 6), 0);
+                RefreshPreview();
+                if (!placement.Result.Valid) throw new InvalidOperationException("Invalid drag: " + verdict.text);
+                yield return Frame("DragValid");
+                placement.Preview(new GridCell(21, 6), 1);
+                RefreshPreview();
+                if (placement.Result.Valid) throw new InvalidOperationException("Town hall overlap accepted");
+                yield return Frame("DragInvalid");
+                ClearInteraction();
+                if (!library.anchor.gameObject.activeSelf) throw new InvalidOperationException("Cancel lost model");
+                BeginPlacement("tree");
+                placement.Preview(new GridCell(10, 5), 0);
+                RefreshPreview();
+                if (!placement.Result.Valid) throw new InvalidOperationException("Invalid build: " + verdict.text);
+                yield return Frame("PlaceNew");
+                int version = home.LayoutVersion;
+                DropBuilding();
+                DropBuilding();
+                yield return new WaitUntil(() => !Busy);
+                if (home.LayoutVersion != version + 1 || !home.Buildings.Any(b => b.Type == "tree"))
+                    throw new InvalidOperationException("Build did not commit exactly once");
+                yield return new WaitForSecondsRealtime(.8f);
+                BuildPanel();
                 yield return null;
                 Need<ScrollView>(overlay, "list-catalog").ScrollTo(Need<Button>(overlay, "build-dock_grand"));
                 yield return Frame("BuildGroupB");

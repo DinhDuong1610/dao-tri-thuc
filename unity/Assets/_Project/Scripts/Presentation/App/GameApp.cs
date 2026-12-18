@@ -202,6 +202,9 @@ namespace DaoTriThuc.Presentation.App
             UnityEngine.Application.logMessageReceived -= AbortCapture;
 #endif
             _ = pilot?.EndSession(quit: true);
+            ClearInteraction();
+            if (hand) Destroy(hand);
+            if (dustTint) Destroy(dustTint);
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -234,6 +237,9 @@ namespace DaoTriThuc.Presentation.App
             refreshDeployment = null;
             paused = false;
             if (models) Destroy(models);
+            ClearInteraction();
+            hallTarget = null;
+            parts.Clear();
             tags.Clear();
             if (ScreenId == "SCR-REGION") RestoreCamera();
             page = Tree(id);

@@ -1980,3 +1980,25 @@
     border-width: var(--border-md);
     border-color: var(--color-highlight);
 }
+
+/* Island model details and placement */
+.building-card, .placement-strip {
+    position: absolute;
+    padding: 16px 20px 20px 20px;
+}
+.building-card { width: 300px; }
+.building-row, .placement-strip { flex-direction: row; align-items: center; }
+.building-card .build-icon { width: 54px; height: 54px; margin-right: 10px; }
+.building-title, .building-money {
+    font-size: 19px;
+    -unity-font-style: bold;
+    color: var(--color-primary);
+    white-space: normal;
+}
+.building-ok { color: var(--color-success-border); }
+.building-error { color: var(--color-error-border); }
+.building-action { flex-grow: 1; font-size: 17px; margin: 4px 2px 0 2px; }
+.placement-strip { align-self: center; bottom: 112px; max-width: 78%; }
+.placement-strip .building-action { margin-left: 16px; flex-shrink: 0; }
+.building-keys { font-size: 16px; color: var(--color-text); }
+.building-money { position: absolute; background-color: var(--color-panel-bg-alpha); padding: 4px 10px; border-radius: 12px; }
