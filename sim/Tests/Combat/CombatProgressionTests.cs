@@ -108,6 +108,7 @@ namespace DaoTriThuc.Tests.Combat
                 Is.EqualTo(20));
             Until(state, () => state.Enemies.Count == 40, maxTicks: 40);
             Assert.That(state.Squads.Sum(squad => squad.Robots.Count(robot => robot.Hp > 0)), Is.EqualTo(20));
+            Assert.That(state.Enemies.Count(enemy => enemy.Type.Id == "flyer"), Is.EqualTo(4));
             string expected = Finish(state).SimHash;
             Assert.That(expected, Does.Match("^[0-9a-f]{64}$"));
 

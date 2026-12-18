@@ -17,7 +17,7 @@ namespace DaoTriThuc.Tests.Combat
         {
             var config = CombatConfig.Parse(CombatFixture.ReadConfig().ToJsonString());
             var rows = Matrix.Generate(config, new uint[] { 42 }, new[] { 0, 3, 6, 8 });
-            Assert.That(rows.Length, Is.EqualTo(96));
+            Assert.That(rows.Length, Is.EqualTo(112));
             Assert.That(rows.Select(r => r.Workshop).Distinct(), Is.EquivalentTo(new[] { 0, 45 }));
             Assert.That(rows.Select(r => r.Level).Distinct(), Is.EquivalentTo(new[] { 1, 2 }));
             var output = new StringWriter();
