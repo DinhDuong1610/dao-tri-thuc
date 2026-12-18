@@ -35,7 +35,7 @@
 
                         <ui:VisualElement class="ovl-settings__btn-row">
                             <ui:Button name="btn-replay-tutorial" class="c-btn c-btn--secondary ovl-settings__half-btn">
-                                <ui:Label text="Xem hướng dẫn" picking-mode="Ignore" />
+                                <ui:Label text="Xem lại hướng dẫn" picking-mode="Ignore" />
                             </ui:Button>
                             <ui:Button name="btn-credits" class="c-btn c-btn--ghost ovl-settings__half-btn">
                                 <ui:Label text="Ghi công" picking-mode="Ignore" />

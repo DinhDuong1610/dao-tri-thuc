@@ -66,6 +66,8 @@ namespace DaoTriThuc.Presentation.App
             finally { Destroy(image); }
         }
 
+        public bool TutorialVerified { get; private set; }
+        public bool VisitVerified { get; private set; }
         public bool Recovered { get; private set; }
         public string RepairedId { get; private set; }
         public int BeforeRepair { get; private set; }
@@ -138,9 +140,54 @@ namespace DaoTriThuc.Presentation.App
             yield return new WaitUntil(() => !Busy && ScreenId == "SCR-LOGIN");
             Latency = 0;
             yield return Frame("Login");
+            preferenceScope = "flow.";
             SignIn("demo", "1234");
             Expect("OVL-ISLAND-NAME");
+            PlayerPrefs.DeleteKey(AccountKey("tutorial"));
+            PlayerPrefs.DeleteKey(AccountKey("deploy"));
             Rename("Đảo Sao");
+            for (int step = 1; step <= 5; step++)
+            {
+                Expect("OVL-TUTORIAL");
+                if (tutorialStep != step || ScreenId != (step == 1 ? "SCR-REGION" : "SCR-ISLAND") ||
+                    Need<Label>(overlay, "lbl-step-title").text != vi[$"tutorial.step{step}.title"] || Seen("tutorial"))
+                    throw new InvalidOperationException("Tutorial step " + step);
+                if (step is 1 or 3)
+                {
+                    if (capturePath != null) yield return new WaitForSecondsRealtime(.15f);
+                    yield return Frame("Tutorial" + step);
+                }
+                AdvanceTutorial();
+            }
+            Expect("SCR-ISLAND");
+            TutorialVerified = Seen("tutorial");
+            if (!TutorialVerified) throw new InvalidOperationException("Missing tutorial flag");
+            Settings();
+            Expect("OVL-SETTINGS");
+            yield return Frame("Settings");
+            Credits();
+            Expect("OVL-CREDITS");
+            if (Need<ScrollView>(overlay, "list-credits").childCount < 3)
+                throw new InvalidOperationException("Missing OFL credits");
+            yield return Frame("Credits");
+            Settings();
+            Replay();
+            Expect("OVL-TUTORIAL");
+            FinishTutorial(true);
+            Expect("SCR-ISLAND");
+            GoRegion();
+            Expect("SCR-REGION");
+            Run(async () =>
+            {
+                var region = await api.GetRegionSnapshotAsync(new(0), Token);
+                await Visit(region.Islands.First(i => i.StudentId != student.Id));
+            });
+            Expect("SCR-VISIT");
+            VisitVerified = page.Query<Button>().ToList().Select(button => button.name).SequenceEqual(new[] { "btn-back" })
+                && page.Q("chip-material") == null && tags.Count > 0;
+            if (!VisitVerified) throw new InvalidOperationException("Invalid public island");
+            yield return Frame("Visit");
+            GoRegion();
             Expect("SCR-REGION");
             yield return Frame("Region");
             GoHome();
@@ -230,8 +277,17 @@ namespace DaoTriThuc.Presentation.App
                 if (home.BuildScore <= 0) throw new InvalidOperationException("Upgrade did not change score");
                 yield return Frame("RegionUpgraded");
                 UnityEngine.Application.logMessageReceived -= AbortCapture;
+                ResetFlowPrefs();
                 UnityEngine.Application.Quit(0);
             }
+            ResetFlowPrefs();
+        }
+
+        void ResetFlowPrefs()
+        {
+            PlayerPrefs.DeleteKey(AccountKey("tutorial"));
+            PlayerPrefs.DeleteKey(AccountKey("deploy"));
+            PlayerPrefs.DeleteKey(OptionsKey);
         }
     }
 }
