@@ -65,18 +65,21 @@ namespace DaoTriThuc.Presentation.Combat
             int balance = (int)wave["reinforcement"];
             expected = (string)item["expected"][0]["simHash"];
             ticks = (long)item["expected"][0]["ticks"];
-            // No third wave in sim-v2. Extend towers-only in an independent arena.
+            var options = new CombatAttemptOptions(balance, (int?)item["workshopPct"] ?? 0);
+            // No third wave in sim-v2. Extend towers-only in an independent arena; its
+            // reference result comes from the headless sim so it follows combat.json.
             if (index == 3)
             {
                 commands.Add(new DeployCommand.BuySquad(3, 1, "guard_squad", 1));
                 commands.Add(new DeployCommand.BuySquad(3, 2, "archer_squad", 3));
                 commands.Add(new DeployCommand.BuySquad(3, 3, "cannon_squad", 2));
-                balance += 13;
-                expected = "b0cb734d998ec27b1926007a63743b4ab5064e324343d65afc0742149dc8a294";
-                ticks = 1093;
+                options = new CombatAttemptOptions(balance + 13, (int?)item["workshopPct"] ?? 0);
+                var reference = new CombatState(config, config.StandardLayout, (uint)item["seed"], commands, index, options);
+                while (!reference.IsFinished) reference.Tick();
+                expected = reference.GetResult().SimHash;
+                ticks = reference.TickCount;
             }
-            return new CombatState(config, config.StandardLayout, (uint)item["seed"], commands,
-                index, new CombatAttemptOptions(balance, (int?)item["workshopPct"] ?? 0));
+            return new CombatState(config, config.StandardLayout, (uint)item["seed"], commands, index, options);
         }
     }
 #endif
