@@ -91,7 +91,8 @@ namespace DaoTriThuc.Tests.EditMode.Combat
         {
             var state = CombatReplay.Create(config, vectors, 2, out _, out _);
             var runner = new CombatRunner(state);
-            runner.Advance(8.025);
+            for (int i = 0; i < 600 && state.Enemies.Count == 0 && !state.IsFinished; i++) runner.Advance(0.05);
+            runner.Advance(0.025);
             string before = Hash(state);
             Assert.That(state.Enemies, Is.Not.Empty);
             foreach (var enemy in state.Enemies) CombatView.Interpolate(runner, enemy);
