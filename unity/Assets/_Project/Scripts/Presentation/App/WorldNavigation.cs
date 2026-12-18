@@ -39,6 +39,7 @@ namespace DaoTriThuc.Presentation.App
             rig.Blocked = () => paused || IsModal(OverlayId) || Busy;
             rig.ReducedMotion = options.reducedMotion;
             rig.OverModel = OverWorldModel;
+            rig.Placing = () => IsPlacingBuilding || IsDraggingBuilding;
             if (ScreenId == "SCR-VISIT" || page.Q("btn-recenter") != null) return;
             var reset = new Button(rig.ResetView) { name = "btn-recenter", text = "Về giữa   F" };
             reset.AddToClassList("c-btn");
@@ -60,6 +61,7 @@ namespace DaoTriThuc.Presentation.App
             rig.ConsumePointer();
             rig.enabled = false;
             rig.OverModel = null;
+            rig.Placing = null;
         }
 
         void AddSign(VisualElement host, RegionIsland row, bool mine, Transform model, Vector3 point, Action visit)
@@ -94,11 +96,7 @@ namespace DaoTriThuc.Presentation.App
         bool OverWorldModel(Ray ray)
         {
             if (signs.Count != 0) return HitIsland(ray) != null;
-            // Check only on button down. T-430 can also claim a drag before LateUpdate.
-            if (models && ScreenId == "SCR-ISLAND")
-                foreach (var renderer in models.GetComponentsInChildren<MeshRenderer>())
-                    if (renderer.enabled && renderer.bounds.IntersectRay(ray)) return true;
-            return false;
+            return ScreenId == "SCR-ISLAND" && Hit(ray) != null;
         }
 
         Sign HitIsland(Ray ray)

@@ -13,14 +13,15 @@ namespace DaoTriThuc.Presentation
         Bounds area;
         Vector3 center, target;
         float distance, desiredDistance, yaw, desiredYaw, fit, side, bottom, aspect;
-        int button = -1, consumed = -1;
+        int button = -1, consumed = -1, groundClickFrame = -1;
         Vector2 previous, pressed, lastClick;
         float clickTime = -1;
         public VisualElement Root;
-        public Func<bool> Blocked;
+        public Func<bool> Blocked, Placing;
         public Func<Ray, bool> OverModel;
         public bool ReducedMotion;
         public bool IsDragging { get; private set; }
+        public bool GroundClicked => groundClickFrame == Time.frameCount;
         public float Distance => distance;
         public float Overview => fit;
         public Vector3 Center => center;
@@ -121,20 +122,14 @@ namespace DaoTriThuc.Presentation
             if (mouse.middleButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame ||
                 mouse.leftButton.wasPressedThisFrame)
             {
-                button = mouse.middleButton.isPressed ? 2 : mouse.rightButton.isPressed ? 1 : 0;
-                if (button == 0 && OverModel?.Invoke(view.ScreenPointToRay(pixel)) == true)
-                {
-                    ConsumePointer();
-                    return;
-                }
-                pressed = previous = pixel;
-                IsDragging = false;
+                BeginDrag(pixel, mouse.middleButton.isPressed ? 2 : mouse.rightButton.isPressed ? 1 : 0);
             }
             if (button < 0) return;
             if (!(button == 2 ? mouse.middleButton : button == 1 ? mouse.rightButton : mouse.leftButton).isPressed)
             {
                 if (button == 0 && !IsDragging)
                 {
+                    groundClickFrame = Time.frameCount;
                     if (Time.unscaledTime - clickTime < .32f && (pixel - lastClick).sqrMagnitude < 36)
                         ResetView();
                     clickTime = Time.unscaledTime;
@@ -143,10 +138,29 @@ namespace DaoTriThuc.Presentation
                 ConsumePointer();
                 return;
             }
+            DragTo(pixel);
+        }
+
+        public void BeginDrag(Vector2 pixel, int mouseButton)
+        {
+            if ((mouseButton != 2 && Placing?.Invoke() == true) ||
+                (mouseButton == 0 && OverModel?.Invoke(view.ScreenPointToRay(pixel)) == true))
+            {
+                ConsumePointer();
+                return;
+            }
+            button = mouseButton;
+            pressed = previous = pixel;
+            IsDragging = false;
+        }
+
+        public void DragTo(Vector2 pixel)
+        {
+            if (button < 0) return;
             IsDragging |= (pixel - pressed).sqrMagnitude > 16;
             if (!IsDragging) return;
             if (button == 1) Rotate((pixel.x - previous.x) * .28f);
-            else Pan(Ground(previous) - Ground(pixel), ui);
+            else Pan(Ground(previous) - Ground(pixel), false);
             previous = pixel;
         }
 
@@ -167,10 +181,11 @@ namespace DaoTriThuc.Presentation
             {
                 if (k.fKey.wasPressedThisFrame) ResetView();
                 Rotate(((k.eKey.isPressed ? 1 : 0) - (k.qKey.isPressed ? 1 : 0)) * 90 * dt);
-                var move = new Vector3((k.dKey.isPressed || k.rightArrowKey.isPressed ? 1 : 0) -
-                    (k.aKey.isPressed || k.leftArrowKey.isPressed ? 1 : 0), 0,
-                    (k.wKey.isPressed || k.upArrowKey.isPressed ? 1 : 0) -
-                    (k.sKey.isPressed || k.downArrowKey.isPressed ? 1 : 0));
+                bool arrows = Placing?.Invoke() != true;
+                var move = new Vector3((k.dKey.isPressed || arrows && k.rightArrowKey.isPressed ? 1 : 0) -
+                    (k.aKey.isPressed || arrows && k.leftArrowKey.isPressed ? 1 : 0), 0,
+                    (k.wKey.isPressed || arrows && k.upArrowKey.isPressed ? 1 : 0) -
+                    (k.sKey.isPressed || arrows && k.downArrowKey.isPressed ? 1 : 0));
                 if (move != Vector3.zero)
                     Pan(Quaternion.Euler(0, yaw, 0) * move.normalized * (distance * dt * .55f),
                         mouse != null && OverUI(mouse.position.ReadValue()));

@@ -23,6 +23,26 @@ namespace DaoTriThuc.Tests.EditMode
         public void TearDown() => Object.DestroyImmediate(camera.gameObject);
 
         [Test]
+        public void LeftDragBelongsToModelOrGroundAtPress()
+        {
+            var bounds = new Bounds(Vector3.zero, Vector3.one * 2);
+            rig.OverModel = ray => bounds.IntersectRay(ray);
+            var model = camera.pixelRect.center;
+            var ground = model + Vector2.right * 120;
+            rig.BeginDrag(model, 0);
+            rig.DragTo(ground);
+            rig.Step(1);
+            Assert.IsFalse(rig.IsDragging);
+            Assert.AreEqual(Vector3.zero, rig.Center);
+
+            rig.BeginDrag(ground, 0);
+            rig.DragTo(model);
+            rig.Step(1);
+            Assert.IsTrue(rig.IsDragging);
+            Assert.AreNotEqual(Vector3.zero, rig.Center);
+        }
+
+        [Test]
         public void LimitsDistanceAndPan()
         {
             rig.Zoom(camera.pixelRect.center, .001f);

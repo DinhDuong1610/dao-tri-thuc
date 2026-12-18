@@ -203,6 +203,9 @@ namespace DaoTriThuc.Presentation.App
 #endif
             ClearCamera();
             _ = pilot?.EndSession(quit: true);
+            ClearInteraction();
+            if (hand) Destroy(hand);
+            if (dustTint) Destroy(dustTint);
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -236,6 +239,9 @@ namespace DaoTriThuc.Presentation.App
             positionPads = null;
             paused = false;
             if (models) Destroy(models);
+            ClearInteraction();
+            hallTarget = null;
+            parts.Clear();
             tags.Clear();
             ClearCamera();
             if (ScreenId == "SCR-REGION") RestoreCamera();
@@ -246,7 +252,7 @@ namespace DaoTriThuc.Presentation.App
 
         void Close()
         {
-            if (OverlayId is "PNL-BUILD" or "PNL-REPAIR") FrameGrid();
+            if (OverlayId is "PNL-BUILD" or "PNL-REPAIR") FocusGrid();
             if (IsModal(OverlayId)) page?.SetEnabled(true);
             if (OverlayId == "OVL-CONFIRM") cancelConfirm = null;
             overlay?.RemoveFromHierarchy();
