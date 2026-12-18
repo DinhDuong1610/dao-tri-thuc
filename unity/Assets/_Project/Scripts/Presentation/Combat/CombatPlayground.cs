@@ -34,7 +34,7 @@ namespace DaoTriThuc.Presentation.Combat
         private Label status, message;
         private int slot = 1, rally = 1, squad = 1;
         private bool running, fast;
-        private float yaw, zoom = 1.12f;
+        private CameraRig rig;
         private string output, expected;
         private long ticks;
         private bool shot, measure;
@@ -57,10 +57,16 @@ namespace DaoTriThuc.Presentation.Combat
             status.style.minWidth = 420;
             hud.Add(status);
             Add(hud, "1× / 2×", () => runner.DoubleSpeed = fast = !fast);
-            Add(hud, "↶", () => yaw = Mathf.Max(-22, yaw - 5));
-            Add(hud, "↷", () => yaw = Mathf.Min(22, yaw + 5));
-            Add(hud, "−", () => zoom = Mathf.Min(1.5f, zoom + .08f));
-            Add(hud, "+", () => zoom = Mathf.Max(.7f, zoom - .08f));
+            rig = CameraRig.Attach(ViewCamera);
+            rig.Root = root;
+            var grid = config.StandardLayout.Grid;
+            var size = new Vector3(grid.WidthMm, 0, grid.HeightMm) * .001f;
+            rig.Focus(new Bounds(size / 2, size + new Vector3(2, 0, 3)));
+            Add(hud, "↶", () => rig.Rotate(-10));
+            Add(hud, "↷", () => rig.Rotate(10));
+            Add(hud, "−", () => rig.Zoom(ViewCamera.pixelRect.center, 1.12f));
+            Add(hud, "+", () => rig.Zoom(ViewCamera.pixelRect.center, .88f));
+            Add(hud, "Về giữa", rig.ResetView);
             message = new Label();
             message.style.color = new Color(1, .86f, .45f);
             hud.Add(message);
@@ -80,7 +86,7 @@ namespace DaoTriThuc.Presentation.Combat
                 QualitySettings.vSyncCount = 0;
                 UnityEngine.Application.targetFrameRate = -1;
                 hud.SetEnabled(false);
-                zoom = 1.23f;
+                rig.ResetView();
                 Replay(measure ? 3 : 1);
             }
             else Deploy(null);
@@ -234,8 +240,6 @@ namespace DaoTriThuc.Presentation.Combat
 
         private void Update()
         {
-            var rotation = Quaternion.Euler(52, 315 + yaw, 0);
-            ViewCamera.transform.SetPositionAndRotation(Focus + rotation * new Vector3(Offset.x - 3f, Offset.y, Offset.z * zoom), rotation);
             if (running)
             {
                 if (measure && State.TickCount > 0) samples.Add(Time.unscaledDeltaTime);

@@ -110,7 +110,7 @@ namespace DaoTriThuc.Presentation.App
                 }
                 if (Stage)
                 {
-                    FrameGrid();
+                    FocusGrid();
                     view = new CombatView(Stage, runner, start.Buildings);
                     ApplyAudio();
                 }

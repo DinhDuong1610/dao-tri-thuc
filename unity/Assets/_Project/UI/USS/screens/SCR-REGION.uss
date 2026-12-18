@@ -158,3 +158,42 @@
     margin-top: var(--space-3);
     background-color: rgba(20, 122, 163, 0.16);
 }
+
+.scr-region .island-sign, .scr-region .island-summary {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    background-color: rgb(109, 58, 35);
+    border-color: rgb(247, 181, 98);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: 9px;
+    color: rgb(255, 247, 214);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.scr-region .island-sign--mine {
+    background-color: rgb(11, 93, 87);
+    border-color: rgb(255, 218, 71);
+    border-width: 3px;
+    border-bottom-width: 5px;
+}
+
+.scr-region .island-sign:hover {
+    background-color: rgb(156, 79, 34);
+    border-color: white;
+}
+
+.island-flag {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.scr-region .island-summary {
+    background-color: rgb(12, 53, 77);
+    border-color: rgb(144, 231, 223);
+    font-size: 14px;
+}

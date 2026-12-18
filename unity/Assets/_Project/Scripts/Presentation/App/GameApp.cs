@@ -201,6 +201,7 @@ namespace DaoTriThuc.Presentation.App
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             UnityEngine.Application.logMessageReceived -= AbortCapture;
 #endif
+            ClearCamera();
             _ = pilot?.EndSession(quit: true);
             ClearInteraction();
             if (hand) Destroy(hand);
@@ -241,6 +242,7 @@ namespace DaoTriThuc.Presentation.App
             hallTarget = null;
             parts.Clear();
             tags.Clear();
+            ClearCamera();
             if (ScreenId == "SCR-REGION") RestoreCamera();
             page = Tree(id);
         }
@@ -249,7 +251,7 @@ namespace DaoTriThuc.Presentation.App
 
         void Close()
         {
-            if (OverlayId == "PNL-BUILD") FrameGrid();
+            if (OverlayId is "PNL-BUILD" or "PNL-REPAIR") FocusGrid();
             if (IsModal(OverlayId)) page?.SetEnabled(true);
             if (OverlayId == "OVL-CONFIRM") cancelConfirm = null;
             overlay?.RemoveFromHierarchy();

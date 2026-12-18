@@ -40,3 +40,15 @@ PM chơi bản Release với server dev và đánh giá: **trải nghiệm quá 
 
 ## 7. Cách CL-1 duyệt
 Mỗi task phải có: ảnh 1920×1080 các trạng thái (hover, chọn, kéo hợp lệ/không hợp lệ, zoom gần/xa, khu vực), **video ngắn hoặc chuỗi ảnh** cho thao tác kéo/camera/thuyền, test EditMode cho logic (snap, hợp lệ, giới hạn camera). CL-1 tự chơi bản build trước khi merge.
+
+## 8. Vòng 2 — rà ảnh toàn bộ màn (subagent CL-1, 19/12), việc tiếp theo
+**P1**
+1. **Kết quả sai cảm xúc**: thua vẫn "HOÀN THÀNH NHIỆM VỤ!", "Nhà chính đã thất thủ" màu xanh. → Tiêu đề/màu theo kết quả (thắng: vàng/xanh; thua: cam, câu động viên + việc nên làm tiếp).
+2. **Khung câu hỏi**: ô trả lời ngắn không placeholder/nhãn/tự focus; 60% panel trống; nút Nộp tắt không lý do; gợi ý chân panel lạc đề. → placeholder "Gõ kết quả, ví dụ 6", tự focus, Enter nộp, code có số dòng + tô màu cú pháp, phản hồi đúng/sai rõ (âm thanh, ⚡ bay về HUD), chân panel "Đúng: +3 ⚡".
+3. **Bố trí khó hiểu**: bệ là nút chữ "Bệ 1–5" không gắn bản đồ. → chọn thẻ tháp → bệ trống trên bản đồ phát sáng + số, nhấp bệ để đặt; 3 bước gợi ý trận đầu; thẻ thiếu ⚡ xám.
+4. **Trận khó đọc**: thiếu thanh máu quái/tháp, thiếu "Quái a/b", Nhà chính bị đánh không có phản hồi. → thanh máu, HUD "Đợt 2/3 · Quái 7/12", Nhà chính nháy đỏ + số trừ bay, banner bắt đầu/kết thúc đợt.
+5. **Đảo không gợi ý bước tiếp**: → badge số nhiệm vụ, nút Nhiệm vụ nhấp nháy khi có việc, mục tiêu gần ("Xây Thư viện: còn thiếu 55"); khu vực khi mọi người 0 điểm: "Chưa ai ghi điểm — làm nhiệm vụ để dẫn đầu!".
+**P2**: 6. Thưởng: làm tối nền, icon thật, vật liệu bay về kho, Preview ghi số thưởng. 7. PNL-BUILD: không báo lỗi trước khi thao tác, bỏ ký tự "←→↑↓", lưới thẻ ảnh lớn gọn. 8. HUD thống nhất ba màn; trận chỉ Đợt · Nhà chính · ⚡, tiêu đề là tên đảo. 9. Bảng sửa: bỏ thanh cuộn thừa, dòng tổng đè viền, nút "Sửa ngay" ở Result. 10. Contest chưa mở: "Mở lúc 14:00", trạng thái rỗng, công thức điểm thành 4 dòng icon. 11. Nhiệm vụ/Preview: làm mờ nền, thẻ có hạn + tiến độ "Đạt 6/8".
+**P3**: 12. Thống nhất tên gọi (Cung thủ, Cận vệ, Tháp nỏ, Nhà chính). 13. Visit: trạng thái rỗng huy hiệu, nút khen. 14. Login/Region có nền cảnh đảo. 15. Tutorial bước 3 xuống dòng xấu.
+
+Phân task: T-433 (P1-1, P1-2, P2-6, P2-11 — câu hỏi, kết quả, thưởng, nhiệm vụ), T-434 (P1-3, P1-4, P2-8 — bố trí và trận; sau T-431/T-432 vì cùng phần trận), T-435 (P1-5, P2-7, P2-9, P2-10, P3 — đảo, contest, tên gọi; sau T-430).

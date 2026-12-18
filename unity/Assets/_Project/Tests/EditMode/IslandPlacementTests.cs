@@ -2,6 +2,7 @@
 using System.Linq;
 using DaoTriThuc.Domain.Combat.Map;
 using DaoTriThuc.Domain.Island;
+using DaoTriThuc.Presentation;
 using DaoTriThuc.Presentation.App;
 using NUnit.Framework;
 using UnityEngine;
@@ -21,6 +22,30 @@ namespace DaoTriThuc.Tests.EditMode
         }
 
         IslandPlacement Move() => new(rules, rules.Starting, 500, "storage", "storage");
+
+        [TestCase(0)]
+        [TestCase(90)]
+        [TestCase(180)]
+        [TestCase(270)]
+        public void PerspectiveRigSnapsOffCenterAtBothZoomLevels(int yaw)
+        {
+            var camera = new GameObject("Snap camera").AddComponent<Camera>();
+            try
+            {
+                camera.pixelRect = new Rect(0, 0, 1280, 720);
+                var move = Move();
+                var rig = CameraRig.Attach(camera);
+                rig.Focus(new Bounds(move.Center + new Vector3(2, 0, 1), new Vector3(40, 0, 30)));
+                foreach (float zoom in new[] { 1f, .4f })
+                {
+                    rig.SetView(rig.Center, rig.Overview * zoom, yaw);
+                    var pixel = camera.WorldToScreenPoint(move.Center);
+                    Assert.IsTrue(IslandPlacement.Ground(camera.ScreenPointToRay(pixel), out var point));
+                    Assert.AreEqual(new GridCell(2, 7), move.Snap(point));
+                }
+            }
+            finally { Object.DestroyImmediate(camera.gameObject); }
+        }
 
         [Test]
         public void GroundRaySnapsToSameCellAroundIsland()

@@ -189,6 +189,7 @@ namespace DaoTriThuc.Presentation.App
 
         void LateUpdate()
         {
+            UpdateSigns();
             if (tags.Count == 0 || !WorldCamera || root.panel == null) return;
             if (hallTarget != null)
                 Follow(hallTarget, Anchor(tags.First(t => t.building.Type == "town_hall").building).position + Vector3.up, true);
@@ -227,7 +228,7 @@ namespace DaoTriThuc.Presentation.App
             bool ground = IslandPlacement.Ground(ray, out var point);
             if (placement == null)
             {
-                var hit = blocked ? null : Hit(ray);
+                var hit = blocked || (rig && rig.IsDragging) ? null : Hit(ray);
                 SetHand(hit != null);
                 bool mine = ScreenId == "SCR-ISLAND";
                 if (mouse.leftButton.wasPressedThisFrame && !blocked)
@@ -240,8 +241,9 @@ namespace DaoTriThuc.Presentation.App
                         pressTime = Time.unscaledTime;
                         grabOffset = Anchor(hit).position - point;
                     }
-                    selected = mine ? hit : null;
+                    if (mine && hit != null) selected = hit;
                 }
+                if (rig && rig.GroundClicked) selected = null;
                 Highlight(selected ?? hit, selected != null);
                 if (pressed != null && mouse.leftButton.isPressed &&
                     ((pointer - pressPoint).sqrMagnitude > 16 || Time.unscaledTime - pressTime > .2f))

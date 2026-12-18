@@ -187,28 +187,26 @@ namespace DaoTriThuc.Presentation.App
             };
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(.08f, .48f, .64f);
-            cam.transform.SetPositionAndRotation(new Vector3(500, 200, 500), Quaternion.Euler(55, 325, 0));
+
             models = new GameObject("Region islands");
         }
 
-        void MapIsland(float u, float v, bool mine)
+        Transform MapIsland(Vector3 point, bool mine)
         {
-            var cam = WorldCamera;
             var island = Instantiate(IslandBase, models.transform);
             var renderers = island.GetComponentsInChildren<Renderer>();
-            if (renderers.Length == 0) return;
+            if (renderers.Length == 0) return island.transform;
             Bounds BoundsOfIsland()
             {
                 var bounds = renderers[0].bounds;
                 foreach (var r in renderers) bounds.Encapsulate(r.bounds);
                 return bounds;
             }
-            Vector3 Point(float x) => cam.ViewportToWorldPoint(new Vector3(x, v, 40));
             var size = BoundsOfIsland().size;
-            island.transform.localScale *= Vector3.Distance(Point(0), Point(.16f)) / Mathf.Max(.01f, size.x, size.z);
-            island.transform.position += Point(u) - BoundsOfIsland().center;
+            island.transform.localScale *= 9f / Mathf.Max(.01f, size.x, size.z);
+            island.transform.position += point - BoundsOfIsland().center;
             // Region summaries have no peer layouts. Only the student's full island is available here.
-            if (!mine || home == null) return;
+            if (!mine || home == null) return island.transform;
             var bounds = BoundsOfIsland();
             var grid = new GameObject("Region buildings").transform;
             grid.SetParent(island.transform, true);
@@ -221,6 +219,7 @@ namespace DaoTriThuc.Presentation.App
                     grid.position + BuildingPoint(b) * scale, grid, b.Rotation * 90);
                 model.transform.localScale *= scale;
             }
+            return island.transform;
         }
 
         static string Short(string text, int max) =>
@@ -291,6 +290,7 @@ namespace DaoTriThuc.Presentation.App
         async Task LoadRegion()
         {
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
+            bool refresh = ScreenId == "SCR-REGION" && rig;
             Page("SCR-REGION");
             Ocean();
             nextPoll = Time.unscaledTime + 4;
@@ -301,26 +301,27 @@ namespace DaoTriThuc.Presentation.App
             Countdown("lbl-contest-time", snapshot.ActiveContest?.ClosesAt, snapshot.ServerTime);
             Bind(page, "btn-open-contest", () => Run(() => LoadContest(snapshot.ActiveContest?.ContestId)));
             var tagsHost = Need<VisualElement>(page, "slot-island-tags");
+            int count = snapshot.Islands.Count();
+            int columns = Mathf.Min(5, Mathf.Max(1, count));
+            int index = 0;
+            var sea = new Bounds(new Vector3(500, 0, 500), Vector3.zero);
+            var points = new Dictionary<int, Vector3>();
+            foreach (var item in snapshot.Islands.OrderBy(i => i.Slot))
+            {
+                int col = index % columns;
+                var point = new Vector3(500 + col * 12, 0, 500 + index / columns * 23 + col % 2 * 9);
+                points[item.Slot] = point;
+                sea.Encapsulate(new Bounds(point, new Vector3(11, 0, 14)));
+                index++;
+            }
+            if (!refresh) ConfigureCamera(sea, .34f);
+            else BindCamera();
             var ranks = Empty(page, "list-leaderboard");
             foreach (var row in snapshot.Islands.OrderBy(i => i.Rank).ThenBy(i => i.DisplayName))
             {
                 bool mine = row.StudentId == student.Id;
                 void VisitIsland() { if (mine) Run(Island); else Run(() => Visit(row)); }
-                string name = row.IslandName ?? "Chưa đặt tên";
-                var tag = Choice(tagsHost, (mine ? "★ " : "") + Short(name, 24) + "\n" +
-                    Short(row.DisplayName, 20) + "\nHạng " + row.Rank + (row.Online ? " · Đang chơi" : ""), VisitIsland);
-                tag.name = mine ? "my-island" : "peer-" + row.Slot;
-                tag.tooltip = name + " · " + row.DisplayName;
-                tag.style.fontSize = 15;
-                tag.style.position = Position.Absolute;
-                float x = .115f + (row.Slot - 1) * .20f;
-                float y = row.Slot % 2 == 0 ? .36f : .60f;
-                MapIsland(x, 1 - y, mine);
-                tag.style.left = Length.Percent(100 * x - 9);
-                tag.style.width = Length.Percent(18);
-                tag.style.top = Length.Percent(100 * y + 6);
-                tag.style.paddingTop = tag.style.paddingBottom = 14;
-                if (mine) tag.style.backgroundColor = new Color(.04f, .48f, .36f);
+                AddSign(tagsHost, row, mine, MapIsland(points[row.Slot], mine), points[row.Slot], VisitIsland);
                 var rank = Component(ranks, "RankRow");
                 BindRank(rank, row);
                 rank.RegisterCallback<ClickEvent>(_ => VisitIsland());

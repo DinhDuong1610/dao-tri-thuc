@@ -23,19 +23,22 @@ namespace DaoTriThuc.Presentation.App
         string Title(string type) => vi.TryGetValue("build.name." + type, out var title) ? title : type;
 
         // Fit the whole build grid. Keep the right side free while a side panel is open.
-        void FrameGrid(bool sidePanel = false)
+        void FocusGrid(bool sidePanel = false)
         {
             var camera = WorldCamera;
             if (!camera) return;
             float width = rules.Grid.WidthMm * .001f;
             float depth = rules.Grid.HeightMm * .001f;
-            float available = sidePanel ? .63f : 1f;
-            var rotation = Quaternion.Euler(55, 0, 0);
-            camera.orthographic = true;
-            camera.orthographicSize = Mathf.Max(depth * .58f, (width + 8) / (2 * camera.aspect * available));
-            float shift = (1 - available) * camera.aspect * camera.orthographicSize;
-            var center = new Vector3(width / 2 + shift, 0, depth / 2);
-            camera.transform.SetPositionAndRotation(center - rotation * Vector3.forward * 52, rotation);
+            var size = new Vector3(width, 0, depth);
+            var bounds = new Bounds(size / 2, size + new Vector3(5, 0, 4));
+            if (ScreenId == "SCR-PVE")
+            {
+                foreach (var spawn in config.StandardLayout.SpawnPoints)
+                    bounds.Encapsulate(CombatView.Point(config.StandardLayout.Grid.Center(spawn.Cell)));
+                bounds.Expand(new Vector3(2, 0, 3));
+            }
+            ConfigureCamera(bounds, sidePanel ? .37f : 0,
+                ScreenId == "SCR-PVE" && state.Phase == "deploying" ? .25f : 0);
         }
 
         Vector3 BuildingPoint(IslandBuilding b)
@@ -52,7 +55,7 @@ namespace DaoTriThuc.Presentation.App
         void DrawIsland(GetIslandResponse data, bool mine)
         {
             models = new GameObject("Island buildings");
-            FrameGrid();
+            FocusGrid();
             foreach (var b in (data?.Buildings ?? start.Buildings).Where(x => !x.Stored))
             {
                 var point = BuildingPoint(b);
@@ -177,7 +180,7 @@ namespace DaoTriThuc.Presentation.App
         {
             ClearInteraction();
             var panel = Open("PNL-BUILD");
-            FrameGrid(true);
+            FocusGrid(true);
             Bind(panel, "btn-close", Close);
             Bind(panel, "btn-cancel-build", Close);
             Set(panel, "lbl-preview-status", vi["place.catalog"]);
@@ -265,8 +268,8 @@ namespace DaoTriThuc.Presentation.App
         public void Repairs()
         {
             var panel = Open("PNL-REPAIR");
-            FrameGrid(true);
-            Bind(panel, "btn-close", () => { Close(); FrameGrid(); });
+            FocusGrid(true);
+            Bind(panel, "btn-close", Close);
             var list = Empty(panel, "list-repair-items");
             var damaged = home.Buildings.Where(b => b.Status != "intact").ToArray();
             int total = damaged.Sum(b => b.RepairCost);
