@@ -1,7 +1,7 @@
 ﻿param(
     [string]$ProjectPath = "$PSScriptRoot/../../unity",
     [string]$Unity = 'D:/6000.0.85f1/Editor/Unity.exe',
-    [string]$Out = "$PSScriptRoot/../../docs/ai/reports/T-401b",
+    [string]$Out = "$PSScriptRoot/../../docs/ai/reports/T-409",
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -43,14 +43,13 @@ if (-not $SkipBuild) {
         '-flowExe',$exe) (Join-Path $player 'build.log')
 }
 Add-Type -AssemblyName PresentationCore
-foreach ($width in 1920,1366) {
-    $height = if ($width -eq 1920) { 1080 } else { 768 }
-    $size = "${width}x${height}"
+foreach ($size in '1920x1080','1366x768','1440x900','1280x1024','1280x720') {
+    $width, $height = [int[]]($size -split 'x')
     $target = (New-Item -ItemType Directory -Force -Path (Join-Path $folder $size)).FullName
     $start = [DateTime]::UtcNow
     Invoke-FlowProcess $exe @('-screen-fullscreen','0','-screen-width',"$width",'-screen-height',"$height",
         '-force-d3d11','-captureFlow',$target) (Join-Path $player "capture-$size.log") 'Normal'
-    foreach ($screen in 'Login','Region','Island','Missions','Preview','Question','Deploy','Archers','Battle','Battle2','Result','Reward','Repair','Contest','RegionUpgraded') {
+    foreach ($screen in 'Login','Tutorial1','Tutorial3','Settings','Credits','Visit','Region','Island','Missions','Preview','Question','Deploy','Archers','Battle','Battle2','Result','Reward','Repair','Contest','RegionUpgraded') {
         ConvertTo-FlowPng (Join-Path $target "$screen.rgb") $start $width $height
         $png = Get-Item -LiteralPath (Join-Path $target "$screen.png")
         if ($png.LastWriteTimeUtc -lt $start -or $png.Length -lt 1024) { throw "Missing frame $screen" }

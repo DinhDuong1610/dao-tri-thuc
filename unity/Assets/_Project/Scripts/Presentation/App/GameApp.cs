@@ -57,6 +57,8 @@ namespace DaoTriThuc.Presentation.App
         public void LoadEditorAssets()
         {
             const string dir = "Assets/_Project/";
+            Sounds = UnityEditor.AssetDatabase.LoadAssetAtPath<Fx.FxCatalog>(dir + "Art/VFX/FxCatalog.asset");
+            Attribution = Credit.Read(File.ReadLines(Path.Combine(UnityEngine.Application.dataPath, "../../docs/art/ASSET_REGISTER.csv")));
             Templates = Directory.GetFiles(dir + "UI/UXML", "*.uxml", SearchOption.AllDirectories)
                 .Select(x => UnityEditor.AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(x.Replace('\\', '/'))).ToArray();
             Vietnamese = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(dir + "Data/Localization/vi.json");
@@ -71,7 +73,7 @@ namespace DaoTriThuc.Presentation.App
         {
             root = GetComponent<UIDocument>().rootVisualElement;
 #if UNITY_EDITOR
-            if (!Vietnamese) LoadEditorAssets();
+            LoadEditorAssets();
             string content = Path.Combine(UnityEngine.Application.dataPath, "../../content");
 #elif DEVELOPMENT_BUILD
             string content = Path.Combine(UnityEngine.Application.streamingAssetsPath, "mock");
@@ -79,6 +81,7 @@ namespace DaoTriThuc.Presentation.App
             string content = UnityEngine.Application.streamingAssetsPath;
 #endif
             vi = JsonConvert.DeserializeObject<Dictionary<string, string>>(Vietnamese.text);
+            InitializeOptions();
             Page("SCR-BOOT");
             Show(page, "btn-retry", false);
             string combat = File.ReadAllText(Path.Combine(content, "config/combat.json"));
@@ -155,8 +158,12 @@ namespace DaoTriThuc.Presentation.App
             page = Tree(id);
         }
 
+        static bool IsModal(string id) => id is "OVL-TUTORIAL" or "OVL-CREDITS" or "OVL-SETTINGS" or "OVL-CONFIRM";
+
         void Close()
         {
+            if (IsModal(OverlayId)) page?.SetEnabled(true);
+            if (OverlayId == "OVL-CONFIRM") cancelConfirm = null;
             overlay?.RemoveFromHierarchy();
             overlay = null;
         }
@@ -164,6 +171,7 @@ namespace DaoTriThuc.Presentation.App
         VisualElement Open(string id)
         {
             Close();
+            if (IsModal(id)) page.SetEnabled(false);
             return overlay = Tree(id);
         }
 
@@ -202,7 +210,7 @@ namespace DaoTriThuc.Presentation.App
             line.style.paddingTop = line.style.paddingBottom = 12;
             line.style.whiteSpace = WhiteSpace.Normal;
             list.Add(line);
-            toast.schedule.Execute(toast.RemoveFromHierarchy).StartingIn(2800);
+            toast.schedule.Execute(toast.RemoveFromHierarchy).StartingIn(3000);
         }
 
         public static string Route(string code) => code switch
@@ -266,7 +274,7 @@ namespace DaoTriThuc.Presentation.App
                             Close();
                             overlay = previous;
                             previous?.SetEnabled(true);
-                            page.SetEnabled(true);
+                            page.SetEnabled(!IsModal(previous?.name));
                         }
                         retry = () =>
                         {

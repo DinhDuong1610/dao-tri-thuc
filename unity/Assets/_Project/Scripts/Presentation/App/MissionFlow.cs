@@ -95,6 +95,7 @@ namespace DaoTriThuc.Presentation.App
                 {
                     FrameGrid();
                     view = new CombatView(Stage, runner);
+                    ApplyAudio();
                 }
             }
         }
@@ -182,6 +183,7 @@ namespace DaoTriThuc.Presentation.App
                 Show(page, "btn-continue", true);
                 Show(page, "panel-feedback", true);
                 var feedback = Need<VisualElement>(page, "panel-feedback");
+                Cue(response.Correct ? "SFX-UI-CONFIRM" : "SFX-UI-ERROR");
                 feedback.EnableInClassList("c-feedback--correct", response.Correct);
                 feedback.EnableInClassList("c-feedback--wrong", !response.Correct);
                 var icon = Need<VisualElement>(feedback, "img-feedback-icon");
@@ -226,6 +228,8 @@ namespace DaoTriThuc.Presentation.App
         {
             draft.Clear();
             int slot = 1;
+            bool first = start.Mode != "contest" && !Seen("deploy") && state.CurrentWave == 1;
+            bool squadTab = false;
             var confirmed = state.Waves.SelectMany(w => w.Commands).ToArray();
             int last = confirmed.Where(c => c.Kind == "buySquad").Select(c => c.SquadId.Value).DefaultIfEmpty().Max();
             int squad = last;
@@ -251,6 +255,25 @@ namespace DaoTriThuc.Presentation.App
                 hint.tooltip = string.Join(" · ", draft.Select(Summary));
                 hint.text = draft.Count == 0 ? $"Đang chọn bệ {slot} · Chọn tháp hoặc tiểu đội" :
                     $"Bệ {slot} · Chờ xác nhận ({draft.Count}) · " + string.Join(", ", draft.Skip(Math.Max(0, draft.Count - 3)).Select(Summary));
+                if (first)
+                {
+                    bool rally = squadTab && squad > 0 && !draft.Any(c => c.Kind == "setRally" && c.SquadId == squad);
+                    string key = rally ? "rally" : squadTab && squad == 0 ? "squad" :
+                        draft.Count == 0 ? "tower" : "ready";
+                    hint.text = vi["tutorial.deploy." + key].Replace("{slot}", slot.ToString());
+                    hint.style.color = new Color(.49f, .9f, 1);
+                    foreach (string id in new[] { "list-tower-cards", "list-squad-cards", "panel-rally-bar", "btn-start-wave" })
+                    {
+                        var item = Need<VisualElement>(page, id);
+                        bool highlight = id == (key switch
+                        {
+                            "tower" => "list-tower-cards", "squad" => "list-squad-cards",
+                            "rally" => "panel-rally-bar", _ => "btn-start-wave"
+                        });
+                        item.style.borderBottomWidth = highlight ? 3 : 0;
+                        item.style.borderBottomColor = new Color(.49f, .9f, 1);
+                    }
+                }
                 owned.Clear();
                 for (int i = 1; i < NewId(); i++)
                 {
@@ -272,6 +295,8 @@ namespace DaoTriThuc.Presentation.App
                 Show(page, "list-tower-cards", !robots);
                 Show(page, "panel-tower-slots", !robots);
                 Show(page, "panel-rally-bar", robots);
+                squadTab = robots;
+                Refresh();
             }
             Bind(page, "tab-deploy-towers", () => Tab(false));
             Bind(page, "tab-deploy-squads", () => Tab(true)).text = $"Tiểu đội ({config.Squads.Types.Count})";
@@ -314,7 +339,6 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "btn-start-wave", Launch);
             refreshDeployment = Refresh;
             Tab(false);
-            Refresh();
         }
 
         public void Launch()
@@ -325,12 +349,14 @@ namespace DaoTriThuc.Presentation.App
             {
                 var accepted = await api.StartWaveAsync(request, Token);
                 if (!accepted.Accepted) { Show(page, "overlay-deploy-pending", false); return; }
+                if (start.Mode != "contest" && state.CurrentWave == 1 && !Seen("deploy")) Remember("deploy");
                 await Resume();
             });
         }
 
         void Update()
         {
+            UpdateMusic();
             if (Busy || overlay != null || paused) { view?.Render(); return; }
             if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { Run(Region); return; }
             if (runner == null) return;
@@ -353,6 +379,7 @@ namespace DaoTriThuc.Presentation.App
             {
                 var checkpoint = await api.ReportWaveAsync(req, Token);
                 if (!checkpoint.Accepted) throw new BackendException("IMPLAUSIBLE_RESULT", 409, null);
+                Cue(r.TownHallHpAfter > 0 ? "SFX-WIN" : "SFX-LOSE");
                 await Resume();
             });
         }

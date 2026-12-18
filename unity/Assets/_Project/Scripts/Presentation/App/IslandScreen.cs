@@ -78,9 +78,20 @@ namespace DaoTriThuc.Presentation.App
                     Overlay("Smoke", Vector3.up * (b.Status == "ruined" ? 2.5f : 1.4f));
                 }
                 if (data == null) continue;
-                var label = Choice(page, Title(b.Type) + " · " + b.Level +
-                    (b.Status == "intact" ? "" : " · " + vi["repair.state." + b.Status]),
-                    () => { if (mine && overlay == null) UpgradePanel(b); });
+                string caption = Title(b.Type) + " · " + b.Level +
+                    (b.Status == "intact" ? "" : " · " + vi["repair.state." + b.Status]);
+                VisualElement label;
+                if (mine) label = Choice(page, caption, () => { if (overlay == null) UpgradePanel(b); });
+                else
+                {
+                    label = new Label(caption) { pickingMode = PickingMode.Ignore };
+                    label.style.backgroundColor = new Color(.04f, .27f, .38f, .96f);
+                    label.style.color = Color.white;
+                    label.style.paddingLeft = label.style.paddingRight = 8;
+                    label.style.unityTextAlign = TextAnchor.MiddleCenter;
+                    page.Add(label);
+                }
+                if (b.Type == "town_hall") label.name = "town-hall-tag";
                 if (b.Status != "intact") label.style.backgroundColor = new Color(.67f, .23f, .09f);
                 label.style.position = Position.Absolute;
                 label.style.fontSize = 14;

@@ -7,6 +7,48 @@ namespace DaoTriThuc.Tests.EditMode
 {
     public sealed class AppBindingTests
     {
+        [Test]
+        public void SettingsRoundTripKeepsMutedLevelAndDisplay()
+        {
+            string key = "test." + System.Guid.NewGuid();
+            try
+            {
+                var options = PlayerOptions.Load(key);
+                Assert.That(options.MusicGain, Is.EqualTo(.75f));
+                options.effects = false;
+                options.effectsLevel = 37;
+                options.reducedMotion = true;
+                options.quality = "Low";
+                options.width = 1366;
+                options.height = 768;
+                options.mode = UnityEngine.FullScreenMode.Windowed;
+                options.Save(key);
+                var read = PlayerOptions.Load(key);
+                Assert.That(read.EffectsGain, Is.Zero);
+                read.effects = true;
+                Assert.That(read.EffectsGain, Is.EqualTo(.37f));
+                Assert.That(read.reducedMotion, Is.True);
+                Assert.That(read.quality, Is.EqualTo("Low"));
+                Assert.That((read.width, read.height, read.mode), Is.EqualTo((1366, 768, UnityEngine.FullScreenMode.Windowed)));
+            }
+            finally { UnityEngine.PlayerPrefs.DeleteKey(key); }
+        }
+
+        [Test]
+        public void CreditsIncludeRequiredAndOflFontsOnly()
+        {
+            var rows = Credit.Read(new[]
+            {
+                "a,\"A, B\",Author,url,CC BY,,1,0,ready,ui,yes,yes,notes",
+                "b,Font,Author,url,SIL OFL 1.1,,1,0,ready,font,no,no,",
+                "c,Model,self-made (Blender, file),url,project,,1,0,ready,model,yes,no,notes"
+            });
+            Assert.That(rows.Length, Is.EqualTo(2));
+            Assert.That(rows[0].title, Is.EqualTo("A, B"));
+            Assert.That(rows[0].modified, Is.True);
+            Assert.That(rows[1].title, Is.EqualTo("Font"));
+        }
+
         [TestCase("INTERNAL", "OVL-RECONNECT")]
         [TestCase("UNAUTHENTICATED", "SCR-LOGIN")]
         [TestCase("WRONG_PHASE", "reload")]
@@ -43,7 +85,10 @@ namespace DaoTriThuc.Tests.EditMode
         [TestCase("OVL-REWARD", "lbl-reward-amount lbl-reward-title lbl-reward-detail btn-reward-ok")]
         [TestCase("OVL-RECONNECT", "btn-retry-now btn-quit")]
         [TestCase("OVL-CONFIRM", "lbl-confirm-title lbl-confirm-body btn-confirm btn-cancel")]
-        [TestCase("OVL-SETTINGS", "tgl-sfx sld-sfx btn-close btn-logout btn-quit lbl-account")]
+        [TestCase("OVL-SETTINGS", "tgl-music sld-music tgl-sfx sld-sfx tgl-reduce-motion dd-quality dd-resolution dd-window-mode btn-replay-tutorial btn-credits btn-close btn-logout btn-quit lbl-account")]
+        [TestCase("OVL-TUTORIAL", "img-spotlight lbl-step-index lbl-step-title lbl-step-body btn-next btn-skip")]
+        [TestCase("OVL-CREDITS", "list-credits btn-close")]
+        [TestCase("Components/CreditRow", "lbl-credit-title lbl-credit-author lbl-credit-url lbl-credit-license lbl-credit-modified")]
         [TestCase("OVL-TOAST", "list-toasts")]
         public void TemplateAcceptsSampleData(string screen, string fields)
         {
