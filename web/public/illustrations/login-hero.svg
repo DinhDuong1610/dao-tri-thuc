@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none" role="img" aria-labelledby="lh-title">
+  <title id="lh-title">Minh họa Đảo Tri Thức — Không gian Giáo viên</title>
+  <defs>
+    <linearGradient id="lh-sky" x1="210" y1="0" x2="210" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF8FC"/>
+      <stop offset="100%" stop-color="#D9F2F7"/>
+    </linearGradient>
+    <linearGradient id="lh-sea" x1="210" y1="205" x2="210" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4FD6D2"/>
+      <stop offset="100%" stop-color="#1E8CC8"/>
+    </linearGradient>
+    <linearGradient id="lh-card-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2240" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1E2240" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded backdrop -->
+  <rect x="8" y="8" width="404" height="304" rx="20" fill="url(#lh-sky)"/>
+
+  <!-- Soft sun & clouds -->
+  <circle cx="340" cy="64" r="24" fill="#FFE8A3" opacity="0.85"/>
+  <circle cx="340" cy="64" r="34" fill="#FFE8A3" opacity="0.22"/>
+  <g fill="#FFFFFF" opacity="0.9">
+    <path d="M52 72 C52 64, 60 59, 68 61 C72 54, 84 54, 88 61 C95 60, 102 65, 102 72 Z"/>
+    <path d="M250 52 C250 47, 255 44, 260 45 C263 40, 271 40, 274 45 C279 44, 284 47, 284 52 Z"/>
+  </g>
+
+  <!-- Distant tiny islets -->
+  <path d="M40 212 C48 198, 66 196, 80 202 C90 206, 95 210, 98 214 Z" fill="#9ED6DB"/>
+  <path d="M332 214 C342 200, 360 198, 376 206 C382 209, 386 212, 388 214 Z" fill="#9ED6DB"/>
+
+  <!-- Sea -->
+  <path d="M8 212 C78 202, 140 222, 210 212 C280 202, 344 220, 412 210 L412 292 C412 303, 403 312, 392 312 L28 312 C17 312, 8 303, 8 292 Z" fill="url(#lh-sea)"/>
+  <!-- Foam waves -->
+  <g stroke="#F2FBFF" stroke-linecap="round" opacity="0.7">
+    <path d="M46 250 C66 245, 86 254, 106 249" stroke-width="2.5"/>
+    <path d="M294 258 C316 253, 338 262, 362 256" stroke-width="2.5"/>
+    <path d="M138 282 C164 277, 190 286, 218 281 C242 277, 260 284, 278 280" stroke-width="2.2" opacity="0.65"/>
+  </g>
+
+  <!-- Main Island (sand shore + stone seawall + grass terrace) -->
+  <ellipse cx="210" cy="236" rx="134" ry="26" fill="#1E8CC8" opacity="0.32"/>
+  <path d="M82 224 C96 192, 146 182, 210 182 C274 182, 324 192, 338 224 C300 242, 120 242, 82 224 Z" fill="#F1DCA2"/>
+  <path d="M98 214 C112 188, 154 180, 210 180 C266 180, 308 188, 322 214 C288 228, 132 228, 98 214 Z" fill="#86C845"/>
+  <path d="M118 216 C154 206, 266 206, 302 216" stroke="#4F9A2F" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Stone path -->
+  <path d="M188 222 C192 212, 200 206, 210 206 C220 206, 228 212, 232 222 Z" fill="#D8C49C"/>
+
+  <!-- Left wooden dock -->
+  <rect x="92" y="220" width="28" height="6" rx="2" fill="#8A5A34"/>
+  <rect x="97" y="226" width="4" height="10" rx="1" fill="#6E4424"/>
+  <rect x="111" y="226" width="4" height="10" rx="1" fill="#6E4424"/>
+
+  <!-- Stylized palm trees on flanks -->
+  <g>
+    <path d="M126 198 C122 178, 118 162, 122 146" stroke="#8A5A34" stroke-width="5" stroke-linecap="round"/>
+    <path d="M122 146 C106 138, 94 144, 88 154 C102 150, 112 150, 122 146 Z" fill="#4F9A2F"/>
+    <path d="M122 146 C112 130, 98 130, 90 138 C104 138, 114 141, 122 146 Z" fill="#86C845"/>
+    <path d="M122 146 C132 132, 146 132, 154 141 C142 141, 132 143, 122 146 Z" fill="#86C845"/>
+    <path d="M122 146 C136 142, 146 148, 150 158 C138 152, 130 149, 122 146 Z" fill="#4F9A2F"/>
+  </g>
+  <g>
+    <path d="M294 198 C298 182, 300 168, 297 156" stroke="#8A5A34" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M297 156 C284 148, 274 152, 269 160 C280 158, 289 158, 297 156 Z" fill="#4F9A2F"/>
+    <path d="M297 156 C290 142, 278 142, 272 148 C283 149, 290 151, 297 156 Z" fill="#86C845"/>
+    <path d="M297 156 C308 144, 320 146, 326 154 C315 153, 306 154, 297 156 Z" fill="#86C845"/>
+  </g>
+
+  <!-- Central Academy Keep (Brick-stylized B2 nod: cream wall, grey stone base, blue roof, gold trim & flag) -->
+  <g>
+    <!-- Side wings -->
+    <rect x="148" y="156" width="32" height="44" rx="3" fill="#E8D3A0"/>
+    <rect x="148" y="191" width="32" height="9" rx="2" fill="#9CA4A8"/>
+    <rect x="152" y="150" width="24" height="6" rx="1.5" fill="#9CA4A8"/>
+    <rect x="158" y="168" width="10" height="12" rx="5" fill="#2F5DB5" opacity="0.85"/>
+
+    <rect x="240" y="156" width="32" height="44" rx="3" fill="#E8D3A0"/>
+    <rect x="240" y="191" width="32" height="9" rx="2" fill="#9CA4A8"/>
+    <rect x="244" y="150" width="24" height="6" rx="1.5" fill="#9CA4A8"/>
+    <rect x="252" y="168" width="10" height="12" rx="5" fill="#E2733A" opacity="0.85"/>
+
+    <!-- Center keep -->
+    <rect x="176" y="136" width="68" height="68" rx="4" fill="#F0E2C4"/>
+    <rect x="176" y="192" width="68" height="12" rx="2" fill="#9CA4A8"/>
+    <!-- Arch door -->
+    <path d="M198 204 L198 178 C198 171.4, 203.4 166, 210 166 C216.6 166, 222 171.4, 222 178 L222 204 Z" fill="#1E2240"/>
+    <path d="M202 204 L202 180 C202 175.6, 205.6 172, 210 172 C214.4 172, 218 175.6, 218 180 L218 204 Z" fill="#2F5DB5" opacity="0.35"/>
+    <!-- Upper windows -->
+    <rect x="188" y="148" width="10" height="10" rx="2" fill="#5CE4FF"/>
+    <rect x="222" y="148" width="10" height="10" rx="2" fill="#5CE4FF"/>
+
+    <!-- Blue pitched roof + gold eaves -->
+    <path d="M166 138 L210 100 L254 138 Z" fill="#2F5DB5"/>
+    <path d="M170 138 L250 138" stroke="#E8B84A" stroke-width="4" stroke-linecap="round"/>
+    <!-- Gold book crest -->
+    <path d="M202 124 C205 122, 208 122, 210 124 C212 122, 215 122, 218 124 L218 131 C215 129.5, 212 129.5, 210 131 C208 129.5, 205 129.5, 202 131 Z" fill="#E8B84A"/>
+
+    <!-- Flagpole & gold pennant -->
+    <line x1="210" y1="100" x2="210" y2="72" stroke="#1E2240" stroke-width="3" stroke-linecap="round"/>
+    <path d="M210 73 L236 81 L210 90 Z" fill="#E8B84A"/>
+  </g>
+
+  <!-- Floating clean UI card: Code & Class progress (neutral, no third-party logos) -->
+  <g transform="translate(28, 96)">
+    <rect x="0" y="6" width="106" height="62" rx="10" fill="#1E2240" opacity="0.08"/>
+    <rect x="0" y="0" width="106" height="62" rx="10" fill="#FFFFFF" stroke="#E5E7EF" stroke-width="1.5"/>
+    <rect x="10" y="10" width="22" height="14" rx="4" fill="#ECEBFF"/>
+    <path d="M16 14 L13 17 L16 20 M26 14 L29 17 L26 20 M22 13.5 L20 20.5" stroke="#5B4BE8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="38" y="13" width="54" height="5" rx="2.5" fill="#1E2240" opacity="0.75"/>
+    <rect x="10" y="32" width="66" height="4.5" rx="2.25" fill="#CBD2E1"/>
+    <rect x="10" y="42" width="84" height="8" rx="4" fill="#E7F7EE"/>
+    <rect x="10" y="42" width="58" height="8" rx="4" fill="#16A34A"/>
+  </g>
+
+  <!-- Floating clean UI card: Mastery checkmarks -->
+  <g transform="translate(286, 108)">
+    <rect x="0" y="6" width="106" height="58" rx="10" fill="#1E2240" opacity="0.08"/>
+    <rect x="0" y="0" width="106" height="58" rx="10" fill="#FFFFFF" stroke="#E5E7EF" stroke-width="1.5"/>
+    <rect x="10" y="11" width="44" height="5" rx="2.5" fill="#1E2240" opacity="0.75"/>
+    <rect x="10" y="21" width="30" height="4" rx="2" fill="#8A91AD"/>
+    <!-- Matrix mini pills -->
+    <rect x="10" y="32" width="18" height="14" rx="4" fill="#E7F7EE"/>
+    <path d="M15 39 L18 42 L23 36" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="32" y="32" width="18" height="14" rx="4" fill="#E7F7EE"/>
+    <path d="M37 39 L40 42 L45 36" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="54" y="32" width="18" height="14" rx="4" fill="#FEF3E2"/>
+    <circle cx="63" cy="39" r="3.5" stroke="#D97706" stroke-width="1.8"/>
+    <rect x="76" y="32" width="18" height="14" rx="4" fill="#ECEBFF"/>
+    <path d="M81 39 L84 42 L89 36" stroke="#5B4BE8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

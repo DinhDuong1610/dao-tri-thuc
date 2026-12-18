@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" role="img" aria-labelledby="err-title">
+  <title id="err-title">Không tải được dữ liệu</title>
+  <!-- Soft warning tint cloud backdrop -->
+  <ellipse cx="120" cy="136" rx="88" ry="24" fill="#FDECEC" opacity="0.8"/>
+
+  <!-- Storm cloud -->
+  <g transform="translate(64, 30)">
+    <path d="M22 46 C12 46, 6 39, 6 30 C6 22, 12 16, 20 15 C24 6, 34 2, 46 4 C54 6, 60 11, 63 18 C72 18, 79 24, 79 33 C79 41, 73 46, 64 46 Z" fill="#E5E7EF"/>
+    <path d="M40 36 L34 48 H42 L37 59 L51 44 H43 L48 36 Z" fill="#D97706"/>
+  </g>
+
+  <!-- Small wooden boat tilted gently on choppy waves -->
+  <g transform="translate(84, 88) rotate(-5)">
+    <path d="M8 26 H64 L54 40 H18 Z" fill="#8A5A34"/>
+    <path d="M12 26 H60 L56 31 H16 Z" fill="#A67144"/>
+    <line x1="36" y1="26" x2="36" y2="2" stroke="#1E2240" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M36 4 L58 22 H36 Z" fill="#FFFFFF" stroke="#CBD2E1" stroke-width="1.4"/>
+    <path d="M36 4 L20 22 H36 Z" fill="#ECEBFF" stroke="#CBD2E1" stroke-width="1.4"/>
+  </g>
+
+  <!-- Choppy sea wave -->
+  <path d="M46 132 C62 124, 78 140, 94 132 C110 124, 126 140, 142 132 C158 124, 174 140, 194 132" stroke="#1E8CC8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 144 C82 138, 100 148, 120 142 C140 138, 158 148, 176 142" stroke="#4FD6D2" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Alert badge (clear icon + color) -->
+  <g transform="translate(154, 46)">
+    <circle cx="18" cy="18" r="18" fill="#FDECEC" stroke="#DC2626" stroke-width="2"/>
+    <line x1="18" y1="10" x2="18" y2="20" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="18" cy="25.5" r="1.8" fill="#DC2626"/>
+  </g>
+</svg>

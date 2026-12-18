@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" role="img" aria-labelledby="ec-title">
+  <title id="ec-title">Chưa có lớp học nào</title>
+  <!-- Calm sea oval backdrop -->
+  <ellipse cx="120" cy="116" rx="92" ry="44" fill="#E8F4FA"/>
+  <ellipse cx="120" cy="122" rx="74" ry="30" fill="#D5EEF6"/>
+
+  <!-- Wave accents -->
+  <path d="M56 132 C72 128, 86 136, 102 132" stroke="#1E8CC8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M142 138 C158 134, 172 140, 186 136" stroke="#1E8CC8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Dashed placeholder islands (waiting for classes) -->
+  <g stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 4" fill="#FFFFFF" fill-opacity="0.7">
+    <ellipse cx="72" cy="108" rx="22" ry="11"/>
+    <ellipse cx="170" cy="104" rx="20" ry="10"/>
+  </g>
+
+  <!-- Central highlighted island ready to claim -->
+  <path d="M84 114 C92 98, 106 94, 120 94 C134 94, 148 98, 156 114 C140 122, 100 122, 84 114 Z" fill="#F1DCA2"/>
+  <path d="M92 110 C98 98, 108 95, 120 95 C132 95, 142 98, 148 110 C134 115, 106 115, 92 110 Z" fill="#86C845"/>
+
+  <!-- Flagpole with golden flag -->
+  <line x1="120" y1="98" x2="120" y2="52" stroke="#1E2240" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M120 53 L152 63 L120 74 Z" fill="#E8B84A"/>
+  <circle cx="120" cy="51" r="2.5" fill="#1E2240"/>
+
+  <!-- Plus badge inviting teacher to create first class -->
+  <g transform="translate(154, 40)">
+    <circle cx="16" cy="16" r="16" fill="#ECEBFF" stroke="#5B4BE8" stroke-width="1.8"/>
+    <path d="M16 10 V22 M10 16 H22" stroke="#5B4BE8" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>
