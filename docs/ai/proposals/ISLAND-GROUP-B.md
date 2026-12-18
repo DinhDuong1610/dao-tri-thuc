@@ -1,6 +1,6 @@
 # Đề xuất: thêm công trình nhóm B vào danh mục đảo (GAME_RULES §6.2)
 
-- Trạng thái: **chờ PM duyệt** (18/12/2026) — CL-1
+- Trạng thái: **PM duyệt phương án A 18/12/2026 → D-30** — CL-1
 - Bối cảnh: model nhóm B đã vào Unity (T-147, PR #63) nhưng `content/config/island.json` chưa có, nên học sinh chưa xây được. T-207 báo cáo câu hỏi này.
 
 ## Nguyên tắc
