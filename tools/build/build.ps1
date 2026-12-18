@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)][ValidateSet('Development','Release')][string]$Config,
-  [string]$ProjectPath = "$PSScriptRoot/../../unity",
+  [string]$ProjectPath,
   [Parameter(Mandatory = $true)][string]$Out,
   [ValidateRange(1, 120)][int]$TimeoutMinutes = 30
 )
@@ -12,6 +12,7 @@ try {
   $unity = $env:DTT_UNITY_EXE
   if ([string]::IsNullOrWhiteSpace($unity)) { $unity = 'D:/6000.0.85f1/Editor/Unity.exe' }
   if (-not (Test-Path -LiteralPath $unity -PathType Leaf)) { throw "Không thấy Unity ($unity)." }
+  if (!$ProjectPath) { $ProjectPath = Join-Path $PSScriptRoot '../../unity' }
   $project = (Resolve-Path -LiteralPath $ProjectPath).Path
   if (-not (Test-Path -LiteralPath (Join-Path $project 'Assets') -PathType Container) -or
       -not (Test-Path -LiteralPath (Join-Path $project 'ProjectSettings') -PathType Container)) {
