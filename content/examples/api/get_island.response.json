@@ -11,11 +11,13 @@
       "type": "town_hall",
       "level": 2,
       "cell": [
-        7,
-        4
+        21,
+        6
       ],
       "rotation": 0,
-      "stored": false
+      "stored": false,
+      "status": "damaged",
+      "repairCost": 5
     },
     {
       "id": "00000000-0000-4000-8000-000000000602",
@@ -23,7 +25,9 @@
       "level": 1,
       "cell": null,
       "rotation": 0,
-      "stored": true
+      "stored": true,
+      "status": "intact",
+      "repairCost": 0
     }
   ],
   "badges": [

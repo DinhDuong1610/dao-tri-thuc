@@ -4,15 +4,28 @@
   "commands": [
     {
       "seq": 1,
-      "kind": "place",
-      "slotId": 2,
-      "unitType": "archer"
+      "kind": "placeTower",
+      "slotId": 1,
+      "towerType": "bolt_tower"
     },
     {
       "seq": 2,
-      "kind": "upgrade",
-      "slotId": 2
+      "kind": "placeTower",
+      "slotId": 5,
+      "towerType": "cannon_tower"
+    },
+    {
+      "seq": 3,
+      "kind": "buySquad",
+      "squadId": 1,
+      "squadType": "guard_squad"
+    },
+    {
+      "seq": 4,
+      "kind": "setRally",
+      "squadId": 1,
+      "rallyPointId": 3
     }
   ],
-  "idempotencyKey": "00000000-0000-4000-8000-000000000082"
+  "idempotencyKey": "b6cc3823-6592-4d26-9502-a238faaaa8ee"
 }

@@ -48,7 +48,7 @@
   },
   "combat": {
     "outcome": "won",
-    "baseHp": 7
+    "baseHp": 48
   },
   "rewards": [
     {
@@ -62,7 +62,8 @@
   ],
   "balance": 135,
   "contest": {
-    "score": 74,
+    "score": 84,
     "provisionalRank": 2
-  }
+  },
+  "repair": []
 }

@@ -2,7 +2,7 @@
   "accepted": true,
   "phase": "questions",
   "currentWave": 2,
-  "baseHp": 9,
+  "baseHp": 48,
   "combatOutcome": "pending",
   "rewards": [],
   "flagged": false

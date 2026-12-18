@@ -56,15 +56,10 @@
 
     public static class DeploymentKinds
     {
-        public const string Place = "place";
-        public const string Upgrade = "upgrade";
-    }
-
-    public static class DeploymentUnitTypes
-    {
-        public const string Archer = "archer";
-        public const string Cannon = "cannon";
-        public const string Frost = "frost";
+        public const string PlaceTower = "placeTower";
+        public const string UpgradeTower = "upgradeTower";
+        public const string BuySquad = "buySquad";
+        public const string SetRally = "setRally";
     }
 
     public static class IslandCommandKinds
@@ -74,6 +69,7 @@
         public const string SaveLayout = "save_layout";
         public const string Store = "store";
         public const string PlaceStored = "place_stored";
+        public const string Repair = "repair";
         public const string Rename = "rename";
     }
 

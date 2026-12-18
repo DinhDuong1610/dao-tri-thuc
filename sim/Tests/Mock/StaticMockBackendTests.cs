@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Globalization;
-using System.IO;
 using System.Linq;
-using System.Runtime.Loader;
 using System.Threading;
 using System.Threading.Tasks;
 using DaoTriThuc.Application.Ports;
 using DaoTriThuc.Domain.Common;
-using DaoTriThuc.Tests.Ports;
+using DaoTriThuc.Infrastructure.Mock;
 using NUnit.Framework;
 
 namespace DaoTriThuc.Tests.Mock
@@ -63,20 +61,20 @@ namespace DaoTriThuc.Tests.Mock
                 if (wave == 1)
                 {
                     var overBudget = Enumerable.Range(1, 4)
-                        .Select(slot => new DeploymentCommand(slot, DeploymentKinds.Place, slot, "cannon")).ToArray();
+                        .Select(slot => new DeploymentCommand(slot, DeploymentKinds.PlaceTower, slot, "cannon_tower")).ToArray();
                     var error = Assert.ThrowsAsync<BackendException>(async () =>
                         await backend.StartWaveAsync(new StartWaveRequest(id, wave, overBudget, "too-expensive"), _ct));
                     Assert.That(error!.Code, Is.EqualTo(BackendErrorCodes.InsufficientReinforcement));
                     var unchanged = await backend.GetAttemptStateAsync(new GetAttemptStateRequest(id), _ct);
-                    Assert.That(unchanged.Units, Is.Empty);
+                    Assert.That(unchanged.Waves, Is.Empty);
                     Assert.That(unchanged.Phase, Is.EqualTo(AttemptPhases.Deploying));
                     Assert.That(unchanged.Reinforcement, Is.EqualTo(6 + 2 * met));
                 }
 
                 var commands = wave switch
                 {
-                    1 => new[] { new DeploymentCommand(1, "place", 1, "archer"), new DeploymentCommand(2, "upgrade", 1) },
-                    2 => new[] { new DeploymentCommand(3, "place", 2, "cannon") },
+                    1 => new[] { new DeploymentCommand(1, "placeTower", 1, "bolt_tower"), new DeploymentCommand(2, "upgradeTower", 1) },
+                    2 => new[] { new DeploymentCommand(3, "placeTower", 2, "cannon_tower") },
                     _ => Array.Empty<DeploymentCommand>()
                 };
                 spent += wave == 1 ? 6 : wave == 2 ? 4 : 0;
@@ -183,8 +181,7 @@ namespace DaoTriThuc.Tests.Mock
         [Test]
         public void KeyFactoryProducesDeterministicUuidV4s()
         {
-            IIdempotencyKeyFactory MakeFactory() => (IIdempotencyKeyFactory)Activator.CreateInstance(
-                MockType("MockIdempotencyKeyFactory"), new XorShift32Random(17))!;
+            IIdempotencyKeyFactory MakeFactory() => new MockIdempotencyKeyFactory(new XorShift32Random(17));
 
             var first = MakeFactory();
             var second = MakeFactory();
@@ -199,17 +196,7 @@ namespace DaoTriThuc.Tests.Mock
             }
         }
 
-        private static IBackendClient NewBackend() => (IBackendClient)Activator.CreateInstance(MockType("StaticMockBackend"))!;
-
-        private static Type MockType(string name)
-        {
-            // The solution builds the mock independently so this test project only references the port.
-            string configuration = new DirectoryInfo(TestContext.CurrentContext.TestDirectory).Parent!.Name;
-            string assemblyPath = Path.Combine(TestPaths.RepositoryRoot(), "sim", "InfrastructureMock", "bin",
-                configuration, "netstandard2.1", "DaoTriThuc.Infrastructure.Mock.dll");
-            return AssemblyLoadContext.Default.LoadFromAssemblyPath(assemblyPath)
-                .GetType("DaoTriThuc.Infrastructure.Mock." + name, throwOnError: true)!;
-        }
+        private static IBackendClient NewBackend() => new StaticMockBackend();
 
         private static async Task<StartAttemptResponse> StartMission(IBackendClient backend)
         {
@@ -237,6 +224,6 @@ namespace DaoTriThuc.Tests.Mock
         };
 
         private static ReportWaveRequest Checkpoint(string id, int wave, int hp) =>
-            new ReportWaveRequest(id, wave, hp, new LeakedEnemies(0, 0, 0), 12, "test-hash", $"report-{wave}");
+            new ReportWaveRequest(id, wave, hp, new System.Collections.Generic.Dictionary<string, int>(), new System.Collections.Generic.Dictionary<int, int>(), new System.Collections.Generic.Dictionary<string, int>(), 12, "test-hash", $"report-{wave}");
     }
 }

@@ -14,9 +14,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DaoTriThuc.Tests", "Tests\DaoTriThuc.Tests.csproj", "{A8115735-4D75-43BA-93F0-18EC2CAEE699}"
-	ProjectSection(ProjectDependencies) = postProject
-		{919BE433-2983-4A65-9EF6-7D2BA19292BD} = {919BE433-2983-4A65-9EF6-7D2BA19292BD}
-	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "InfrastructureMock", "InfrastructureMock", "{F99D2D2A-C212-99F3-B2D1-350715097C3D}"
 EndProject

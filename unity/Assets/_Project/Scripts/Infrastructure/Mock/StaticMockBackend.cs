@@ -8,22 +8,18 @@ using DaoTriThuc.Domain.Common;
 
 namespace DaoTriThuc.Infrastructure.Mock
 {
-    public sealed partial class StaticMockBackend : IBackendClient
+    public sealed partial class StaticMockBackend : MockBackendBase, IBackendClient
     {
         private const string _version = "0.1.0";
         private const string _serverTime = "2026-11-28T08:00:00Z";
         private const string _missionTitle = "Toán tử Python";
         private const int _startingBalance = 35;
-        private readonly object _gate = new object();
         private readonly IIdempotencyKeyFactory _keys;
-        private readonly Dictionary<string, (object Request, object Response)> _commands =
-            new Dictionary<string, (object Request, object Response)>();
         private readonly Dictionary<string, MockAttempt> _attempts = new Dictionary<string, MockAttempt>();
         private readonly List<WalletEntry> _ledger = new List<WalletEntry>();
         private readonly GetIslandResponse[] _islands;
         private MockAttempt? _activeAttempt;
         private int _balance = _startingBalance;
-        private string? _nextError;
 
         public StaticMockBackend() : this(new XorShift32Random(211))
         {
@@ -35,22 +31,12 @@ namespace DaoTriThuc.Infrastructure.Mock
             _islands = Enumerable.Range(1, _islandNames.Length).Select(CreateIsland).ToArray();
         }
 
-        public int SimulatedLatencyMs { get; set; }
-
-        public void FailNextCall(string code)
-        {
-            lock (_gate)
-            {
-                _nextError = code ?? throw new ArgumentNullException(nameof(code));
-            }
-        }
-
         public Task<LoginResponse> LoginAsync(LoginRequest request, CancellationToken ct) => Call(() =>
             new LoginResponse(new SessionTokens("mock-access-token", "mock-refresh-token", "2099-01-01T00:00:00Z"),
                 new StudentProfile(Id(1), _studentNames[0], Id(20), Id(21), _islands[0].IslandId), _version, _serverTime), ct);
 
         public Task<GetAppConfigResponse> GetAppConfigAsync(GetAppConfigRequest request, CancellationToken ct) =>
-            Call(() => new GetAppConfigResponse(_version, _version, _serverTime, 4), ct);
+            Call(() => new GetAppConfigResponse(_version, "1.1.0", _serverTime, 4), ct);
 
         public Task<GetRegionSnapshotResponse> GetRegionSnapshotAsync(GetRegionSnapshotRequest request,
             CancellationToken ct) => Call(() =>
@@ -87,71 +73,5 @@ namespace DaoTriThuc.Infrastructure.Mock
         public Task<GetContestBoardResponse> GetContestBoardAsync(GetContestBoardRequest request, CancellationToken ct) =>
             Call(() => new GetContestBoardResponse(ContestStates.Open, Array.Empty<ContestRow>()), ct);
 
-        public Task<LogClientErrorResponse> LogClientErrorAsync(LogClientErrorRequest request, CancellationToken ct) =>
-            Call(() => new LogClientErrorResponse(), ct);
-
-        public Task<LogPilotEventResponse> LogPilotEventAsync(LogPilotEventRequest request, CancellationToken ct) =>
-            Call(() => new LogPilotEventResponse(), ct);
-
-        private async Task<T> Call<T>(Func<T> action, CancellationToken ct)
-        {
-            ct.ThrowIfCancellationRequested();
-            int latency = SimulatedLatencyMs;
-            if (latency > 0)
-            {
-                await Task.Delay(latency, ct).ConfigureAwait(false);
-            }
-
-            lock (_gate)
-            {
-                ct.ThrowIfCancellationRequested();
-                if (_nextError != null)
-                {
-                    string code = _nextError;
-                    _nextError = null;
-                    throw Error(code);
-                }
-
-                return action();
-            }
-        }
-
-        private T Write<T>(string key, object request, Func<T> action, Func<object, bool>? matches = null)
-        {
-            if (_commands.TryGetValue(key, out var previous))
-            {
-                if (!(matches?.Invoke(previous.Request) ?? Equals(request, previous.Request)) ||
-                    previous.Response is not T response)
-                {
-                    throw Error(BackendErrorCodes.IdempotencyMismatch);
-                }
-
-                return response;
-            }
-
-            T result = action();
-            _commands.Add(key, (request, result!));
-            return result;
-        }
-
-        private static string Id(int value) => $"00000000-0000-4000-8000-{value:D12}";
-
-        private static BackendException Error(string code, string? details = null)
-        {
-            int httpStatus = code switch
-            {
-                BackendErrorCodes.Unauthenticated or BackendErrorCodes.InvalidCredentials => 401,
-                BackendErrorCodes.Forbidden => 403,
-                BackendErrorCodes.NotFound => 404,
-                BackendErrorCodes.IdempotencyMismatch or BackendErrorCodes.VersionConflict
-                    or BackendErrorCodes.ConfigMismatch => 409,
-                BackendErrorCodes.AccountLocked => 423,
-                BackendErrorCodes.ClientOutdated => 426,
-                BackendErrorCodes.RateLimited => 429,
-                BackendErrorCodes.Internal => 500,
-                _ => 400
-            };
-            return new BackendException(code, httpStatus, details);
-        }
     }
 }
