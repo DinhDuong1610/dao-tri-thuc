@@ -1,4 +1,4 @@
--- get_island returns balance for the caller's own island (client requires it).
+-- get_island: the owner gets balance and the raw island name (null until named); classmates keep the display name.
 create or replace function public.get_island(p_student_id uuid) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare cid uuid:=app.student_class(); result jsonb;
@@ -16,8 +16,10 @@ begin
     if not found then perform app.reject('FORBIDDEN'); end if;
     -- API_CONTRACT §4: the owner also sees the balance; classmates do not.
     if p_student_id = auth.uid() then
-        result := result || jsonb_build_object('balance',
-            coalesce((select w.balance from public.wallets w where w.student_id = p_student_id), 0));
+        -- Owner: raw name (null until named, so the client shows the naming screen) and balance.
+        result := result || jsonb_build_object(
+            'name', (select i.name from public.islands i where i.student_id = p_student_id),
+            'balance', coalesce((select w.balance from public.wallets w where w.student_id = p_student_id), 0));
     end if;
     return result;
 end;
