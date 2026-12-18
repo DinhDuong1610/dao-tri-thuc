@@ -1,8 +1,8 @@
 {
   "combat": {
     "schemaVersion": 2,
-    "configVersion": "1.1.0",
-    "status": "balanced-T-206",
+    "configVersion": "1.2.0",
+    "status": "balanced-T-205c",
     "docs": "docs/design/GAME_RULES.md#3",
     "tickMs": 50,
     "baseHp": 60,
@@ -176,13 +176,13 @@
       {
         "id": "flyer",
         "code": "a",
-        "enabled": false,
+        "enabled": true,
         "hp": 16,
         "armor": 0,
         "speedMmPerS": 2200,
         "damage": 2,
         "rangeMm": 1500,
-        "cooldownMs": 1000,
+        "cooldownMs": 1600,
         "aggroMm": 3000,
         "buildingAggroMm": 750,
         "structureDamagePct": 100
@@ -213,7 +213,7 @@
       {
         "index": 2,
         "spawnIntervalMs": 1900,
-        "sequence": "nnnnnnnnnnnfnftfnnbfbnfnnfnnnf",
+        "sequence": "nannnnnannnfnftfnnbfbnfnnfnnnf",
         "spawnGroups": [
           {
             "spawnPointId": "monster_gate",
@@ -243,7 +243,7 @@
       {
         "index": 3,
         "spawnIntervalMs": 1250,
-        "sequence": "tnfnnnfnftntfnftffnbbnnfnfnnfnfnnftttttt",
+        "sequence": "tafnnafnftntfnftffnbbnafnfanfnfnnftttttt",
         "spawnGroups": [
           {
             "spawnPointId": "monster_gate",
