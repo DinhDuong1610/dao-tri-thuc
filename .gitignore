@@ -85,3 +85,7 @@ unity/Assets/_Project/Sandbox/Perf/PerfCrowd.unity.meta
 /unity/Assets/_Project/Scenes/Dev/CombatPlaygroundData.meta
 /unity/Assets/_Project/Scenes/Dev/CombatPlayground.unity
 /unity/Assets/_Project/Scenes/Dev/CombatPlayground.unity.meta
+
+*.local.json
+*.local.json.meta
+/.env.dev-accounts

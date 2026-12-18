@@ -9,7 +9,8 @@ using DaoTriThuc.Domain.Economy;
 namespace DaoTriThuc.Domain.Island
 {
     public sealed record BuildingType(string Type, string Category, int Width, int Height, int Max, bool Movable,
-        bool Storable, bool EdgeOnly, IReadOnlyDictionary<int, int> Costs, int DamagePctPerLevel);
+        bool Storable, bool EdgeOnly, IReadOnlyDictionary<int, int> Costs, int DamagePctPerLevel,
+        int MinTownHallLevel = 1, string? RequiresAdjacentBuilding = null);
 
     public sealed partial class IslandRules
     {
@@ -22,6 +23,13 @@ namespace DaoTriThuc.Domain.Island
         public IReadOnlyDictionary<string, BuildingType> Catalog { get; }
         public IslandState Starting { get; }
         public CombatGrid Grid => _combat.StandardLayout.Grid;
+        private static bool ShareEdge(StructurePlacement a, StructurePlacement b)
+        {
+            int overlapX = Math.Min(a.Cell.Column + a.Width, b.Cell.Column + b.Width) - Math.Max(a.Cell.Column, b.Cell.Column);
+            int overlapY = Math.Min(a.Cell.Row + a.Height, b.Cell.Row + b.Height) - Math.Max(a.Cell.Row, b.Cell.Row);
+            return (overlapX == 0 && overlapY > 0) || (overlapY == 0 && overlapX > 0);
+        }
+
         public int IslandLevel(IslandState state) => _thresholds.Count(value => state.BuildScore >= value);
 
         public static IslandRules Parse(string islandJson, string combatJson) =>
@@ -70,7 +78,8 @@ namespace DaoTriThuc.Domain.Island
                 item.Get("max").Int(1), item.Get("movable").Bool(), item.Get("storable").Bool(),
                 item.Optional("edgeOnly")?.Bool() ?? false,
                 new ReadOnlyDictionary<int, int>(levels.ToDictionary(level => level.Level, level => level.Cost)),
-                item.Optional("effect")?.Get("damagePctPerLevel").Int() ?? 0);
+                item.Optional("effect")?.Get("damagePctPerLevel").Int() ?? 0,
+                item.Optional("minTownHallLevel")?.Int(1) ?? 1, item.Optional("requiresAdjacentBuilding")?.String());
         }
 
         public IslandPreview Preview(IslandState state, Wallet wallet, int expectedVersion, IslandCommand command)
@@ -94,6 +103,11 @@ namespace DaoTriThuc.Domain.Island
                 if (next.Count(item => item.Type == build.Type) >= type.Max || !type.Costs.TryGetValue(1, out cost))
                 {
                     return Reject("LIMIT_REACHED");
+                }
+
+                if (type.MinTownHallLevel > 1 && next.Single(item => item.Type == "town_hall").Level < type.MinTownHallLevel)
+                {
+                    return Reject("LEVEL_CAP");
                 }
 
                 next.Add(new Building(build.Id, build.Type, 1, build.Cell, build.Rotation, cost));
@@ -191,6 +205,19 @@ namespace DaoTriThuc.Domain.Island
             if (command is Build or PlaceStored or SaveLayout && PlacementError(state, next) is string reason)
             {
                 return Reject("INVALID_PLACEMENT", reason);
+            }
+
+            if (command is Build or PlaceStored or SaveLayout or Store)
+            {
+                foreach (Building item in next.Where(item => !item.Stored))
+                {
+                    string? required = Catalog[item.Type].RequiresAdjacentBuilding;
+                    if (required != null && !next.Any(other => !other.Stored && other.Type == required &&
+                        ShareEdge(Footprint(item), Footprint(other))))
+                    {
+                        return Reject("MISSING_PREREQUISITE", required);
+                    }
+                }
             }
 
             return cost > wallet.Materials ? Reject("INSUFFICIENT_MATERIALS") :

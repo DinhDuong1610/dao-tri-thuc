@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "configVersion": "1.1.0",
-  "status": "balanced-T-206",
+  "configVersion": "1.2.1",
+  "status": "balanced-T-205c",
   "docs": "docs/design/GAME_RULES.md#3",
   "tickMs": 50,
   "baseHp": 60,
@@ -126,13 +126,13 @@
     {
       "id": "flyer",
       "code": "a",
-      "enabled": false,
+      "enabled": true,
       "hp": 16,
       "armor": 0,
       "speedMmPerS": 2200,
       "damage": 2,
       "rangeMm": 1500,
-      "cooldownMs": 1000,
+      "cooldownMs": 1600,
       "aggroMm": 3000,
       "buildingAggroMm": 750,
       "structureDamagePct": 100
@@ -152,7 +152,7 @@
     {
       "index": 2,
       "spawnIntervalMs": 1900,
-      "sequence": "nnnnnnnnnnnfnftfnnbfbnfnnfnnnf",
+      "sequence": "nannnnnannnfnftfnnbfbnfnnfnnnf",
       "spawnGroups": [
         {"spawnPointId": "monster_gate", "count": 9},
         {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
@@ -164,7 +164,7 @@
     {
       "index": 3,
       "spawnIntervalMs": 1250,
-      "sequence": "tnfnnnfnftntfnftffnbbnnfnfnnfnfnnftttttt",
+      "sequence": "tafnnafnftntfnftffnbbnafnfanfnfnnftttttt",
       "spawnGroups": [
         {"spawnPointId": "monster_gate", "count": 10},
         {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
@@ -186,6 +186,16 @@
     {"id": "crystal", "hpByLevel": [30]},
     {"id": "tree", "hpByLevel": [25]},
     {"id": "crate", "hpByLevel": [20]},
+    {"id": "library", "hpByLevel": [65, 90, 115]},
+    {"id": "forge", "hpByLevel": [65, 90, 115]},
+    {"id": "windmill", "hpByLevel": [65]},
+    {"id": "fountain", "hpByLevel": [40]},
+    {"id": "dock_grand", "hpByLevel": [55]},
+    {"id": "statue", "hpByLevel": [40]},
+    {"id": "torch", "hpByLevel": [40]},
+    {"id": "fence_long", "hpByLevel": [40]},
+    {"id": "cart", "hpByLevel": [40]},
+    {"id": "class_flag", "hpByLevel": [40]},
     {"id": "wall", "hpByLevel": [45]},
     {"id": "gate", "hpByLevel": [65]}
   ],
@@ -205,6 +215,16 @@
       "crystal": 15,
       "tree": 10,
       "crate": 5,
+      "library": 70,
+      "forge": 60,
+      "windmill": 45,
+      "fountain": 30,
+      "dock_grand": 90,
+      "statue": 20,
+      "torch": 5,
+      "fence_long": 5,
+      "cart": 10,
+      "class_flag": 10,
       "wall": 0,
       "gate": 0
     }

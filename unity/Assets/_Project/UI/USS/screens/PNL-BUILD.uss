@@ -5,7 +5,7 @@
 .pnl-build {
     position: absolute;
     right: var(--space-3);
-    top: 76px;
+    top: 96px;
     bottom: var(--space-3);
     width: 34%;
     min-width: 360px;
@@ -105,3 +105,34 @@
 .pnl-build__btn-confirm Label {
     font-size: var(--font-size-button-sm);
 }
+
+.build-heading {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    color: rgb(255, 221, 133);
+    -unity-font-style: bold;
+    font-size: 18px;
+}
+
+.build-card {
+    width: 48%;
+    margin: 0 0 8px 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+    border-width: 2px;
+    border-radius: 10px;
+    border-color: var(--color-panel-border-light);
+}
+.build-card:hover { border-color: var(--color-panel-border-gold); }
+.build-card Label { font-size: 16px; white-space: nowrap; }
+.build-card .build-detail { color: white; -unity-font-style: bold; }
+.build-card .build-status { color: var(--color-text-muted); font-size: 14px; }
+.build-locked .build-status { color: var(--color-warning); }
+.build-icon {
+    width: 90px;
+    height: 82px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.build-card .build-price { color: var(--color-text-accent); }

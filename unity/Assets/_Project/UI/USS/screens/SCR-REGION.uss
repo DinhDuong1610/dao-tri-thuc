@@ -22,11 +22,10 @@
     flex-grow: 1;
 }
 
-/* Hide combat-only chips and back button inside embedded shared Hud on root region map */
+/* Hide combat-only chips inside embedded shared Hud on root region map */
 .scr-region__hud #chip-wave,
 .scr-region__hud #chip-base,
-.scr-region__hud #chip-reinforce,
-.scr-region__hud #btn-back {
+.scr-region__hud #chip-reinforce {
     display: none;
 }
 
@@ -129,4 +128,77 @@
 .scr-region__list {
     flex-grow: 1;
     min-height: 0;
+}
+.region-loading {
+    background-color: rgb(20, 122, 163);
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-3);
+}
+.region-loading__map {
+    flex-grow: 1;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.region-loading__island {
+    position: absolute;
+    width: 20%;
+    height: 10%;
+    border-radius: 80px;
+    background-color: rgba(194, 244, 238, 0.25);
+}
+.region-loading__title {
+    color: white;
+}
+.region-loading__row {
+    height: 64px;
+    border-radius: var(--radius-md);
+    margin-top: var(--space-3);
+    background-color: rgba(20, 122, 163, 0.16);
+}
+
+.scr-region .island-sign, .scr-region .island-summary {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    background-image: none;
+    background-color: rgb(109, 58, 35);
+    border-color: rgb(247, 181, 98);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-radius: 9px;
+    color: rgb(255, 247, 214);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    white-space: nowrap;
+}
+
+.scr-region .island-sign--mine {
+    background-color: rgb(11, 93, 87);
+    border-color: rgb(255, 218, 71);
+    border-width: 3px;
+    border-bottom-width: 5px;
+}
+
+.scr-region .island-sign:hover {
+    background-color: rgb(156, 79, 34);
+    border-color: white;
+}
+
+.island-flag {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.scr-region .island-summary {
+    background-color: rgb(12, 53, 77);
+    border-color: rgb(144, 231, 223);
+    font-size: 14px;
+}
+
+.region-empty {
+    white-space: normal;
+    color: var(--color-text-accent);
+    margin-bottom: 10px;
 }

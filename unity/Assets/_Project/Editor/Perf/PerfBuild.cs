@@ -9,6 +9,10 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
 {
     public static class PerfBuild
     {
+        public static bool SupportsWindowsMono() =>
+            BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64)
+            && PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) == ScriptingImplementation.Mono2x;
+
         public static void Build()
         {
             int exit = 1;
@@ -20,8 +24,7 @@ namespace DaoTriThuc.Sandbox.Perf.Editor
                     throw new ArgumentException("Set -perfBuildOut to the Windows output directory.");
                 string output = Path.GetFullPath(args[index + 1]);
 
-                if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64)
-                    || PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) != ScriptingImplementation.Mono2x
+                if (!SupportsWindowsMono()
                     || PlayerSettings.meshDeformation != MeshDeformation.CPU)
                 {
                     exit = 2;

@@ -12,15 +12,17 @@ namespace DaoTriThuc.Infrastructure.Mock
         protected readonly object _gate = new object();
         private readonly Dictionary<string, (object Request, object Response)> _commands =
             new Dictionary<string, (object Request, object Response)>();
-        private string? _nextError;
+        private BackendException? _nextError;
 
         public int SimulatedLatencyMs { get; set; }
 
-        public void FailNextCall(string code)
+        public void FailNextCall(string code) => FailNextWithDetails(code, null);
+
+        public void FailNextWithDetails(string code, string? details)
         {
             lock (_gate)
             {
-                _nextError = code ?? throw new ArgumentNullException(nameof(code));
+                _nextError = Error(code ?? throw new ArgumentNullException(nameof(code)), details);
             }
         }
 
@@ -46,9 +48,9 @@ namespace DaoTriThuc.Infrastructure.Mock
                 ct.ThrowIfCancellationRequested();
                 if (_nextError != null)
                 {
-                    string code = _nextError;
+                    var error = _nextError;
                     _nextError = null;
-                    throw Error(code);
+                    throw error;
                 }
 
                 BeforeCall();

@@ -12,8 +12,7 @@
         <!-- Top Mission HUD Bar -->
         <ui:VisualElement class="c-panel--hud scr-pve__topbar">
             <ui:VisualElement class="scr-pve__brand" picking-mode="Ignore">
-                <ui:Label text="ĐẢO TRI THỨC" class="scr-pve__brand-title" picking-mode="Ignore" />
-                <ui:Label text="Bảo vệ bờ biển · Vòng lặp Python" class="t-caption scr-pve__brand-sub" picking-mode="Ignore" />
+                <ui:Label name="lbl-battle-island" text="Đảo của em" class="scr-pve__brand-title" picking-mode="Ignore" />
             </ui:VisualElement>
 
             <ui:VisualElement class="scr-pve__bars">
@@ -226,9 +225,10 @@
                 </ui:ScrollView>
 
                 <ui:VisualElement class="scr-pve__question-footer">
-                    <ui:VisualElement class="scr-pve__footer-tip" picking-mode="Ignore">
-                        <ui:VisualElement class="c-icon ic-info scr-pve__tip-icon" picking-mode="Ignore" />
-                        <ui:Label text="Dùng tiếp viện để đặt tháp hoặc mua tiểu đội robot." class="t-caption" picking-mode="Ignore" />
+                    <ui:VisualElement name="question-tip" class="scr-pve__footer-tip" picking-mode="Ignore">
+                        <ui:Label name="lbl-question-grant" class="t-body" picking-mode="Ignore" />
+                        <ui:VisualElement class="c-icon ic-reinforce scr-pve__tip-icon" picking-mode="Ignore" />
+                        <ui:Label name="lbl-answer-hint" class="t-caption" picking-mode="Ignore" />
                     </ui:VisualElement>
 
                     <ui:Button name="btn-submit-answer" text="NỘP ĐÁP ÁN" class="c-btn c-btn--primary scr-pve__btn-action u-hidden" />

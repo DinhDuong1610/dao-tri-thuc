@@ -6,7 +6,7 @@
 .scr-missions {
     flex-direction: column;
     padding: var(--space-3);
-    background-color: var(--color-scrim);
+    background-color: rgba(5, 11, 24, 0.82);
 }
 
 .scr-missions__topbar {

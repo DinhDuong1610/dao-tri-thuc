@@ -24,6 +24,7 @@ namespace DaoTriThuc.BalanceRunner
                 "focus" => new DeployCommand[] { Bolt(5), Up(5), Up(5), Bolt(4), Up(4), Up(4), Bolt(2) },
                 "squads" => new DeployCommand[] { guard, archers, archers with { SquadId = 3 } }.Take(limit),
                 "mixed" => new DeployCommand[] { Bolt(1), Cannon(5), guard, Cannon(4), Up(5), Up(4) },
+                "ground" => new DeployCommand[] { new PlaceTower(1, 1, "frost_tower"), Cannon(5), guard, Cannon(4), Up(5), Up(4) },
                 "poor" => new DeployCommand[] { new PlaceTower(1, 3, "frost_tower"), Up(3), guard with { RallyPointId = 1 }, Up(3), Bolt(1), Up(1), Up(1) },
                 _ => throw new ArgumentException(strategy),
             };
@@ -156,7 +157,7 @@ namespace DaoTriThuc.BalanceRunner
                             standard.Structures.Select(s => s.Type == "barracks" ? s with { Level = level } : s))
                         from workshop in new[] { 0, max }
                         from seed in seeds
-                        from strategy in new[] { "none", "cheap", "focus", "squads", "mixed", "poor" }
+                        from strategy in new[] { "none", "cheap", "focus", "squads", "mixed", "ground", "poor" }
                         from met in scores
                         select new { level, layout, workshop, seed, strategy, met };
             return cases.AsParallel().AsOrdered().Select(c => Run(config, c.layout, c.seed, c.level, c.workshop, c.strategy, c.met)).ToArray();

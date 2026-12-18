@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none" role="img" aria-labelledby="erep-title">
+  <title id="erep-title">Chưa có dữ liệu báo cáo</title>
+  <!-- Calm sea backdrop -->
+  <ellipse cx="120" cy="136" rx="86" ry="26" fill="#E8F4FA"/>
+
+  <!-- Report board card -->
+  <g transform="translate(46, 32)">
+    <rect x="0" y="5" width="148" height="104" rx="12" fill="#1E2240" opacity="0.06"/>
+    <rect x="0" y="0" width="148" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EF" stroke-width="1.6"/>
+    <!-- Header dots -->
+    <rect x="14" y="14" width="52" height="6" rx="3" fill="#CBD2E1"/>
+    <rect x="114" y="14" width="20" height="6" rx="3" fill="#ECEBFF"/>
+
+    <!-- Empty matrix grid preview (soft dashed & subtle bars) -->
+    <g transform="translate(14, 32)">
+      <rect x="0" y="0" width="26" height="18" rx="4" fill="#E7F7EE" stroke="#A7E3BF" stroke-width="1"/>
+      <path d="M9 9 L12 12 L17 6.5" stroke="#16A34A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="32" y="0" width="26" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+      <rect x="64" y="0" width="26" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+      <rect x="96" y="0" width="24" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+
+      <rect x="0" y="24" width="26" height="18" rx="4" fill="#FEF3E2" stroke="#F6CE8B" stroke-width="1"/>
+      <circle cx="13" cy="33" r="3.5" stroke="#D97706" stroke-width="1.6"/>
+      <rect x="32" y="24" width="26" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+      <rect x="64" y="24" width="26" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+      <rect x="96" y="24" width="24" height="18" rx="4" fill="#F0F3F9" stroke="#CBD2E1" stroke-dasharray="3 2"/>
+    </g>
+
+    <!-- Bottom mini bar chart -->
+    <rect x="14" y="84" width="36" height="6" rx="3" fill="#4FD6D2"/>
+    <rect x="56" y="84" width="24" height="6" rx="3" fill="#E8B84A"/>
+    <rect x="86" y="84" width="48" height="6" rx="3" fill="#F0F3F9"/>
+  </g>
+
+  <!-- Magnifying glass accent -->
+  <g transform="translate(158, 92)">
+    <circle cx="18" cy="18" r="15" fill="#FFFFFF" stroke="#5B4BE8" stroke-width="2.6"/>
+    <circle cx="18" cy="18" r="8" fill="#ECEBFF"/>
+    <line x1="29" y1="29" x2="40" y2="40" stroke="#5B4BE8" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+</svg>

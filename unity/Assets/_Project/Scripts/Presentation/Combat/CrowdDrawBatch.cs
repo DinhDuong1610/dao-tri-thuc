@@ -109,8 +109,11 @@ namespace DaoTriThuc.Presentation.Combat
         public void Add(Vector3 position, float health, bool robot)
         {
             Transform view = _camera.transform;
-            Vector3 right = view.right * 0.46f;
-            Vector3 up = view.up * 0.046f;
+            float halfHeight = _camera.orthographic ? _camera.orthographicSize :
+                Vector3.Dot(position - view.position, view.forward) * Mathf.Tan(_camera.fieldOfView * Mathf.Deg2Rad * .5f);
+            float pixel = 2 * halfHeight / Mathf.Max(1, _camera.pixelHeight);
+            Vector3 right = view.right * Mathf.Max(.46f, 11 * pixel);
+            Vector3 up = view.up * Mathf.Max(.07f, 2.5f * pixel);
             Quad(position - right, position + right, up, new Color32(29, 25, 37, 255));
             position -= view.forward * 0.008f;
             Vector3 left = position - right * 0.94f;

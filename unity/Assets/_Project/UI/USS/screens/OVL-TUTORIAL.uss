@@ -39,7 +39,7 @@
 }
 
 .ovl-tutorial__skip {
-    height: 36px;
+    height: 40px;
     padding-left: var(--space-3);
     padding-right: var(--space-3);
 }

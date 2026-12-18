@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-REGION.uss" />
+    <ui:VisualElement name="region-loading" class="u-full-screen region-loading">
+        <ui:VisualElement class="region-loading__map">
+            <ui:VisualElement class="region-loading__island" style="left: 14%; top: 26%;" />
+            <ui:VisualElement class="region-loading__island" style="left: 64%; top: 19%;" />
+            <ui:VisualElement class="region-loading__island" style="left: 40%; top: 67%;" />
+            <ui:Label text="Đang tải khu vực lớp…" class="t-h2 region-loading__title" />
+        </ui:VisualElement>
+        <ui:VisualElement class="c-panel c-panel--right scr-region__panel">
+            <ui:Label text="KHU VỰC LỚP" class="t-h2" />
+            <ui:VisualElement class="region-loading__row" />
+            <ui:VisualElement class="region-loading__row" style="width: 84%;" />
+            <ui:VisualElement class="region-loading__row" style="width: 92%;" />
+            <ui:VisualElement class="region-loading__row" style="width: 76%;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

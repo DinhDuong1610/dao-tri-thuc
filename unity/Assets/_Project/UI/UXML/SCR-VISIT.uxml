@@ -47,6 +47,10 @@
                         <ui:Label text="Chuyên cần" class="t-caption scr-visit__badge-text" />
                     </ui:VisualElement>
                 </ui:ScrollView>
+                <ui:Button name="btn-praise" class="c-btn c-btn--primary">
+                    <ui:VisualElement class="c-btn__icon c-icon ic-star" picking-mode="Ignore" />
+                    <ui:Label text="Khen" picking-mode="Ignore" />
+                </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

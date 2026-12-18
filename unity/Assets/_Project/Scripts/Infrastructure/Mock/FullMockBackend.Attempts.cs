@@ -82,8 +82,9 @@ namespace DaoTriThuc.Infrastructure.Mock
                 RewardMode mode;
                 if (request.AssignmentId == Competition)
                 {
-                    if (Scored != null) throw Error(BackendErrorCodes.ContestAlreadyPlayed);
-                    if (_contest.CanMakeUp(Student)) mode = RewardMode.Makeup;
+                    if (HideContest) throw Error(BackendErrorCodes.NotFound);
+                    if (Scored != null || MadeUp) throw Error(BackendErrorCodes.ContestAlreadyPlayed);
+                    if (!AwaitingContestFinalization && _contest.CanMakeUp(Student)) mode = RewardMode.Makeup;
                     else if (_contest.Phase == ContestPhase.Open) mode = RewardMode.Contest;
                     else throw Error(BackendErrorCodes.ContestNotOpen);
                 }

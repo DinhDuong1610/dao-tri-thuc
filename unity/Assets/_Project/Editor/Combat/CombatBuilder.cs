@@ -67,11 +67,15 @@ namespace DaoTriThuc.EditorTools.Combat
             }).ToArray();
             game.Prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { Root + "Art/Prefabs" })
                 .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => new[] { "PF_Turret_", "PF_Robot_", "PF_Bld_", "PF_Monster_", "PF_Ruin_",
+                .Where(path => new[] { "PF_Proj_Arrow", "PF_Turret_", "PF_Robot_", "PF_Bld_", "PF_Monster_", "PF_Ruin_",
                     "PF_Env_Wall_Ruined", "PF_Env_Gate", "PF_Prop_LandingBoat" }
-                    .Any(prefix => Path.GetFileName(path).StartsWith(prefix)))
+                    .Any(prefix => Path.GetFileName(path).StartsWith(prefix))
+                    || DaoTriThuc.Presentation.BuildingModels.IsBuildingProp(Path.GetFileNameWithoutExtension(path)))
                 .OrderBy(path => path).Select(Load<GameObject>).ToArray();
             game.Landings = BuildLandings(terrain, config, game.Prefabs.Single(x => x.name == "PF_Prop_LandingBoat"));
+            // Sample only this collider for the walk from the ramp to the grid.
+            game.Beach = terrain.gameObject.AddComponent<MeshCollider>();
+            game.Beach.sharedMesh = terrain.sharedMesh;
             game.Fx = Load<FxCatalog>(Root + "Art/VFX/FxCatalog.asset");
             game.gameObject.AddComponent<UIDocument>().panelSettings =
                 Load<PanelSettings>(Root + "UI/PanelSettings/GamePanelSettings.asset");

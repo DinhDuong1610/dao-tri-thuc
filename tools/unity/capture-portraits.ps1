@@ -34,7 +34,7 @@ function Invoke-PortraitUnity([string[]]$EditorArguments, [string]$Log) {
 }
 
 function Export-PortraitSheet([System.IO.FileInfo[]]$Images, [string]$Path) {
-  $sheet = [Drawing.Bitmap]::new(1140, 758)
+  $sheet = [Drawing.Bitmap]::new(1140, (60 + 208 * [Math]::Ceiling($Images.Count / 5) + 74 * [Math]::Ceiling($Images.Count / 15)))
   $graphics = [Drawing.Graphics]::FromImage($sheet)
   $font = [Drawing.Font]::new('Segoe UI', 11)
   $light = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#E5E9F2'))
@@ -59,9 +59,10 @@ function Export-PortraitSheet([System.IO.FileInfo[]]$Images, [string]$Path) {
         $graphics.DrawImage($image, [int]$x, [int]$y, 176, 176)
         $graphics.DrawString($Images[$index].BaseName, $font, $navy, [single]$x, [single]($y + 178))
 
-        $navyX = 19 + $index * 74
-        $graphics.FillRectangle($navy, $navyX, 662, 74, 74)
-        $graphics.DrawImage($image, ($navyX + 3), 665, 68, 68)
+        $navyX = 19 + ($index % 15) * 74
+        $navyY = [int](38 + 208 * [Math]::Ceiling($Images.Count / 5) + 74 * [Math]::Floor($index / 15))
+        $graphics.FillRectangle($navy, $navyX, $navyY, 74, 74)
+        $graphics.DrawImage($image, ($navyX + 3), ($navyY + 3), 68, 68)
       } finally {
         $image.Dispose()
       }
@@ -82,17 +83,19 @@ if (Test-Path -LiteralPath $captureLog) { Remove-Item -LiteralPath $captureLog }
 Invoke-PortraitUnity -Log $captureLog -EditorArguments @(
   '-quit', '-executeMethod', 'DaoTriThuc.EditorTools.Portrait.PortraitCapture.CaptureAll'
 )
-if (-not (Select-String -LiteralPath $captureLog -SimpleMatch 'Portrait capture complete (15 sprites).' -Quiet)) {
+if (-not (Select-String -LiteralPath $captureLog -SimpleMatch 'Portrait capture complete (38 sprites).' -Quiet)) {
   throw "Unity did not report a complete catalog. See $captureLog"
 }
 
 $spriteDir = Join-Path $project 'Assets/_Project/UI/Sprites'
 $images = @(
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Robot_*.png' | Sort-Object Name
+  Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Tower_*.png' | Sort-Object Name
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Monster_*.png' | Sort-Object Name
+  Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Portraits') -File -Filter 'PT_Building_*.png' | Sort-Object Name
   Get-ChildItem -LiteralPath (Join-Path $spriteDir 'Avatars') -File -Filter 'AV_Robot_*.png' | Sort-Object Name
 )
-if ($images.Count -ne 15) { throw "Expected 15 portraits, found $($images.Count)." }
+if ($images.Count -ne 38) { throw "Expected 38 portraits, found $($images.Count)." }
 
 Add-Type -AssemblyName System.Drawing
 $sheetPath = Join-Path $outDir 'portraits-sheet.png'

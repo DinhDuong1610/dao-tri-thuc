@@ -12,6 +12,65 @@ namespace DaoTriThuc.Tests.Combat
     {
         private static readonly CombatAttemptOptions _funded = new CombatAttemptOptions(100);
 
+        [TestCase("bolt_tower", true)]
+        [TestCase("cannon_tower", false)]
+        [TestCase("frost_tower", false)]
+        [TestCase("guard_squad", false)]
+        [TestCase("archer_squad", true)]
+        [TestCase("cannon_squad", false)]
+        [TestCase("frost_squad", false)]
+        public void OnlyBoltsAndArchersCanKillFlyers(string type, bool canHit)
+        {
+            CombatConfig config = Arena("a", root => root["layouts"]![0]!["townHallCell"] = Pair(12, 7));
+            DeployCommand command = type.EndsWith("_tower", StringComparison.Ordinal)
+                ? new DeployCommand.PlaceTower(1, 1, type)
+                : new DeployCommand.BuySquad(1, 1, type, 1);
+            CombatWaveResult result = Finish(Start(config, command));
+            Assert.That(result.Won, Is.EqualTo(canHit));
+            Assert.That(result.EnemyKillsByType["flyer"], Is.EqualTo(canHit ? 1 : 0));
+        }
+
+        [Test]
+        public void FlyerCrossesWallWatchtowerAndGuardsWithoutGroundContact()
+        {
+            CombatConfig config = Arena("a");
+            CombatLayout layout = config.StandardLayout.WithIslandStructures(new[]
+            {
+                new StructurePlacement("wall", "wall", 1, new GridCell(11, 7), 1, 1),
+                new StructurePlacement("watch", "watchtower", 1, new GridCell(12, 7), 1, 1),
+            });
+            var state = new CombatState(config, layout, 1, new DeployCommand[]
+            {
+                new DeployCommand.BuySquad(1, 1, "guard_squad", 1),
+                new DeployCommand.PlaceTower(1, 1, "frost_tower"),
+            }, 1, _funded);
+
+            while (state.TownHallHp == config.BaseHp && state.TickCount < 250)
+            {
+                state.Tick();
+                CombatEnemy flyer = state.Enemies.Single();
+                Assert.That((flyer.Position.X, flyer.Position.Y), Is.EqualTo((21_000 + 110 * (int)state.TickCount, 15_000)));
+                Assert.That(flyer.Hp, Is.EqualTo(flyer.MaxHp));
+            }
+
+            Assert.That(state.TownHallHp, Is.LessThan(config.BaseHp));
+            Assert.That(state.Structures.All(item => item.Hp == item.MaxHp), Is.True);
+            Assert.That(state.Squads.Single().Robots.All(robot => robot.Hp == robot.MaxHp), Is.True);
+            Assert.That(state.Towers.Single().Hp, Is.EqualTo(state.Towers.Single().MaxHp));
+        }
+
+        [Test]
+        public void CannonSkipsFlyerAndSplashOnlyHitsGround()
+        {
+            var state = Start(Arena("an"), new DeployCommand.PlaceTower(1, 1, "cannon_tower"));
+            state.Tick();
+            state.Tick();
+            CombatEnemy flyer = state.Enemies.Single(enemy => enemy.Type.Id == "flyer");
+            CombatEnemy normal = state.Enemies.Single(enemy => enemy.Type.Id == "normal");
+            Assert.That(flyer.Hp, Is.EqualTo(flyer.MaxHp));
+            Assert.That(normal.Hp, Is.LessThan(normal.MaxHp));
+        }
+
         [Test]
         public void PlacesAndUpgradesTowerWithLevelBonusAndCooldown()
         {

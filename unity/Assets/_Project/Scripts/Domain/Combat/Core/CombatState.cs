@@ -82,7 +82,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             _barracks = Structures.FirstOrDefault(item => item.Placement.Type == "barracks");
             _watchtowers = Structures.Where(item => item.Placement.Type == "watchtower" && !item.Placement.RuinedAtAttemptStart).ToArray();
             AttackConfig bolt = config.Towers.Single(item => item.Id == "bolt_tower").Attack;
-            _watchtowerAttack = bolt with { RangeMm = config.WatchtowerRangeMm ?? Math.Max(1, bolt.RangeMm / 2) };
+            _watchtowerAttack = bolt with { CanHitFlyer = false, RangeMm = config.WatchtowerRangeMm ?? Math.Max(1, bolt.RangeMm / 2) };
             if (previous is not null)
             {
                 RestoreDeployment(previous);

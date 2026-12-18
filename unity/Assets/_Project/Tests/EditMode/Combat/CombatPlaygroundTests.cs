@@ -18,8 +18,52 @@ namespace DaoTriThuc.Tests.EditMode.Combat
         public void Load()
         {
             string content = Path.Combine(UnityEngine.Application.dataPath, "../../content");
-            config = CombatConfig.Parse(File.ReadAllText(Path.Combine(content, "config/combat.json")));
             vectors = File.ReadAllText(Path.Combine(content, "test-vectors/sim-v2.json"));
+            // CombatHash includes the published version; replay with the vectors' version like sim tests.
+            var root = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(Path.Combine(content, "config/combat.json")));
+            root["configVersion"] = Newtonsoft.Json.Linq.JObject.Parse(vectors)["configVersion"];
+            config = CombatConfig.Parse(root.ToString());
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void BoatAndHudFollowActualSpawns(int wave)
+        {
+            var sim = CombatReplay.Create(config, vectors, wave, out var hash, out _);
+            var timeline = new BattleTimeline(config.Waves.Single(w => w.Index == wave), config.TickMs);
+            var seen = new System.Collections.Generic.HashSet<string>();
+            Assert.That(timeline.Defeated(0, 0), Is.Zero);
+            while (!sim.IsFinished)
+            {
+                sim.Tick();
+                foreach (var enemy in sim.Enemies)
+                    if (enemy.BoatGroupId != null && seen.Add(enemy.BoatGroupId))
+                        Assert.That(timeline.Landings.Single(b => b.group == enemy.BoatGroupId).tick, Is.EqualTo(sim.TickCount));
+            }
+            var result = sim.GetResult();
+            Assert.That(seen.Count, Is.GreaterThan(0));
+            Assert.That(timeline.Defeated(sim.TickCount, sim.Enemies.Count), Is.EqualTo(result.EnemyKillsByType.Values.Sum()));
+            Assert.That(result.SimHash, Is.EqualTo(hash));
+        }
+
+        [Test]
+        public void PadsRequireEmptySlotOrUpgradeableTower()
+        {
+            Assert.That(BattleTimeline.CanUsePad(config, 0, 0, false), Is.False);
+            Assert.That(BattleTimeline.CanUsePad(config, 1, 0, false), Is.True);
+            Assert.That(BattleTimeline.CanUsePad(config, 1, 1, false), Is.False);
+            Assert.That(BattleTimeline.CanUsePad(config, 1, 0, true), Is.False);
+            Assert.That(BattleTimeline.CanUsePad(config, 1, 1, true), Is.True);
+            Assert.That(BattleTimeline.CanUsePad(config, 1, config.Upgrade.MaxLevel, true), Is.False);
+        }
+
+        [TestCase("flyer", 2.5f)]
+        [TestCase("normal", 1f)]
+        public void AimUsesHeightAboveGround(string type, float height)
+        {
+            var ground = new Vector3(12, .06f, 7);
+            Assert.That(CombatView.AimPoint(ground, type), Is.EqualTo(ground + Vector3.up * height));
         }
 
         [Test]

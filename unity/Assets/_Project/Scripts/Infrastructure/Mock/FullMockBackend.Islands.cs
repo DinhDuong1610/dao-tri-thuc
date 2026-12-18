@@ -15,6 +15,25 @@ namespace DaoTriThuc.Infrastructure.Mock
 {
     public sealed partial class FullMockBackend
     {
+        // Used only after the normal capture flow, so mission balance and starting layouts stay unchanged.
+        public void SeedShowcaseBuildings()
+        {
+            var layout = _island;
+            int id = 650;
+            foreach (var (type, x, y) in new[] { ("library", 5, 9), ("windmill", 13, 3), ("class_flag", 18, 10) })
+            {
+                var cells = from row in Enumerable.Range(0, _rules.Grid.Rows)
+                            from col in Enumerable.Range(0, _rules.Grid.Columns)
+                            orderby Math.Abs(col - x) + Math.Abs(row - y)
+                            select new GridCell(col, row);
+                string key = Id(id++);
+                var result = cells.Select(cell => _rules.Preview(layout, new Wallet(1000), layout.Version,
+                    new Build(key, type, cell))).First(preview => preview.Valid);
+                layout = result.Island;
+            }
+            _island = layout;
+        }
+
         private void Activity(string kind, string field, string value)
         {
             var payload = new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(
@@ -56,7 +75,7 @@ namespace DaoTriThuc.Infrastructure.Mock
             {
                 Rank = 1 + islands.Count(other => other.BuildScore > x.BuildScore)
             }).ToArray();
-            var active = _contest.Phase == ContestPhase.Finalized ? null :
+            var active = HideContest || _contest.Phase == ContestPhase.Finalized ? null :
                 new ActiveContest(_contest.ContestId, Competition, _set.Title, Status, Closing,
                     Scored == null ? "none" : Scored.Status == AttemptStatuses.Active ? "active" : "completed");
             return new GetRegionSnapshotResponse(new RegionInfo(Id(21), "Lớp 7A"),

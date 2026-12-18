@@ -11,6 +11,26 @@ namespace DaoTriThuc.Tests.Combat
         internal static JsonObject ReadConfig() =>
             JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "combat.json")))!.AsObject();
 
+        // Published checkpoints and shared vectors can predate the live wave roster.
+        internal static CombatConfig ForVersion(string version)
+        {
+            JsonObject current = ReadConfig();
+            if (current["configVersion"]!.GetValue<string>() == version)
+            {
+                return CombatConfig.Parse(current.ToJsonString());
+            }
+
+            string path = Path.Combine(AppContext.BaseDirectory, "audit", "matched.json");
+            JsonNode snapshot = JsonNode.Parse(File.ReadAllText(path))!["snapshot"]!["config"]!;
+            CombatConfig archived = CombatConfig.Parse(snapshot.ToJsonString());
+            Assert.That(archived.ConfigVersion, Is.EqualTo(version));
+            // Island and contest still run against the live rules. Check their shared inputs.
+            Assert.That(JsonNode.DeepEquals(snapshot["layouts"], current["layouts"]), Is.True);
+            Assert.That(archived.BaseHp, Is.EqualTo(current["baseHp"]!.GetValue<int>()));
+            Assert.That(archived.Waves.Count, Is.EqualTo(current["waves"]!.AsArray().Count));
+            return archived;
+        }
+
         internal static CombatConfig Arena(string sequence = "n", Action<JsonObject>? setup = null)
         {
             JsonObject root = ReadConfig();

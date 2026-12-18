@@ -84,6 +84,8 @@ Gọi mỗi `pollIntervalSeconds`; đồng thời cập nhật `last_seen_at`.
 ```
 `myAttemptState`: `none` | `active` | `completed`. `activeContest` null nếu không có contest `scheduled`/`open`.
 
+Làm rõ T-306. Lần đầu gửi `p_since_event_id` bằng 0 hoặc null để lấy tối đa 30 sự kiện mới nhất. Các lần sau gửi ID lớn nhất đã nhận để lấy tối đa 30 sự kiện tiếp theo có ID lớn hơn. Kết quả sắp theo ID tăng dần. Khi không có sự kiện mới, giữ nguyên con trỏ.
+
 ### `get_island(p_student_id uuid)`
 Cùng lớp được đọc (chỉ xem). Response: `{ "islandId", "studentId", "name", "layoutVersion", "islandLevel", "buildScore", "buildings": [ { "id", "type", "level", "cell": [x,y], "rotation", "stored" } ], "badges": [ { "contestId", "tier" } ] }`. Học sinh khác: không có `balance`.
 
@@ -97,6 +99,8 @@ Cùng lớp được đọc (chỉ xem). Response: `{ "islandId", "studentId", "
 } ] }
 ```
 Với contest: `"contest": { "contestId", "state", "closesAt", "scored": true|false, "makeupAvailable": bool }`.
+
+Làm rõ T-306. `scored` cho biết học sinh đã bắt đầu lượt tính điểm. `makeupAvailable` bật sau khi chốt cho học sinh chưa có lượt tính điểm và chưa đạt phần học của lượt làm bù. Nếu đã có lượt đang chơi, dùng `activeAttemptId` để tiếp tục.
 
 ### `get_wallet(p_limit int)`
 `{ "balance": 35, "entries": [ { "delta": 80, "kind": "learning_first", "balanceAfter": 115, "at": "…" } ] }`
@@ -251,6 +255,8 @@ Request `island_command(p jsonb)`:
 | --- | --- | --- |
 | `build` | `type`, `cell`, `rotation` | trừ giá cấp 1 |
 | `upgrade` | `buildingId` | trừ giá cấp kế; cấp ≤ cấp Nhà chính |
+| `move` | `buildingId`, `cell` | T-306, dời một công trình đang đặt, giữ hướng |
+| `rotate` | `buildingId`, `rotation` | T-306, đặt hướng tuyệt đối 0–3, giữ ô gốc |
 | `save_layout` | `placements: [ { buildingId, cell, rotation } ]` | miễn phí; gửi mọi công trình đang đặt |
 | `store` | `buildingId` | không cho thiết yếu |
 | `place_stored` | `buildingId`, `cell`, `rotation` | miễn phí |
@@ -280,12 +286,29 @@ Lỗi: `REPAIR_REQUIRED` khi nâng công trình hư, `NOT_DAMAGED`, `INVALID_BUI
 
 Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board`.
 
+Làm rõ T-306. Hai RPC công khai `contest_open(p jsonb)` và `contest_close(p jsonb)` nhận body PostgREST `{"p":{"contestId":"…","idempotencyKey":"…"}}`. Gửi khóa theo §1.3 để nhận lại kết quả khi thử lại. Nếu chỉ gửi `contestId` như bảng trên, mỗi lần gọi được kiểm theo trạng thái hiện tại. Chỉ giáo viên chủ lớp được mở từ `scheduled` và đóng contest. Đóng thủ công trả `finalized` ngay trong giao dịch, giữ `closesAt` là hạn ban đầu. Khi hết hạn, RPC đọc trả `closed` trong lúc chờ hàm nội bộ `app.contest_tick()` chạy mỗi phút để chốt và phát thưởng. Giáo viên chủ lớp cũng được đọc `get_contest_board`.
+
 ## 8. Vận hành
 
 | Tên | Loại | Request | Ghi chú |
 | --- | --- | --- | --- |
-| `log_client_error` | RPC (anon + authenticated) | `{clientVersion, scene, message, stack}` | cắt 4 KB; 20/phút/người |
-| `log_pilot_event` | RPC | `{kind, payload}` | |
+| `log_client_error` | RPC công khai, anon hoặc học sinh | `{clientVersion, scene, message, stack, idempotencyKey}` | 20 lỗi/phút/người, anon chung một hạn mức |
+| `log_pilot_event` | RPC công khai, học sinh | `{kind, payload, idempotencyKey}` | 60 sự kiện/phút/học sinh |
+
+Cả hai trả `{}`. Học sinh phải đang hoạt động trong lớp chưa lưu trữ. Server lấy chủ thể từ `auth.uid()`. Riêng lỗi trước đăng nhập được gửi không có Bearer, lưu `user_id` null. Khóa UUID v4 nằm trong body, lưu trên từng bảng theo chủ thể. Gửi lại cùng nội dung đã chuẩn hóa trả `{}` kể cả khi hết hạn mức. Đổi nội dung trả `IDEMPOTENCY_MISMATCH`. Client cũ bỏ khóa khi gửi lỗi sẽ được cấp khóa mới mỗi lần gọi. Cửa sổ trượt 60 giây, `RATE_LIMITED` kèm `retryAfterSeconds=60`.
+
+Payload pilot là object tối đa 2048 byte UTF-8 theo `jsonb::text`. Bắt buộc đúng các khóa dưới đây. ID dùng UUID chữ thường có dấu gạch nối. Sai kiểu, thừa khóa hoặc sai loại sự kiện trả `VALIDATION_FAILED`. Không gửi đáp án hay văn bản tự do.
+
+| kind | payload | Thời điểm |
+| --- | --- | --- |
+| `session_start` | `{sessionId}` | Vào phiên sau xác thực, sinh UUID mới |
+| `session_end` | `{sessionId, durationSeconds}` | Kết thúc phiên, số giây nguyên 0–99999999 đo tại client |
+| `reconnect` | `{sessionId}` | Kết nối lại trong phiên |
+| `attempt_start`, `attempt_end` | `{attemptId}` | Server xác nhận bắt đầu hoặc kết thúc lượt |
+| `mission_complete` | `{assignmentId}` | Server xác nhận lần đầu đạt yêu cầu học của nhiệm vụ |
+| `practice_return` | `{assignmentId}` | Bắt đầu lượt luyện lại bài đã làm |
+
+Hai loại cuối phục vụ T-704. Dữ liệu tự báo chỉ dùng thống kê. Tuần tính theo giờ nhận trên máy chủ và múi giờ lớp, xem `docs/ops/PILOT_QUERIES.sql`. Ghi lỗi chỉ gửi phiên bản, mã màn, mã lỗi và stack đã lọc, tránh token, dữ liệu cá nhân, đề và bài làm. Server cắt lần lượt ở 64, 128, 768 ký tự và phần stack còn vừa tổng 4096 byte UTF-8.
 
 ## 9. Bản đồ lỗi → màn hình (client)
 
@@ -311,7 +334,7 @@ Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board
 | `content/test-vectors/repair.json` | phân loại hư, trần và chia phí | T-205b |
 | `content/test-vectors/audit/matched.json` | log phát lại chiến đấu | T-206 |
 
-## 11. Việc còn mở cho CX-2 khi rà
-1. Chấm trong EF (TS) hay hàm SQL — hợp đồng không đổi, chọn theo test vector.
-2. `get-attempt-state` để EF hay RPC (cần ẩn đáp án → EF đơn giản hơn).
-3. Giới hạn `auth-login` theo username trên Supabase (bảng đếm hay Upstash) — không dùng dịch vụ trả phí.
+## 11. Phân định EF và RPC nội bộ (T-304)
+1. EF chấm bằng TypeScript. Chỉ `service_role` được gọi `game_command` để đọc dữ liệu và xác nhận giao dịch, `game_audit` để xuất log cho T-206. Các hàm hỗ trợ `app.game_context` và `app.game_reward` cũng là nội bộ.
+2. Client dùng EF `get-attempt-state` theo §5. `attempt-start` có thể gửi thêm `configVersion` để kiểm trước khi tạo lượt. Khi bỏ qua trường này, client đối chiếu bản trả về trước khi chạy sim.
+3. EF `auth-login` dùng RPC nội bộ `game_login` và bộ đếm theo username trong PostgreSQL. Ngưỡng lấy từ `app_config.login_max_failures` (mặc định 5). Mỗi username được bắt đầu tối đa 15 lần trong một phút, mỗi lần chỉ có một yêu cầu xác thực đang xử lý. Khi tạo hoặc đặt lại tài khoản, dùng mật khẩu Supabase là PIN nối trực tiếp với secret `DTT_PIN_PEPPER`.

@@ -210,7 +210,7 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 - Khởi đầu (miễn phí, không tính điểm xây dựng): Nhà chính cấp 2 (cố định cuối đường quái), Doanh trại cấp 1, Kho cấp 1.
 
 ### 6.2 Danh mục
-Nguồn số: `content/config/island.json`. Tổng chi phí toàn danh mục ≈ 1.210 vật liệu (đủ 4–6 tuần, DEC-036).
+Nguồn số trong `content/config/island.json`. Xây đủ số lượng tối đa và nâng hết cấp của 20 loại công trình tốn **1.935 vật liệu**, gồm 725 vật liệu cho nhóm B (D-30).
 
 | ID | Tên | Giá theo cấp | Tối đa | Tác dụng |
 | --- | --- | --- | --- | --- |
@@ -225,8 +225,24 @@ Nguồn số: `content/config/island.json`. Tổng chi phí toàn danh mục ≈
 | `tree` | Cây | 10 | 4 | Trang trí |
 | `crate` | Thùng hàng | 5 | 6 | Trang trí |
 
+Nhóm B (D-30)
+
+| ID | Tên | Ô | Giá theo cấp | Tối đa | Điều kiện | Tác dụng |
+| --- | --- | --- | --- | --- | --- | --- |
+| `library` | Thư viện | 2×2 | xây 70, cấp 2 giá 60, cấp 3 giá 100 | 1 | Nhà chính ≥ cấp 2 | Uy tín |
+| `forge` | Lò rèn | 2×2 | xây 60, cấp 2 giá 50, cấp 3 giá 90 | 1 | Nhà chính ≥ cấp 2 | Uy tín |
+| `windmill` | Cối xay gió | 2×2 | 45 | 1 | — | Uy tín (cánh quay) |
+| `fountain` | Đài phun nước | 2×2 | 30 | 1 | — | Trang trí |
+| `dock_grand` | Cầu cảng lớn | 2×4 | 90 | 1 | Ít nhất một ô kề cạnh với Bến thuyền đang đặt trên đảo (4 hướng, không tính chéo) | Uy tín, thay hình Bến thuyền khi đặt cạnh |
+| `statue` | Tượng học sinh | 1×1 | 20 | 2 | — | Trang trí |
+| `torch` | Đuốc | 1×1 | 5 | 6 | — | Trang trí |
+| `fence_long` | Hàng rào dài | 1×2 | 5 | 6 | Chỉ đặt trên ô xây, không chặn đường quái | Trang trí |
+| `cart` | Xe hàng | 1×1 | 10 | 2 | — | Trang trí |
+| `class_flag` | Cờ lớp | 1×1 | 10 | 1 | — | Trang trí (màu lớp) |
+
 - Cấp của công trình khác ≤ cấp Nhà chính.
-- Trang trí và uy tín **không** cộng sức mạnh chiến đấu; trong trận v2 mọi công trình là vật cản có máu và có thể hư (3.7).
+- Kiểm tra các ô sau khi xoay trên bố cục cuối cùng. Bến thuyền đang cất không tính. Muốn cất Bến thuyền, phải cất Cầu cảng lớn trước.
+- Công trình trang trí và uy tín nhóm B chỉ cộng điểm xây dựng, **không cộng sức mạnh chiến đấu hay tăng thưởng**. Trong trận v2 mọi công trình là vật cản có máu và có thể hư (3.7).
 - Công trình hư: sửa trên đảo tốn vật liệu có trần (3.7); chưa sửa vẫn giữ cấp, giữ điểm xây dựng.
 
 ### 6.3 Thao tác

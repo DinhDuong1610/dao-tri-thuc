@@ -38,6 +38,8 @@ namespace DaoTriThuc.Tests.Ports
         private static readonly IReadOnlyDictionary<Type, string[]> _omittable =
             new Dictionary<Type, string[]>
             {
+                [typeof(LogClientErrorRequest)] = new[] { "idempotencyKey" },
+                [typeof(LogPilotEventRequest)] = new[] { "idempotencyKey" },
                 [typeof(Answer)] = new[] { "optionId", "value", "text" },
                 [typeof(DeploymentCommand)] = new[] { "slotId", "towerType", "squadId", "squadType", "rallyPointId" },
                 [typeof(SubmitAnswerResponse)] = new[] { "correctAnswerDisplay" },

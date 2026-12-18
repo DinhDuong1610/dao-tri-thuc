@@ -3,7 +3,7 @@
     <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
     <ui:VisualElement name="tpl-squad-status" class="c-squad-status">
-        <ui:VisualElement name="img-squad-portrait" class="c-squad-status__portrait pt-robot-archer-lv1" picking-mode="Ignore" />
+        <ui:VisualElement name="img-squad-portrait" class="c-squad-status__portrait pt-robot-guard-lv1" picking-mode="Ignore" />
         <ui:VisualElement class="c-squad-status__info" picking-mode="Ignore">
             <ui:Label name="lbl-squad-name" text="Cận vệ #1" class="c-squad-status__name" picking-mode="Ignore" />
             <ui:VisualElement class="c-squad-status__meta" picking-mode="Ignore">

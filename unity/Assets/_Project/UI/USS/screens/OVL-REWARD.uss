@@ -51,3 +51,13 @@
 .ovl-reward__ok {
     min-width: 200px;
 }
+
+.ovl-reward {
+    background-color: rgba(5, 11, 24, 0.88);
+}
+
+.ovl-reward__stock {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+}

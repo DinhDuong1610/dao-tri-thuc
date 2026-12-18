@@ -2,6 +2,7 @@
     <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/catalog.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-ISLAND.uss" />
     <ui:Template name="Hud" src="project://database/Assets/_Project/UI/UXML/Components/Hud.uxml" />
 
@@ -19,6 +20,11 @@
             </ui:VisualElement>
 
             <ui:Instance template="Hud" class="scr-island__hud" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="c-panel--hud island-goal" picking-mode="Ignore">
+            <ui:Label name="lbl-goal" class="t-body island-goal__title" picking-mode="Ignore" />
+            <ui:Label name="lbl-goal-hint" class="t-caption" picking-mode="Ignore" />
         </ui:VisualElement>
 
         <ui:VisualElement name="panel-layout-mode" class="c-panel--hud scr-island__layout-bar u-hidden">

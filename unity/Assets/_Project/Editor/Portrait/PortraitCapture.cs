@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using DaoTriThuc.EditorTools.Art;
+using DaoTriThuc.Presentation;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -23,13 +24,13 @@ namespace DaoTriThuc.EditorTools.Portrait
     {
         public const int Size = 256;
         private const int Samples = 8;
-        private const string PrefabFolder = "Assets/_Project/Art/Prefabs/Characters";
+        private const string PrefabFolder = "Assets/_Project/Art/Prefabs";
         private const string SpriteFolder = "Assets/_Project/UI/Sprites";
         private const string StylePath = "Assets/_Project/UI/USS/components.uss";
         private const string StyleStart = "/* T-116 portrait classes: begin */";
         private const string StyleEnd = "/* T-116 portrait classes: end */";
 
-        private enum Framing { Robot, Monster, Avatar }
+        private enum Framing { Robot, Monster, Tower, Avatar, Building }
 
         private sealed class Shot
         {
@@ -37,14 +38,18 @@ namespace DaoTriThuc.EditorTools.Portrait
             public readonly string Path;
             public readonly string CssClass;
             public readonly Framing Frame;
+            public readonly string Pose;
 
-            public Shot(string prefab, Framing frame, string avatarName = null)
+            public Shot(string prefab, Framing frame, string outputName = null, string pose = "Idle")
             {
-                Prefab = $"{PrefabFolder}/PF_{prefab}.prefab";
+                string folder = frame == Framing.Building ? BuildingModels.Folder("PF_" + prefab)
+                    : frame == Framing.Tower ? "Turrets" : "Characters";
+                Prefab = $"{PrefabFolder}/{folder}/PF_{prefab}.prefab";
+                Pose = pose;
                 Frame = frame;
                 Path = frame == Framing.Avatar
-                    ? $"{SpriteFolder}/Avatars/AV_{avatarName}.png"
-                    : $"{SpriteFolder}/Portraits/PT_{prefab}.png";
+                    ? $"{SpriteFolder}/Avatars/AV_{outputName}.png"
+                    : $"{SpriteFolder}/Portraits/PT_{outputName ?? prefab}.png";
                 CssClass = System.IO.Path.GetFileNameWithoutExtension(Path).ToLowerInvariant().Replace('_', '-');
             }
         }
@@ -60,11 +65,21 @@ namespace DaoTriThuc.EditorTools.Portrait
                 for (int level = 1; level <= 3; level++)
                     shots.Add(new Shot($"Robot_{role}_Lv{level}", Framing.Robot));
 
-            foreach (string type in new[] { "Normal", "Fast", "Tank" })
+            shots.Add(new Shot("Robot_Guard", Framing.Robot, "Robot_Guard_Lv1"));
+
+            foreach (string type in new[] { "Bolt", "Cannon", "Frost" })
+                for (int level = 1; level <= 3; level++)
+                    shots.Add(new Shot($"Turret_{type}_Lv{level}", Framing.Tower, $"Tower_{type}_Lv{level}"));
+
+            foreach (string type in new[] { "Normal", "Fast", "Tank", "Breaker", "Boss" })
                 shots.Add(new Shot($"Monster_{type}", Framing.Monster));
+            shots.Add(new Shot("Monster_Flyer", Framing.Monster, pose: "Idle_Fly"));
 
             foreach (string role in roles)
                 shots.Add(new Shot($"Robot_{role}_Lv1", Framing.Avatar, $"Robot_{role}"));
+
+            foreach (string type in BuildingModels.PortraitTypes)
+                shots.Add(new Shot(BuildingModels.Name(type, 1).Substring(3), Framing.Building, "Building_" + type));
 
             return shots.ToArray();
         }
@@ -75,7 +90,6 @@ namespace DaoTriThuc.EditorTools.Portrait
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 throw new InvalidOperationException("Portrait capture requires a graphics device. Remove -nographics.");
 
-            ArtPrefabBuilder.BuildModelPrefabs();
             string styles = File.ReadAllText(StylePath);
             int styleStart = styles.IndexOf(StyleStart, StringComparison.Ordinal);
             int styleEnd = styles.IndexOf(StyleEnd, StringComparison.Ordinal);
@@ -177,7 +191,8 @@ namespace DaoTriThuc.EditorTools.Portrait
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
             try
             {
-                SampleIdle(instance);
+                if (shot.Frame != Framing.Tower && shot.Frame != Framing.Building)
+                    SampleIdle(instance, shot.Pose);
                 foreach (var group in instance.GetComponentsInChildren<LODGroup>())
                     group.ForceLOD(0);
 
@@ -190,16 +205,16 @@ namespace DaoTriThuc.EditorTools.Portrait
             }
         }
 
-        private static void SampleIdle(GameObject instance)
+        private static void SampleIdle(GameObject instance, string pose)
         {
             var animator = instance.GetComponentInChildren<Animator>();
             var runtime = animator != null ? animator.runtimeAnimatorController : null;
             var overrides = runtime as AnimatorOverrideController;
             var controller = (overrides != null ? overrides.runtimeAnimatorController : runtime) as AnimatorController;
             var idle = controller?.layers[0].stateMachine.states
-                .FirstOrDefault(child => child.state.name == "Idle").state?.motion as AnimationClip;
+                .FirstOrDefault(child => child.state.name == pose).state?.motion as AnimationClip;
             if (idle == null)
-                throw new InvalidOperationException($"Missing Idle clip on {instance.name}.");
+                throw new InvalidOperationException($"Missing {pose} clip on {instance.name}.");
 
             if (overrides != null)
             {
@@ -224,7 +239,7 @@ namespace DaoTriThuc.EditorTools.Portrait
             var toView = Quaternion.Inverse(rotation);
             Vector3[] points = PosedVertices(instance);
             float cutoff = float.NegativeInfinity;
-            if (frame != Framing.Monster)
+            if (frame == Framing.Robot || frame == Framing.Avatar)
             {
                 string boneName = frame == Framing.Avatar ? "head" : "hips";
                 var bone = instance.GetComponentsInChildren<Transform>().FirstOrDefault(t => t.name == boneName);
@@ -276,14 +291,28 @@ namespace DaoTriThuc.EditorTools.Portrait
             var mesh = new Mesh();
             try
             {
-                var lowerLods = new HashSet<Renderer>(instance.GetComponentsInChildren<LODGroup>()
-                    .SelectMany(group => group.GetLODs().Skip(1).SelectMany(lod => lod.renderers)));
+                var lowerLods = new HashSet<Renderer>();
+                foreach (var group in instance.GetComponentsInChildren<LODGroup>())
+                {
+                    var lods = group.GetLODs();
+                    // Moving parts can be shared by LOD0 and LOD1.
+                    if (lods.Length > 1)
+                        lowerLods.UnionWith(lods.Skip(1).SelectMany(lod => lod.renderers).Except(lods[0].renderers));
+                }
                 foreach (var skin in instance.GetComponentsInChildren<SkinnedMeshRenderer>())
                 {
                     if (!skin.enabled || lowerLods.Contains(skin))
                         continue;
                     skin.BakeMesh(mesh);
                     vertices.AddRange(mesh.vertices.Select(skin.transform.TransformPoint));
+                }
+                foreach (var renderer in instance.GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (!renderer.enabled || lowerLods.Contains(renderer))
+                        continue;
+                    var filter = renderer.GetComponent<MeshFilter>();
+                    if (filter != null && filter.sharedMesh != null)
+                        vertices.AddRange(filter.sharedMesh.vertices.Select(filter.transform.TransformPoint));
                 }
                 return vertices.ToArray();
             }
@@ -334,9 +363,11 @@ namespace DaoTriThuc.EditorTools.Portrait
                 readback = new Texture2D(descriptor.width, descriptor.height, TextureFormat.RGBA32, false);
                 readback.ReadPixels(new Rect(0, 0, readback.width, readback.height), 0, 0, false);
                 Color32[] pixels = StraightAlpha(readback.GetPixels32(), multisampled, avatar);
+                // Open structures such as fences can have a transparent center.
+                bool empty = path.Contains("PT_Building_") ? pixels.Count(pixel => pixel.a > 128) <= Size
+                    : pixels[Size * (Size / 2) + Size / 2].a == 0;
                 if (pixels[0].a != 0 || pixels[Size - 1].a != 0 ||
-                    pixels[Size * (Size - 1)].a != 0 || pixels[pixels.Length - 1].a != 0 ||
-                    pixels[Size * (Size / 2) + Size / 2].a == 0)
+                    pixels[Size * (Size - 1)].a != 0 || pixels[pixels.Length - 1].a != 0 || empty)
                     throw new InvalidOperationException($"Unexpected portrait coverage in {path}. Check the frame and graphics device.");
 
                 return pixels;

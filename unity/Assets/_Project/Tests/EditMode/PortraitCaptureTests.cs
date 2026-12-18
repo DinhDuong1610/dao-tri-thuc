@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using DaoTriThuc.EditorTools.Portrait;
 using NUnit.Framework;
 using UnityEditor;
@@ -28,16 +29,39 @@ namespace DaoTriThuc.Tests.EditMode
             Root + "/Portraits/PT_Robot_Frost_Lv1.png",
             Root + "/Portraits/PT_Robot_Frost_Lv2.png",
             Root + "/Portraits/PT_Robot_Frost_Lv3.png",
+            Root + "/Portraits/PT_Robot_Guard_Lv1.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv1.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv2.png",
+            Root + "/Portraits/PT_Tower_Bolt_Lv3.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv1.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv2.png",
+            Root + "/Portraits/PT_Tower_Cannon_Lv3.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv1.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv2.png",
+            Root + "/Portraits/PT_Tower_Frost_Lv3.png",
+            Root + "/Portraits/PT_Monster_Breaker.png",
+            Root + "/Portraits/PT_Monster_Boss.png",
+            Root + "/Portraits/PT_Monster_Flyer.png",
             Root + "/Portraits/PT_Monster_Normal.png",
             Root + "/Portraits/PT_Monster_Fast.png",
             Root + "/Portraits/PT_Monster_Tank.png",
+            Root + "/Portraits/PT_Building_library.png",
+            Root + "/Portraits/PT_Building_forge.png",
+            Root + "/Portraits/PT_Building_windmill.png",
+            Root + "/Portraits/PT_Building_fountain.png",
+            Root + "/Portraits/PT_Building_dock_grand.png",
+            Root + "/Portraits/PT_Building_statue.png",
+            Root + "/Portraits/PT_Building_torch.png",
+            Root + "/Portraits/PT_Building_fence_long.png",
+            Root + "/Portraits/PT_Building_cart.png",
+            Root + "/Portraits/PT_Building_class_flag.png",
             Root + "/Avatars/AV_Robot_Archer.png",
             Root + "/Avatars/AV_Robot_Cannon.png",
             Root + "/Avatars/AV_Robot_Frost.png"
         };
 
         [Test]
-        public void CaptureCatalog_MatchesTheFifteenExpectedPaths()
+        public void CaptureCatalog_MatchesExpectedPaths()
         {
             CollectionAssert.AreEquivalent(_paths, PortraitCapture.OutputPaths);
 
@@ -56,6 +80,16 @@ namespace DaoTriThuc.Tests.EditMode
             }
         }
 
+        [Test]
+        public void PortraitStyles_MatchCatalogExactly()
+        {
+            var expected = _paths.Where(path => path.Contains("/Portraits/"))
+                .Select(path => Path.GetFileNameWithoutExtension(path).ToLowerInvariant().Replace('_', '-'));
+            var classes = Regex.Matches(File.ReadAllText(Styles), @"\.(pt-[\w-]+)\b")
+                .Cast<Match>().Select(match => match.Groups[1].Value);
+            CollectionAssert.AreEquivalent(expected, classes);
+        }
+
         [TestCaseSource(nameof(_paths))]
         public void GeneratedPortrait_IsTransparentSpriteAndHasAStyle(string path)
         {
@@ -70,7 +104,10 @@ namespace DaoTriThuc.Tests.EditMode
                 Assert.That(image.height, Is.EqualTo(256), path);
                 foreach (var corner in new[] { (0, 0), (last, 0), (0, last), (last, last) })
                     Assert.That(image.GetPixel(corner.Item1, corner.Item2).a, Is.Zero, $"{path} {corner}");
-                Assert.That(image.GetPixel(128, 128).a, Is.GreaterThan(0f), path);
+                if (path.Contains("PT_Building_"))
+                    Assert.That(image.GetPixels32().Count(pixel => pixel.a > 128), Is.GreaterThan(256), path);
+                else
+                    Assert.That(image.GetPixel(128, 128).a, Is.GreaterThan(0f), path);
             }
             finally
             {

@@ -88,9 +88,9 @@ namespace DaoTriThuc.Tests.Mock
             _ => new[] { new DeploymentCommand(7, "upgradeTower", 4) }
         };
 
-        private ReportWaveRequest Simulate(StartAttemptResponse start, AttemptState state)
+        private ReportWaveRequest Simulate(StartAttemptResponse start, AttemptState state, CombatConfig? config = null)
         {
-            var sim = BattleReplay.Restore(start, state, _combat, _rules);
+            var sim = BattleReplay.Restore(start, state, config ?? _combat, _rules);
             Assert.That(sim.TickCount, Is.Zero);
             Assert.That(sim.ReinforcementRemaining, Is.EqualTo(state.Reinforcement));
             while (!sim.IsFinished) sim.Tick();
@@ -152,7 +152,7 @@ namespace DaoTriThuc.Tests.Mock
                 Reinforcement = accepted.Reinforcement,
                 Waves = new[] { accepted.Deployment }
             };
-            var report = Simulate(start, state);
+            var report = Simulate(start, state, Combat.CombatFixture.ForVersion(start.ConfigVersion));
             Assert.That(report.SimHash, Is.EqualTo(expected.SimHash));
             Assert.That(report.Ticks, Is.EqualTo(expected.Ticks));
             Assert.That(report.TownHallHpAfter, Is.EqualTo(after.BaseHp));
@@ -210,6 +210,19 @@ namespace DaoTriThuc.Tests.Mock
             _clock.UtcNowUnixMs += 17 * 3600000L;
             var nextDay = await Play(await Start(_mission, true), false);
             Assert.That(nextDay.Balance, Is.EqualTo(140));
+        }
+
+        [Test]
+        public async Task IslandCommandsUseGroupBCatalogPrices()
+        {
+            await Play(await Start(_mission), true);
+            var island = await Island();
+            var built = await _backend.IslandCommandAsync(new IslandCommandRequest(Key(), island.LayoutVersion,
+                new IslandCommand("build", "library", new[] { 12, 3 }, 0)), default);
+            Assert.That(built.Balance, Is.EqualTo(island.Balance - 70));
+            var saved = await Island();
+            Assert.That(saved.BuildScore, Is.EqualTo(70));
+            Assert.That(saved.Buildings.Single(item => item.Type == "library").Level, Is.EqualTo(1));
         }
 
         [Test]

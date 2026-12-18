@@ -1,0 +1,7 @@
+﻿ma_yeu_cau,ten_yeu_cau,dot,thu_tu,ma_cau,vai_tro,dang_cau,de_bai,ma_python,lua_chon_a,lua_chon_b,lua_chon_c,lua_chon_d,dap_an,hien_thi_dap_an,loi_giai,bo_qua_hoa_thuong,gop_khoang_trang
+r01-index,Lấy phần tử theo chỉ số,1,1,q01,gốc,ngắn,Lệnh sau in ra giá trị nào?,"a = [10, 20, 30]
+print(a[1])",,,,,20,,Chỉ số bắt đầu từ 0 nên a[1] là phần tử thứ hai: 20.,,
+,,,,q01v1,biến thể,chọn,Chọn kết quả được in ra.,"b = [5, 6, 7]
+print(b[0])",6,5,7,,b,,b[0] là phần tử đầu tiên của danh sách: 5.,,
+,,,,q01v2,biến thể,đúng sai,Lệnh sau in ra 9. Đúng hay sai?,"c = [8, 9]
+print(c[2])",,,,,Sai,,Danh sách c chỉ có chỉ số 0 và 1; c[2] gây lỗi IndexError nên không in ra 9.,,

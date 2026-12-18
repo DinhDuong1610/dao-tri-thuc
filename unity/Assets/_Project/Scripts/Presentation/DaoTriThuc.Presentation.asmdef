@@ -2,7 +2,9 @@
   "name": "DaoTriThuc.Presentation",
   "rootNamespace": "DaoTriThuc.Presentation",
   "references": [
+    "Unity.InputSystem",
     "DaoTriThuc.Infrastructure",
+    "DaoTriThuc.Infrastructure.Mock",
     "DaoTriThuc.Application",
     "DaoTriThuc.Domain"
   ],

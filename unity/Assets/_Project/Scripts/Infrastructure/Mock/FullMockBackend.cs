@@ -17,8 +17,15 @@ using DaoTriThuc.Domain.Learning;
 
 namespace DaoTriThuc.Infrastructure.Mock
 {
-    public sealed partial class FullMockBackend : MockBackendBase, IBackendClient
+    public sealed partial class FullMockBackend : MockBackendBase, IBackendClient, ITelemetry
     {
+        void ITelemetry.StartSession() { }
+        void ITelemetry.EndSession() { }
+        void ITelemetry.MissionComplete(Guid assignmentId) { }
+        void ITelemetry.PracticeReturn(Guid assignmentId) { }
+        void ITelemetry.ClientError(string clientVersion, string scene, string errorCode) { }
+        Task ITelemetry.FlushAsync(CancellationToken ct) => Task.CompletedTask;
+
         private sealed class SystemClock : IClock
         {
             public long UtcNowUnixMs => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -63,10 +70,11 @@ namespace DaoTriThuc.Infrastructure.Mock
         private static string Competition => Id(23);
         private static string Iso(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms).UtcDateTime
             .ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+        public string DemoOpensAt { get; } = "2031-01-01T07:00:00Z";
         private string Now => Iso(_clock.UtcNowUnixMs);
         private DateTime Day => DateTimeOffset.FromUnixTimeMilliseconds(_clock.UtcNowUnixMs).UtcDateTime.AddHours(7).Date;
         private string? Closing => _contest.ClosesAtUnixMs is long ms ? Iso(ms) : null;
-        private string Status => _contest.Phase.ToString().ToLowerInvariant();
+        private string Status => AwaitingContestFinalization && _contest.Phase == ContestPhase.Finalized ? "closed" : _contest.Phase.ToString().ToLowerInvariant();
         private Attempt? Scored => _attempts.Values.SingleOrDefault(x => x.Mode == RewardMode.Contest);
         private Attempt? Active(string assignment) => _attempts.Values.SingleOrDefault(x =>
             x.Assignment == assignment && x.Status == AttemptStatuses.Active);
@@ -107,7 +115,12 @@ namespace DaoTriThuc.Infrastructure.Mock
             }
         }
 
-        public void OpenContest(bool includePeer = true)
+        public bool HideContest { get; set; }
+        public bool AwaitingContestFinalization { get; set; }
+        private bool _demoPeers;
+        private bool MadeUp => _attempts.Values.Any(x => x.Mode == RewardMode.Makeup && x.Learning.Passed);
+
+        public void OpenContest(bool includePeer = true, bool demoPeers = false)
         {
             lock (_gate)
             {
@@ -120,6 +133,17 @@ namespace DaoTriThuc.Infrastructure.Mock
                     _contest.Start(Id(2), _names[1], _peerAttempt);
                     foreach (var r in _set.RequirementsInWave(1))
                         _contest.ConfirmRequirement(_peerAttempt, r.Code, RequirementState.FirstTry);
+                    if (demoPeers)
+                    {
+                        _demoPeers = true;
+                        _contest.Start(Id(3), _names[2], Id(26));
+                        _contest.Start(Id(4), "Minh An", Id(27));
+                        foreach (var r in _set.RequirementsInWave(1))
+                        {
+                            _contest.ConfirmRequirement(Id(26), r.Code, RequirementState.FirstTry);
+                            _contest.ConfirmRequirement(Id(27), r.Code, RequirementState.AfterRetry);
+                        }
+                    }
                 }
             }
         }
@@ -141,6 +165,7 @@ namespace DaoTriThuc.Infrastructure.Mock
             {
                 var scored = Scored;
                 if (scored?.Status == AttemptStatuses.Active) scored.End(AttemptStatuses.Locked);
+                if (AwaitingContestFinalization) return;
                 var award = _contest.PreviewRank(Student, Array.Empty<RankClaim>());
                 if (award.Badge != null)
                 {
@@ -203,19 +228,22 @@ namespace DaoTriThuc.Infrastructure.Mock
             bool won = _first.Any(x => x.Condition == "combat");
             int left = _rewards.Preview(new RewardAttempt(Student, _set.RewardScopeId, "", RewardMode.Mission,
                 false, false, Day), _first, _practice).RewardsLeftToday;
-            return new GetMissionsResponse(new[]
+            var items = new List<MissionItem>
             {
                 new MissionItem(Mission, AssignmentKinds.Mission, _set.Title, null, learned, won, Active(Mission)?.Id,
                     learned, left, null),
                 new MissionItem(Competition, AssignmentKinds.Contest, _set.Title, null, learned, won, Active(Competition)?.Id,
-                    false, left, new MissionContest(_contest.ContestId, Status, Closing, Scored != null, _contest.CanMakeUp(Student)))
-            });
+                    false, left, new MissionContest(_contest.ContestId, Status, Closing, Scored != null,
+                        !AwaitingContestFinalization && !MadeUp && _contest.CanMakeUp(Student)))
+            };
+            if (HideContest) items.RemoveAt(1);
+            return new GetMissionsResponse(items);
         }, ct);
 
         public Task<GetContestBoardResponse> GetContestBoardAsync(GetContestBoardRequest request, CancellationToken ct) =>
             Call(() =>
             {
-                if (request.ContestId != _contest.ContestId) throw Error(BackendErrorCodes.NotFound);
+                if (HideContest || request.ContestId != _contest.ContestId) throw Error(BackendErrorCodes.NotFound);
                 return new GetContestBoardResponse(Status, Board());
             }, ct);
 
@@ -224,11 +252,26 @@ namespace DaoTriThuc.Infrastructure.Mock
             var rows = new List<ContestRow>();
             var a = Scored;
             if (a != null)
-                rows.Add(new ContestRow(0, Student, _names[0], _name, _contest.Result(a.Id).Score, _badges.SingleOrDefault()?.Tier));
+                rows.Add(new ContestRow(0, Student, _names[0], _name ?? "Đảo của " + _names[0],
+                    _contest.Result(a.Id).Score, _badges.SingleOrDefault()?.Tier));
             if (_peerAttempt != null)
                 rows.Add(new ContestRow(0, Id(2), _names[1], Island(2).Name, _contest.Result(_peerAttempt).Score, _peerBadge?.Tier));
+            if (_demoPeers)
+            {
+                AddPeer(3, 26, _names[2], "Đảo Trăng");
+                AddPeer(4, 27, "Minh An", "Đảo Gió");
+            }
+            void AddPeer(int id, int attempt, string name, string island)
+            {
+                var badge = _finalized ? _contest.PreviewRank(Id(id), Array.Empty<RankClaim>()).Badge?.Tier : null;
+                rows.Add(new ContestRow(0, Id(id), name, island, _contest.Result(Id(attempt)).Score, badge));
+            }
             if (_finalized)
-                return _contest.Standings.Select(s => rows.Single(x => x.StudentId == s.StudentId) with { Rank = s.Rank }).ToArray();
+                return _contest.Standings.Select(s =>
+                {
+                    var row = rows.Single(x => x.StudentId == s.StudentId);
+                    return row with { Rank = s.Rank, Badge = AwaitingContestFinalization ? null : row.Badge };
+                }).ToArray();
             return rows.OrderByDescending(x => x.Score).ThenBy(x => x.DisplayName, StringComparer.Ordinal)
                 .ThenBy(x => x.StudentId, StringComparer.Ordinal)
                 .Select(x => x with { Rank = 1 + rows.Count(other => other.Score > x.Score) }).ToArray();

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T-502 Preview — Đảo Tri Thức (Web Giáo viên)</title>
+  <style>
+    :root {
+      --dtt-bg: #F6F7FB;
+      --dtt-surface: #FFFFFF;
+      --dtt-surface-subtle: #F0F3F9;
+      --dtt-border: #E5E7EF;
+      --dtt-border-strong: #CBD2E1;
+      --dtt-text: #1E2240;
+      --dtt-text-muted: #5B6282;
+      --dtt-text-subtle: #8A91AD;
+      --dtt-primary: #5B4BE8;
+      --dtt-primary-hover: #4A3BD1;
+      --dtt-primary-soft: #ECEBFF;
+      --dtt-primary-ink: #3F31C9;
+      --dtt-ring: #7C6DF2;
+      --dtt-success: #16A34A;
+      --dtt-success-bg: #E7F7EE;
+      --dtt-success-border: #A7E3BF;
+      --dtt-warning: #D97706;
+      --dtt-warning-bg: #FEF3E2;
+      --dtt-warning-border: #F6CE8B;
+      --dtt-danger: #DC2626;
+      --dtt-danger-bg: #FDECEC;
+      --dtt-danger-border: #F7B4B4;
+      --dtt-info: #2563EB;
+      --dtt-info-bg: #E8F0FE;
+      --dtt-sea: #4FD6D2;
+      --dtt-sea-deep: #1E8CC8;
+      --dtt-sand: #F1DCA2;
+      --dtt-flag: #E8B84A;
+      --dtt-island-green: #86C845;
+      --dtt-stat-1: #EEF0FF;
+      --dtt-stat-2: #E8F4FA;
+      --dtt-stat-3: #FFF6E0;
+      --dtt-stat-4: #E9F7EF;
+      --dtt-radius-sm: 6px;
+      --dtt-radius-md: 8px;
+      --dtt-radius-lg: 12px;
+      --dtt-shadow-sm: 0 1px 2px rgba(30, 34, 64, 0.05), 0 1px 3px rgba(30, 34, 64, 0.04);
+      --dtt-font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --dtt-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--dtt-bg);
+      color: var(--dtt-text);
+      font-family: var(--dtt-font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 28px 32px 48px;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--dtt-surface);
+      border: 1px solid var(--dtt-border);
+      border-radius: var(--dtt-radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--dtt-shadow-sm);
+      margin-bottom: 24px;
+    }
+    header.top h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    header.top p { margin: 2px 0 0; color: var(--dtt-text-muted); font-size: 13px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+      background: var(--dtt-primary-soft); color: var(--dtt-primary-ink);
+    }
+    section {
+      background: var(--dtt-surface);
+      border: 1px solid var(--dtt-border);
+      border-radius: var(--dtt-radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--dtt-shadow-sm);
+      margin-bottom: 20px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--dtt-border);
+      padding-bottom: 10px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      border: 1px solid var(--dtt-border);
+      border-radius: var(--dtt-radius-md);
+      overflow: hidden;
+      background: #fff;
+    }
+    .swatch-box { height: 42px; border-bottom: 1px solid var(--dtt-border); }
+    .swatch-meta { padding: 7px 9px; font-size: 12px; }
+    .swatch-name { font-family: var(--dtt-font-mono); font-weight: 600; font-size: 11px; color: var(--dtt-text); }
+    .swatch-hex { font-family: var(--dtt-font-mono); font-size: 11px; color: var(--dtt-text-muted); }
+
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .asset-card {
+      border: 1px solid var(--dtt-border);
+      border-radius: var(--dtt-radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--dtt-bg);
+    }
+    .asset-stage {
+      width: 100%;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid var(--dtt-border);
+      border-radius: var(--dtt-radius-md);
+      padding: 14px;
+    }
+    .asset-label {
+      font-family: var(--dtt-font-mono);
+      font-size: 12px;
+      color: var(--dtt-text-muted);
+    }
+    .illus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .illus-grid .asset-stage { min-height: 170px; }
+    .illus-grid img { max-width: 100%; max-height: 155px; height: auto; }
+    .hero-card { grid-column: span 2; }
+    .hero-card img { max-height: 210px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 13px;
+    }
+    table.matrix th {
+      background: var(--dtt-surface-subtle);
+      color: var(--dtt-text-muted);
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    table.matrix th:first-child, table.matrix td:first-child { text-align: left; }
+    table.matrix td { padding: 6px 8px; text-align: center; border-radius: 6px; font-weight: 600; }
+    .m-ok { background: var(--dtt-success-bg); color: #15803D; border: 1px solid var(--dtt-success-border); }
+    .m-fix { background: var(--dtt-warning-bg); color: #B45309; border: 1px solid var(--dtt-warning-border); }
+    .m-no { background: var(--dtt-danger-bg); color: #B91C1C; border: 1px solid var(--dtt-danger-border); }
+    .m-na { background: var(--dtt-surface-subtle); color: #64748B; border: 1px solid #E2E8F0; }
+
+    .slip {
+      border: 1.5px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fff;
+      max-width: 390px;
+    }
+    .slip-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--dtt-border);
+      padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .slip-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+    .slip-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+    .slip-box {
+      border: 1px solid var(--dtt-border-strong);
+      border-radius: 6px;
+      padding: 7px 10px;
+    }
+    .slip-box small { display: block; font-size: 11px; color: var(--dtt-text-muted); }
+    .slip-box strong { font-family: var(--dtt-font-mono); font-size: 16px; letter-spacing: 0.06em; }
+    .slip-note { font-size: 11px; color: var(--dtt-text-muted); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Đảo Tri Thức — Hệ thống thiết kế Web Giáo viên (T-502)</h1>
+        <p>Token <code>--dtt-*</code>, thương hiệu SVG, 8 hình minh họa trạng thái, ma trận báo cáo &amp; mẫu phiếu đăng nhập A4.</p>
+      </div>
+      <span class="badge">M5 · Bản 0.1 · GM-1</span>
+    </header>
+
+    <section>
+      <h2>1. Bảng màu Token (<code>--dtt-*</code>)</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-box" style="background:#F6F7FB"></div><div class="swatch-meta"><div class="swatch-name">--dtt-bg</div><div class="swatch-hex">#F6F7FB</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#FFFFFF"></div><div class="swatch-meta"><div class="swatch-name">--dtt-surface</div><div class="swatch-hex">#FFFFFF</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#F0F3F9"></div><div class="swatch-meta"><div class="swatch-name">--dtt-surface-subtle</div><div class="swatch-hex">#F0F3F9</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#E5E7EF"></div><div class="swatch-meta"><div class="swatch-name">--dtt-border</div><div class="swatch-hex">#E5E7EF</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#1E2240"></div><div class="swatch-meta"><div class="swatch-name">--dtt-text</div><div class="swatch-hex">#1E2240</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#5B6282"></div><div class="swatch-meta"><div class="swatch-name">--dtt-text-muted</div><div class="swatch-hex">#5B6282</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#5B4BE8"></div><div class="swatch-meta"><div class="swatch-name">--dtt-primary</div><div class="swatch-hex">#5B4BE8</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#ECEBFF"></div><div class="swatch-meta"><div class="swatch-name">--dtt-primary-soft</div><div class="swatch-hex">#ECEBFF</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#16A34A"></div><div class="swatch-meta"><div class="swatch-name">--dtt-success</div><div class="swatch-hex">#16A34A</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#D97706"></div><div class="swatch-meta"><div class="swatch-name">--dtt-warning</div><div class="swatch-hex">#D97706</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#DC2626"></div><div class="swatch-meta"><div class="swatch-name">--dtt-danger</div><div class="swatch-hex">#DC2626</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#2563EB"></div><div class="swatch-meta"><div class="swatch-name">--dtt-info</div><div class="swatch-hex">#2563EB</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#4FD6D2"></div><div class="swatch-meta"><div class="swatch-name">--dtt-sea</div><div class="swatch-hex">#4FD6D2</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#1E8CC8"></div><div class="swatch-meta"><div class="swatch-name">--dtt-sea-deep</div><div class="swatch-hex">#1E8CC8</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#F1DCA2"></div><div class="swatch-meta"><div class="swatch-name">--dtt-sand</div><div class="swatch-hex">#F1DCA2</div></div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#E8B84A"></div><div class="swatch-meta"><div class="swatch-name">--dtt-flag</div><div class="swatch-hex">#E8B84A</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Thương hiệu (<code>web/public/brand/</code>)</h2>
+      <div class="brand-grid">
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/brand/logo.svg" alt="logo" style="height:48px"></div>
+          <div class="asset-label">brand/logo.svg (220×44)</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/brand/logo-mark.svg" alt="logo-mark" style="height:64px"></div>
+          <div class="asset-label">brand/logo-mark.svg (64×64)</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage" style="gap:18px">
+            <img src="../../../../web/public/brand/favicon.svg" alt="favicon 32" style="width:32px;height:32px">
+            <img src="../../../../web/public/brand/favicon.svg" alt="favicon 16" style="width:16px;height:16px">
+          </div>
+          <div class="asset-label">brand/favicon.svg (32px &amp; 16px)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Hình minh họa (<code>web/public/illustrations/</code>)</h2>
+      <div class="illus-grid">
+        <div class="asset-card hero-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/login-hero.svg" alt="login-hero"></div>
+          <div class="asset-label">illustrations/login-hero.svg (420×320)</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/empty-classes.svg" alt="empty-classes"></div>
+          <div class="asset-label">empty-classes.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/empty-students.svg" alt="empty-students"></div>
+          <div class="asset-label">empty-students.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/empty-sets.svg" alt="empty-sets"></div>
+          <div class="asset-label">empty-sets.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/empty-report.svg" alt="empty-report"></div>
+          <div class="asset-label">empty-report.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/empty-contest.svg" alt="empty-contest"></div>
+          <div class="asset-label">empty-contest.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/error.svg" alt="error"></div>
+          <div class="asset-label">error.svg</div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-stage"><img src="../../../../web/public/illustrations/import-drop.svg" alt="import-drop"></div>
+          <div class="asset-label">import-drop.svg</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2>4. Mẫu Ma trận Học sinh × Yêu cầu</h2>
+        <table class="matrix">
+          <thead>
+            <tr><th>Học sinh</th><th>YC1</th><th>YC2</th><th>YC3</th><th>YC4</th><th>Tổng</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nguyễn Minh An</td>
+              <td class="m-ok">✓ Đạt</td>
+              <td class="m-ok">✓ Đạt</td>
+              <td class="m-fix">↻ Sửa</td>
+              <td class="m-ok">✓ Đạt</td>
+              <td style="font-variant-numeric:tabular-nums">4/4</td>
+            </tr>
+            <tr>
+              <td>Trần Gia Bảo</td>
+              <td class="m-ok">✓ Đạt</td>
+              <td class="m-no">✕ Chưa</td>
+              <td class="m-fix">↻ Sửa</td>
+              <td class="m-na">—</td>
+              <td style="font-variant-numeric:tabular-nums">2/4</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>5. Mẫu Phiếu đăng nhập A4 (1/8 trang — 93×66 mm)</h2>
+        <div class="slip">
+          <div class="slip-head">
+            <div class="slip-brand">
+              <img src="../../../../web/public/brand/logo-mark.svg" alt="" style="width:22px;height:22px">
+              <span>ĐẢO TRI THỨC</span>
+            </div>
+            <span style="font-size:12px;color:var(--dtt-text-muted)">Lớp Python P01 · PY01</span>
+          </div>
+          <div style="font-size:13px">Học sinh: <strong>Nguyễn Minh An</strong></div>
+          <div class="slip-boxes">
+            <div class="slip-box"><small>Tên đăng nhập</small><strong>py01_an01</strong></div>
+            <div class="slip-box"><small>Mã PIN</small><strong>482917</strong></div>
+          </div>
+          <p class="slip-note">✂ Mở game Đảo Tri Thức trên máy tính và nhập đúng 2 ô trên. Giữ kín mã PIN.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

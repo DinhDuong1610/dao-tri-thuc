@@ -7,7 +7,7 @@
 
     <ui:VisualElement name="root-scr-result" class="u-full-screen scr-result">
         <ui:VisualElement class="scr-result__header" picking-mode="Ignore">
-            <ui:Label text="HOÀN THÀNH NHIỆM VỤ!" class="t-display scr-result__banner" picking-mode="Ignore" />
+            <ui:Label name="lbl-result-title" text="Kết quả lượt chơi" class="t-display scr-result__banner" picking-mode="Ignore" />
             <ui:Label text="Bài 3: Vòng lặp for trong Python · Lớp 7A1" class="t-body-lg scr-result__subtitle" picking-mode="Ignore" />
         </ui:VisualElement>
 
@@ -49,7 +49,7 @@
                     <ui:VisualElement class="c-icon ic-material scr-result__reward-icon" picking-mode="Ignore" />
                     <ui:VisualElement class="scr-result__reward-copy">
                         <ui:Label name="lbl-learn-reward" text="Thưởng học đã nhận: +80 vật liệu" class="t-body-lg t-accent" />
-                        <ui:Label text="Em đã đạt 7/8 yêu cầu. Phần thưởng đã cộng vào đảo!" class="t-caption" />
+                        <ui:Label name="lbl-learning-summary" text="Em đã đạt 7/8 yêu cầu. Phần thưởng đã cộng vào đảo!" class="t-caption" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -67,7 +67,7 @@
                 </ui:VisualElement>
 
                 <ui:VisualElement class="scr-result__combat-note-box">
-                    <ui:Label text="Đợt quái vượt qua: 3 / 3 đợt" class="t-body" />
+                    <ui:Label name="lbl-waves-cleared" text="Đợt quái vượt qua: 3 / 3 đợt" class="t-body" />
                     <ui:Label name="lbl-no-loss-note" text="Thua trận không mất công trình nào." class="t-caption scr-result__safe-note" />
                 </ui:VisualElement>
 
@@ -75,7 +75,7 @@
                     <ui:VisualElement class="c-icon ic-material scr-result__reward-icon" picking-mode="Ignore" />
                     <ui:VisualElement class="scr-result__reward-copy">
                         <ui:Label name="lbl-combat-reward" text="Thưởng chiến đấu: +20 vật liệu" class="t-body-lg t-accent" />
-                        <ui:Label text="Tổng nhận lượt này: +100 vật liệu" class="t-caption" />
+                        <ui:Label name="lbl-total-granted" text="Tổng nhận lượt này: +100 vật liệu" class="t-caption" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -111,6 +111,7 @@
                 <ui:VisualElement class="c-btn__icon c-icon ic-mission" picking-mode="Ignore" />
                 <ui:Label text="ÔN YÊU CẦU (1)" class="scr-result__btn-review-label" picking-mode="Ignore" />
             </ui:Button>
+            <ui:Button name="btn-repair-now" text="Sửa ngay" class="c-btn c-btn--secondary scr-result__btn-review" />
             <ui:Button name="btn-home" class="c-btn c-btn--primary c-btn--primary-lg scr-result__btn-home">
                 <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
                 <ui:Label text="VỀ ĐẢO" class="scr-result__btn-home-label" picking-mode="Ignore" />

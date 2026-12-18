@@ -30,9 +30,11 @@ namespace DaoTriThuc.Tests.Combat
             CombatLayout layout = config.StandardLayout;
 
             Assert.That(config.SchemaVersion, Is.EqualTo(2));
-            Assert.That(config.ConfigVersion, Is.EqualTo("1.1.0"));
+            Assert.That(config.ConfigVersion, Is.EqualTo("1.2.1"));
             Assert.That(config.Waves.Select(wave => wave.Sequence.Length), Is.EqualTo(new[] { 20, 30, 40 }));
-            Assert.That(config.Enemies.Single(enemy => enemy.Id == "flyer").Enabled, Is.False);
+            EnemyConfig flyer = config.Enemies.Single(enemy => enemy.Id == "flyer");
+            Assert.That(flyer.Enabled, Is.True);
+            Assert.That(config.Waves.Select(wave => wave.Sequence.Count(code => code == flyer.Code)), Is.EqualTo(new[] { 0, 2, 4 }));
             Assert.That(config.Enemies.Single(enemy => enemy.Id == "breaker").StructureDamagePct, Is.EqualTo(300));
             Assert.That(config.Squads.MaxByBarracksLevel, Is.EqualTo(new[] { 2, 3, 4 }));
             Assert.That((config.Repair.DamagedPct, config.Repair.RuinedPct, config.Repair.MaxPerAttempt), Is.EqualTo((5, 15, 20)));

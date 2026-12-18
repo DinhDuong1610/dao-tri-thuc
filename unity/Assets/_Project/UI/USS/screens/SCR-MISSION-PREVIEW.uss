@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: center;
     padding: var(--space-4);
-    background-color: var(--color-scrim);
+    background-color: rgba(5, 11, 24, 0.82);
 }
 
 .scr-preview__card {
@@ -65,7 +65,7 @@
 }
 
 .scr-preview__units-list {
-    height: 136px;
+    height: 116px;
 }
 
 .scr-preview__units-row {
@@ -74,7 +74,14 @@
 }
 
 .scr-preview__unit-slot {
-    margin-right: var(--space-3);
+    align-items: center;
+    width: 106px;
+    margin-right: var(--space-2);
+}
+
+.scr-preview__portrait {
+    width: 76px;
+    height: 76px;
 }
 
 .scr-preview__rewards-row {
