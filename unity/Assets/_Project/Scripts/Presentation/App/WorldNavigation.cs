@@ -104,7 +104,7 @@ namespace DaoTriThuc.Presentation.App
             if (Mathf.Abs(ray.direction.y) < .001f) return null;
             var point = ray.GetPoint(-ray.origin.y / ray.direction.y);
             foreach (var sign in signs)
-                if ((point - sign.Point).sqrMagnitude < 21) return sign;
+                if ((point - sign.Point).sqrMagnitude < IslandDiameter * IslandDiameter * .25f) return sign;
             return null;
         }
 
@@ -156,10 +156,10 @@ namespace DaoTriThuc.Presentation.App
             var point = sign.Point;
             var viewport = camera.WorldToViewportPoint(point);
             var pos = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, point, camera);
-            var edge = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, point + camera.transform.right * 4.5f, camera);
+            var edge = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, point + camera.transform.right * (IslandDiameter / 2), camera);
             float radius = Mathf.Abs(edge.x - pos.x);
-            float scale = Mathf.Clamp(radius / 77, .78f, 1.15f);
-            var rect = new Rect(pos.x - 86 * scale, pos.y + radius * .75f, 172 * scale, 56 * scale);
+            float scale = Mathf.Clamp(radius / 77, .68f, 1.15f);
+            var rect = new Rect(pos.x - 86 * scale, pos.y + radius * .54f, 172 * scale, 56 * scale);
             var card = new Rect(pos.x - 125, pos.y - radius * .8f - (sign.Flag == null ? 62 : 124), 250, 58);
             bool visible = viewport.z > 0 && (radius > 35 || active) && rect.xMin >= 0 &&
                 rect.xMax < page.worldBound.xMax * .66f && rect.yMax < page.worldBound.yMax && rect.yMin > 0;
@@ -183,7 +183,8 @@ namespace DaoTriThuc.Presentation.App
             if (sign.Flag != null)
             {
                 sign.Flag.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-                if (visible) Place(sign.Flag, new Rect(pos.x - 43, pos.y - radius * .62f - 64, 86, 86));
+                float height = Mathf.Min(80, radius * .8f);
+                if (visible) Place(sign.Flag, new Rect(pos.x - height * .5f, pos.y - height * .75f, height, height));
             }
             if (!visible) return;
             occupied.Add(rect);

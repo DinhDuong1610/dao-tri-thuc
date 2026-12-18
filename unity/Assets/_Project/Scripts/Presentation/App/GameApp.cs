@@ -207,6 +207,8 @@ namespace DaoTriThuc.Presentation.App
             if (hand) Destroy(hand);
             if (dustTint) Destroy(dustTint);
             if (islandBackdrop) Destroy(islandBackdrop);
+            if (oceanGradient) Destroy(oceanGradient);
+            if (regionShore) Destroy(regionShore);
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
