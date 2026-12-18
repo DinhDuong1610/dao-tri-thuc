@@ -33,7 +33,7 @@
     align-items: stretch;
     width: 88%;
     max-width: 1080px;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
 }
 
 .scr-result__card {
@@ -157,6 +157,66 @@
 .scr-result__reward-copy {
     flex-direction: column;
     flex-grow: 1;
+}
+
+/* Damaged Buildings Report Panel (Combat v2, D-29) */
+.scr-result__damage-panel {
+    width: 88%;
+    max-width: 1064px;
+    flex-direction: column;
+    padding: 18px 24px 22px 24px;
+    margin-bottom: var(--space-4);
+}
+
+.scr-result__damage-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+    flex-wrap: wrap;
+}
+
+.scr-result__damage-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-result__damage-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: var(--space-2);
+}
+
+.scr-result__damage-title {
+    color: var(--color-text-accent);
+}
+
+.scr-result__damage-lead {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+}
+
+.scr-result__damage-list {
+    max-height: 112px;
+    margin-bottom: var(--space-2);
+}
+
+.scr-result__damage-empty {
+    color: var(--color-success-border);
+    margin-bottom: var(--space-2);
+}
+
+.scr-result__damage-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-1);
+    border-top-width: var(--border-thin);
+    border-top-color: var(--color-panel-border-light);
+}
+
+.scr-result__damage-hint {
+    color: var(--color-text-muted);
 }
 
 .scr-result__actions {

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#164A72"/>
+  <ellipse cx="360" cy="360" rx="280" ry="180" fill="#2E7D52" stroke="#E8B84A" stroke-width="2"/>
+
+  <!-- Top HUD -->
+  <rect x="16" y="12" width="280" height="56" rx="12" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="76" y="34" fill="#FFF" font-size="16" font-weight="700">Đảo của An</text>
+  <text x="76" y="54" fill="#FFD54A" font-size="12">Cấp 4 · 320/400 điểm</text>
+  <rect x="1020" y="18" width="144" height="36" rx="18" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="1092" y="41" text-anchor="middle" fill="#FFD54A" font-size="15" font-weight="700">160 vật liệu</text>
+
+  <!-- World BuildingLabel with Damage Badge -->
+  <rect x="120" y="250" width="224" height="32" rx="6" fill="#13254A" fill-opacity="0.94" stroke="#5FA8E6"/>
+  <text x="132" y="271" fill="#FFF" font-size="12" font-weight="700">Xưởng máy · Cấp 2</text>
+  <rect x="256" y="255" width="76" height="22" rx="11" fill="#1A3366" stroke="#F5A623"/>
+  <text x="294" y="270" text-anchor="middle" fill="#FFD54A" font-size="11" font-weight="700">⚠ Hư nhẹ</text>
+
+  <rect x="150" y="350" width="224" height="32" rx="6" fill="#13254A" fill-opacity="0.94" stroke="#FF7A7A"/>
+  <text x="162" y="371" fill="#FFF" font-size="12" font-weight="700">Doanh trại · Cấp 1</text>
+  <rect x="286" y="355" width="76" height="22" rx="11" fill="#6B1F28" stroke="#FF7A7A"/>
+  <text x="324" y="370" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">⚠ Đổ nát</text>
+
+  <!-- Bottom Menu with Repair Button -->
+  <rect x="16" y="608" width="110" height="92" rx="12" fill="#1A3366" stroke="#E8B84A" stroke-width="2"/><text x="71" y="684" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Xây dựng</text>
+  <rect x="136" y="608" width="110" height="92" rx="12" fill="#1A3366" stroke="#E8B84A" stroke-width="2"/><text x="191" y="684" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Nhiệm vụ</text>
+  <circle cx="242" cy="612" r="12" fill="#E04848"/><text x="242" y="617" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">3</text>
+  <rect x="256" y="608" width="110" height="92" rx="12" fill="#1A3366" stroke="#E8B84A" stroke-width="2"/><text x="311" y="684" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Contest</text>
+  <rect x="376" y="608" width="110" height="92" rx="12" fill="#1A3366" stroke="#3FE0FF" stroke-width="3"/><text x="431" y="684" text-anchor="middle" fill="#FFD54A" font-size="13" font-weight="700">🔧 Sửa đảo</text>
+  <circle cx="482" cy="612" r="12" fill="#E04848"/><text x="482" y="617" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">2</text>
+
+  <!-- Middle Panel: PNL-UPGRADE (Damaged state -> Upgrade Disabled + Repair Button) -->
+  <rect x="444" y="82" width="386" height="516" rx="16" fill="#13254A" stroke="#E8B84A" stroke-width="3"/>
+  <text x="466" y="116" fill="#FFD54A" font-size="18" font-weight="800">NÂNG CẤP (PNL-UPGRADE)</text>
+  <rect x="466" y="130" width="342" height="72" rx="10" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="637" y="172" text-anchor="middle" fill="#FFF" font-size="20" font-weight="800">Xưởng máy</text>
+  <rect x="466" y="212" width="342" height="32" rx="8" fill="#1A3366" stroke="#F5A623"/>
+  <text x="637" y="233" text-anchor="middle" fill="#FFD54A" font-size="13" font-weight="700">⚠ Hư nhẹ · Vào trận sau với 50% máu</text>
+  <text x="637" y="272" text-anchor="middle" fill="#5BD36B" font-size="15" font-weight="700">Cấp 1  →  Cấp 2</text>
+  <rect x="466" y="290" width="342" height="62" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="480" y="314" fill="#B8C7E6" font-size="12">Tác dụng khi nâng cấp:</text>
+  <text x="480" y="336" fill="#5BD36B" font-size="13" font-weight="600">+15% sát thương tháp &amp; robot (nhiệm vụ).</text>
+  <rect x="466" y="362" width="342" height="54" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="480" y="384" fill="#FFD54A" font-size="14" font-weight="700">Chi phí: 30 vật liệu</text>
+  <text x="480" y="404" fill="#B8C7E6" font-size="12">Còn lại sau nâng cấp: 130 vật liệu</text>
+  <rect x="466" y="430" width="342" height="44" rx="10" fill="#2F7BD8"/>
+  <text x="637" y="458" text-anchor="middle" fill="#FFF" font-size="15" font-weight="800">🔧 SỬA (5 vật liệu)</text>
+  <rect x="466" y="484" width="342" height="52" rx="10" fill="#2B3550"/>
+  <text x="637" y="516" text-anchor="middle" fill="#9AA7C2" font-size="16" font-weight="800">🔒 NÂNG CẤP (ĐANG KHÓA)</text>
+  <text x="637" y="560" text-anchor="middle" fill="#B8C7E6" font-size="12">Công trình đang bị hư. Em cần sửa trước khi nâng cấp.</text>
+
+  <!-- Right Panel: PNL-REPAIR -->
+  <rect x="854" y="82" width="406" height="614" rx="16" fill="#13254A" stroke="#E8B84A" stroke-width="3"/>
+  <text x="878" y="116" fill="#FFD54A" font-size="18" font-weight="800">🔧 SỬA CÔNG TRÌNH (PNL-REPAIR)</text>
+  <rect x="878" y="132" width="358" height="54" rx="8" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="892" y="154" fill="#FFF" font-size="14" font-weight="600">Có 2 công trình cần sửa trên đảo.</text>
+  <text x="892" y="174" fill="#5FA8E6" font-size="12">Trần sửa mỗi lượt trận: tối đa 20 vật liệu.</text>
+
+  <!-- RepairRow 1 -->
+  <rect x="878" y="200" width="358" height="82" rx="10" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="892" y="224" fill="#FFF" font-size="14" font-weight="700">Doanh trại · Cấp 1</text>
+  <rect x="1032" y="208" width="64" height="22" rx="11" fill="#6B1F28" stroke="#FF7A7A"/><text x="1064" y="223" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">Đổ nát</text>
+  <text x="892" y="250" fill="#B8C7E6" font-size="12">Khôi phục xuất quân &amp; 100% máu.</text>
+  <text x="1220" y="224" text-anchor="end" fill="#FFD54A" font-size="13" font-weight="700">12 vật liệu</text>
+  <rect x="1140" y="236" width="84" height="34" rx="8" fill="#2F7BD8"/><text x="1182" y="258" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">SỬA</text>
+
+  <!-- RepairRow 2 -->
+  <rect x="878" y="294" width="358" height="82" rx="10" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="892" y="318" fill="#FFF" font-size="14" font-weight="700">Xưởng máy · Cấp 2</text>
+  <rect x="1032" y="302" width="64" height="22" rx="11" fill="#1A3366" stroke="#F5A623"/><text x="1064" y="317" text-anchor="middle" fill="#FFD54A" font-size="11" font-weight="700">Hư nhẹ</text>
+  <text x="892" y="344" fill="#B8C7E6" font-size="12">Khôi phục 100% máu trận sau.</text>
+  <text x="1220" y="318" text-anchor="end" fill="#FFD54A" font-size="13" font-weight="700">5 vật liệu</text>
+  <rect x="1140" y="330" width="84" height="34" rx="8" fill="#2F7BD8"/><text x="1182" y="352" text-anchor="middle" fill="#FFF" font-size="13" font-weight="800">SỬA</text>
+
+  <!-- Total Box -->
+  <rect x="878" y="528" width="358" height="62" rx="10" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="894" y="554" fill="#FFD54A" font-size="15" font-weight="800">Tổng phí sửa tất cả: 17 vật liệu</text>
+  <text x="894" y="576" fill="#B8C7E6" font-size="13">Còn lại sau sửa: 143 vật liệu</text>
+
+  <!-- Repair All CTA -->
+  <rect x="878" y="604" width="358" height="56" rx="10" fill="#FFC83D"/>
+  <text x="1057" y="638" text-anchor="middle" fill="#3A2203" font-size="18" font-weight="800">🔧 SỬA TẤT CẢ</text>
+</svg>

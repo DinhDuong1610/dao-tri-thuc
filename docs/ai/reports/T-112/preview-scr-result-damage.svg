@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="720" fill="#050B18"/>
+  <text x="640" y="54" text-anchor="middle" fill="#FFD54A" font-size="32" font-weight="800">HOÀN THÀNH NHIỆM VỤ!</text>
+  <text x="640" y="80" text-anchor="middle" fill="#B8C7E6" font-size="16">Bài 3: Vòng lặp for trong Python · Lớp 7A1</text>
+
+  <!-- Left Card: Learning -->
+  <rect x="110" y="100" width="516" height="280" rx="16" fill="#13254A" stroke="#E8B84A" stroke-width="3"/>
+  <text x="134" y="136" fill="#FFD54A" font-size="20" font-weight="800">KẾT QUẢ HỌC TẬP</text>
+  <rect x="500" y="114" width="104" height="28" rx="14" fill="#1F6B34" stroke="#5BD36B"/><text x="552" y="133" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Đạt yêu cầu</text>
+  <rect x="134" y="156" width="468" height="38" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="150" y="180" fill="#FFF" font-size="14">✓ Đạt ngay lần đầu</text><text x="586" y="180" text-anchor="end" fill="#5BD36B" font-size="15" font-weight="700">5 yêu cầu</text>
+  <rect x="134" y="202" width="468" height="38" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="150" y="226" fill="#FFF" font-size="14">ⓘ Đạt sau khi sửa sai</text><text x="586" y="226" text-anchor="end" fill="#FFD54A" font-size="15" font-weight="700">2 yêu cầu</text>
+  <rect x="134" y="248" width="468" height="38" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="150" y="272" fill="#FFF" font-size="14">✕ Chưa đạt (cần ôn thêm)</text><text x="586" y="272" text-anchor="end" fill="#FF7A7A" font-size="15" font-weight="700">1 yêu cầu</text>
+  <rect x="134" y="302" width="468" height="60" rx="10" fill="#1F6B34" stroke="#5BD36B"/>
+  <text x="152" y="328" fill="#FFD54A" font-size="16" font-weight="800">Thưởng học đã nhận: +80 vật liệu</text>
+  <text x="152" y="348" fill="#FFF" font-size="12">Em đã đạt 7/8 yêu cầu. Phần thưởng đã cộng vào đảo!</text>
+
+  <!-- Right Card: Combat -->
+  <rect x="654" y="100" width="516" height="280" rx="16" fill="#13254A" stroke="#E8B84A" stroke-width="3"/>
+  <text x="678" y="136" fill="#FFD54A" font-size="20" font-weight="800">KẾT QUẢ CHIẾN ĐẤU</text>
+  <rect x="1050" y="114" width="96" height="28" rx="14" fill="#1F6B34" stroke="#5BD36B"/><text x="1098" y="133" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Chiến thắng</text>
+  <rect x="678" y="156" width="468" height="72" rx="10" fill="#0B1A36" stroke="#E8B84A"/>
+  <text x="912" y="186" text-anchor="middle" fill="#5BD36B" font-size="18" font-weight="800">BẢO VỆ NHÀ CHÍNH THÀNH CÔNG!</text>
+  <text x="912" y="212" text-anchor="middle" fill="#FFF" font-size="15" font-weight="700">Nhà chính 80 / 100</text>
+  <rect x="678" y="238" width="468" height="54" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="694" y="260" fill="#FFF" font-size="14">Đợt quái vượt qua: 3 / 3 đợt</text>
+  <text x="694" y="280" fill="#5FA8E6" font-size="13" font-weight="600">Thua trận không mất công trình nào.</text>
+  <rect x="678" y="302" width="468" height="60" rx="10" fill="#1A3366" stroke="#E8B84A"/>
+  <text x="696" y="328" fill="#FFD54A" font-size="16" font-weight="800">Thưởng chiến đấu: +20 vật liệu</text>
+  <text x="696" y="348" fill="#B8C7E6" font-size="12">Tổng nhận lượt này: +100 vật liệu</text>
+
+  <!-- Damaged Buildings Panel (v2, D-29) -->
+  <rect x="110" y="396" width="1060" height="226" rx="16" fill="#13254A" stroke="#E8B84A" stroke-width="3"/>
+  <text x="136" y="428" fill="#FFD54A" font-size="18" font-weight="800">🔧 CÔNG TRÌNH BỊ HƯ (panel-damage)</text>
+  <rect x="876" y="408" width="268" height="26" rx="13" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="1010" y="425" text-anchor="middle" fill="#5FA8E6" font-size="12" font-weight="700">Trần sửa mỗi lượt: tối đa 20 vật liệu</text>
+  <text x="136" y="452" fill="#B8C7E6" font-size="13">Đảo của em bị hư một chút. Sửa bằng vật liệu khi sẵn sàng.</text>
+
+  <!-- DamageRow 1 -->
+  <rect x="136" y="466" width="1008" height="44" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="156" y="493" fill="#FFF" font-size="15" font-weight="600">⚠ Xưởng máy · Cấp 2</text>
+  <rect x="860" y="476" width="90" height="24" rx="12" fill="#1A3366" stroke="#F5A623"/><text x="905" y="492" text-anchor="middle" fill="#FFD54A" font-size="12" font-weight="700">Hư nhẹ</text>
+  <text x="1126" y="493" text-anchor="end" fill="#FFD54A" font-size="15" font-weight="700">5 vật liệu</text>
+
+  <!-- DamageRow 2 -->
+  <rect x="136" y="516" width="1008" height="44" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="156" y="543" fill="#FFF" font-size="15" font-weight="600">⚠ Doanh trại · Cấp 1</text>
+  <rect x="860" y="526" width="90" height="24" rx="12" fill="#6B1F28" stroke="#FF7A7A"/><text x="905" y="542" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Đổ nát</text>
+  <text x="1126" y="543" text-anchor="end" fill="#FFD54A" font-size="15" font-weight="700">12 vật liệu</text>
+
+  <line x1="136" y1="574" x2="1144" y2="574" stroke="#5FA8E6" stroke-width="1"/>
+  <text x="136" y="602" fill="#B8C7E6" font-size="13">Chưa sửa vẫn chơi tiếp bình thường, không giảm cấp đảo.</text>
+  <text x="1144" y="602" text-anchor="end" fill="#FFD54A" font-size="17" font-weight="800">Tổng phí sửa: 17 vật liệu</text>
+
+  <!-- Bottom Actions -->
+  <rect x="398" y="644" width="210" height="50" rx="10" fill="#2F7BD8"/><text x="503" y="675" text-anchor="middle" fill="#FFF" font-size="16" font-weight="800">ÔN YÊU CẦU (1)</text>
+  <rect x="632" y="640" width="250" height="56" rx="10" fill="#FFC83D"/><text x="757" y="675" text-anchor="middle" fill="#3A2203" font-size="18" font-weight="800">▶ VỀ ĐẢO</text>
+</svg>

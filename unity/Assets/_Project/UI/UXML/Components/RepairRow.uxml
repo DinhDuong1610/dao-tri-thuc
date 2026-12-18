@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-repair-row" class="c-repair-row">
+        <ui:VisualElement class="c-repair-row__info">
+            <ui:VisualElement class="c-repair-row__header">
+                <ui:Label name="lbl-building-name" text="Doanh trại · Cấp 1" class="c-repair-row__name" />
+                <ui:Label name="lbl-damage-state" text="Đổ nát" class="c-badge--error c-repair-row__state" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-repair-effect" text="Khôi phục xuất quân và 100% máu." class="t-caption c-repair-row__effect" />
+        </ui:VisualElement>
+        <ui:VisualElement class="c-repair-row__action">
+            <ui:VisualElement class="c-repair-row__cost-wrap" picking-mode="Ignore">
+                <ui:VisualElement class="c-icon ic-material c-repair-row__cost-icon" picking-mode="Ignore" />
+                <ui:Label name="lbl-repair-cost" text="12 vật liệu" class="c-repair-row__cost" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="btn-repair-one" class="c-btn c-btn--secondary c-repair-row__btn">
+                <ui:VisualElement class="c-btn__icon c-icon ic-repair c-repair-row__btn-icon" picking-mode="Ignore" />
+                <ui:Label text="SỬA" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -45,20 +45,26 @@ Sau giao dịch có thưởng/huy hiệu → OVL-REWARD
 
 ### 1.4 Đảo của em
 - HUD đảo (concept 03): avatar, "Đảo của {tên}", cấp đảo (chỉ hiển thị, theo điểm xây dựng — chờ PM), chip vật liệu, âm thanh, cài đặt, nút về bản đồ.
-- Menu dưới: **Xây dựng**, **Nhiệm vụ** (badge số nhiệm vụ chưa làm), **Contest** (chỉ hiện khi có contest Open hoặc làm bù). "Đánh boss" và "Thách đấu" của concept 03 **không có trong UXML 0.1** (P-15).
+- Menu dưới: **Xây dựng**, **Nhiệm vụ** (badge số nhiệm vụ chưa làm), **Contest** (chỉ hiện khi có contest Open hoặc làm bù), **Sửa đảo** (chỉ hiện khi có công trình bị hư, kèm badge số công trình cần sửa → mở `PNL-REPAIR`). "Đánh boss" và "Thách đấu" của concept 03 **không có trong UXML 0.1** (P-15).
 - **Xây:** PNL-BUILD (danh mục: ảnh, tên, chi phí, điều kiện, đã khóa + lý do) → chọn → preview trên lưới: ô hợp lệ viền xanh + ✓ "Đặt được", không hợp lệ viền đỏ + ✕ + lý do ("Trùng công trình", "Nằm trên đường") → "Xác nhận xây" (hiện chi phí và số dư sau) → ConfirmPending → Committed (toast "Đã xây Kho") hoặc Rejected (giữ preview, nêu lý do).
-- **Nâng (lâu dài, tốn vật liệu):** click công trình → viền sáng + mũi tên → PNL-UPGRADE (Cấp n → n+1, tác dụng PvE thật, chi phí, "Còn lại sau nâng cấp", nút NÂNG CẤP; thiếu vật liệu → nút disabled + "Cần thêm 40 vật liệu").
+- **Nâng (lâu dài, tốn vật liệu):** click công trình → viền sáng + mũi tên → PNL-UPGRADE (Cấp n → n+1, tác dụng PvE thật, chi phí, "Còn lại sau nâng cấp", nút NÂNG CẤP; thiếu vật liệu → nút disabled + "Cần thêm 40 vật liệu"). Nếu công trình đang bị hư (`damaged` / `ruined`): nhãn công trình (`BuildingLabel`) và `PNL-UPGRADE` hiện huy hiệu trạng thái hư + nút **"Sửa"** kèm phí; nút NÂNG CẤP bị tắt kèm lý do "Công trình đang bị hư. Em cần sửa trước khi nâng cấp."
+- **Sửa công trình (`PNL-REPAIR`, D-29):** mở từ nút "Sửa đảo" hoặc từ `PNL-UPGRADE`. Liệt kê các công trình bị hư (tên, trạng thái Hư nhẹ / Đổ nát, tác dụng khôi phục, phí sửa từng công trình, nút **Sửa**), tổng phí sửa tất cả, số dư vật liệu sau sửa, nhãn trần sửa mỗi lượt (tối đa 20 vật liệu), nút chính **SỬA TẤT CẢ**. Chưa sửa vẫn chơi được bình thường, không mất công trình hay giảm cấp đảo.
 - **Di chuyển/cất:** chế độ bố trí; kéo thả preview; "Lưu bố trí" ghi cả bố trí, "Hủy" về bố trí đã lưu; công trình thiết yếu không có nút cất; cất đồ trang trí "không hoàn vật liệu" ghi rõ trước khi bấm.
 
 ### 1.5 Danh sách nhiệm vụ → PvE → Kết quả
 1. SCR-MISSIONS: thẻ theo bộ đề đã giao; mỗi thẻ: chủ đề, ngưỡng (vd "Đạt 6/8 yêu cầu"), hạn, thưởng học/chiến đấu **đã nhận / chưa nhận** tách riêng, trạng thái: Chưa mở (lý do) / Sẵn sàng / Đang làm (tiếp tục) / Học đạt–chiến đấu chưa / Chiến đấu đạt–học chưa / Hoàn thành (Luyện tập: "+10, còn 20/30 hôm nay").
 2. SCR-MISSION-PREVIEW: mục tiêu, số đợt, quân đã mở, thưởng; "Bắt đầu" → tạo attempt (pending) → SCR-PVE.
-3. SCR-PVE vòng lặp mỗi đợt: **Câu hỏi** (trận tạm dừng, pill "TẠM DỪNG ĐỂ TRẢ LỜI") → chọn đáp án → "Nộp" → SubmitPending → Feedback (đúng/sai + icon + giải thích; "+2 tiếp viện" chỉ hiện **sau** khi server xác nhận) → sai: biến thể tương đương; sai tiếp: đi tiếp, ghi "Sẽ ôn lại sau" → hết nhóm → **Bố trí**: chọn thẻ quân → chọn ô (viền sáng + "+") → lệnh pending → quân xuất hiện sau xác nhận → (tùy chọn) **Nâng quân tạm thời** (P-16): click quân đã đặt → PNL-UNIT-UPGRADE (chân dung, "Cấp 1 → Cấp 2", chỉ số thay đổi, chi phí tiếp viện, nút "Nâng"; tối đa cấp 3; nhãn cố định "Chỉ trong lượt này") → pending → cấp mới sau xác nhận → "Bắt đầu đợt" → banner "ĐỢT 2" (1,5 s, không chặn) → **WaveRunning** (quân tự đánh; HUD: đợt, máu căn cứ, tiến độ quái). Không đặt/nâng quân trong đợt. Kết thúc đợt: banner "Qua đợt 2!" ✓ hoặc "Căn cứ đã thất thủ" ✕ — chỉ sau xác nhận server.
-   - Nâng quân tạm thời ≠ nâng công trình: tiêu tiếp viện, reset mỗi lượt, không đổi tài sản lâu dài; copy và màu nhãn khác (⚡ thay vì 🧱).
+3. SCR-PVE vòng lặp mỗi đợt (trận v2, D-29): **Câu hỏi** (trận tạm dừng, pill "TẠM DỪNG ĐỂ TRẢ LỜI") → chọn đáp án → "Nộp" → SubmitPending → Feedback (đúng/sai + icon + giải thích; "+2 tiếp viện" chỉ hiện **sau** khi server xác nhận) → sai: biến thể tương đương; sai tiếp: đi tiếp, ghi "Sẽ ôn lại sau" → hết nhóm → **Bố trí v2**:
+   - Thanh tiếp viện và bộ đếm trần tiểu đội (`x / y tiểu đội` theo cấp Doanh trại).
+   - **Tháp máy** (tab `Tháp máy`, 3 loại: Tháp nỏ 3⚡, Tháp pháo 4⚡, Tháp băng 3⚡): chọn thẻ tháp → chọn 1 trong 5 bệ (`slot-0..4` hoặc click bệ 3D) → pending → tháp xuất hiện sau xác nhận. Click tháp đã đặt → **PNL-UNIT-UPGRADE** (nâng tháp tạm thời: giữ nhãn ⚡ "Chỉ trong lượt này", Cấp n → n+1 tối đa cấp 3, máu tháp, chỉ số, chi phí 3 tiếp viện, nút "NÂNG THÁP").
+   - **Tiểu đội robot** (tab `Tiểu đội`, 4 loại: Cận vệ 4⚡·4 robot, Xạ thủ 4⚡·3 robot, Pháo thủ 5⚡·2 robot, Pháp sư băng 4⚡·2 robot): mua tiểu đội trong trần Doanh trại → chọn tiểu đội đã mua → chọn 1 trong 3 **điểm tập kết** (Điểm A / B / C) trên thanh tập kết hoặc trong **PNL-SQUAD** (thông tin tiểu đội: loại, robot sống/tổng, điểm tập kết, đổi điểm tập kết miễn phí ở pha Bố trí).
+   - Mọi lệnh triển khai có trạng thái pending (`overlay-deploy-pending`) và thông báo lỗi tiếng Việt inline (không đủ tiếp viện, đủ trần tiểu đội, tháp đạt cấp tối đa, bệ đã có tháp, điểm tập kết không hợp lệ).
+   - "Bắt đầu đợt" → banner "ĐỢT 2" (1,5 s, không chặn) → **WaveRunning** (HUD hiển thị máu Nhà chính ×10, tiến độ quái `Đợt x/y · Quái a/b`, danh sách **số robot còn sống theo tiểu đội** `panel-squad-hud`). Không đặt/nâng/đổi điểm tập kết trong đợt. Kết thúc đợt: banner "Qua đợt 2!" ✓ hoặc "Căn cứ đã thất thủ" ✕ — chỉ sau xác nhận server.
+   - Nâng tháp tạm thời ≠ nâng công trình: tiêu tiếp viện, reset mỗi lượt, không đổi tài sản lâu dài; copy và màu nhãn khác (⚡ thay vì 🧱).
 4. HUD trận có `btn-pause` (mở menu tạm dừng: Tiếp tục / Cài đặt / Thoát nhiệm vụ) và `btn-quit-mission` (OVL-CONFIRM "Thoát nhiệm vụ? Câu đã nộp được giữ, em có thể quay lại tiếp tục."). Tạm dừng chỉ dừng mô phỏng hiển thị khi WaveRunning; trạng thái thật do server checkpoint.
-   **Định nghĩa:** *lượt* = *attempt* = một lần chơi trọn một nhiệm vụ PvE (từ "Bắt đầu" đến Kết quả, kể cả khôi phục sau mất mạng). Tiếp viện và cấp quân tạm thời reset khi bắt đầu lượt mới.
+   **Định nghĩa:** *lượt* = *attempt* = một lần chơi trọn một nhiệm vụ PvE (từ "Bắt đầu" đến Kết quả, kể cả khôi phục sau mất mạng). Tiếp viện, tháp và tiểu đội reset khi bắt đầu lượt mới.
 5. Mất mạng bất kỳ lúc nào: OVL-RECONNECT phủ màn, dừng mọi thao tác ghi; khôi phục checkpoint gần nhất, không chạy tiếp mô phỏng phía client.
-6. SCR-RESULT: **hai thẻ tách riêng** — "Kết quả học" (yêu cầu đạt ngay / đạt sau sửa / chưa đạt, ngưỡng, thưởng học thực nhận hoặc "Đã nhận trước đó") và "Kết quả trận" (Thắng/Thua, máu căn cứ, thưởng chiến đấu). Nút "Ôn lại yêu cầu chưa đạt" (khi có), "Về đảo". Thua vẫn giữ thưởng học; câu "Thua trận không mất gì trên đảo của em."
+6. SCR-RESULT: **hai thẻ tách riêng** — "Kết quả học" (yêu cầu đạt ngay / đạt sau sửa / chưa đạt, ngưỡng, thưởng học thực nhận hoặc "Đã nhận trước đó") và "Kết quả trận" (Thắng/Thua, máu Nhà chính ×10, thưởng chiến đấu; giữ câu "Thua trận không mất công trình nào.") — cùng khối **"Công trình bị hư"** (`panel-damage`, chỉ hiện khi có hư hại ở nhiệm vụ thường/luyện tập): câu dẫn "Đảo của em bị hư một chút. Sửa bằng vật liệu khi sẵn sàng.", danh sách công trình (tên, trạng thái Hư nhẹ/Đổ nát, phí sửa), tổng phí và nhãn trần sửa mỗi lượt. Nút "Ôn lại yêu cầu chưa đạt" (khi có), "Về đảo". Thua vẫn giữ thưởng học.
 7. OVL-REWARD: sau khi server ghi giao dịch, hiện lần lượt các phần thưởng mới (vật liệu, huy hiệu contest top 3 vàng/bạc/đồng kèm chữ "Hạng n", thưởng luyện tập). Không hiện cho thưởng "Đã nhận trước đó". Nút "Tuyệt!" đóng; hàng đợi nếu nhiều.
 
 ### 1.6 Contest
@@ -100,14 +106,16 @@ Trạng thái chung: **L**=đang tải, **E**=rỗng, **X**=lỗi, **O**=mất m
 | OVL-ISLAND-NAME | Đặt tên đảo lần đầu | Ô tên đảo, gợi ý, nút Lưu | Nhập, Lưu | P; X "Tên này chưa phù hợp" / trùng | LOGIN lần đầu / TUTORIAL |
 | OVL-TUTORIAL | Hướng dẫn | Coach-mark, ô tối, nút Tiếp/Bỏ qua | Tiếp, Bỏ qua | S (lưu cờ); X lưu cờ lỗi → thử lại im lặng | LOGIN lần đầu, Settings / REGION |
 | SCR-REGION | Vùng biển lớp | Bản đồ đảo, name tag, tab Xếp hạng/Hoạt động, banner contest, HUD | Click đảo, đổi tab, vào contest | L skeleton; E "Lớp chưa có bạn nào khác"; O giữ dữ liệu cũ + nhãn; X Thử lại | LOGIN, ISLAND, VISIT / ISLAND, VISIT, CONTEST |
-| SCR-ISLAND | Đảo của em | HUD đảo, cảnh, menu dưới, nhãn công trình | Chọn công trình, mở Xây/Nhiệm vụ/Contest, về bản đồ | L; P (lưu bố trí); O khóa thao tác ghi; X "Thiếu dữ liệu đảo" + Thử lại | REGION, RESULT / REGION, MISSIONS, panel |
+| SCR-ISLAND | Đảo của em | HUD đảo, cảnh, menu dưới (+ nút Sửa đảo khi có hư hại), nhãn công trình (+ huy hiệu hư) | Chọn công trình, mở Xây/Nhiệm vụ/Contest/Sửa đảo, về bản đồ | L; P (lưu bố trí); O khóa thao tác ghi; X "Thiếu dữ liệu đảo" + Thử lại | REGION, RESULT / REGION, MISSIONS, panel |
 | PNL-BUILD | Danh mục xây + preview | Lưới thẻ công trình, chi phí, khóa + lý do, preview hợp lệ/không | Chọn, xoay/đặt, Xác nhận, Hủy | E "Đã xây hết những gì đang mở"; P; S toast; X Rejected + lý do | ISLAND / ISLAND |
-| PNL-UPGRADE | Nâng công trình | Ảnh, Cấp n→n+1, tác dụng, chi phí, số dư sau, nút NÂNG CẤP | Nâng, Đóng | disabled thiếu vật liệu/đạt cấp tối đa (+lý do); P; S; X | ISLAND / ISLAND |
+| PNL-UPGRADE | Nâng công trình (+ sửa nhanh) | Ảnh, huy hiệu hư + nút Sửa (khi hư), Cấp n→n+1, tác dụng, chi phí, số dư sau, nút NÂNG CẤP | Nâng, Sửa, Đóng | disabled thiếu vật liệu/cấp tối đa/đang bị hư (+lý do); P; S; X | ISLAND / ISLAND |
+| PNL-REPAIR | Sửa công trình hư | Tóm tắt + nhãn trần, danh sách công trình hư (trạng thái, tác dụng khôi phục, phí, nút Sửa), tổng phí, số dư sau, nút SỬA TẤT CẢ | Sửa một, Sửa tất cả, Đóng | E "Tất cả công trình đều nguyên vẹn!"; disabled thiếu vật liệu (+lý do); P; S; X | ISLAND / ISLAND |
 | SCR-MISSIONS | Danh sách nhiệm vụ | Thẻ nhiệm vụ theo bộ đề đã giao, bộ lọc Đang mở/Đã xong | Chọn thẻ | L; E "Chưa có nhiệm vụ nào. Thầy cô sẽ giao sớm!"; X | ISLAND / PREVIEW |
 | SCR-MISSION-PREVIEW | Chuẩn bị lượt | Mục tiêu, đợt, quân mở, thưởng, nút Bắt đầu/Tiếp tục | Bắt đầu, Quay lại | P tạo attempt; X; O | MISSIONS, CONTEST / PVE |
-| SCR-PVE | Trận + câu hỏi | HUD trận (+ Tạm dừng, Thoát nhiệm vụ), cảnh, panel câu hỏi, khay bố trí, pill tạm dừng, banner đợt, nút Bắt đầu đợt | Chọn đáp án, Nộp, Tiếp tục, chọn quân/ô, Bắt đầu đợt, Tạm dừng, Thoát | L; P nộp/bố trí/nâng; O OVL-RECONNECT; X lệnh bị từ chối (lý do); S; đợt thắng/thua | PREVIEW / RESULT, MISSIONS (thoát) |
-| PNL-UNIT-UPGRADE | Xem + nâng quân tạm thời | Chân dung, tên, cấp n/3, chỉ số trước→sau, chi phí tiếp viện, nhãn "Chỉ trong lượt này", nút Nâng | Nâng, Đóng | disabled thiếu tiếp viện / cấp 3 (+lý do); P; S; X | Click quân đã đặt (ngoài đợt) / PVE |
-| SCR-RESULT | Kết quả | Thẻ Kết quả học, thẻ Kết quả trận, thưởng thực nhận, nút Ôn lại/Về đảo | Ôn lại, Về đảo | P "Đang ghi kết quả…"; S; X Thử lại (kết quả đã nộp giữ nguyên) | PVE, contest đóng / ISLAND, PVE (ôn) |
+| SCR-PVE | Trận + câu hỏi (v2) | HUD trận (máu Nhà chính ×10, tiến độ quái, tiếp viện, Tạm dừng, Thoát), HUD tiểu đội WaveRunning, panel câu hỏi, khay bố trí v2 (tab Tháp 3 loại + 5 bệ `slot-0..4`, tab Tiểu đội 4 loại + trần x/y, điểm tập kết A/B/C), pill tạm dừng, banner đợt, nút Bắt đầu đợt | Chọn đáp án, Nộp, Tiếp tục, đặt tháp/mua tiểu đội/đổi điểm tập kết, Bắt đầu đợt, Tạm dừng, Thoát | L; P nộp/bố trí/nâng; O OVL-RECONNECT; X lỗi triển khai inline (lý do); S; đợt thắng/thua | PREVIEW / RESULT, MISSIONS (thoát) |
+| PNL-UNIT-UPGRADE | Xem + nâng tháp tạm thời | Chân dung, tên tháp, cấp n→n+1 (tối đa 3), máu tháp, chỉ số trước→sau, chi phí tiếp viện, nhãn ⚡ "Chỉ trong lượt này", nút NÂNG THÁP | Nâng tháp, Đóng | disabled thiếu tiếp viện / cấp 3 (+lý do); P; S; X | Click tháp đã đặt (ngoài đợt) / PVE |
+| PNL-SQUAD | Thông tin tiểu đội + đổi điểm tập kết | Chân dung, tên, vai trò, robot sống/tổng + thanh tiến độ, điểm tập kết, 3 nút Điểm A/B/C (pha Bố trí) | Đổi điểm tập kết, Đóng | disabled khi WaveRunning (+lý do); P; S; X | Click tiểu đội đã mua / PVE |
+| SCR-RESULT | Kết quả | Thẻ Kết quả học, thẻ Kết quả trận ("Thua trận không mất công trình nào."), khối Công trình bị hư (danh sách, tổng phí, nhãn trần), thưởng thực nhận, nút Ôn lại/Về đảo | Ôn lại, Về đảo | P "Đang ghi kết quả…"; S; X Thử lại (kết quả đã nộp giữ nguyên) | PVE, contest đóng / ISLAND, PVE (ôn) |
 | SCR-CONTEST | Contest | Tên, đồng hồ server, cách tính điểm, bảng contest, nút Bắt đầu lượt | Bắt đầu, Xem bảng | Chưa mở / Mở / Đã nộp / Đóng / Chốt; L; O đồng hồ "đang đồng bộ" | REGION, ISLAND / PREVIEW |
 | SCR-VISIT | Xem đảo bạn | Cảnh, name tag, huy hiệu, thống kê công khai | Về bản đồ | L; X "Không tải được đảo của bạn" | REGION / REGION |
 | OVL-SETTINGS | Cài đặt | Toggle nhạc/SFX, giảm chuyển động, chất lượng, độ phân giải, chế độ cửa sổ, hướng dẫn, ghi công, đăng xuất, thoát | Bật/tắt, chọn, Đăng xuất, Thoát | S lưu ngay; xác nhận đổi độ phân giải | Mọi màn / màn cũ |
@@ -213,6 +221,17 @@ Từ concept 01: timeline **lộ trình/mốc** đánh số (sau 0.1), **ngân h
 | `mission.quit_confirm` | Thoát nhiệm vụ? Câu đã nộp được giữ, em có thể quay lại tiếp tục. |
 | `wave.banner` | ĐỢT {n} |
 | `reward.badge` | Huy hiệu {medal} — Hạng {n} contest! |
+| `deploy.hint.v2` | Chọn tháp rồi chọn bệ (1–5), hoặc mua tiểu đội và chọn điểm tập kết. |
+| `deploy.pending` | Đang gửi lệnh bố trí… |
+| `deploy.error.insufficient_reinforcement` | Cần thêm {n} tiếp viện để thực hiện lệnh này. |
+| `deploy.error.squad_cap` | Đã đủ trần {max} tiểu đội theo cấp Doanh trại. |
+| `deploy.error.max_level` | Tháp đã đạt cấp tối đa (Cấp 3) trong lượt này. |
+| `deploy.error.slot_occupied` | Bệ này đã có tháp rồi. Em chọn bệ trống khác nhé. |
+| `deploy.error.invalid_rally` | Điểm tập kết chưa hợp lệ. Em chọn Điểm A, B hoặc C nhé. |
+| `result.damage.lead` | Đảo của em bị hư một chút. Sửa bằng vật liệu khi sẵn sàng. |
+| `result.no_loss_building` | Thua trận không mất công trình nào. |
+| `pnl-upgrade.lbl-blocked.damaged` | Công trình đang bị hư. Em cần sửa trước khi nâng cấp. |
+| `pnl-repair.btn-repair-all.label` | SỬA TẤT CẢ |
 
 Mọi chuỗi UI nằm trong `unity/Assets/_Project/Data/Localization/vi.json` (key → text, P-12; không dùng package Unity Localization). UXML chỉ chứa placeholder thiết kế; controller set text theo key. Nội dung (đề, đáp án, tên) chuẩn hóa Unicode **NFC** trước khi hiển thị.
 

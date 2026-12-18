@@ -110,12 +110,29 @@
 
 .scr-pve__stage-top {
     flex-direction: row;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: space-between;
     padding-top: var(--space-1);
 }
 
+.scr-pve__squad-hud {
+    flex-direction: column;
+    max-width: 220px;
+    max-height: 200px;
+}
+
+.scr-pve__squad-hud-title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    color: var(--color-text-accent);
+    margin-bottom: var(--space-1);
+}
+
+.scr-pve__squad-status-list {
+    max-height: 172px;
+}
+
 .scr-pve__paused-pill {
-    align-self: center;
+    align-self: flex-start;
 }
 
 .scr-pve__banner-host {
@@ -124,33 +141,44 @@
     justify-content: center;
 }
 
-/* Bottom-Left Deploy Tray */
+/* Bottom-Left Deploy Tray (Combat v2) */
 .scr-pve__deploy-wrap {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     max-width: 100%;
 }
 
-.scr-pve__deploy-hint-pill {
+.scr-pve__deploy-notices {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     margin-bottom: var(--space-1);
-    align-self: center;
+}
+
+.scr-pve__deploy-hint-pill {
+    margin-right: var(--space-2);
 }
 
 .scr-pve__deploy-hint-text {
     color: var(--color-text);
 }
 
+.scr-pve__deploy-error {
+    flex-shrink: 1;
+}
+
 .scr-pve__deploy-tray {
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
-    padding: 24px 28px 30px 28px;
+    padding: 18px 22px 24px 22px;
 }
 
 .scr-pve__deploy-left {
     flex-direction: column;
     justify-content: space-between;
-    width: 164px;
+    width: 172px;
     margin-right: var(--space-3);
     flex-shrink: 0;
 }
@@ -160,28 +188,138 @@
     margin-bottom: var(--space-1);
 }
 
-.scr-pve__deploy-sub {
+.scr-pve__deploy-meters {
+    flex-direction: column;
     margin-bottom: var(--space-2);
+}
+
+.scr-pve__meter-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+.scr-pve__meter-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-1);
+}
+
+.scr-pve__meter-val {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-highlight);
+}
+
+.scr-pve__cap-pill {
+    align-self: flex-start;
+    padding: 2px var(--space-2);
 }
 
 .scr-pve__btn-wave {
     width: 100%;
-    height: 40px;
+    height: 44px;
 }
 
-.scr-pve__unit-cards {
+.scr-pve__btn-wave-label {
+    font-size: var(--font-size-button-sm);
+}
+
+.scr-pve__deploy-main {
+    flex-direction: column;
     flex-grow: 1;
-    min-height: 126px;
+    min-width: 0;
 }
 
-.scr-pve__unit-cards-row {
+.scr-pve__deploy-tabs {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2);
+}
+
+.scr-pve__deploy-tab {
+    margin-right: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.scr-pve__slot-bar {
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
+    margin-bottom: var(--space-1);
+}
+
+.scr-pve__slot-label {
+    color: var(--color-text-muted);
+    margin-right: var(--space-1);
+}
+
+.scr-pve__slot-btn {
+    height: 30px;
+    min-width: 48px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    margin-right: var(--space-1);
+    font-size: var(--font-size-caption);
+}
+
+.scr-pve__slot-btn.is-selected {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+}
+
+.scr-pve__cards-scroll {
+    flex-grow: 1;
+    min-height: 136px;
+    margin-bottom: var(--space-2);
+}
+
+.scr-pve__cards-row {
     flex-direction: row;
     align-items: center;
 }
 
-.scr-pve__unit-card-slot {
+.scr-pve__card-slot {
     margin-right: var(--space-2);
     flex-shrink: 0;
+}
+
+.scr-pve__rally-bar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.scr-pve__rally-left {
+    flex-direction: row;
+    align-items: center;
+    margin-right: var(--space-2);
+}
+
+.scr-pve__rally-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-1);
+}
+
+.scr-pve__rally-label {
+    color: var(--color-text-muted);
+}
+
+.scr-pve__rally-btns {
+    flex-direction: row;
+    align-items: center;
+}
+
+.scr-pve__owned-squads {
+    flex-grow: 1;
+    min-height: 36px;
 }
 
 /* Right Question Panel (§1: width 34%, min 360px, max 440px) */

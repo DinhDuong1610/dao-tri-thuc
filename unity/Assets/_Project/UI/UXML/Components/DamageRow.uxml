@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-damage-row" class="c-damage-row">
+        <ui:VisualElement class="c-damage-row__left" picking-mode="Ignore">
+            <ui:VisualElement class="c-icon ic-warning c-damage-row__icon" picking-mode="Ignore" />
+            <ui:Label name="lbl-building-name" text="Xưởng máy · Cấp 2" class="c-damage-row__name" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="c-damage-row__right" picking-mode="Ignore">
+            <ui:Label name="lbl-damage-state" text="Hư nhẹ" class="c-badge--warning c-damage-row__state" picking-mode="Ignore" />
+            <ui:VisualElement class="c-damage-row__cost-wrap" picking-mode="Ignore">
+                <ui:VisualElement class="c-icon ic-material c-damage-row__cost-icon" picking-mode="Ignore" />
+                <ui:Label name="lbl-repair-cost" text="5 vật liệu" class="c-damage-row__cost" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

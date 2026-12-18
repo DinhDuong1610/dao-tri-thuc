@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-REPAIR.uss" />
+    <ui:Template name="RepairRow" src="project://database/Assets/_Project/UI/UXML/Components/RepairRow.uxml" />
+
+    <ui:VisualElement name="panel-repair" class="c-panel c-panel--right pnl-repair">
+        <ui:VisualElement class="c-panel__header pnl-repair__header">
+            <ui:VisualElement class="pnl-repair__title-row">
+                <ui:VisualElement class="c-icon ic-repair pnl-repair__title-icon" picking-mode="Ignore" />
+                <ui:Label text="SỬA CÔNG TRÌNH" class="t-h2 pnl-repair__title" />
+            </ui:VisualElement>
+            <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-repair__summary-box">
+            <ui:Label name="lbl-repair-summary" text="Có 2 công trình cần sửa trên đảo." class="t-body pnl-repair__summary" />
+            <ui:Label name="lbl-repair-cap-note" text="Trần sửa mỗi lượt trận: tối đa 20 vật liệu." class="t-caption pnl-repair__cap-note" />
+        </ui:VisualElement>
+
+        <ui:ScrollView name="list-repair-items" mode="Vertical" class="pnl-repair__list">
+            <ui:Instance template="RepairRow" />
+            <ui:Instance template="RepairRow" />
+        </ui:ScrollView>
+
+        <ui:Label name="lbl-repair-empty" text="Tất cả công trình đều nguyên vẹn!" class="t-body pnl-repair__empty u-hidden" />
+
+        <ui:VisualElement class="pnl-repair__total-box">
+            <ui:VisualElement class="pnl-repair__total-row">
+                <ui:VisualElement class="c-icon ic-material pnl-repair__total-icon" picking-mode="Ignore" />
+                <ui:Label name="lbl-repair-total-cost" text="Tổng phí sửa tất cả: 17 vật liệu" class="t-body pnl-repair__total-cost" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-repair-balance-after" text="Còn lại sau sửa: 143 vật liệu" class="t-caption pnl-repair__balance" />
+        </ui:VisualElement>
+
+        <ui:Button name="btn-repair-all" class="c-btn c-btn--primary c-btn--primary-lg pnl-repair__btn-all">
+            <ui:VisualElement class="c-btn__icon c-icon ic-repair" picking-mode="Ignore" />
+            <ui:Label text="SỬA TẤT CẢ" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:Label name="lbl-repair-blocked-reason" text="" class="c-btn__reason pnl-repair__reason u-hidden" />
+
+        <ui:VisualElement name="overlay-pending" class="c-overlay-pending u-hidden">
+            <ui:VisualElement class="c-icon ic-spinner c-overlay-pending__icon" picking-mode="Ignore" />
+            <ui:Label text="Đang sửa công trình…" class="c-overlay-pending__text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

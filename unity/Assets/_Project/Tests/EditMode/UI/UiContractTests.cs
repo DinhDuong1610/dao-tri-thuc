@@ -164,6 +164,31 @@ namespace DaoTriThuc.Tests.EditMode.UI
             }
         }
 
+        [Test]
+        public void ScrPve_CombatV2DeploySlotsAndRallyPointsAreValid()
+        {
+            const string pvePath = "Assets/_Project/UI/UXML/SCR-PVE.uxml";
+            VisualTreeAsset visualTree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(pvePath);
+            Assert.That(visualTree, Is.Not.Null, $"Could not load '{pvePath}'.");
+
+            TemplateContainer root = visualTree.CloneTree();
+
+            Assert.That(root.Q<VisualElement>("list-unit-cards"), Is.Null, "Legacy v1 'list-unit-cards' should be replaced by 'list-tower-cards' and 'list-squad-cards'.");
+            Assert.That(root.Q<ScrollView>("list-tower-cards"), Is.Not.Null, "Missing 'list-tower-cards' in SCR-PVE.uxml.");
+            Assert.That(root.Q<ScrollView>("list-squad-cards"), Is.Not.Null, "Missing 'list-squad-cards' in SCR-PVE.uxml.");
+
+            for (int i = 0; i < 5; i++)
+            {
+                Assert.That(root.Q<Button>($"slot-{i}"), Is.Not.Null, $"Missing tower slot button 'slot-{i}' in SCR-PVE.uxml.");
+            }
+
+            string[] rallyButtons = { "btn-rally-a", "btn-rally-b", "btn-rally-c" };
+            foreach (string rallyBtn in rallyButtons)
+            {
+                Assert.That(root.Q<Button>(rallyBtn), Is.Not.Null, $"Missing rally button '{rallyBtn}' in SCR-PVE.uxml.");
+            }
+        }
+
         private static IEnumerable<string> GetContractAssetPaths()
         {
             ContractDocument contract = LoadContract();

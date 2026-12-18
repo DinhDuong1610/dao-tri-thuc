@@ -3,6 +3,7 @@
     <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
     <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-RESULT.uss" />
+    <ui:Template name="DamageRow" src="project://database/Assets/_Project/UI/UXML/Components/DamageRow.uxml" />
 
     <ui:VisualElement name="root-scr-result" class="u-full-screen scr-result">
         <ui:VisualElement class="scr-result__header" picking-mode="Ignore">
@@ -62,21 +63,46 @@
 
                 <ui:VisualElement class="scr-result__combat-box">
                     <ui:Label name="lbl-combat-outcome" text="BẢO VỆ NHÀ CHÍNH THÀNH CÔNG!" class="t-h2 scr-result__combat-outcome" />
-                    <ui:Label name="lbl-combat-base-hp" text="Căn cứ 80 / 100" class="t-body-lg scr-result__combat-hp" />
+                    <ui:Label name="lbl-combat-base-hp" text="Nhà chính 80 / 100" class="t-body-lg scr-result__combat-hp" />
                 </ui:VisualElement>
 
                 <ui:VisualElement class="scr-result__combat-note-box">
                     <ui:Label text="Đợt quái vượt qua: 3 / 3 đợt" class="t-body" />
-                    <ui:Label text="Thua trận không mất gì trên đảo của em." class="t-caption scr-result__safe-note" />
+                    <ui:Label name="lbl-no-loss-note" text="Thua trận không mất công trình nào." class="t-caption scr-result__safe-note" />
                 </ui:VisualElement>
 
                 <ui:VisualElement class="scr-result__reward-box scr-result__reward-box--combat">
                     <ui:VisualElement class="c-icon ic-material scr-result__reward-icon" picking-mode="Ignore" />
                     <ui:VisualElement class="scr-result__reward-copy">
-                        <ui:Label name="lbl-combat-reward" text="Thưởng chiến đấu: +40 vật liệu" class="t-body-lg t-accent" />
-                        <ui:Label text="Tổng nhận lượt này: +120 vật liệu" class="t-caption" />
+                        <ui:Label name="lbl-combat-reward" text="Thưởng chiến đấu: +20 vật liệu" class="t-body-lg t-accent" />
+                        <ui:Label text="Tổng nhận lượt này: +100 vật liệu" class="t-caption" />
                     </ui:VisualElement>
                 </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Damaged Buildings Report (Combat v2, D-29) -->
+        <ui:VisualElement name="panel-damage" class="c-panel scr-result__damage-panel">
+            <ui:VisualElement class="scr-result__damage-header">
+                <ui:VisualElement class="scr-result__damage-title-row">
+                    <ui:VisualElement class="c-icon ic-repair scr-result__damage-icon" picking-mode="Ignore" />
+                    <ui:Label text="CÔNG TRÌNH BỊ HƯ" class="t-h2 scr-result__damage-title" />
+                </ui:VisualElement>
+                <ui:Label name="lbl-repair-cap" text="Trần sửa mỗi lượt: tối đa 20 vật liệu" class="c-pill-info scr-result__damage-cap" />
+            </ui:VisualElement>
+
+            <ui:Label name="lbl-damage-lead" text="Đảo của em bị hư một chút. Sửa bằng vật liệu khi sẵn sàng." class="t-caption scr-result__damage-lead" />
+
+            <ui:ScrollView name="list-damaged-buildings" mode="Vertical" class="scr-result__damage-list">
+                <ui:Instance template="DamageRow" />
+                <ui:Instance template="DamageRow" />
+            </ui:ScrollView>
+
+            <ui:Label name="lbl-damage-empty" text="Tuyệt vời! Không có công trình nào bị hư hại." class="t-caption scr-result__damage-empty u-hidden" />
+
+            <ui:VisualElement class="scr-result__damage-footer">
+                <ui:Label text="Chưa sửa vẫn chơi tiếp bình thường, không giảm cấp đảo." class="t-caption scr-result__damage-hint" />
+                <ui:Label name="lbl-damage-total" text="Tổng phí sửa: 12 vật liệu" class="t-body-lg t-accent scr-result__damage-total" />
             </ui:VisualElement>
         </ui:VisualElement>
 

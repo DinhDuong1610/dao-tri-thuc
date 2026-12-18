@@ -44,7 +44,46 @@
       "file": "Assets/_Project/UI/UXML/Components/BuildingLabel.uxml",
       "elements": [
         { "name": "lbl-building-name", "type": "Label" },
+        { "name": "badge-damage", "type": "VisualElement" },
+        { "name": "lbl-damage-badge", "type": "Label" },
         { "name": "img-upgrade-arrow", "type": "VisualElement" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/SquadCard.uxml",
+      "elements": [
+        { "name": "img-portrait", "type": "VisualElement" },
+        { "name": "lbl-squad-name", "type": "Label" },
+        { "name": "lbl-squad-count", "type": "Label" },
+        { "name": "lbl-squad-cost", "type": "Label" },
+        { "name": "lbl-squad-state", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/SquadStatusRow.uxml",
+      "elements": [
+        { "name": "img-squad-portrait", "type": "VisualElement" },
+        { "name": "lbl-squad-name", "type": "Label" },
+        { "name": "lbl-squad-alive", "type": "Label" },
+        { "name": "lbl-squad-rally", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/DamageRow.uxml",
+      "elements": [
+        { "name": "lbl-building-name", "type": "Label" },
+        { "name": "lbl-damage-state", "type": "Label" },
+        { "name": "lbl-repair-cost", "type": "Label" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/Components/RepairRow.uxml",
+      "elements": [
+        { "name": "lbl-building-name", "type": "Label" },
+        { "name": "lbl-damage-state", "type": "Label" },
+        { "name": "lbl-repair-effect", "type": "Label" },
+        { "name": "lbl-repair-cost", "type": "Label" },
+        { "name": "btn-repair-one", "type": "Button" }
       ]
     },
     {
@@ -193,6 +232,8 @@
         { "name": "btn-menu-missions", "type": "Button" },
         { "name": "lbl-missions-badge", "type": "Label" },
         { "name": "btn-menu-contest", "type": "Button" },
+        { "name": "btn-menu-repair", "type": "Button" },
+        { "name": "lbl-repair-badge", "type": "Label" },
         { "name": "panel-layout-mode", "type": "VisualElement" },
         { "name": "btn-save-layout", "type": "Button" },
         { "name": "btn-cancel-layout", "type": "Button" },
@@ -219,13 +260,35 @@
         { "name": "panel-upgrade", "type": "VisualElement" },
         { "name": "img-building", "type": "VisualElement" },
         { "name": "lbl-building-name", "type": "Label" },
+        { "name": "badge-damage-state", "type": "VisualElement" },
+        { "name": "img-damage-icon", "type": "VisualElement" },
+        { "name": "lbl-damage-state", "type": "Label" },
         { "name": "lbl-level-current", "type": "Label" },
         { "name": "lbl-level-next", "type": "Label" },
         { "name": "lbl-effect", "type": "Label" },
         { "name": "lbl-cost", "type": "Label" },
         { "name": "lbl-balance-after", "type": "Label" },
+        { "name": "btn-repair-building", "type": "Button" },
+        { "name": "lbl-repair-btn", "type": "Label" },
         { "name": "lbl-blocked-reason", "type": "Label" },
         { "name": "btn-upgrade", "type": "Button" },
+        { "name": "overlay-pending", "type": "VisualElement" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/PNL-REPAIR.uxml",
+      "elements": [
+        { "name": "panel-repair", "type": "VisualElement" },
+        { "name": "lbl-repair-summary", "type": "Label" },
+        { "name": "lbl-repair-cap-note", "type": "Label" },
+        { "name": "list-repair-items", "type": "ScrollView" },
+        { "name": "lbl-repair-empty", "type": "Label" },
+        { "name": "lbl-repair-total-cost", "type": "Label" },
+        { "name": "lbl-repair-balance-after", "type": "Label" },
+        { "name": "btn-repair-all", "type": "Button" },
+        { "name": "lbl-repair-blocked-reason", "type": "Label" },
+        { "name": "overlay-pending", "type": "VisualElement" },
         { "name": "btn-close", "type": "Button" }
       ]
     },
@@ -258,6 +321,14 @@
       "file": "Assets/_Project/UI/UXML/SCR-PVE.uxml",
       "elements": [
         { "name": "root-scr-pve", "type": "VisualElement" },
+        { "name": "lbl-wave-progress", "type": "Label" },
+        { "name": "bar-wave-progress", "type": "ProgressBar" },
+        { "name": "lbl-base-hp", "type": "Label" },
+        { "name": "bar-base-hp", "type": "ProgressBar" },
+        { "name": "lbl-material", "type": "Label" },
+        { "name": "lbl-reinforce", "type": "Label" },
+        { "name": "panel-squad-hud", "type": "VisualElement" },
+        { "name": "list-squad-status", "type": "ScrollView" },
         { "name": "lbl-paused", "type": "Label" },
         { "name": "panel-question", "type": "VisualElement" },
         { "name": "lbl-question-meta", "type": "Label" },
@@ -276,11 +347,30 @@
         { "name": "lbl-feedback-body", "type": "Label" },
         { "name": "btn-continue", "type": "Button" },
         { "name": "panel-deploy", "type": "VisualElement" },
-        { "name": "list-unit-cards", "type": "ScrollView" },
         { "name": "lbl-deploy-hint", "type": "Label" },
+        { "name": "panel-deploy-error", "type": "VisualElement" },
+        { "name": "lbl-deploy-error", "type": "Label" },
+        { "name": "lbl-deploy-reinforce", "type": "Label" },
+        { "name": "lbl-squad-cap", "type": "Label" },
         { "name": "btn-start-wave", "type": "Button" },
-        { "name": "bar-base-hp", "type": "ProgressBar" },
-        { "name": "bar-wave-progress", "type": "ProgressBar" },
+        { "name": "tab-deploy-towers", "type": "Button" },
+        { "name": "tab-deploy-squads", "type": "Button" },
+        { "name": "panel-tower-slots", "type": "VisualElement" },
+        { "name": "slot-0", "type": "Button" },
+        { "name": "slot-1", "type": "Button" },
+        { "name": "slot-2", "type": "Button" },
+        { "name": "slot-3", "type": "Button" },
+        { "name": "slot-4", "type": "Button" },
+        { "name": "list-tower-cards", "type": "ScrollView" },
+        { "name": "list-squad-cards", "type": "ScrollView" },
+        { "name": "panel-rally-bar", "type": "VisualElement" },
+        { "name": "lbl-rally-target", "type": "Label" },
+        { "name": "btn-rally-a", "type": "Button" },
+        { "name": "btn-rally-b", "type": "Button" },
+        { "name": "btn-rally-c", "type": "Button" },
+        { "name": "list-owned-squads", "type": "ScrollView" },
+        { "name": "overlay-deploy-pending", "type": "VisualElement" },
+        { "name": "lbl-deploy-pending", "type": "Label" },
         { "name": "lbl-wave-banner", "type": "Label" },
         { "name": "slot-mission-hud", "type": "VisualElement" }
       ]
@@ -292,11 +382,35 @@
         { "name": "img-unit-portrait", "type": "VisualElement" },
         { "name": "lbl-unit-name", "type": "Label" },
         { "name": "lbl-unit-level", "type": "Label" },
+        { "name": "lbl-tower-hp", "type": "Label" },
         { "name": "lbl-unit-stats", "type": "Label" },
         { "name": "lbl-upgrade-cost", "type": "Label" },
         { "name": "lbl-temp-note", "type": "Label" },
         { "name": "lbl-blocked-reason", "type": "Label" },
         { "name": "btn-unit-upgrade", "type": "Button" },
+        { "name": "overlay-pending", "type": "VisualElement" },
+        { "name": "btn-close", "type": "Button" }
+      ]
+    },
+    {
+      "file": "Assets/_Project/UI/UXML/PNL-SQUAD.uxml",
+      "elements": [
+        { "name": "panel-squad", "type": "VisualElement" },
+        { "name": "img-squad-portrait", "type": "VisualElement" },
+        { "name": "lbl-squad-name", "type": "Label" },
+        { "name": "lbl-squad-role", "type": "Label" },
+        { "name": "lbl-temp-note", "type": "Label" },
+        { "name": "lbl-squad-alive", "type": "Label" },
+        { "name": "lbl-squad-rally", "type": "Label" },
+        { "name": "bar-squad-alive", "type": "ProgressBar" },
+        { "name": "lbl-squad-note", "type": "Label" },
+        { "name": "panel-squad-rally-actions", "type": "VisualElement" },
+        { "name": "btn-squad-rally-a", "type": "Button" },
+        { "name": "btn-squad-rally-b", "type": "Button" },
+        { "name": "btn-squad-rally-c", "type": "Button" },
+        { "name": "lbl-squad-rally-hint", "type": "Label" },
+        { "name": "lbl-squad-error", "type": "Label" },
+        { "name": "overlay-pending", "type": "VisualElement" },
         { "name": "btn-close", "type": "Button" }
       ]
     },
@@ -331,7 +445,14 @@
         { "name": "panel-combat", "type": "VisualElement" },
         { "name": "lbl-combat-outcome", "type": "Label" },
         { "name": "lbl-combat-base-hp", "type": "Label" },
+        { "name": "lbl-no-loss-note", "type": "Label" },
         { "name": "lbl-combat-reward", "type": "Label" },
+        { "name": "panel-damage", "type": "VisualElement" },
+        { "name": "lbl-repair-cap", "type": "Label" },
+        { "name": "lbl-damage-lead", "type": "Label" },
+        { "name": "list-damaged-buildings", "type": "ScrollView" },
+        { "name": "lbl-damage-empty", "type": "Label" },
+        { "name": "lbl-damage-total", "type": "Label" },
         { "name": "btn-review", "type": "Button" },
         { "name": "btn-home", "type": "Button" }
       ]
