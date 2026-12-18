@@ -206,7 +206,25 @@ namespace DaoTriThuc.Presentation.App
                     return icon != null && icon.ClassListContains("pt-building-" + type.Replace('_', '-'));
                 });
             if (!BuildCatalogVerified) throw new InvalidOperationException("Invalid group B catalog or dock preview");
+            bool ImagesReady() => rules.Catalog.Values.Where(t => t.Category != "essential").All(entry =>
+            {
+                var img = Need<Button>(overlay, "build-" + entry.Type).Q<VisualElement>(className: "build-icon").resolvedStyle.backgroundImage;
+                return img.texture != null || img.sprite != null;
+            });
+            for (int wait = 0; wait < 30 && !ImagesReady(); wait++) yield return null;
+            foreach (var entry in rules.Catalog.Values.Where(t => t.Category != "essential"))
+            {
+                var card = Need<Button>(overlay, "build-" + entry.Type);
+                var icon = card.Q<VisualElement>(className: "build-icon");
+                var image = icon.resolvedStyle.backgroundImage;
+                if ((image.texture == null && image.sprite == null) || card.Q(className: "build-status") == null)
+                    throw new InvalidOperationException("Missing build image or status: " + entry.Type);
+            }
+            Need<ScrollView>(overlay, "list-catalog").ScrollTo(Need<Button>(overlay, "build-windmill"));
+            yield return Frame("BuildPortraits");
             Close();
+            ShowMissions(new GetMissionsResponse(Array.Empty<MissionItem>()));
+            yield return Frame("MissionsEmpty");
             GoMissions();
             Expect("SCR-MISSIONS");
             yield return Frame("Missions");
@@ -250,6 +268,7 @@ namespace DaoTriThuc.Presentation.App
                         FailNext();
                         Recover();
                         if (OverlayId != "OVL-RECONNECT") throw new InvalidOperationException("Reconnect expected");
+                        yield return Frame("Reconnect");
                         RetryConnection();
                         Recovered = overlay == null && state.AttemptId == id && state.CurrentWave == wave && Tick == 0 && runner != null;
                     }

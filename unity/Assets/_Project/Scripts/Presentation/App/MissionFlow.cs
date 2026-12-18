@@ -17,6 +17,8 @@ namespace DaoTriThuc.Presentation.App
         CombatView view;
         bool paused;
         string finishKey;
+        bool finishing;
+
         string checkpointKey;
         int checkpointWave;
         public AttemptState State => state;
@@ -25,12 +27,26 @@ namespace DaoTriThuc.Presentation.App
         public long Tick => runner?.State.TickCount ?? 0;
         public bool FastForward { get; set; }
 
+        async Task FinishMission()
+        {
+            finishing = true;
+            pendingLabel.text = "Đang ghi kết quả…";
+            Result = await api.FinishAttemptAsync(new(start.AttemptId, finishKey), Token);
+            finishing = false;
+            pilot?.Finished(start.AttemptId, mission.AssignmentId, start.Mode == "mission" &&
+                Result.Learning.Passed && (!mission.LearningRewardClaimed ||
+                    Result.Rewards.Any(reward => reward.Kind == "learning_first")));
+            Results();
+        }
+
         public void BeginMission()
         {
-            var request = new StartAttemptRequest(mission.AssignmentId, false, Key());
+            var request = new StartAttemptRequest(mission.AssignmentId, mission.PracticeAvailable && mission.Contest == null, Key());
             Run(async () =>
             {
                 start = await api.StartAttemptAsync(request, Token);
+                pilot?.Started(start.AttemptId, mission.AssignmentId, start.Mode, start.Resumed);
+                finishing = false;
                 finishKey = Key();
                 checkpointWave = 0;
                 Result = null;
@@ -41,6 +57,7 @@ namespace DaoTriThuc.Presentation.App
         public void Recover() => Run(Resume);
         async Task Resume()
         {
+            StartPilot();
             state = await api.GetAttemptStateAsync(new(start.AttemptId), Token);
             if (state.State != "active")
             {
@@ -51,8 +68,7 @@ namespace DaoTriThuc.Presentation.App
             }
             if (state.Phase == "result")
             {
-                Result = await api.FinishAttemptAsync(new(start.AttemptId, finishKey), Token);
-                Results();
+                await FinishMission();
                 return;
             }
             int balance = (await api.GetWalletAsync(new(1), Token)).Balance;
@@ -359,7 +375,7 @@ namespace DaoTriThuc.Presentation.App
         {
             UpdateMusic();
             if (Busy || overlay != null || paused) { view?.Render(); return; }
-            if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { Run(Region); return; }
+            if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { _ = Execute(Region, polling: true); return; }
             if (runner == null) return;
             runner.Advance(FastForward ? 5 : Time.deltaTime, s => view?.AfterTick(s));
             view?.Render();
