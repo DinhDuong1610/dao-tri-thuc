@@ -52,5 +52,21 @@ namespace DaoTriThuc.Domain.Combat.Core
     public sealed record TowerSlot(int Id, PositionMm Position);
     public sealed record SpawnPoint(string Id, GridCell Cell, int SpreadMm, bool IsLanding);
     public sealed record RallyPoint(int Id, GridCell Cell);
-    public sealed record StructurePlacement(string Id, string Type, int Level, GridCell Cell, int Width, int Height, int? StartingHp = null);
+    public sealed record StructurePlacement(string Id, string Type, int Level, GridCell Cell, int Width, int Height,
+        int? StartingHp = null, bool RuinedAtAttemptStart = false, int? PaidValue = null)
+    {
+        /// <summary>Converts persistent island damage into a fresh attempt snapshot.</summary>
+        public StructurePlacement WithRepairStatus(CombatConfig config, StructureRepairStatus status)
+        {
+            int maxHp = config.Structures.Single(item => item.Id == Type).GetHp(Level);
+            int hp = status switch
+            {
+                StructureRepairStatus.Intact => maxHp,
+                StructureRepairStatus.Damaged => Math.Max(1, maxHp / 2),
+                StructureRepairStatus.Ruined => Math.Max(1, maxHp / 4),
+                _ => throw new ArgumentOutOfRangeException(nameof(status)),
+            };
+            return this with { StartingHp = hp, RuinedAtAttemptStart = status == StructureRepairStatus.Ruined };
+        }
+    }
 }

@@ -10,7 +10,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             int baseHpDisplayMultiplier, ReinforcementConfig reinforcement, UpgradeConfig upgrade,
             IReadOnlyList<TowerConfig> towers, SquadConfig squads, IReadOnlyList<EnemyConfig> enemies,
             IReadOnlyList<WaveConfig> waves, IReadOnlyList<StructureConfig> structures, int blockedCellCost,
-            RepairConfig repair, IReadOnlyList<CombatLayout> layouts)
+            RepairConfig repair, IReadOnlyList<CombatLayout> layouts, int? watchtowerRangeMm)
         {
             SchemaVersion = schemaVersion;
             ConfigVersion = configVersion;
@@ -28,6 +28,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             BlockedCellCost = blockedCellCost;
             Repair = repair;
             Layouts = layouts;
+            WatchtowerRangeMm = watchtowerRangeMm;
         }
 
         public int SchemaVersion { get; }
@@ -46,6 +47,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         public int BlockedCellCost { get; }
         public RepairConfig Repair { get; }
         public IReadOnlyList<CombatLayout> Layouts { get; }
+        public int? WatchtowerRangeMm { get; }
         public CombatLayout StandardLayout => Layouts.Single(layout => layout.Id == "standard");
 
         public static CombatConfig Parse(string json) => CombatConfigReader.Read(json);

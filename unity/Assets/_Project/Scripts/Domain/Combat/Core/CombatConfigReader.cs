@@ -52,11 +52,11 @@ namespace DaoTriThuc.Domain.Combat.Core
             return new CombatConfig(schema, root.Get("configVersion").String(), root.Get("status").String(), tick,
                 root.Get("baseHp").Int(1), root.Get("baseHpDisplayMultiplier").Int(1),
                 new ReinforcementConfig(reinforcement.Get("initial").Int(), reinforcement.Get("perRequirementMet").Int()),
-                new UpgradeConfig(upgrade.Get("cost").Int(1), upgrade.Get("damagePctPerLevel").Int(), upgrade.Get("maxLevel").Int(1)),
+                new UpgradeConfig(upgrade.Get("cost").Int(1), upgrade.Get("damagePctPerLevel").Int(), upgrade.Get("maxLevel").Int(1, 3)),
                 towers, new SquadConfig(squads.Get("leashMm").Int(1), squadLimits, squadTypes), enemies, waves, structures,
                 root.Get("flow").Get("blockedCellCost").Int(2), new RepairConfig(repair.Get("damagedPct").Int(0, 100),
                     repair.Get("ruinedPct").Int(0, 100), repair.Get("maxPerAttempt").Int(1),
-                    new ReadOnlyDictionary<string, int>(baseValue)), layouts);
+                    new ReadOnlyDictionary<string, int>(baseValue)), layouts, root.Optional("watchtowerRangeMm")?.Int(1));
         }
 
         private static AttackConfig ReadAttack(CombatJsonValue item, int tick) => new AttackConfig(

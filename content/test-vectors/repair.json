@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "1.0.0",
+  "cases": [
+    {
+      "id": "thresholds-rounding-and-perimeter",
+      "structures": [
+        {
+          "id": "tower",
+          "type": "watchtower",
+          "level": 1
+        },
+        {
+          "id": "tree",
+          "type": "tree",
+          "level": 1
+        },
+        {
+          "id": "house",
+          "type": "house",
+          "level": 1
+        },
+        {
+          "id": "crate",
+          "type": "crate",
+          "level": 1,
+          "paidValue": 0
+        },
+        {
+          "id": "crystal",
+          "type": "crystal",
+          "level": 1
+        },
+        {
+          "id": "wall",
+          "type": "wall",
+          "level": 1
+        },
+        {
+          "id": "gate",
+          "type": "gate",
+          "level": 1
+        }
+      ],
+      "lowestHp": {
+        "tower": 31,
+        "tree": 13,
+        "house": 20,
+        "crate": 1,
+        "crystal": 0,
+        "wall": 0,
+        "gate": 0
+      },
+      "expected": [
+        {
+          "structureId": "crate",
+          "status": "damaged",
+          "cost": 1
+        },
+        {
+          "structureId": "crystal",
+          "status": "ruined",
+          "cost": 3
+        },
+        {
+          "structureId": "house",
+          "status": "damaged",
+          "cost": 2
+        },
+        {
+          "structureId": "tower",
+          "status": "intact",
+          "cost": 0
+        },
+        {
+          "structureId": "tree",
+          "status": "intact",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "paid-value-and-proportional-cap",
+      "structures": [
+        {
+          "id": "c",
+          "type": "house",
+          "level": 1
+        },
+        {
+          "id": "b",
+          "type": "dock",
+          "level": 1
+        },
+        {
+          "id": "a",
+          "type": "workshop",
+          "level": 2,
+          "paidValue": 200
+        }
+      ],
+      "lowestHp": {
+        "a": 0,
+        "b": 0,
+        "c": 20
+      },
+      "expected": [
+        {
+          "structureId": "a",
+          "status": "ruined",
+          "cost": 14
+        },
+        {
+          "structureId": "b",
+          "status": "ruined",
+          "cost": 5
+        },
+        {
+          "structureId": "c",
+          "status": "damaged",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "equal-remainders-sort-by-id",
+      "maxPerAttempt": 10,
+      "structures": [
+        {
+          "id": "c",
+          "type": "crate",
+          "level": 1
+        },
+        {
+          "id": "b",
+          "type": "dock",
+          "level": 1,
+          "paidValue": 40
+        },
+        {
+          "id": "a",
+          "type": "dock",
+          "level": 1,
+          "paidValue": 40
+        }
+      ],
+      "lowestHp": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "expected": [
+        {
+          "structureId": "a",
+          "status": "ruined",
+          "cost": 5
+        },
+        {
+          "structureId": "b",
+          "status": "ruined",
+          "cost": 4
+        },
+        {
+          "structureId": "c",
+          "status": "ruined",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "cap-smaller-than-number-of-buildings",
+      "maxPerAttempt": 2,
+      "structures": [
+        {
+          "id": "c",
+          "type": "crate",
+          "level": 1
+        },
+        {
+          "id": "b",
+          "type": "crate",
+          "level": 1
+        },
+        {
+          "id": "a",
+          "type": "crate",
+          "level": 1
+        }
+      ],
+      "lowestHp": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "expected": [
+        {
+          "structureId": "a",
+          "status": "ruined",
+          "cost": 1
+        },
+        {
+          "structureId": "b",
+          "status": "ruined",
+          "cost": 1
+        },
+        {
+          "structureId": "c",
+          "status": "ruined",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "cap-reserves-one-per-building-when-possible",
+      "maxPerAttempt": 3,
+      "structures": [
+        {
+          "id": "a",
+          "type": "workshop",
+          "level": 2,
+          "paidValue": 665
+        },
+        {
+          "id": "b",
+          "type": "crate",
+          "level": 1
+        },
+        {
+          "id": "c",
+          "type": "crate",
+          "level": 1
+        }
+      ],
+      "lowestHp": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "expected": [
+        {
+          "structureId": "a",
+          "status": "ruined",
+          "cost": 1
+        },
+        {
+          "structureId": "b",
+          "status": "ruined",
+          "cost": 1
+        },
+        {
+          "structureId": "c",
+          "status": "ruined",
+          "cost": 1
+        }
+      ]
+    }
+  ]
+}
