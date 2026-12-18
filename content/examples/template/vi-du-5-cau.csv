@@ -1,0 +1,11 @@
+﻿ma_yeu_cau,ten_yeu_cau,dot,thu_tu,ma_cau,vai_tro,dang_cau,de_bai,ma_python,lua_chon_a,lua_chon_b,lua_chon_c,lua_chon_d,dap_an,hien_thi_dap_an,loi_giai,bo_qua_hoa_thuong,gop_khoang_trang
+r01-len,Độ dài danh sách,1,1,q01,gốc,ngắn,Lệnh sau in ra giá trị nào?,"a = [4, 8, 15]
+print(len(a))",,,,,3,,len(a) đếm số phần tử của danh sách a: có 3 phần tử.,,
+,,,,q01v1,biến thể,chọn,Chọn kết quả được in ra.,"b = [1, 2, 3, 4, 5]
+print(len(b))",4,5,6,,b,,Danh sách b có 5 phần tử nên len(b) bằng 5.,,
+,,,,q01v2,biến thể,đúng sai,Lệnh sau in ra 0. Đúng hay sai?,"c = []
+print(len(c))",,,,,Đúng,,"[] là danh sách rỗng, không có phần tử nào nên len(c) bằng 0.",,
+,,,,q01v3,biến thể,ngắn,Lệnh sau in ra giá trị nào?,"ten = [""An"", ""Bình""]
+print(len(ten))",,,,,2,,"Danh sách ten có 2 phần tử là ""An"" và ""Bình"".",,
+,,,,q01v4,biến thể,đúng sai,Lệnh sau in ra 2. Đúng hay sai?,"d = [7, 7, 7]
+print(len(d))",,,,,Sai,,Ba phần tử giống nhau vẫn được đếm đủ: len(d) bằng 3.,,
