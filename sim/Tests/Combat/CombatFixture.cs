@@ -32,6 +32,8 @@ namespace DaoTriThuc.Tests.Combat
                 wave["spawnGroups"] = new JsonArray(new JsonObject { ["spawnPointId"] = "monster_gate", ["count"] = sequence.Length });
             }
 
+            // Fixed target for armor, slow and upgrade arithmetic in the isolated arena.
+            root["enemies"]![2]!["hp"] = 50;
             setup?.Invoke(root);
             return CombatConfig.Parse(root.ToJsonString());
         }
