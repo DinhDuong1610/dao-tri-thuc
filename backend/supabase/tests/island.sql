@@ -22,7 +22,7 @@ insert into regions(class_id,name) select id,name from classes where slug in ('a
 insert into students(id,class_id,username,display_name,region_slot) values
     (pg_temp.uid('me'),pg_temp.uid('A'),'me','Me',1),(pg_temp.uid('peer'),pg_temp.uid('A'),'peer','Peer',2),
     (pg_temp.uid('outsider'),pg_temp.uid('B'),'outsider','Outsider',1);
-insert into wallets(student_id,balance) select id,case username when 'me' then 470 else 0 end from students;
+insert into wallets(student_id,balance) select id,0 from students;
 insert into islands(student_id,id,island_version) select id,id,0 from students;
 insert into buildings(island_id,type,level,cell_x,cell_y,invested,is_starting)
     select pg_temp.uid('me'),s->>'type',(s->>'level')::int,(s#>>'{cell,0}')::int,(s#>>'{cell,1}')::int,0,true
@@ -36,44 +36,52 @@ create function pg_temp.costs() returns setof text language plpgsql as $$
 declare
     vectors jsonb:=$costs${
   "schemaVersion": 1,
-  "configVersion": "0.2.0",
-  "combatConfigVersion": "1.1.0",
-  "initial": {"buildings":"island.starting","idField":"type","balance":470,"version":0},
+  "configVersion": "0.3.0",
+  "combatConfigVersion": "1.2.1",
+  "initial": {"buildings":"island.starting","idField":"type","balance":600,"version":0},
   "steps": [
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[-1,4],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"out_of_bounds"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[3,3],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[4,5],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[0,6],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[7,7],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"crate","type":"crate","cell":[3,7],"rotation":0},"expected":{"cost":5,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"overlap"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"dock","type":"dock","cell":[5,5],"rotation":0},"expected":{"cost":80,"balance":470,"score":0,"version":0,"error":"INVALID_PLACEMENT","reason":"not_edge"}},
-    {"expectedVersion":0,"command":{"kind":"build","id":"workshop","type":"workshop","cell":[12,3],"rotation":0},"expected":{"cost":60,"balance":410,"score":60,"version":1,"error":null,"reason":null}},
-    {"expectedVersion":1,"command":{"kind":"build","id":"second","type":"workshop","cell":[12,6],"rotation":0},"expected":{"cost":0,"balance":410,"score":60,"version":1,"error":"LIMIT_REACHED","reason":null}},
-    {"expectedVersion":1,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":30,"balance":380,"score":90,"version":2,"error":null,"reason":null}},
-    {"expectedVersion":2,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":80,"balance":380,"score":90,"version":2,"error":"LEVEL_CAP","reason":null}},
-    {"expectedVersion":2,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":120,"balance":260,"score":210,"version":3,"error":null,"reason":null}},
-    {"expectedVersion":3,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":80,"balance":180,"score":290,"version":4,"error":null,"reason":null}},
-    {"expectedVersion":4,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":0,"balance":180,"score":290,"version":4,"error":"MAX_LEVEL","reason":null}},
-    {"expectedVersion":4,"command":{"kind":"store","buildingId":"storage"},"expected":{"cost":0,"balance":180,"score":290,"version":4,"error":"NOT_STORABLE","reason":null}},
-    {"expectedVersion":4,"command":{"kind":"repair","buildingId":"storage"},"expected":{"cost":0,"balance":180,"score":290,"version":4,"error":"NOT_DAMAGED","reason":null}},
-    {"expectedVersion":4,"command":{"kind":"damage","lowestHp":{"town_hall":60,"storage":65,"barracks":37,"workshop":0}},"expected":{"cost":0,"balance":180,"score":290,"version":4,"error":null,"reason":null}},
-    {"expectedVersion":4,"command":{"kind":"upgrade","buildingId":"barracks"},"expected":{"cost":0,"balance":180,"score":290,"version":4,"error":"REPAIR_REQUIRED","reason":null}},
-    {"expectedVersion":4,"command":{"kind":"repair","buildingId":"workshop"},"expected":{"cost":18,"balance":162,"score":290,"version":5,"error":null,"reason":null}},
-    {"expectedVersion":5,"command":{"kind":"repair","buildingId":"barracks"},"expected":{"cost":2,"balance":160,"score":290,"version":6,"error":null,"reason":null}},
-    {"expectedVersion":6,"command":{"kind":"upgrade","buildingId":"barracks"},"expected":{"cost":70,"balance":90,"score":360,"version":7,"error":null,"reason":null}},
-    {"expectedVersion":7,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":200,"balance":90,"score":360,"version":7,"error":"INSUFFICIENT_MATERIALS","reason":null}},
-    {"expectedVersion":7,"command":{"kind":"build","id":"dock","type":"dock","cell":[8,0],"rotation":1},"expected":{"cost":80,"balance":10,"score":440,"version":8,"error":null,"reason":null}},
-    {"expectedVersion":8,"command":{"kind":"build","id":"house","type":"house","cell":[5,6],"rotation":0},"expected":{"cost":25,"balance":10,"score":440,"version":8,"error":"INSUFFICIENT_MATERIALS","reason":null}},
-    {"expectedVersion":8,"command":{"kind":"damage","lowestHp":{"town_hall":0,"storage":65,"barracks":100,"workshop":130,"dock":55}},"expected":{"cost":0,"balance":10,"score":440,"version":8,"error":null,"reason":null}},
-    {"expectedVersion":8,"command":{"kind":"repair","buildingId":"town_hall"},"expected":{"cost":18,"balance":10,"score":440,"version":8,"error":"INSUFFICIENT_MATERIALS","reason":null}},
-    {"expectedVersion":8,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":0,"balance":10,"score":440,"version":8,"error":"REPAIR_REQUIRED","reason":null}},
-    {"expectedVersion":0,"command":{"kind":"upgrade","buildingId":"storage"},"expected":{"cost":0,"balance":10,"score":440,"version":8,"error":"VERSION_CONFLICT","reason":null}}
+    {"expectedVersion":0,"command":{"kind":"build","id":"dock_grand","type":"dock_grand","cell":[8,0],"rotation":0},"expected":{"cost":90,"balance":600,"score":0,"version":0,"error":"MISSING_PREREQUISITE","reason":"dock"}},
+    {"expectedVersion":0,"command":{"kind":"build","id":"library","type":"library","cell":[12,3],"rotation":0},"expected":{"cost":70,"balance":530,"score":70,"version":1,"error":null,"reason":null}},
+    {"expectedVersion":1,"command":{"kind":"build","id":"second","type":"library","cell":[12,6],"rotation":0},"expected":{"cost":0,"balance":530,"score":70,"version":1,"error":"LIMIT_REACHED","reason":null}},
+    {"expectedVersion":1,"command":{"kind":"upgrade","buildingId":"library"},"expected":{"cost":60,"balance":470,"score":130,"version":2,"error":null,"reason":null}},
+    {"expectedVersion":2,"command":{"kind":"store","buildingId":"library"},"expected":{"cost":0,"balance":470,"score":130,"version":3,"error":null,"reason":null}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[-1,4],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"out_of_bounds"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[3,3],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[4,5],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[0,6],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[7,7],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"crate","type":"crate","cell":[3,7],"rotation":0},"expected":{"cost":5,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"overlap"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"dock","type":"dock","cell":[5,5],"rotation":0},"expected":{"cost":80,"balance":470,"score":130,"version":3,"error":"INVALID_PLACEMENT","reason":"not_edge"}},
+    {"expectedVersion":3,"command":{"kind":"build","id":"workshop","type":"workshop","cell":[12,3],"rotation":0},"expected":{"cost":60,"balance":410,"score":190,"version":4,"error":null,"reason":null}},
+    {"expectedVersion":4,"command":{"kind":"build","id":"second","type":"workshop","cell":[12,6],"rotation":0},"expected":{"cost":0,"balance":410,"score":190,"version":4,"error":"LIMIT_REACHED","reason":null}},
+    {"expectedVersion":4,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":30,"balance":380,"score":220,"version":5,"error":null,"reason":null}},
+    {"expectedVersion":5,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":80,"balance":380,"score":220,"version":5,"error":"LEVEL_CAP","reason":null}},
+    {"expectedVersion":5,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":120,"balance":260,"score":340,"version":6,"error":null,"reason":null}},
+    {"expectedVersion":6,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":80,"balance":180,"score":420,"version":7,"error":null,"reason":null}},
+    {"expectedVersion":7,"command":{"kind":"upgrade","buildingId":"workshop"},"expected":{"cost":0,"balance":180,"score":420,"version":7,"error":"MAX_LEVEL","reason":null}},
+    {"expectedVersion":7,"command":{"kind":"store","buildingId":"storage"},"expected":{"cost":0,"balance":180,"score":420,"version":7,"error":"NOT_STORABLE","reason":null}},
+    {"expectedVersion":7,"command":{"kind":"repair","buildingId":"storage"},"expected":{"cost":0,"balance":180,"score":420,"version":7,"error":"NOT_DAMAGED","reason":null}},
+    {"expectedVersion":7,"command":{"kind":"damage","lowestHp":{"town_hall":60,"storage":65,"barracks":37,"workshop":0}},"expected":{"cost":0,"balance":180,"score":420,"version":7,"error":null,"reason":null}},
+    {"expectedVersion":7,"command":{"kind":"upgrade","buildingId":"barracks"},"expected":{"cost":0,"balance":180,"score":420,"version":7,"error":"REPAIR_REQUIRED","reason":null}},
+    {"expectedVersion":7,"command":{"kind":"repair","buildingId":"workshop"},"expected":{"cost":18,"balance":162,"score":420,"version":8,"error":null,"reason":null}},
+    {"expectedVersion":8,"command":{"kind":"repair","buildingId":"barracks"},"expected":{"cost":2,"balance":160,"score":420,"version":9,"error":null,"reason":null}},
+    {"expectedVersion":9,"command":{"kind":"upgrade","buildingId":"barracks"},"expected":{"cost":70,"balance":90,"score":490,"version":10,"error":null,"reason":null}},
+    {"expectedVersion":10,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":200,"balance":90,"score":490,"version":10,"error":"INSUFFICIENT_MATERIALS","reason":null}},
+    {"expectedVersion":10,"command":{"kind":"build","id":"dock","type":"dock","cell":[8,0],"rotation":1},"expected":{"cost":80,"balance":10,"score":570,"version":11,"error":null,"reason":null}},
+    {"expectedVersion":11,"command":{"kind":"build","id":"house","type":"house","cell":[5,6],"rotation":0},"expected":{"cost":25,"balance":10,"score":570,"version":11,"error":"INSUFFICIENT_MATERIALS","reason":null}},
+    {"expectedVersion":11,"command":{"kind":"damage","lowestHp":{"town_hall":0,"storage":65,"barracks":100,"workshop":130,"dock":55}},"expected":{"cost":0,"balance":10,"score":570,"version":11,"error":null,"reason":null}},
+    {"expectedVersion":11,"command":{"kind":"repair","buildingId":"town_hall"},"expected":{"cost":18,"balance":10,"score":570,"version":11,"error":"INSUFFICIENT_MATERIALS","reason":null}},
+    {"expectedVersion":11,"command":{"kind":"upgrade","buildingId":"town_hall"},"expected":{"cost":0,"balance":10,"score":570,"version":11,"error":"REPAIR_REQUIRED","reason":null}},
+    {"expectedVersion":0,"command":{"kind":"upgrade","buildingId":"storage"},"expected":{"cost":0,"balance":10,"score":570,"version":11,"error":"VERSION_CONFLICT","reason":null}},
+    {"expectedVersion":11,"command":{"kind":"build","id":"dock_grand","type":"dock_grand","cell":[12,3],"rotation":0},"expected":{"cost":90,"balance":10,"score":570,"version":11,"error":"INVALID_PLACEMENT","reason":"not_edge"}},
+    {"expectedVersion":11,"command":{"kind":"build","id":"dock_grand","type":"dock_grand","cell":[9,0],"rotation":0},"expected":{"cost":90,"balance":10,"score":570,"version":11,"error":"INVALID_PLACEMENT","reason":"blocked_cell"}}
   ]
 }$costs$;
     u uuid:=pg_temp.uid('me'); step jsonb; cmd jsonb; req jsonb; resp jsonb; actual jsonb;
     code text; detail text; price int; reason text; n int:=0;
 begin
     perform pg_temp.login('me');
+    update wallets set balance=(vectors#>>'{initial,balance}')::int where student_id=u;
     for step in select * from jsonb_array_elements(vectors->'steps') loop
         n:=n+1; cmd:=step->'command'; code:=null; reason:=null; price:=0;
         if cmd->>'kind'='damage' then
@@ -105,12 +113,12 @@ begin
 end;
 $$;
 select * from pg_temp.costs();
-select is((select count(*) from ledger_entries),8::bigint,'no duplicate charges');
+select is((select count(*) from ledger_entries),10::bigint,'no duplicate charges');
 select is((select count(*) from activity_events where kind='rank_up'),1::bigint,'overtake once');
 select is((select status from buildings where type='town_hall'),'ruined','insufficient repair rolled back');
 select is((select min(balance_after) from ledger_entries),10,'never negative');
 select is((select count(*) from activity_events where kind in ('building_built','building_upgraded')),
-    6::bigint,'failed and replayed purchases publish nothing');
+    8::bigint,'failed and replayed purchases publish nothing');
 
 create function pg_temp.act(cmd jsonb) returns jsonb language sql as $$
     select island_command(jsonb_build_object('command',cmd,'expectedVersion',get_island(auth.uid())->'layoutVersion',
@@ -122,7 +130,7 @@ create function pg_temp.edit(op text,t text,extra jsonb default '{}') returns js
 $$;
 set local role authenticated;
 select pg_temp.login('me');
-select is(pg_temp.edit('store','workshop')#>>'{island,buildScore}','440','storage retains score');
+select is(pg_temp.edit('store','workshop')#>>'{island,buildScore}','570','storage retains score');
 select ok((select stored and cell_x is null from buildings where type='workshop'),'stored off map');
 select is(pg_temp.edit('place_stored','workshop','{"cell":[12,3],"rotation":0}')->>'balance','10','place free');
 select is(pg_temp.edit('move','workshop','{"cell":[12,4]}')->>'balance','10','move free');
@@ -135,7 +143,7 @@ select throws_ok($$select pg_temp.edit('place_stored','storage','{}')$$,'P0001',
 select throws_ok($$select pg_temp.act('{"kind":"save_layout","placements":[]}')$$,'P0001','INVALID_LAYOUT','partial');
 select is(pg_temp.act(jsonb_build_object('kind','save_layout','placements',(select jsonb_agg(
     jsonb_build_object('buildingId',id,'cell',array[cell_x,cell_y],'rotation',rotation)) from buildings
-    where not stored)))#>>'{island,layoutVersion}','13','whole layout');
+    where not stored)))#>>'{island,layoutVersion}','16','whole layout');
 select throws_ok($$select pg_temp.act('{"kind":"rename","name":"x"}')$$,'P0001','NAME_REJECTED','too short');
 select throws_ok($$select pg_temp.act('{"kind":"rename","name":" A d MIN "}')$$,'P0001','NAME_REJECTED','blocked');
 select is(pg_temp.act('{"kind":"rename","name":"  Đa\u0309o  "}')#>>'{island,name}','Đảo','NFC');
@@ -157,6 +165,28 @@ select throws_ok('select get_wallet(2)','P0001','FORBIDDEN','no student wallet')
 select throws_ok('select get_missions()','P0001','FORBIDDEN','no student missions');
 select throws_ok('select get_region_snapshot(0)','P0001','FORBIDDEN','no heartbeat');
 select throws_ok($$select island_command('{}')$$,'P0001','FORBIDDEN','no student island');
+reset role;
+insert into buildings(island_id,type,level,cell_x,cell_y,invested,is_starting)
+    values(pg_temp.uid('peer'),'town_hall',1,21,6,0,true);
+set local role authenticated;
+select pg_temp.login('peer');
+select throws_ok($$select pg_temp.act('{"kind":"build","type":"library","cell":[12,3],"rotation":0}')$$,
+    'P0001','LEVEL_CAP','library needs a level two hall');
+select throws_ok($$select pg_temp.act('{"kind":"build","type":"forge","cell":[12,3],"rotation":0}')$$,
+    'P0001','LEVEL_CAP','forge needs a level two hall');
+reset role;
+
+-- Open two adjacent edge cells only within this rolled-back test.
+update app_config set value=jsonb_set(value,'{blocked}',(
+    select jsonb_agg(tile) from jsonb_array_elements(value->'blocked') tile
+    where tile not in ('[9,0]'::jsonb,'[10,0]'::jsonb)
+)) where key='island.catalog';
+update wallets set balance=90 where student_id=pg_temp.uid('me');
+set local role authenticated;
+select pg_temp.login('me');
+select is(pg_temp.edit('store','dock')->>'balance','90','store dock for free');
+select is(pg_temp.act('{"kind":"build","type":"dock_grand","cell":[9,0],"rotation":0}')->>'balance',
+    '0','stored dock qualifies for grand dock');
 reset role;
 update students set status='locked' where username='me';
 set local role authenticated;
