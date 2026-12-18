@@ -44,7 +44,7 @@
 
                 <ui:Button name="btn-start-attempt" class="c-btn c-btn--primary c-btn--primary-lg scr-contest__start-btn">
                     <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
-                    <ui:Label text="BẮT ĐẦU LƯỢT" picking-mode="Ignore" />
+                    <ui:Label name="lbl-contest-action" text="BẮT ĐẦU LƯỢT" picking-mode="Ignore" />
                 </ui:Button>
             </ui:VisualElement>
 

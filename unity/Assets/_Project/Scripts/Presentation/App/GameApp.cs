@@ -20,7 +20,7 @@ namespace DaoTriThuc.Presentation.App
 {
     public sealed partial class GameApp : MonoBehaviour
     {
-        const string ClientVersion = "0.1.0";
+        public const string ClientVersion = "0.1.0";
         public VisualTreeAsset[] Templates;
         public TextAsset Vietnamese;
         public CombatPlayground Stage;
@@ -71,6 +71,12 @@ namespace DaoTriThuc.Presentation.App
 
         void Start()
         {
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+            if (Environment.GetCommandLineArgs().Contains("-perfProbe"))
+            {
+                gameObject.AddComponent<GamePerfProbe>();
+            }
+#endif
             root = GetComponent<UIDocument>().rootVisualElement;
 #if UNITY_EDITOR
             LoadEditorAssets();
@@ -88,21 +94,33 @@ namespace DaoTriThuc.Presentation.App
             config = CombatConfig.Parse(combat);
             rules = IslandRules.Parse(File.ReadAllText(Path.Combine(content, "config/island.json")), combat);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if (!UseSupabase && !Environment.GetCommandLineArgs().Contains("-dtt-supabase"))
+            var args = Environment.GetCommandLineArgs();
+            int index = Array.IndexOf(args, "-backend");
+            string backend = index < 0 ? (UseSupabase || args.Contains("-dtt-supabase") ? "supabase" : "mock")
+                : args.ElementAtOrDefault(index + 1);
+            if (backend != "mock" && backend != "supabase")
+            {
+                Set(page, "lbl-status", "Hãy chọn -backend mock hoặc -backend supabase.");
+                return;
+            }
+            if (backend == "mock")
                 api = mock = new FullMockBackend(content) { SimulatedLatencyMs = UnityEngine.Application.isEditor ? 0 : 140 };
             else
 #endif
             {
                 try
                 {
-                    var path = Path.Combine(UnityEngine.Application.streamingAssetsPath, "supabase.local.json");
+                    var path = Path.Combine(Path.GetDirectoryName(UnityEngine.Application.dataPath), "supabase.json");
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    if (!File.Exists(path)) path = Path.Combine(UnityEngine.Application.streamingAssetsPath, "supabase.local.json");
+#endif
                     var settings = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
                     api = new SupabaseBackendClient((string)settings["url"], (string)settings["anonKey"],
                         ClientVersion, new UnityWebRequestTransport(), session, config.ConfigVersion);
                 }
-                catch (Exception ex) when (ex is IOException or JsonException or ArgumentException or UnauthorizedAccessException)
+                catch (Exception ex) when (ex is InvalidCastException or IOException or JsonException or ArgumentException or UnauthorizedAccessException)
                 {
-                    Set(page, "lbl-status", "Chưa cấu hình máy chủ.");
+                    Set(page, "lbl-status", "Thiếu hoặc sai supabase.json cạnh tệp chạy. Hãy kiểm tra url và anonKey.");
                     return;
                 }
             }
@@ -238,11 +256,12 @@ namespace DaoTriThuc.Presentation.App
         }
 
         void Run(Func<Task> work) => _ = Execute(work);
-        async Task Execute(Func<Task> work)
+        async Task Execute(Func<Task> work, bool polling = false)
         {
             if (Busy || !this) return;
             Busy = true;
             var waiting = new Label("Đang lưu…");
+            if (polling) waiting.style.display = DisplayStyle.None;
             waiting.style.position = Position.Absolute;
             waiting.style.top = 12;
             waiting.style.left = Length.Percent(45);
@@ -264,6 +283,7 @@ namespace DaoTriThuc.Presentation.App
                 switch (route)
                 {
                     case "OVL-RECONNECT":
+                        if (ScreenId == "SCR-CONTEST") Set(page, "lbl-time-left", "Đang đồng bộ…");
                         var dialog = Tree(route);
                         var previous = overlay;
                         overlay = dialog;
@@ -295,7 +315,13 @@ namespace DaoTriThuc.Presentation.App
                     case "reload":
                         root.schedule.Execute(() => { if (ScreenId == "SCR-PVE") Run(Resume); else Run(Island); });
                         break;
-                    case "SCR-CONTEST": root.schedule.Execute(() => Run(Contest)); break;
+                    case "SCR-CONTEST":
+                        root.schedule.Execute(() =>
+                        {
+                            if (ScreenId == "SCR-PVE" && start?.Mode == "contest") Run(RefreshClosedContest);
+                            else Run(Contest);
+                        });
+                        break;
                     default:
                         if (runner?.State.IsFinished == true)
                         {

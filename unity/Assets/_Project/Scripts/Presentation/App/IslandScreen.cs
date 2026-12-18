@@ -118,8 +118,13 @@ namespace DaoTriThuc.Presentation.App
         async Task Island()
         {
             home = await api.GetIslandAsync(new(student.Id), Token);
+            var items = await api.GetMissionsAsync(new(), Token);
+            contestAvailable = items.Items.Any(i => i.Contest != null &&
+                (i.Contest.State == "open" || i.Contest.MakeupAvailable || i.ActiveAttemptId != null));
             RenderHome();
         }
+
+        bool contestAvailable;
 
         void RenderHome()
         {
@@ -134,6 +139,7 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-repair-badge", count.ToString());
             Bind(page, "btn-menu-repair", Repairs);
             Bind(page, "btn-menu-missions", GoMissions);
+            Show(page, "btn-menu-contest", contestAvailable);
             Bind(page, "btn-menu-contest", () => Run(Contest));
             Bind(page, "btn-menu-build", () => BuildPanel(null));
             DrawIsland(home, true);

@@ -49,6 +49,23 @@ namespace DaoTriThuc.Tests.EditMode
             Assert.That(rows[1].title, Is.EqualTo("Font"));
         }
 
+        [TestCase(1, "gold", "Vàng")]
+        [TestCase(2, "silver", "Bạc")]
+        [TestCase(3, "bronze", "Đồng")]
+        public void ContestBadgeAppearsOnlyAfterFinalization(int rank, string badge, string text)
+        {
+            var host = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
+                "Assets/_Project/UI/UXML/Components/RankRow.uxml").Instantiate();
+            var row = new DaoTriThuc.Application.Ports.ContestRow(rank, "s", "An", "Đảo Sao", 75, badge);
+            GameApp.BindContestRow(host, row, false);
+            var medal = GameApp.Need<Label>(host, "lbl-rank");
+            Assert.That(medal.ClassListContains("c-medal--" + badge), Is.False);
+            GameApp.BindContestRow(host, row, true);
+            Assert.That(medal.text, Is.EqualTo("Hạng " + rank));
+            Assert.That(medal.ClassListContains("c-medal--" + badge), Is.True);
+            Assert.That(GameApp.Need<Label>(host, "lbl-island").text, Does.Contain(text));
+        }
+
         [TestCase("INTERNAL", "OVL-RECONNECT")]
         [TestCase("UNAUTHENTICATED", "SCR-LOGIN")]
         [TestCase("WRONG_PHASE", "reload")]
@@ -70,6 +87,7 @@ namespace DaoTriThuc.Tests.EditMode
         [TestCase("PNL-BUILD", "list-catalog lbl-preview-status btn-rotate btn-confirm-build btn-cancel-build btn-close lbl-cost lbl-balance-after")]
         [TestCase("PNL-UPGRADE", "lbl-building-name lbl-damage-state lbl-level-current lbl-level-next lbl-cost lbl-effect btn-repair-building btn-upgrade btn-close")]
         [TestCase("PNL-REPAIR", "list-repair-items lbl-repair-summary lbl-repair-total-cost lbl-repair-balance-after btn-repair-all btn-close")]
+        [TestCase("SCR-CONTEST", "lbl-contest-name lbl-contest-state lbl-time-left lbl-score-rule lbl-my-score btn-start-attempt lbl-contest-action btn-back list-contest-board")]
         [TestCase("SCR-MISSIONS", "list-missions tab-open tab-done btn-back lbl-empty")]
         [TestCase("SCR-MISSION-PREVIEW", "lbl-mission-title lbl-goal lbl-waves list-units lbl-reward-learn lbl-reward-combat btn-back btn-start")]
         [TestCase("SCR-PVE", "btn-pause btn-resume btn-quit-mission btn-pause-settings panel-pause-menu panel-question lbl-question-text slot-code btn-answer-a btn-answer-b btn-answer-c btn-answer-d txt-short-answer btn-submit-answer btn-continue panel-feedback lbl-feedback-title lbl-feedback-body panel-deploy list-tower-cards list-squad-cards list-owned-squads slot-0 slot-1 slot-2 slot-3 slot-4 btn-rally-a btn-rally-b btn-rally-c btn-start-wave overlay-deploy-pending lbl-deploy-error bar-wave-progress bar-base-hp")]
@@ -81,7 +99,6 @@ namespace DaoTriThuc.Tests.EditMode
         [TestCase("Components/UnitCard", "lbl-unit-name lbl-unit-cost img-portrait")]
         [TestCase("Components/SquadCard", "lbl-squad-name lbl-squad-count lbl-squad-cost img-portrait")]
         [TestCase("Components/SquadStatusRow", "lbl-squad-name lbl-squad-alive lbl-squad-rally")]
-        [TestCase("SCR-CONTEST", "lbl-contest-state lbl-contest-name lbl-my-score lbl-time-left list-contest-board btn-start-attempt btn-back")]
         [TestCase("OVL-REWARD", "lbl-reward-amount lbl-reward-title lbl-reward-detail btn-reward-ok")]
         [TestCase("OVL-RECONNECT", "btn-retry-now btn-quit")]
         [TestCase("OVL-CONFIRM", "lbl-confirm-title lbl-confirm-body btn-confirm btn-cancel")]

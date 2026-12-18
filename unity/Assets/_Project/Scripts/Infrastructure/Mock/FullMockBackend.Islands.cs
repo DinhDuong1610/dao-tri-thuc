@@ -56,7 +56,7 @@ namespace DaoTriThuc.Infrastructure.Mock
             {
                 Rank = 1 + islands.Count(other => other.BuildScore > x.BuildScore)
             }).ToArray();
-            var active = _contest.Phase == ContestPhase.Finalized ? null :
+            var active = HideContest || _contest.Phase == ContestPhase.Finalized ? null :
                 new ActiveContest(_contest.ContestId, Competition, _set.Title, Status, Closing,
                     Scored == null ? "none" : Scored.Status == AttemptStatuses.Active ? "active" : "completed");
             return new GetRegionSnapshotResponse(new RegionInfo(Id(21), "Lớp 7A"),
