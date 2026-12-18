@@ -1,0 +1,14 @@
+{
+  "kind": "mission_completed",
+  "payload": {
+    "assignmentId": "00000000-0000-4000-8000-000000000022",
+    "learningPassed": true,
+    "combatOutcome": "won",
+    "waves": [
+      1,
+      2,
+      3
+    ],
+    "extra": null
+  }
+}

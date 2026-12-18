@@ -1,0 +1,53 @@
+{
+  "island": {
+    "islandId": "00000000-0000-4000-8000-000000000031",
+    "studentId": "00000000-0000-4000-8000-000000000001",
+    "name": "Đảo Mây Lam",
+    "layoutVersion": 13,
+    "islandLevel": 2,
+    "buildScore": 300,
+    "buildings": [
+      {
+        "id": "00000000-0000-4000-8000-000000000601",
+        "type": "town_hall",
+        "level": 2,
+        "cell": [
+          7,
+          4
+        ],
+        "rotation": 0,
+        "stored": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000602",
+        "type": "tree",
+        "level": 1,
+        "cell": null,
+        "rotation": 0,
+        "stored": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000603",
+        "type": "workshop",
+        "level": 1,
+        "cell": [
+          4,
+          1
+        ],
+        "rotation": 0,
+        "stored": false
+      }
+    ],
+    "badges": [
+      {
+        "contestId": "00000000-0000-4000-8000-000000000026",
+        "tier": "gold"
+      }
+    ]
+  },
+  "balance": 15,
+  "ledgerEntry": {
+    "delta": -60,
+    "kind": "build"
+  }
+}

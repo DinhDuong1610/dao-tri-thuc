@@ -1,0 +1,18 @@
+{
+  "attemptId": "00000000-0000-4000-8000-000000000040",
+  "wave": 1,
+  "commands": [
+    {
+      "seq": 1,
+      "kind": "place",
+      "slotId": 2,
+      "unitType": "archer"
+    },
+    {
+      "seq": 2,
+      "kind": "upgrade",
+      "slotId": 2
+    }
+  ],
+  "idempotencyKey": "00000000-0000-4000-8000-000000000082"
+}

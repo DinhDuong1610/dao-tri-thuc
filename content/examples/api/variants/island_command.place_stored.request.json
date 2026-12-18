@@ -1,0 +1,13 @@
+{
+  "idempotencyKey": "00000000-0000-4000-8000-000000000085",
+  "expectedVersion": 12,
+  "command": {
+    "kind": "place_stored",
+    "buildingId": "00000000-0000-4000-8000-000000000602",
+    "cell": [
+      3,
+      3
+    ],
+    "rotation": 1
+  }
+}

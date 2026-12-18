@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "INVALID_PLACEMENT",
+    "message": "Không đặt công trình ở ô này.",
+    "details": {
+      "reason": "overlap"
+    }
+  }
+}

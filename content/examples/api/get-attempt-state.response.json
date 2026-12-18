@@ -1,0 +1,46 @@
+{
+  "attemptId": "00000000-0000-4000-8000-000000000040",
+  "state": "active",
+  "phase": "questions",
+  "currentWave": 2,
+  "reinforcement": 4,
+  "baseHp": 9,
+  "results": [
+    {
+      "requirementId": "00000000-0000-4000-8000-000000000100",
+      "outcome": "first_try"
+    },
+    {
+      "requirementId": "00000000-0000-4000-8000-000000000101",
+      "outcome": "first_try"
+    },
+    {
+      "requirementId": "00000000-0000-4000-8000-000000000102",
+      "outcome": "first_try"
+    }
+  ],
+  "pendingQuestion": {
+    "requirementId": "00000000-0000-4000-8000-000000000103",
+    "questionVersionId": "00000000-0000-4000-8000-000000000207",
+    "kind": "shortAnswer",
+    "prompt": "Chương trình in ra giá trị nào?",
+    "codeBlock": "print(7 * 2)",
+    "options": null,
+    "role": "variant"
+  },
+  "units": [
+    {
+      "slotId": 2,
+      "unitType": "archer",
+      "level": 2
+    }
+  ],
+  "learning": {
+    "met": 3,
+    "threshold": 6,
+    "passed": false,
+    "mandatoryMissing": []
+  },
+  "combatOutcome": "pending",
+  "contestClosesAt": null
+}

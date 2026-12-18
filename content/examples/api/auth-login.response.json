@@ -1,0 +1,16 @@
+{
+  "session": {
+    "accessToken": "example-access-token",
+    "refreshToken": "example-refresh-token",
+    "expiresAt": "2026-11-28T09:00:00Z"
+  },
+  "student": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "displayName": "Lam Vân",
+    "classId": "00000000-0000-4000-8000-000000000020",
+    "regionId": "00000000-0000-4000-8000-000000000021",
+    "islandId": "00000000-0000-4000-8000-000000000031"
+  },
+  "minClientVersion": "0.1.0",
+  "serverTime": "2026-11-28T08:00:00Z"
+}

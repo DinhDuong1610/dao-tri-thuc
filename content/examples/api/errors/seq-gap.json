@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "SEQ_GAP",
+    "message": "Thiếu lệnh triển khai.",
+    "details": {
+      "expectedSeq": 3
+    }
+  }
+}

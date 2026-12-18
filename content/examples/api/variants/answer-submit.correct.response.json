@@ -1,0 +1,23 @@
+{
+  "correct": true,
+  "requirementId": "00000000-0000-4000-8000-000000000105",
+  "requirementOutcome": "first_try",
+  "explanation": "Đáp án đúng.",
+  "nextQuestion": null,
+  "reinforcementGranted": 2,
+  "reinforcement": 6,
+  "learning": {
+    "met": 6,
+    "threshold": 6,
+    "passed": true,
+    "mandatoryMissing": []
+  },
+  "rewards": [
+    {
+      "kind": "learning_first",
+      "amount": 80,
+      "balanceAfter": 115
+    }
+  ],
+  "phase": "deploying"
+}

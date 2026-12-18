@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "assignmentId": "00000000-0000-4000-8000-000000000022",
+      "kind": "mission",
+      "title": "Toán tử Python",
+      "dueAt": null,
+      "learningRewardClaimed": true,
+      "combatRewardClaimed": false,
+      "activeAttemptId": null,
+      "practiceAvailable": true,
+      "practiceRewardsLeftToday": 2,
+      "contest": null
+    },
+    {
+      "assignmentId": "00000000-0000-4000-8000-000000000023",
+      "kind": "contest",
+      "title": "Contest tuần 1",
+      "dueAt": null,
+      "learningRewardClaimed": true,
+      "combatRewardClaimed": false,
+      "activeAttemptId": null,
+      "practiceAvailable": true,
+      "practiceRewardsLeftToday": 2,
+      "contest": {
+        "contestId": "00000000-0000-4000-8000-000000000025",
+        "state": "open",
+        "closesAt": "2026-11-28T08:30:00Z",
+        "scored": false,
+        "makeupAvailable": false
+      }
+    }
+  ]
+}

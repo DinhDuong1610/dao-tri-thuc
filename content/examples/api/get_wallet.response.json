@@ -1,0 +1,11 @@
+{
+  "balance": 115,
+  "entries": [
+    {
+      "delta": 80,
+      "kind": "learning_first",
+      "balanceAfter": 115,
+      "at": "2026-11-28T08:00:00Z"
+    }
+  ]
+}

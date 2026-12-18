@@ -1,0 +1,26 @@
+{
+  "correct": false,
+  "requirementId": "00000000-0000-4000-8000-000000000100",
+  "requirementOutcome": "pending_retry",
+  "explanation": "Dấu * là phép nhân. 3 nhân 2 bằng 6.",
+  "correctAnswerDisplay": "6",
+  "nextQuestion": {
+    "requirementId": "00000000-0000-4000-8000-000000000100",
+    "questionVersionId": "00000000-0000-4000-8000-000000000201",
+    "kind": "shortAnswer",
+    "prompt": "Chương trình in ra giá trị nào?",
+    "codeBlock": "print(4 * 2)",
+    "options": null,
+    "role": "variant"
+  },
+  "reinforcementGranted": 0,
+  "reinforcement": 6,
+  "learning": {
+    "met": 0,
+    "threshold": 6,
+    "passed": false,
+    "mandatoryMissing": []
+  },
+  "rewards": [],
+  "phase": "questions"
+}
