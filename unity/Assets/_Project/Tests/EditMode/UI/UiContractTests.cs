@@ -180,7 +180,7 @@ namespace DaoTriThuc.Tests.EditMode.UI
 
         private static ContractDocument LoadContract()
         {
-            string fullPath = Path.Combine(Application.dataPath, ContractRelativePath);
+            string fullPath = Path.Combine(UnityEngine.Application.dataPath, ContractRelativePath);
             Assert.That(File.Exists(fullPath), Is.True, $"Missing UiContract.json at '{fullPath}'.");
             string json = File.ReadAllText(fullPath);
             ContractDocument doc = JsonUtility.FromJson<ContractDocument>(json);
@@ -199,7 +199,7 @@ namespace DaoTriThuc.Tests.EditMode.UI
 
         private static void AddUxmlFromFolder(string relativeFolder, List<string> results)
         {
-            string fullDir = Path.Combine(Application.dataPath, relativeFolder);
+            string fullDir = Path.Combine(UnityEngine.Application.dataPath, relativeFolder);
             if (!Directory.Exists(fullDir))
             {
                 return;

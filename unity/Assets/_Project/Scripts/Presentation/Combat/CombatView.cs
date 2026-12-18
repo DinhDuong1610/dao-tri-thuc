@@ -1,0 +1,245 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using DaoTriThuc.Domain.Combat.Core;
+using DaoTriThuc.Domain.Combat.Map;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace DaoTriThuc.Presentation.Combat
+{
+    public sealed class CombatView : IDisposable
+    {
+        private readonly CombatPlayground scene;
+        private readonly CombatRunner runner;
+        private readonly Transform root;
+        private readonly CrowdDrawBatch[] batches;
+        private readonly CrowdHealthBars bars;
+        private readonly Dictionary<int, CombatActor> actors = new();
+        private readonly Dictionary<int, string> weapons = new();
+        private readonly Dictionary<int, GameObject> structures = new();
+        private readonly Dictionary<int, int> damage = new();
+        private readonly Dictionary<int, Quaternion> facing = new();
+        private readonly Dictionary<int, CombatEnemy> living = new();
+        private readonly List<int> removed = new();
+        private readonly List<(int batch, Vector3 point, Quaternion rotation, float start)> deaths = new();
+        private readonly Dictionary<int, float> impacts = new();
+        private readonly HashSet<string> boats = new();
+        private readonly AudioSource audio;
+        private int hallHp;
+        private readonly Vector3 hall;
+        private readonly Dictionary<string, GameObject> prefabs;
+
+        public CombatView(CombatPlayground scene, CombatRunner runner)
+        {
+            this.scene = scene;
+            this.runner = runner;
+            prefabs = scene.Prefabs.ToDictionary(x => x.name);
+            root = new GameObject("Wave").transform;
+            audio = root.gameObject.AddComponent<AudioSource>();
+            bars = new CrowdHealthBars(scene.Bars, 256, scene.ViewCamera);
+            batches = scene.Models.Select(model => new CrowdDrawBatch(model, 64, scene.ViewCamera)).ToArray();
+            var state = runner.State;
+            hall = Point(state.Layout.Grid.Center(state.Layout.TownHallCell));
+            hallHp = state.TownHallHp;
+            Spawn("Bld_TownHall_L2", hall);
+            foreach (var item in state.Structures) Building(item);
+            foreach (var tower in state.Towers)
+                Add(tower.EntityId, "Turret_" + Kind(tower.Type.Id) + "_Lv" + tower.Level,
+                    scene.Feet[tower.Slot.Id - 1], tower.Type.Id);
+            foreach (var squad in state.Squads)
+                foreach (var robot in squad.Robots)
+                    if (robot.Hp > 0)
+                        Add(robot.EntityId, "Robot_" + Kind(squad.Type.Id) +
+                            (squad.Type.Id == "guard_squad" ? "" : "_Lv1"), Point(robot.Position), squad.Type.Id);
+        }
+
+        private static string Kind(string id) => char.ToUpperInvariant(id[0]) + id.Split('_')[0].Substring(1);
+        public static Vector3 Point(PositionMm p) => new(p.X * .001f, .06f, p.Y * .001f);
+        public static Vector3 Interpolate(CombatRunner runner, CombatUnit unit) =>
+            Vector3.Lerp(Point(runner.Previous(unit)), Point(unit.Position), runner.Alpha);
+
+        private GameObject Spawn(string name, Vector3 point, float yaw = 0) =>
+            Object.Instantiate(prefabs["PF_" + name], point, Quaternion.Euler(0, yaw, 0), root);
+
+        private void Add(int id, string name, Vector3 point, string weapon)
+        {
+            actors.Add(id, CombatActor.Bind(Spawn(name, point)));
+            weapons.Add(id, weapon);
+        }
+
+        private void Building(CombatStructure item)
+        {
+            int stage = item.Hp == 0 ? 2 : item.Hp < item.MaxHp ? 1 : 0;
+            int id = item.EntityId;
+            if (damage.TryGetValue(id, out int old) && old == stage) return;
+            damage[id] = stage;
+            string type = item.Placement.Type;
+            bool wall = type == "wall";
+            Vector3 p = Point(item.Position);
+            if (structures.TryGetValue(id, out var previous)) Object.Destroy(previous);
+            if (stage == 2)
+            {
+                string ruin = wall ? "Env_Wall_Ruined" : type is "tree" or "crate" or "gate"
+                    ? "Ruin_Overlay_Debris" : "Bld_House_Ruined";
+                structures[id] = Spawn(ruin, p, wall && (p.x < 2 || p.x > 46) ? 90 : 0);
+                return;
+            }
+            // The intact perimeter is part of the G1 terrain mesh.
+            if (wall && stage == 0) return;
+            var model = wall ? new GameObject("Wall") : Spawn(type switch
+            {
+                "gate" => "Env_Gate",
+                "barracks" or "storage" or "workshop" => "Bld_" + Kind(type) + "_L" + item.Placement.Level,
+                _ => "Bld_" + Kind(type)
+            }, p, type == "gate" ? -90 : 0);
+            model.transform.SetParent(root, true);
+            structures[id] = model;
+            if (stage == 1)
+            {
+                Spawn("Ruin_Overlay_Debris", p + Vector3.back * .8f).transform.SetParent(model.transform, true);
+                Spawn("Ruin_Overlay_Smoke", p + Vector3.up * 1.4f).transform.SetParent(model.transform, true);
+            }
+        }
+
+        public void Effect(string key, Vector3 point)
+        {
+            if (!scene.Fx.TryGet(key, out var entry)) return;
+            if (entry.Prefab)
+            {
+                var effect = Object.Instantiate(entry.Prefab, point, Quaternion.identity, root);
+                foreach (var emitter in effect.GetComponentsInChildren<ParticleSystem>())
+                    if (!emitter.isPlaying) emitter.Play(false);
+                Object.Destroy(effect, 2);
+            }
+            if (entry.Clips.Length > 0) audio.PlayOneShot(entry.Clips[0], entry.Volume);
+        }
+
+        private void Fire(int id, CombatEnemy enemy)
+        {
+            if (!actors.TryGetValue(id, out var actor)) return;
+            Vector3 target = Point(enemy.Position) + Vector3.up;
+            actor.Face(target - actor.Pivot.position);
+            actor.Strike();
+            impacts[enemy.EntityId] = runner.State.TickCount * runner.State.Config.TickMs * .001f;
+            string weapon = weapons[id];
+            if (weapon == "guard_squad")
+            {
+                Effect("SFX-HIT", target);
+                return;
+            }
+            bool cannon = weapon.StartsWith("cannon");
+            bool frost = weapon.StartsWith("frost");
+            Effect(cannon ? "FX-MUZZLE-CANNON" : "FX-MUZZLE-ARROW", actor.Muzzle.position);
+            Effect(cannon ? "FX-EXPLODE" : frost ? "FX-HIT-FROST" : "FX-HIT-ARROW", target);
+        }
+
+        private static int Batch(string id) => id switch { "normal" => 0, "fast" => 1, "tank" => 2, _ => -1 };
+
+        public void AfterTick(CombatState state)
+        {
+            CombatContacts.Read(state, Fire);
+            if (state.TownHallHp != hallHp)
+            {
+                hallHp = state.TownHallHp;
+                Effect("FX-BASE-HIT", hall);
+            }
+            foreach (var structure in state.Structures) Building(structure);
+            foreach (var squad in state.Squads)
+                foreach (var robot in squad.Robots)
+                    if (robot.Hp == 0 && actors.TryGetValue(robot.EntityId, out var actor)) actor.Die();
+
+            foreach (var enemy in state.Enemies)
+            {
+                int id = enemy.EntityId;
+                if (!living.ContainsKey(id))
+                {
+                    living.Add(id, enemy);
+                    facing[id] = Quaternion.LookRotation(hall - Point(enemy.Position));
+                    if (Batch(enemy.Type.Id) < 0)
+                        Add(id, "Monster_" + Kind(enemy.Type.Id), Point(enemy.Position), enemy.Type.Id);
+                    if (enemy.BoatGroupId != null && boats.Add(enemy.BoatGroupId))
+                    {
+                        var source = scene.Landings.Single(x => x.name == enemy.SpawnPointId);
+                        var boat = Object.Instantiate(source, root, true);
+                        boat.SetActive(true);
+                        Object.Destroy(boat, 18f / (runner.DoubleSpeed ? 2 : 1));
+                    }
+                }
+                if (actors.TryGetValue(id, out var special) && CombatContacts.Fired(enemy, enemy.Type.CooldownMs, state))
+                    special.Strike();
+            }
+            removed.Clear();
+            foreach (var pair in living)
+                if (pair.Value.Hp == 0)
+                {
+                    removed.Add(pair.Key);
+                    Effect("FX-MONSTER-DIE", Point(pair.Value.Position));
+                    if (actors.TryGetValue(pair.Key, out var actor)) actor.Die();
+                    else deaths.Add((Batch(pair.Value.Type.Id), Point(pair.Value.Position), facing[pair.Key],
+                        state.TickCount * state.Config.TickMs * .001f));
+                }
+            foreach (int id in removed) living.Remove(id);
+        }
+
+        public void Render(bool submit = true)
+        {
+            var state = runner.State;
+            float time = (state.TickCount + runner.Alpha) * state.Config.TickMs * .001f;
+            foreach (var tower in state.Towers)
+            {
+                var actor = actors[tower.EntityId];
+                if (tower.Hp == 0) actor.Pivot.gameObject.SetActive(false);
+                else bars.Add(actor.Pivot.position + Vector3.up * 2, (float)tower.Hp / tower.MaxHp, true);
+            }
+            foreach (var squad in state.Squads)
+                foreach (var robot in squad.Robots)
+                    if (robot.Hp > 0) Unit(robot, -1, true, time);
+            foreach (var enemy in state.Enemies) Unit(enemy, Batch(enemy.Type.Id), false, time);
+            for (int i = deaths.Count - 1; i >= 0; i--)
+            {
+                var death = deaths[i];
+                float elapsed = time - death.start;
+                var clip = scene.Models[death.batch].Clips[2];
+                if (elapsed >= clip.Duration) deaths.RemoveAt(i);
+                else batches[death.batch].Add(death.point, death.rotation, clip.FrameAt(elapsed));
+            }
+            foreach (var batch in batches) batch.Draw(submit);
+            bars.Draw(submit);
+        }
+
+        private void Unit(CombatUnit unit, int batch, bool robot, float time)
+        {
+            int id = unit.EntityId;
+            Vector3 point = Interpolate(runner, unit);
+            Vector3 direction = Point(unit.Position) - Point(runner.Previous(unit));
+            bool moving = direction.sqrMagnitude > .0004f;
+            float height = 2f;
+            if (batch >= 0)
+            {
+                if (moving) facing[id] = Quaternion.LookRotation(direction);
+                var model = scene.Models[batch];
+                height = model.Height;
+                int frame = impacts.TryGetValue(id, out float hit) && time - hit < model.Clips[1].Duration
+                    ? model.Clips[1].FrameAt(time - hit) : model.Clips[0].FrameAt(time + id * .137f);
+                batches[batch].Add(point, facing[id], frame);
+            }
+            else
+            {
+                var actor = actors[id];
+                actor.Pivot.position = point;
+                if (moving) actor.Face(direction);
+                actor.Motion(moving, time, runner.DoubleSpeed ? 2 : 1);
+            }
+            bars.Add(point + Vector3.up * (height + .2f), (float)unit.Hp / unit.MaxHp, robot);
+        }
+
+        public void Dispose()
+        {
+            bars.Dispose();
+            root.gameObject.SetActive(false);
+            if (UnityEngine.Application.isPlaying) Object.Destroy(root.gameObject);
+            else Object.DestroyImmediate(root.gameObject);
+        }
+    }
+}
