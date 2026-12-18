@@ -1,0 +1,110 @@
+/* ============================================================================
+ * PNL-REPAIR — Right Building Repair Panel (Combat v2, D-29, 1280x720 ref)
+ * ============================================================================ */
+
+.pnl-repair {
+    position: absolute;
+    right: var(--space-3);
+    top: 76px;
+    bottom: 24px;
+    width: 34%;
+    min-width: 360px;
+    max-width: 440px;
+    flex-direction: column;
+    padding: 24px 26px 28px 26px;
+}
+
+.pnl-repair__header {
+    margin-bottom: var(--space-3);
+}
+
+.pnl-repair__title-row {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 1;
+}
+
+.pnl-repair__title-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: var(--space-2);
+}
+
+.pnl-repair__title {
+    color: var(--color-text-accent);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.pnl-repair__summary-box {
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.pnl-repair__summary {
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.pnl-repair__cap-note {
+    color: var(--color-info);
+}
+
+.pnl-repair__list {
+    flex-grow: 1;
+    margin-bottom: var(--space-3);
+}
+
+.pnl-repair__empty {
+    color: var(--color-success-border);
+    -unity-text-align: middle-center;
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.pnl-repair__total-box {
+    flex-direction: column;
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.pnl-repair__total-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+.pnl-repair__total-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: var(--space-2);
+}
+
+.pnl-repair__total-cost {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    color: var(--color-text-accent);
+}
+
+.pnl-repair__balance {
+    color: var(--color-text-muted);
+}
+
+.pnl-repair__btn-all {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.pnl-repair__reason {
+    margin-top: var(--space-2);
+    flex-shrink: 0;
+}

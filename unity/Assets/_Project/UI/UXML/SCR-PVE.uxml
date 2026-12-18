@@ -5,6 +5,8 @@
     <Style src="project://database/Assets/_Project/UI/USS/screens/SCR-PVE.uss" />
     <ui:Template name="MissionHud" src="project://database/Assets/_Project/UI/UXML/Components/MissionHud.uxml" />
     <ui:Template name="UnitCard" src="project://database/Assets/_Project/UI/UXML/Components/UnitCard.uxml" />
+    <ui:Template name="SquadCard" src="project://database/Assets/_Project/UI/UXML/Components/SquadCard.uxml" />
+    <ui:Template name="SquadStatusRow" src="project://database/Assets/_Project/UI/UXML/Components/SquadStatusRow.uxml" />
 
     <ui:VisualElement name="root-scr-pve" class="u-full-screen scr-pve" picking-mode="Ignore">
         <!-- Top Mission HUD Bar -->
@@ -18,28 +20,28 @@
                 <ui:VisualElement class="c-chip--resource scr-pve__bar-chip">
                     <ui:VisualElement class="c-chip__icon c-icon ic-wave" picking-mode="Ignore" />
                     <ui:VisualElement class="scr-pve__bar-stack" picking-mode="Ignore">
-                        <ui:Label text="Đợt 2 / 3" class="scr-pve__bar-label" picking-mode="Ignore" />
-                        <ui:ProgressBar name="bar-wave-progress" low-value="0" high-value="3" value="2" title="" class="c-progress-bar c-progress-bar--primary scr-pve__progress" />
+                        <ui:Label name="lbl-wave-progress" text="Đợt 2 / 3 · Quái 12 / 30" class="scr-pve__bar-label" picking-mode="Ignore" />
+                        <ui:ProgressBar name="bar-wave-progress" low-value="0" high-value="30" value="12" title="" class="c-progress-bar c-progress-bar--primary scr-pve__progress" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
                 <ui:VisualElement class="c-chip--resource scr-pve__bar-chip">
                     <ui:VisualElement class="c-chip__icon c-icon ic-base" picking-mode="Ignore" />
                     <ui:VisualElement class="scr-pve__bar-stack" picking-mode="Ignore">
-                        <ui:Label text="Căn cứ 80 / 100" class="scr-pve__bar-label" picking-mode="Ignore" />
+                        <ui:Label name="lbl-base-hp" text="Nhà chính 80 / 100" class="scr-pve__bar-label" picking-mode="Ignore" />
                         <ui:ProgressBar name="bar-base-hp" low-value="0" high-value="100" value="80" title="" class="c-progress-bar c-progress-bar--success scr-pve__progress" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
                 <ui:VisualElement class="c-chip--resource scr-pve__stat-chip">
                     <ui:VisualElement class="c-chip__icon c-icon ic-material" picking-mode="Ignore" />
-                    <ui:Label text="120" class="c-chip__value" picking-mode="Ignore" />
+                    <ui:Label name="lbl-material" text="120" class="c-chip__value" picking-mode="Ignore" />
                     <ui:Label text="vật liệu" class="c-chip__unit" picking-mode="Ignore" />
                 </ui:VisualElement>
 
                 <ui:VisualElement class="c-chip--resource scr-pve__stat-chip">
                     <ui:VisualElement class="c-chip__icon c-icon ic-reinforce" picking-mode="Ignore" />
-                    <ui:Label text="6" class="c-chip__value" picking-mode="Ignore" />
+                    <ui:Label name="lbl-reinforce" text="8" class="c-chip__value" picking-mode="Ignore" />
                     <ui:Label text="tiếp viện" class="c-chip__unit" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -51,9 +53,18 @@
 
         <!-- Main Viewport + Right Question Panel -->
         <ui:VisualElement class="scr-pve__body" picking-mode="Ignore">
-            <!-- Left Playfield Overlay (Status Pill, Wave Banner, Bottom Deploy Tray) -->
+            <!-- Left Playfield Overlay (Wave Squad HUD, Status Pill, Wave Banner, Bottom Deploy v2 Tray) -->
             <ui:VisualElement class="scr-pve__stage" picking-mode="Ignore">
                 <ui:VisualElement class="scr-pve__stage-top" picking-mode="Ignore">
+                    <!-- WaveRunning HUD: Living Robots per Squad -->
+                    <ui:VisualElement name="panel-squad-hud" class="scr-pve__squad-hud" picking-mode="Ignore">
+                        <ui:Label text="TIỂU ĐỘI TRÊN ĐẢO" class="t-caption scr-pve__squad-hud-title" picking-mode="Ignore" />
+                        <ui:ScrollView name="list-squad-status" mode="Vertical" class="scr-pve__squad-status-list">
+                            <ui:Instance template="SquadStatusRow" />
+                            <ui:Instance template="SquadStatusRow" />
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+
                     <ui:VisualElement class="c-status-pill scr-pve__paused-pill" picking-mode="Ignore">
                         <ui:VisualElement class="c-status-pill__icon c-icon ic-pause" picking-mode="Ignore" />
                         <ui:Label name="lbl-paused" text="TẠM DỪNG ĐỂ TRẢ LỜI" class="c-status-pill__label" picking-mode="Ignore" />
@@ -66,30 +77,93 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
 
-                <!-- Bottom Deploy Tray -->
+                <!-- Bottom Deploy Tray (Combat v2: Towers on 5 slots + Robot Squads + Rally A/B/C) -->
                 <ui:VisualElement name="panel-deploy" class="scr-pve__deploy-wrap">
-                    <ui:VisualElement class="c-status-pill scr-pve__deploy-hint-pill" picking-mode="Ignore">
-                        <ui:VisualElement class="c-status-pill__icon c-icon ic-info" picking-mode="Ignore" />
-                        <ui:Label name="lbl-deploy-hint" text="Chọn quân rồi chọn ô để bố trí." class="t-caption scr-pve__deploy-hint-text" picking-mode="Ignore" />
+                    <ui:VisualElement class="scr-pve__deploy-notices" picking-mode="Ignore">
+                        <ui:VisualElement class="c-status-pill scr-pve__deploy-hint-pill" picking-mode="Ignore">
+                            <ui:VisualElement class="c-status-pill__icon c-icon ic-info" picking-mode="Ignore" />
+                            <ui:Label name="lbl-deploy-hint" text="Chọn tháp rồi chọn bệ (1–5), hoặc mua tiểu đội và chọn điểm tập kết." class="t-caption scr-pve__deploy-hint-text" picking-mode="Ignore" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="panel-deploy-error" class="c-inline-error scr-pve__deploy-error u-hidden">
+                            <ui:VisualElement class="c-icon ic-cross c-inline-error__icon" picking-mode="Ignore" />
+                            <ui:Label name="lbl-deploy-error" text="Chưa đủ điểm tiếp viện." class="c-inline-error__text" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
 
                     <ui:VisualElement class="c-panel scr-pve__deploy-tray">
+                        <!-- Left Summary & Start Wave -->
                         <ui:VisualElement class="scr-pve__deploy-left">
-                            <ui:Label text="ĐỘI QUÂN CỦA EM" class="t-h2 scr-pve__deploy-title" />
-                            <ui:Label text="Tiếp viện chỉ dùng trong lượt chơi này." class="t-caption scr-pve__deploy-sub" />
-                            <ui:Button name="btn-start-wave" class="c-btn c-btn--secondary scr-pve__btn-wave">
+                            <ui:Label text="BỐ TRÍ PHÒNG THỦ" class="t-h2 scr-pve__deploy-title" />
+                            <ui:VisualElement class="scr-pve__deploy-meters">
+                                <ui:VisualElement class="scr-pve__meter-row">
+                                    <ui:VisualElement class="c-icon ic-reinforce scr-pve__meter-icon" picking-mode="Ignore" />
+                                    <ui:Label name="lbl-deploy-reinforce" text="8 tiếp viện" class="scr-pve__meter-val" />
+                                </ui:VisualElement>
+                                <ui:Label name="lbl-squad-cap" text="2 / 3 tiểu đội" class="c-pill-info scr-pve__cap-pill" />
+                            </ui:VisualElement>
+                            <ui:Button name="btn-start-wave" class="c-btn c-btn--primary scr-pve__btn-wave">
                                 <ui:VisualElement class="c-btn__icon c-icon ic-play" picking-mode="Ignore" />
                                 <ui:Label text="BẮT ĐẦU ĐỢT" class="scr-pve__btn-wave-label" picking-mode="Ignore" />
                             </ui:Button>
                         </ui:VisualElement>
 
-                        <ui:ScrollView name="list-unit-cards" mode="Horizontal" class="scr-pve__unit-cards">
-                            <ui:VisualElement class="scr-pve__unit-cards-row">
-                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
-                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
-                                <ui:Instance template="UnitCard" class="scr-pve__unit-card-slot" />
+                        <!-- Right Deploy Area: Tabs + Tower/Squad Cards + Tower Slots + Rally Bar -->
+                        <ui:VisualElement class="scr-pve__deploy-main">
+                            <ui:VisualElement class="scr-pve__deploy-tabs">
+                                <ui:Button name="tab-deploy-towers" text="Tháp máy (3)" class="c-tab is-selected scr-pve__deploy-tab" />
+                                <ui:Button name="tab-deploy-squads" text="Tiểu đội (4)" class="c-tab scr-pve__deploy-tab" />
+
+                                <!-- Quick 5 Tower Slot Selectors (mirrors 5 island tower slots) -->
+                                <ui:VisualElement name="panel-tower-slots" class="scr-pve__slot-bar">
+                                    <ui:Label text="Bệ:" class="t-caption scr-pve__slot-label" picking-mode="Ignore" />
+                                    <ui:Button name="slot-0" text="Bệ 1" class="c-btn c-btn--ghost scr-pve__slot-btn" />
+                                    <ui:Button name="slot-1" text="Bệ 2" class="c-btn c-btn--ghost scr-pve__slot-btn" />
+                                    <ui:Button name="slot-2" text="Bệ 3" class="c-btn c-btn--ghost scr-pve__slot-btn" />
+                                    <ui:Button name="slot-3" text="Bệ 4" class="c-btn c-btn--ghost scr-pve__slot-btn" />
+                                    <ui:Button name="slot-4" text="Bệ 5" class="c-btn c-btn--ghost scr-pve__slot-btn" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
-                        </ui:ScrollView>
+
+                            <!-- Tower Cards (3 types: bolt_tower 3, cannon_tower 4, frost_tower 3) -->
+                            <ui:ScrollView name="list-tower-cards" mode="Horizontal" class="scr-pve__cards-scroll">
+                                <ui:VisualElement class="scr-pve__cards-row">
+                                    <ui:Instance template="UnitCard" class="scr-pve__card-slot" />
+                                    <ui:Instance template="UnitCard" class="scr-pve__card-slot" />
+                                    <ui:Instance template="UnitCard" class="scr-pve__card-slot" />
+                                </ui:VisualElement>
+                            </ui:ScrollView>
+
+                            <!-- Squad Cards (4 types: guard_squad 4, archer_squad 4, cannon_squad 5, frost_squad 4) -->
+                            <ui:ScrollView name="list-squad-cards" mode="Horizontal" class="scr-pve__cards-scroll u-hidden">
+                                <ui:VisualElement class="scr-pve__cards-row">
+                                    <ui:Instance template="SquadCard" class="scr-pve__card-slot" />
+                                    <ui:Instance template="SquadCard" class="scr-pve__card-slot" />
+                                    <ui:Instance template="SquadCard" class="scr-pve__card-slot" />
+                                    <ui:Instance template="SquadCard" class="scr-pve__card-slot" />
+                                </ui:VisualElement>
+                            </ui:ScrollView>
+
+                            <!-- Rally Point Controls (A / B / C) for Purchased Squads -->
+                            <ui:VisualElement name="panel-rally-bar" class="scr-pve__rally-bar">
+                                <ui:VisualElement class="scr-pve__rally-left">
+                                    <ui:VisualElement class="c-icon ic-rally scr-pve__rally-icon" picking-mode="Ignore" />
+                                    <ui:Label name="lbl-rally-target" text="Điểm tập kết:" class="t-caption scr-pve__rally-label" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="scr-pve__rally-btns">
+                                    <ui:Button name="btn-rally-a" text="Điểm A" class="c-btn c-btn--secondary c-rally-btn is-selected" />
+                                    <ui:Button name="btn-rally-b" text="Điểm B" class="c-btn c-btn--ghost c-rally-btn" />
+                                    <ui:Button name="btn-rally-c" text="Điểm C" class="c-btn c-btn--ghost c-rally-btn" />
+                                </ui:VisualElement>
+                                <ui:ScrollView name="list-owned-squads" mode="Horizontal" class="scr-pve__owned-squads" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Deploy Pending Overlay -->
+                        <ui:VisualElement name="overlay-deploy-pending" class="c-overlay-pending u-hidden">
+                            <ui:VisualElement class="c-icon ic-spinner c-overlay-pending__icon" picking-mode="Ignore" />
+                            <ui:Label name="lbl-deploy-pending" text="Đang gửi lệnh bố trí…" class="c-overlay-pending__text" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -154,7 +228,7 @@
                 <ui:VisualElement class="scr-pve__question-footer">
                     <ui:VisualElement class="scr-pve__footer-tip" picking-mode="Ignore">
                         <ui:VisualElement class="c-icon ic-info scr-pve__tip-icon" picking-mode="Ignore" />
-                        <ui:Label text="Dùng tiếp viện để đặt hoặc nâng cấp quân." class="t-caption" picking-mode="Ignore" />
+                        <ui:Label text="Dùng tiếp viện để đặt tháp hoặc mua tiểu đội robot." class="t-caption" picking-mode="Ignore" />
                     </ui:VisualElement>
 
                     <ui:Button name="btn-submit-answer" text="NỘP ĐÁP ÁN" class="c-btn c-btn--primary scr-pve__btn-action u-hidden" />

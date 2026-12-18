@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background 3D Island Placeholder -->
+  <rect width="1280" height="720" fill="#0F3557"/>
+  <rect x="0" y="64" width="1280" height="656" fill="#164A72"/>
+  <ellipse cx="430" cy="360" rx="340" ry="200" fill="#2E7D52" stroke="#E8B84A" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="430" y="340" text-anchor="middle" fill="#B8C7E6" font-size="16" font-weight="600">CẢNH 3D CHIẾN TRƯỜNG 24×14 (5 BỆ THÁP + 3 ĐIỂM TẬP KẾT A/B/C)</text>
+  <circle cx="290" cy="390" r="18" fill="#13254A" stroke="#3FE0FF" stroke-width="2"/><text x="290" y="395" text-anchor="middle" fill="#3FE0FF" font-size="13" font-weight="700">A</text>
+  <circle cx="430" cy="405" r="18" fill="#13254A" stroke="#5FA8E6" stroke-width="2"/><text x="430" y="410" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">B</text>
+  <circle cx="570" cy="390" r="18" fill="#13254A" stroke="#5FA8E6" stroke-width="2"/><text x="570" y="395" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">C</text>
+
+  <!-- Top HUD Bar -->
+  <rect x="0" y="0" width="1280" height="62" fill="#0B1A36" stroke="#5FA8E6" stroke-width="1"/>
+  <text x="16" y="28" fill="#FFD54A" font-size="18" font-weight="800">ĐẢO TRI THỨC</text>
+  <text x="16" y="48" fill="#B8C7E6" font-size="12">Bảo vệ bờ biển · Vòng lặp Python</text>
+  <rect x="260" y="10" width="210" height="42" rx="18" fill="#13254A" stroke="#5FA8E6"/>
+  <text x="276" y="27" fill="#FFFFFF" font-size="12" font-weight="700">Đợt 2 / 3 · Quái 12 / 30</text>
+  <rect x="276" y="34" width="176" height="8" rx="4" fill="#0B1A36"/><rect x="276" y="34" width="70" height="8" rx="4" fill="#FFC83D"/>
+  <rect x="484" y="10" width="190" height="42" rx="18" fill="#13254A" stroke="#5FA8E6"/>
+  <text x="500" y="27" fill="#FFFFFF" font-size="12" font-weight="700">Nhà chính 80 / 100</text>
+  <rect x="500" y="34" width="156" height="8" rx="4" fill="#0B1A36"/><rect x="500" y="34" width="124" height="8" rx="4" fill="#2FA84F"/>
+  <rect x="688" y="13" width="130" height="36" rx="18" fill="#13254A" stroke="#5FA8E6"/>
+  <text x="753" y="36" text-anchor="middle" fill="#FFD54A" font-size="14" font-weight="700">120 vật liệu</text>
+  <rect x="832" y="13" width="130" height="36" rx="18" fill="#13254A" stroke="#3FE0FF"/>
+  <text x="897" y="36" text-anchor="middle" fill="#3FE0FF" font-size="14" font-weight="700">⚡ 8 tiếp viện</text>
+  <rect x="1140" y="11" width="40" height="40" rx="8" fill="#1A3366" stroke="#5FA8E6"/><text x="1160" y="36" text-anchor="middle" fill="#FFF" font-size="14">⏸</text>
+  <rect x="1190" y="11" width="40" height="40" rx="8" fill="#1A3366" stroke="#FF7A7A"/><text x="1210" y="36" text-anchor="middle" fill="#FF7A7A" font-size="14">✕</text>
+
+  <!-- WaveRunning Squad HUD (top-left) -->
+  <text x="16" y="88" fill="#FFD54A" font-size="12" font-weight="700">TIỂU ĐỘI TRÊN ĐẢO (panel-squad-hud)</text>
+  <rect x="16" y="96" width="196" height="46" rx="8" fill="#13254A" fill-opacity="0.94" stroke="#3FE0FF" stroke-width="2"/>
+  <text x="28" y="116" fill="#FFFFFF" font-size="13" font-weight="700">Cận vệ #1</text>
+  <text x="28" y="133" fill="#5BD36B" font-size="12" font-weight="600">3/4 robot</text>
+  <text x="196" y="133" text-anchor="end" fill="#3FE0FF" font-size="12" font-weight="600">Điểm A</text>
+
+  <rect x="16" y="148" width="196" height="46" rx="8" fill="#13254A" fill-opacity="0.94" stroke="#5FA8E6"/>
+  <text x="28" y="168" fill="#FFFFFF" font-size="13" font-weight="700">Xạ thủ #2</text>
+  <text x="28" y="185" fill="#5BD36B" font-size="12" font-weight="600">3/3 robot</text>
+  <text x="196" y="185" text-anchor="end" fill="#3FE0FF" font-size="12" font-weight="600">Điểm B</text>
+
+  <!-- Floating PNL-UNIT-UPGRADE (Tower Upgrade) -->
+  <rect x="570" y="84" width="320" height="270" rx="14" fill="#13254A" fill-opacity="0.96" stroke="#E8B84A" stroke-width="3"/>
+  <text x="588" y="112" fill="#3FE0FF" font-size="15" font-weight="800">NÂNG THÁP TẠM THỜI (PNL-UNIT-UPGRADE)</text>
+  <text x="588" y="140" fill="#FFFFFF" font-size="16" font-weight="700">Tháp nỏ · Cấp 1 → Cấp 2 (Tối đa 3)</text>
+  <rect x="588" y="148" width="146" height="22" rx="11" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="661" y="163" text-anchor="middle" fill="#5FA8E6" font-size="11" font-weight="700">⚡ Chỉ trong lượt này</text>
+  <text x="588" y="188" fill="#5BD36B" font-size="12">Máu tháp: 100 / 100</text>
+  <rect x="588" y="198" width="284" height="58" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="600" y="218" fill="#FFFFFF" font-size="12">Sát thương: 12 → 18 (+50%)</text>
+  <text x="600" y="236" fill="#FFFFFF" font-size="12">Tốc độ: 1.4/s · Tầm 5.0 ô · Bắn quái bay</text>
+  <rect x="588" y="266" width="284" height="30" rx="8" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="730" y="286" text-anchor="middle" fill="#3FE0FF" font-size="13" font-weight="700">⚡ Chi phí: 3 tiếp viện (Còn 5)</text>
+  <rect x="588" y="306" width="284" height="36" rx="8" fill="#2F7BD8"/>
+  <text x="730" y="329" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">NÂNG THÁP</text>
+
+  <!-- Floating PNL-SQUAD (right side demo) -->
+  <rect x="920" y="84" width="340" height="310" rx="14" fill="#13254A" fill-opacity="0.96" stroke="#E8B84A" stroke-width="3"/>
+  <text x="938" y="112" fill="#3FE0FF" font-size="15" font-weight="800">THÔNG TIN TIỂU ĐỘI (PNL-SQUAD)</text>
+  <text x="938" y="140" fill="#FFFFFF" font-size="16" font-weight="700">Tiểu đội Cận vệ</text>
+  <text x="938" y="160" fill="#B8C7E6" font-size="12">Cận chiến · Máu cao, giữ chân quái</text>
+  <rect x="938" y="176" width="304" height="72" rx="8" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="950" y="198" fill="#FFFFFF" font-size="13" font-weight="700">Robot còn sống: 3 / 4</text>
+  <text x="1230" y="198" text-anchor="end" fill="#3FE0FF" font-size="12" font-weight="700">Điểm A</text>
+  <rect x="950" y="208" width="280" height="10" rx="5" fill="#0B1A36"/><rect x="950" y="208" width="210" height="10" rx="5" fill="#2FA84F"/>
+  <text x="950" y="236" fill="#B8C7E6" font-size="11">Robot còn sống hồi đầy máu đầu đợt sau.</text>
+  <rect x="938" y="260" width="304" height="118" rx="8" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="950" y="280" fill="#B8C7E6" font-size="12">Đổi điểm tập kết (miễn phí ở pha Bố trí):</text>
+  <rect x="950" y="292" width="88" height="36" rx="8" fill="#2F7BD8" stroke="#3FE0FF" stroke-width="2"/><text x="994" y="315" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Điểm A</text>
+  <rect x="1046" y="292" width="88" height="36" rx="8" fill="#1A3366" stroke="#5FA8E6"/><text x="1090" y="315" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Điểm B</text>
+  <rect x="1142" y="292" width="88" height="36" rx="8" fill="#1A3366" stroke="#5FA8E6"/><text x="1186" y="315" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Điểm C</text>
+  <text x="950" y="352" fill="#5FA8E6" font-size="11">Chọn điểm tập kết để tiểu đội di chuyển tới.</text>
+
+  <!-- Bottom Deploy Tray (Combat v2) -->
+  <rect x="16" y="458" width="874" height="246" rx="16" fill="#13254A" fill-opacity="0.96" stroke="#E8B84A" stroke-width="3"/>
+  <!-- Left Column -->
+  <text x="36" y="490" fill="#FFD54A" font-size="16" font-weight="800">BỐ TRÍ PHÒNG THỦ</text>
+  <text x="36" y="518" fill="#3FE0FF" font-size="15" font-weight="700">⚡ 8 tiếp viện</text>
+  <rect x="36" y="530" width="120" height="24" rx="12" fill="#1A3366" stroke="#5FA8E6"/>
+  <text x="96" y="546" text-anchor="middle" fill="#5FA8E6" font-size="12" font-weight="700">2 / 3 tiểu đội</text>
+  <rect x="36" y="636" width="156" height="48" rx="10" fill="#FFC83D"/>
+  <text x="114" y="666" text-anchor="middle" fill="#3A2203" font-size="15" font-weight="800">▶ BẮT ĐẦU ĐỢT</text>
+
+  <!-- Tabs & 5 Tower Slots -->
+  <rect x="210" y="474" width="120" height="32" rx="8" fill="#2F7BD8"/><text x="270" y="495" text-anchor="middle" fill="#FFF" font-size="13" font-weight="700">Tháp máy (3)</text>
+  <rect x="338" y="474" width="120" height="32" rx="8" fill="#1A3366"/><text x="398" y="495" text-anchor="middle" fill="#B8C7E6" font-size="13" font-weight="700">Tiểu đội (4)</text>
+  <text x="530" y="495" fill="#B8C7E6" font-size="12">Bệ:</text>
+  <rect x="556" y="476" width="56" height="28" rx="6" fill="#1A3366" stroke="#3FE0FF" stroke-width="2"/><text x="584" y="494" text-anchor="middle" fill="#FFF" font-size="12">Bệ 1</text>
+  <rect x="618" y="476" width="56" height="28" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="646" y="494" text-anchor="middle" fill="#FFF" font-size="12">Bệ 2</text>
+  <rect x="680" y="476" width="56" height="28" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="708" y="494" text-anchor="middle" fill="#FFF" font-size="12">Bệ 3</text>
+  <rect x="742" y="476" width="56" height="28" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="770" y="494" text-anchor="middle" fill="#FFF" font-size="12">Bệ 4</text>
+  <rect x="804" y="476" width="56" height="28" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="832" y="494" text-anchor="middle" fill="#FFF" font-size="12">Bệ 5</text>
+
+  <!-- 3 Tower Cards + 1 Squad Card preview -->
+  <rect x="210" y="516" width="132" height="114" rx="10" fill="#1A3366" stroke="#3FE0FF" stroke-width="3"/>
+  <text x="276" y="576" text-anchor="middle" fill="#FFF" font-size="14" font-weight="700">Tháp nỏ</text>
+  <text x="276" y="600" text-anchor="middle" fill="#3FE0FF" font-size="13" font-weight="700">⚡ 3 tiếp viện</text>
+
+  <rect x="352" y="516" width="132" height="114" rx="10" fill="#1A3366" stroke="#E8B84A" stroke-width="2"/>
+  <text x="418" y="576" text-anchor="middle" fill="#FFF" font-size="14" font-weight="700">Tháp pháo</text>
+  <text x="418" y="600" text-anchor="middle" fill="#3FE0FF" font-size="13" font-weight="700">⚡ 4 tiếp viện</text>
+
+  <rect x="494" y="516" width="132" height="114" rx="10" fill="#1A3366" stroke="#E8B84A" stroke-width="2"/>
+  <text x="560" y="576" text-anchor="middle" fill="#FFF" font-size="14" font-weight="700">Tháp băng</text>
+  <text x="560" y="600" text-anchor="middle" fill="#3FE0FF" font-size="13" font-weight="700">⚡ 3 tiếp viện</text>
+
+  <rect x="646" y="516" width="224" height="114" rx="10" fill="#0B1A36" stroke="#5FA8E6" stroke-dasharray="4 3"/>
+  <text x="758" y="544" text-anchor="middle" fill="#FFD54A" font-size="12" font-weight="700">Tab Tiểu đội (4 thẻ SquadCard)</text>
+  <text x="758" y="566" text-anchor="middle" fill="#B8C7E6" font-size="12">Cận vệ (4⚡·4) · Xạ thủ (4⚡·3)</text>
+  <text x="758" y="586" text-anchor="middle" fill="#B8C7E6" font-size="12">Pháo thủ (5⚡·2) · Băng (4⚡·2)</text>
+  <text x="758" y="610" text-anchor="middle" fill="#FF7A7A" font-size="11">Inline error + Pending overlay sẵn sàng</text>
+
+  <!-- Rally Bar -->
+  <rect x="210" y="640" width="660" height="44" rx="8" fill="#0B1A36" stroke="#5FA8E6"/>
+  <text x="224" y="667" fill="#B8C7E6" font-size="12" font-weight="600">⚑ Cận vệ #1 · Điểm tập kết:</text>
+  <rect x="396" y="646" width="76" height="32" rx="6" fill="#2F7BD8" stroke="#3FE0FF" stroke-width="2"/><text x="434" y="667" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Điểm A</text>
+  <rect x="480" y="646" width="76" height="32" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="518" y="667" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Điểm B</text>
+  <rect x="564" y="646" width="76" height="32" rx="6" fill="#1A3366" stroke="#5FA8E6"/><text x="602" y="667" text-anchor="middle" fill="#FFF" font-size="12" font-weight="700">Điểm C</text>
+  <text x="656" y="667" fill="#5FA8E6" font-size="11">list-owned-squads</text>
+</svg>

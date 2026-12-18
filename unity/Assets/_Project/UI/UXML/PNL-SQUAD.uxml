@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/screens/PNL-SQUAD.uss" />
+
+    <ui:VisualElement name="panel-squad" class="c-panel--unit pnl-squad">
+        <ui:VisualElement class="c-panel__header pnl-squad__header">
+            <ui:Label text="THÔNG TIN TIỂU ĐỘI" class="t-h2 pnl-squad__title" />
+            <ui:Button name="btn-close" class="c-panel__close" tooltip="Đóng">
+                <ui:VisualElement class="c-icon ic-close" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-squad__identity">
+            <ui:VisualElement name="img-squad-portrait" class="pnl-squad__portrait pt-robot-archer-lv1" picking-mode="Ignore" />
+            <ui:VisualElement class="pnl-squad__meta">
+                <ui:Label name="lbl-squad-name" text="Tiểu đội Cận vệ" class="t-h2 pnl-squad__name" />
+                <ui:Label name="lbl-squad-role" text="Cận chiến · Máu cao, giữ chân quái" class="t-caption pnl-squad__role" />
+                <ui:Label name="lbl-temp-note" text="Chỉ trong lượt này" class="c-pill-info pnl-squad__temp-note" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="pnl-squad__status-box">
+            <ui:VisualElement class="pnl-squad__alive-row">
+                <ui:Label name="lbl-squad-alive" text="Robot còn sống: 3 / 4" class="t-body pnl-squad__alive-text" />
+                <ui:Label name="lbl-squad-rally" text="Điểm A" class="c-pill-info pnl-squad__rally-badge" />
+            </ui:VisualElement>
+            <ui:ProgressBar name="bar-squad-alive" low-value="0" high-value="4" value="3" title="" class="c-progress-bar c-progress-bar--success pnl-squad__alive-bar" />
+            <ui:Label name="lbl-squad-note" text="Robot còn sống sẽ hồi đầy máu đầu đợt sau." class="t-caption pnl-squad__note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panel-squad-rally-actions" class="pnl-squad__rally-box">
+            <ui:VisualElement class="pnl-squad__rally-heading-row">
+                <ui:VisualElement class="c-icon ic-rally pnl-squad__rally-icon" picking-mode="Ignore" />
+                <ui:Label text="Đổi điểm tập kết (miễn phí ở pha Bố trí):" class="t-caption pnl-squad__rally-heading" />
+            </ui:VisualElement>
+            <ui:VisualElement class="pnl-squad__rally-buttons">
+                <ui:Button name="btn-squad-rally-a" text="Điểm A" class="c-btn c-btn--secondary pnl-squad__rally-btn is-selected" />
+                <ui:Button name="btn-squad-rally-b" text="Điểm B" class="c-btn c-btn--ghost pnl-squad__rally-btn" />
+                <ui:Button name="btn-squad-rally-c" text="Điểm C" class="c-btn c-btn--ghost pnl-squad__rally-btn" />
+            </ui:VisualElement>
+            <ui:Label name="lbl-squad-rally-hint" text="Chọn điểm tập kết để tiểu đội di chuyển tới." class="t-caption pnl-squad__rally-hint" />
+            <ui:Label name="lbl-squad-error" text="" class="c-btn__reason pnl-squad__error u-hidden" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="overlay-pending" class="c-overlay-pending u-hidden">
+            <ui:VisualElement class="c-icon ic-spinner c-overlay-pending__icon" picking-mode="Ignore" />
+            <ui:Label text="Đang cập nhật điểm tập kết…" class="c-overlay-pending__text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

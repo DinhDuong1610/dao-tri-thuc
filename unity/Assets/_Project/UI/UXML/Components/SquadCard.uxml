@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/USS/tokens.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/base.uss" />
+    <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
+    <ui:VisualElement name="tpl-squad-card" class="c-unit-card c-squad-card">
+        <ui:VisualElement name="img-portrait" class="c-unit-card__portrait pt-robot-archer-lv1" picking-mode="Ignore" />
+        <ui:Label name="lbl-squad-name" text="Cận vệ" class="c-unit-card__name" picking-mode="Ignore" />
+        <ui:Label name="lbl-squad-count" text="4 robot" class="c-squad-card__count" picking-mode="Ignore" />
+        <ui:VisualElement class="c-unit-card__cost-row" picking-mode="Ignore">
+            <ui:VisualElement class="c-unit-card__cost-icon c-icon ic-reinforce" picking-mode="Ignore" />
+            <ui:Label name="lbl-squad-cost" text="4 tiếp viện" class="c-unit-card__cost" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="lbl-squad-state" text="" class="c-unit-card__state u-hidden" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

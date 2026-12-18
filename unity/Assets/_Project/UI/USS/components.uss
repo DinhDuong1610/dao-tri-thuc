@@ -997,6 +997,9 @@
 .ic-play      { background-image: url("project://database/Assets/_Project/UI/Icons/ic-play.png"); }
 .ic-mission   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-mission.png"); }
 .ic-spinner   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-spinner.png"); }
+.ic-repair    { background-image: url("project://database/Assets/_Project/UI/Icons/ic-repair.png");    -unity-background-image-tint-color: var(--color-warning); }
+.ic-warning   { background-image: url("project://database/Assets/_Project/UI/Icons/ic-warning.png");   -unity-background-image-tint-color: var(--color-warning); }
+.ic-rally     { background-image: url("project://database/Assets/_Project/UI/Icons/ic-rally.png");     -unity-background-image-tint-color: var(--color-highlight); }
 
 /* ============================================================================
  * 19. Additions for T-110a Components & Unity ProgressBar (no hardcoded hex)
@@ -1064,6 +1067,19 @@
     -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
     font-size: var(--font-size-caption);
     color: var(--color-disabled-text);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.c-badge--error {
+    padding: var(--space-1) var(--space-3);
+    border-radius: 14px;
+    background-color: var(--color-error-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-error-border);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
     -unity-text-align: middle-center;
     flex-shrink: 0;
 }
@@ -1613,3 +1629,331 @@
 .av-robot-cannon { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Cannon.png"); }
 .av-robot-frost { -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/_Project/UI/Sprites/Avatars/AV_Robot_Frost.png"); }
 /* T-116 portrait classes: end */
+
+/* ============================================================================
+ * 21. Additions for T-112 Combat v2 & Building Repair (D-29, no hardcoded hex)
+ * ============================================================================ */
+
+/* BuildingLabel Damage Badge */
+.c-building-label__damage {
+    flex-direction: row;
+    align-items: center;
+    margin-left: var(--space-2);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-warning);
+}
+
+.c-building-label__damage.is-ruined {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-border);
+}
+
+.c-building-label__damage-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: var(--space-1);
+}
+
+.c-building-label__damage.is-ruined .c-building-label__damage-icon {
+    -unity-background-image-tint-color: var(--color-error-border);
+}
+
+.c-building-label__damage-text {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text-accent);
+}
+
+.c-building-label__damage.is-ruined .c-building-label__damage-text {
+    color: var(--color-text);
+}
+
+/* Squad Card Template (SquadCard.uxml) */
+.c-squad-card {
+    height: 132px;
+    width: 136px;
+}
+
+.c-squad-card__count {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text-muted);
+    -unity-text-align: middle-center;
+}
+
+/* Squad Status Row Template (SquadStatusRow.uxml) */
+.c-squad-status {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    margin-bottom: var(--space-1);
+    margin-right: var(--space-2);
+    background-color: var(--color-panel-bg-alpha);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    min-width: 164px;
+}
+
+.c-squad-status:hover {
+    border-color: var(--color-highlight);
+}
+
+.c-squad-status.is-selected {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+    background-color: var(--color-panel-inset);
+}
+
+.c-squad-status.is-depleted {
+    opacity: 0.6;
+    border-color: var(--color-error-border);
+}
+
+.c-squad-status__portrait {
+    width: 34px;
+    height: 34px;
+    margin-right: var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-panel-inset);
+    flex-shrink: 0;
+}
+
+.c-squad-status__info {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.c-squad-status__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+}
+
+.c-squad-status__meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.c-squad-status__alive {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-success-border);
+    margin-right: var(--space-2);
+}
+
+.c-squad-status.is-depleted .c-squad-status__alive {
+    color: var(--color-error-border);
+}
+
+.c-squad-status__rally {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-highlight);
+}
+
+/* Damage Row Template (DamageRow.uxml — SCR-RESULT) */
+.c-damage-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-1);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.c-damage-row__left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    margin-right: var(--space-2);
+}
+
+.c-damage-row__icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-2);
+}
+
+.c-damage-row__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+.c-damage-row__right {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.c-damage-row__state {
+    margin-right: var(--space-3);
+}
+
+.c-damage-row__cost-wrap {
+    flex-direction: row;
+    align-items: center;
+    min-width: 96px;
+    justify-content: flex-end;
+}
+
+.c-damage-row__cost-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-1);
+}
+
+.c-damage-row__cost {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text-accent);
+}
+
+/* Repair Row Template (RepairRow.uxml — PNL-REPAIR) */
+.c-repair-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-2);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.c-repair-row__info {
+    flex-direction: column;
+    flex-grow: 1;
+    margin-right: var(--space-2);
+    min-width: 0;
+}
+
+.c-repair-row__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-1);
+    flex-wrap: wrap;
+}
+
+.c-repair-row__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+    margin-right: var(--space-2);
+}
+
+.c-repair-row__effect {
+    color: var(--color-text-muted);
+    white-space: normal;
+}
+
+.c-repair-row__action {
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.c-repair-row__cost-wrap {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-1);
+}
+
+.c-repair-row__cost-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-1);
+}
+
+.c-repair-row__cost {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text-accent);
+}
+
+.c-repair-row__btn {
+    height: 36px;
+    min-width: 84px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+}
+
+.c-repair-row__btn-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-1);
+    -unity-background-image-tint-color: var(--color-on-secondary);
+}
+
+/* Pending Overlay inside Panels */
+.c-overlay-pending {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-scrim);
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    border-radius: var(--radius-md);
+}
+
+.c-overlay-pending__icon {
+    width: 22px;
+    height: 22px;
+    margin-right: var(--space-2);
+    -unity-background-image-tint-color: var(--color-highlight);
+}
+
+.c-overlay-pending__text {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    font-size: var(--font-size-body);
+    color: var(--color-text);
+}
+
+/* Inline Deploy Error Bar */
+.c-inline-error {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-error-bg);
+    border-width: var(--border-thin);
+    border-color: var(--color-error-border);
+    border-radius: var(--radius-md);
+}
+
+.c-inline-error__icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-2);
+}
+
+.c-inline-error__text {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/BeVietnamPro/BeVietnamPro-SemiBold SDF.asset");
+    font-size: var(--font-size-caption);
+    color: var(--color-text);
+}
+
+/* Rally Point Pill Button */
+.c-rally-btn {
+    height: 36px;
+    min-width: 84px;
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    margin-right: var(--space-2);
+}
+
+.c-rally-btn.is-selected {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+}

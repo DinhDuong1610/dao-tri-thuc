@@ -4,6 +4,10 @@
     <Style src="project://database/Assets/_Project/UI/USS/components.uss" />
     <ui:VisualElement name="tpl-building-label" class="c-building-label" picking-mode="Ignore">
         <ui:Label name="lbl-building-name" text="Xưởng máy · Cấp 1" class="c-building-label__name" picking-mode="Ignore" />
+        <ui:VisualElement name="badge-damage" class="c-building-label__damage u-hidden" picking-mode="Ignore">
+            <ui:VisualElement class="c-icon ic-warning c-building-label__damage-icon" picking-mode="Ignore" />
+            <ui:Label name="lbl-damage-badge" text="Hư nhẹ" class="c-building-label__damage-text" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="img-upgrade-arrow" class="c-building-label__arrow" picking-mode="Ignore">
             <ui:VisualElement class="c-icon ic-upgrade c-building-label__arrow-icon" picking-mode="Ignore" />
         </ui:VisualElement>

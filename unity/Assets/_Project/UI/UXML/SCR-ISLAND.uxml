@@ -58,6 +58,12 @@
                 <ui:VisualElement class="c-btn--menu__icon c-icon ic-trophy" picking-mode="Ignore" />
                 <ui:Label text="Contest" class="scr-island__menu-label" picking-mode="Ignore" />
             </ui:Button>
+
+            <ui:Button name="btn-menu-repair" class="c-btn c-btn--menu scr-island__menu-btn u-hidden">
+                <ui:VisualElement class="c-btn--menu__icon c-icon ic-repair" picking-mode="Ignore" />
+                <ui:Label text="Sửa đảo" class="scr-island__menu-label" picking-mode="Ignore" />
+                <ui:Label name="lbl-repair-badge" text="2" class="c-btn__badge" picking-mode="Ignore" />
+            </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,0 +1,152 @@
+/* ============================================================================
+ * PNL-SQUAD — Squad Info & Rally Point Panel (Combat v2, 320px floating panel)
+ * ============================================================================ */
+
+.pnl-squad {
+    flex-direction: column;
+    width: 320px;
+}
+
+.pnl-squad__header {
+    margin-bottom: var(--space-3);
+}
+
+.pnl-squad__title {
+    font-size: var(--font-size-body-lg);
+    color: var(--color-highlight);
+    margin-right: var(--space-2);
+    flex-shrink: 1;
+}
+
+.pnl-squad .c-panel__close {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.pnl-squad__identity {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-3);
+}
+
+.pnl-squad__portrait {
+    width: 64px;
+    height: 64px;
+    margin-right: var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.pnl-squad__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+}
+
+.pnl-squad__name {
+    margin-bottom: var(--space-1);
+}
+
+.pnl-squad__role {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.pnl-squad__status-box {
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-panel-inset);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-3);
+}
+
+.pnl-squad__alive-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+}
+
+.pnl-squad__alive-text {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2/Baloo2-Bold SDF.asset");
+    color: var(--color-text);
+}
+
+.pnl-squad__alive-bar {
+    height: 12px;
+    margin-bottom: var(--space-1);
+}
+
+.pnl-squad__alive-bar .unity-progress-bar__container {
+    min-height: 12px;
+    height: 12px;
+}
+
+.pnl-squad__alive-bar .unity-progress-bar__title-container {
+    display: none;
+}
+
+.pnl-squad__note {
+    color: var(--color-text-muted);
+}
+
+.pnl-squad__rally-box {
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-panel-bg-deep);
+    border-width: var(--border-thin);
+    border-color: var(--color-panel-border-light);
+    border-radius: var(--radius-md);
+}
+
+.pnl-squad__rally-heading-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.pnl-squad__rally-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-1);
+}
+
+.pnl-squad__rally-heading {
+    color: var(--color-text-muted);
+}
+
+.pnl-squad__rally-buttons {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+}
+
+.pnl-squad__rally-btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 38px;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    margin-right: var(--space-1);
+    font-size: var(--font-size-caption);
+}
+
+.pnl-squad__rally-btn.is-selected {
+    border-width: var(--border-md);
+    border-color: var(--color-highlight);
+}
+
+.pnl-squad__rally-hint {
+    color: var(--color-info);
+}
+
+.pnl-squad__error {
+    color: var(--color-error-border);
+    margin-top: var(--space-1);
+}
