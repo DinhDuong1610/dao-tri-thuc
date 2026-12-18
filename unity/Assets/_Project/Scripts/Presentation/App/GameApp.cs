@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.UIElements;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,18 +7,20 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Infrastructure.Supabase;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using DaoTriThuc.Infrastructure.Mock;
+#endif
 using DaoTriThuc.Domain.Combat.Core;
 using DaoTriThuc.Domain.Island;
 using DaoTriThuc.Presentation.Combat;
 using Newtonsoft.Json;
-#endif
 
 namespace DaoTriThuc.Presentation.App
 {
     public sealed partial class GameApp : MonoBehaviour
     {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        const string ClientVersion = "0.1.0";
         public VisualTreeAsset[] Templates;
         public TextAsset Vietnamese;
         public CombatPlayground Stage;
@@ -28,7 +29,10 @@ namespace DaoTriThuc.Presentation.App
         readonly ISessionStore session = new InMemorySessionStore();
         readonly CancellationTokenSource lifetime = new();
         CancellationToken Token => lifetime.Token;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public bool UseSupabase;
         FullMockBackend mock;
+#endif
         IBackendClient api;
         CombatConfig config;
         IslandRules rules;
@@ -44,8 +48,10 @@ namespace DaoTriThuc.Presentation.App
         public string OverlayId => overlay?.name;
         public VisualElement Ui => overlay ?? page;
         public static string Key() => Guid.NewGuid().ToString();
-        public void FailNext() => mock.FailNextCall("INTERNAL");
-        public int Latency { set => mock.SimulatedLatencyMs = value; }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public void FailNext() => mock?.FailNextCall("INTERNAL");
+        public int Latency { set { if (mock != null) mock.SimulatedLatencyMs = value; } }
+#endif
 
 #if UNITY_EDITOR
         public void LoadEditorAssets()
@@ -67,8 +73,10 @@ namespace DaoTriThuc.Presentation.App
 #if UNITY_EDITOR
             if (!Vietnamese) LoadEditorAssets();
             string content = Path.Combine(UnityEngine.Application.dataPath, "../../content");
-#else
+#elif DEVELOPMENT_BUILD
             string content = Path.Combine(UnityEngine.Application.streamingAssetsPath, "mock");
+#else
+            string content = UnityEngine.Application.streamingAssetsPath;
 #endif
             vi = JsonConvert.DeserializeObject<Dictionary<string, string>>(Vietnamese.text);
             Page("SCR-BOOT");
@@ -76,18 +84,40 @@ namespace DaoTriThuc.Presentation.App
             string combat = File.ReadAllText(Path.Combine(content, "config/combat.json"));
             config = CombatConfig.Parse(combat);
             rules = IslandRules.Parse(File.ReadAllText(Path.Combine(content, "config/island.json")), combat);
-            api = mock = new FullMockBackend(content) { SimulatedLatencyMs = UnityEngine.Application.isEditor ? 0 : 140 };
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!UseSupabase && !Environment.GetCommandLineArgs().Contains("-dtt-supabase"))
+                api = mock = new FullMockBackend(content) { SimulatedLatencyMs = UnityEngine.Application.isEditor ? 0 : 140 };
+            else
+#endif
+            {
+                try
+                {
+                    var path = Path.Combine(UnityEngine.Application.streamingAssetsPath, "supabase.local.json");
+                    var settings = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
+                    api = new SupabaseBackendClient((string)settings["url"], (string)settings["anonKey"],
+                        ClientVersion, new UnityWebRequestTransport(), session, config.ConfigVersion);
+                }
+                catch (Exception ex) when (ex is IOException or JsonException or ArgumentException or UnauthorizedAccessException)
+                {
+                    Set(page, "lbl-status", "Chưa cấu hình máy chủ.");
+                    return;
+                }
+            }
             Run(async () =>
             {
                 await api.GetAppConfigAsync(new(), Token);
                 Login();
             });
-            BeginCapture();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (mock != null) BeginCapture();
+#endif
         }
 
         void OnDestroy()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             UnityEngine.Application.logMessageReceived -= AbortCapture;
+#endif
             lifetime.Cancel();
             view?.Dispose();
             if (models) Destroy(models);
@@ -222,7 +252,7 @@ namespace DaoTriThuc.Presentation.App
                 string code = error?.Code ?? (ex is IOException or TimeoutException ? "NETWORK" : "CLIENT");
                 string route = error?.HttpStatus >= 500 ? "OVL-RECONNECT" : Route(code);
                 if (code == "CLIENT") Debug.LogException(ex);
-                _ = api.LogClientErrorAsync(new("0.1.0", ScreenId, code, ""), Token);
+                _ = api.LogClientErrorAsync(new(ClientVersion, ScreenId, code, ""), Token);
                 switch (route)
                 {
                     case "OVL-RECONNECT":
@@ -282,9 +312,5 @@ namespace DaoTriThuc.Presentation.App
                 root.SetEnabled(true);
             }
         }
-#else
-        // T-402 will supply the production backend here.
-        void Start() => GetComponent<UIDocument>().rootVisualElement.Add(new Label("Chưa cấu hình máy chủ."));
-#endif
     }
 }
