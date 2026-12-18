@@ -258,3 +258,4 @@ tools/agents/codex-task.sh 1 ../dtt-wt/T-005-sim-harness docs/ai/tasks/T-005.md 
 - 18/12: PM yêu cầu xóa ổ ảo Docker → CL-1 tắt Docker Desktop + `wsl --shutdown`, xóa `D:/DOCKER-BUILD/DockerDesktopWSL/disk/docker_data.vhdx` (38,6 GB; mọi image/container/volume Docker cũ mất, Docker tạo đĩa trống khi mở lại). D: trống 46,7 GB. Docker Desktop đang tắt.
 - 18/12: PM yêu cầu chạy song song nhiều luồng; PM duyệt hồ sơ Codex 3 dùng `gpt-6.2-sol` (hồ sơ 1, 2 dùng astra). Luồng: hồ sơ 1 T-401 (client), hồ sơ 2 T-301 (backend, cần PM bấm Yes UAC), hồ sơ 3 T-501 (web), GM-1 việc riêng.
 - 18/12: PM: **không dùng hồ sơ Codex 3** (tài khoản chỉ có model cũ); **tập trung game Unity, web giáo viên để sau** (T-501 tạm dừng). Hồ sơ 1: T-205c; hồ sơ 2: T-301 backend.
+- 18/12: Đổi `content/config/*.json` → chạy `python tools/backend/sync-config.py` (bundle Edge Function) và chạy lại EditMode Unity (replay test).
