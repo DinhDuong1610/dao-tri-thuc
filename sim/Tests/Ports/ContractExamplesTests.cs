@@ -39,7 +39,7 @@ namespace DaoTriThuc.Tests.Ports
             new Dictionary<Type, string[]>
             {
                 [typeof(Answer)] = new[] { "optionId", "value", "text" },
-                [typeof(DeploymentCommand)] = new[] { "unitType" },
+                [typeof(DeploymentCommand)] = new[] { "slotId", "towerType", "squadId", "squadType", "rallyPointId" },
                 [typeof(SubmitAnswerResponse)] = new[] { "correctAnswerDisplay" },
                 [typeof(GetIslandResponse)] = new[] { "balance" },
                 [typeof(IslandCommand)] = new[] { "type", "cell", "rotation", "buildingId", "placements", "name" },

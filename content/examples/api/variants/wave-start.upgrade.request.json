@@ -1,0 +1,12 @@
+{
+  "attemptId": "00000000-0000-4000-8000-000000000040",
+  "wave": 2,
+  "commands": [
+    {
+      "seq": 5,
+      "kind": "upgradeTower",
+      "slotId": 5
+    }
+  ],
+  "idempotencyKey": "00000000-0000-4000-8000-000000000090"
+}

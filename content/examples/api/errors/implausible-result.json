@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "IMPLAUSIBLE_RESULT",
+    "message": "Kết quả đợt không hợp lệ.",
+    "details": {
+      "rule": "townHallHpAfter"
+    }
+  }
+}

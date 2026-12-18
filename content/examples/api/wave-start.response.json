@@ -1,12 +1,35 @@
 {
   "accepted": true,
-  "reinforcement": 6,
-  "units": [
-    {
-      "slotId": 2,
-      "unitType": "archer",
-      "level": 2
-    }
-  ],
+  "reinforcement": 1,
+  "deployment": {
+    "wave": 1,
+    "reinforcement": 12,
+    "commands": [
+      {
+        "seq": 1,
+        "kind": "placeTower",
+        "slotId": 1,
+        "towerType": "bolt_tower"
+      },
+      {
+        "seq": 2,
+        "kind": "placeTower",
+        "slotId": 5,
+        "towerType": "cannon_tower"
+      },
+      {
+        "seq": 3,
+        "kind": "buySquad",
+        "squadId": 1,
+        "squadType": "guard_squad"
+      },
+      {
+        "seq": 4,
+        "kind": "setRally",
+        "squadId": 1,
+        "rallyPointId": 3
+      }
+    ]
+  },
   "phase": "wave_running"
 }

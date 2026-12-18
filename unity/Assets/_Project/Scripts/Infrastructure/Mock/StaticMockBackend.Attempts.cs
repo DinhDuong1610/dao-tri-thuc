@@ -12,7 +12,7 @@ namespace DaoTriThuc.Infrastructure.Mock
     {
         private const int _initialReinforcement = 6;
         private const int _reinforcementPerRequirement = 2;
-        private const int _initialBaseHp = 10;
+        private const int _initialBaseHp = 60;
         private const int _passThreshold = 6;
         private const int _waveCount = 3;
         private const int _requirementCount = 8;
@@ -52,7 +52,7 @@ namespace DaoTriThuc.Infrastructure.Mock
         }, ct);
 
         public Task<ReportWaveResponse> ReportWaveAsync(ReportWaveRequest request, CancellationToken ct) =>
-            Call(() => Write(request.IdempotencyKey, request, () => ActiveAttempt(request.AttemptId).ReportWave(request)), ct);
+            Call(() => WriteReport(request, snapshot => ActiveAttempt(snapshot.AttemptId).ReportWave(snapshot)), ct);
 
         public Task<FinishAttemptResponse> FinishAttemptAsync(FinishAttemptRequest request, CancellationToken ct) =>
             Call(() => Write(request.IdempotencyKey, request, () =>
@@ -81,7 +81,9 @@ namespace DaoTriThuc.Infrastructure.Mock
             private readonly string _mode;
             private readonly IReadOnlyList<AttemptGroup> _groups;
             private readonly List<RequirementResult> _results = new List<RequirementResult>();
-            private IReadOnlyList<DeployedUnit> _units = Array.Empty<DeployedUnit>();
+            private readonly List<ConfirmedWave> _waves = new List<ConfirmedWave>();
+            private readonly Dictionary<int, int> _levels = new Dictionary<int, int>();
+            private int _granted;
             private int _questionIndex;
             private bool _variant;
             private int _nextSeq = 1;
@@ -116,12 +118,12 @@ namespace DaoTriThuc.Infrastructure.Mock
             }
 
             public StartAttemptResponse StartResponse(bool resumed) => new StartAttemptResponse(Id, resumed, _mode,
-                2918273, _version, "standard", 1, _baseHp, _reinforcement, _waveCount, _passThreshold, _requirementCount,
-                Array.Empty<string>(), _groups, Snapshot());
+                2918273, "1.1.0", "standard", 0, _initialBaseHp, _initialReinforcement, _waveCount, _passThreshold, _requirementCount,
+                Array.Empty<string>(), _groups, Snapshot(), 10, 0, CreateIsland(1).Buildings);
 
             public AttemptState Snapshot() => new AttemptState(Id,
                 Completed ? AttemptStatuses.Completed : AttemptStatuses.Active, _phase, _wave, _reinforcement, _baseHp,
-                Array.AsReadOnly(_results.ToArray()), CurrentQuestion(), _units, Learning, _combatOutcome, null);
+                Array.AsReadOnly(_results.ToArray()), CurrentQuestion(), Array.AsReadOnly(_waves.ToArray()), _nextSeq, Learning, _combatOutcome, null);
 
             public SubmitAnswerResponse Answer(SubmitAnswerRequest request)
             {
@@ -156,6 +158,7 @@ namespace DaoTriThuc.Infrastructure.Mock
                         : RequirementOutcomes.NotMet;
                     _results.Add(new RequirementResult(question.RequirementId, outcome));
                     _reinforcement += granted;
+                    _granted += granted;
                     _variant = false;
                     _questionIndex++;
                     if (_phase == AttemptPhases.Review && _questionIndex == _requirementCount)
@@ -177,84 +180,57 @@ namespace DaoTriThuc.Infrastructure.Mock
             public StartWaveResponse StartWave(StartWaveRequest request)
             {
                 RequireWave(AttemptPhases.Deploying, request.Wave);
-                var units = _units.ToDictionary(unit => unit.SlotId);
+                var levels = new Dictionary<int, int>(_levels);
                 int remaining = _reinforcement;
-                int expectedSeq = _nextSeq;
+                int seq = _nextSeq;
                 foreach (var command in request.Commands)
                 {
-                    if (command.Seq != expectedSeq)
+                    if (command.Seq != seq++) throw Error(BackendErrorCodes.SeqGap);
+                    int slot = command.SlotId ?? 0;
+                    if (slot < 1 || slot > 5) throw Error(BackendErrorCodes.UnknownSlot);
+                    if (command.Kind == DeploymentKinds.PlaceTower)
                     {
-                        throw Error(BackendErrorCodes.SeqGap, $"{{\"expectedSeq\":{expectedSeq}}}");
+                        if (levels.ContainsKey(slot)) throw Error(BackendErrorCodes.OccupiedSlot);
+                        levels.Add(slot, 1);
+                        remaining -= command.TowerType switch
+                        {
+                            "bolt_tower" or "frost_tower" => 3,
+                            "cannon_tower" => 4,
+                            _ => throw Error(BackendErrorCodes.UnknownTowerType)
+                        };
                     }
-
-                    if (command.SlotId < 1 || command.SlotId > 5)
+                    else if (command.Kind == DeploymentKinds.UpgradeTower)
                     {
-                        throw Error(BackendErrorCodes.InvalidSlot);
+                        if (!levels.ContainsKey(slot)) throw Error(BackendErrorCodes.MissingTower);
+                        if (++levels[slot] > 3) throw Error(BackendErrorCodes.TowerLevelLimit);
+                        remaining -= 3;
                     }
-
-                    units.TryGetValue(command.SlotId, out var unit);
-                    int cost;
-                    switch (command.Kind)
-                    {
-                        case DeploymentKinds.Place:
-                            if (unit != null)
-                            {
-                                throw Error(BackendErrorCodes.SlotOccupied);
-                            }
-
-                            cost = command.UnitType switch
-                            {
-                                DeploymentUnitTypes.Archer or DeploymentUnitTypes.Frost => 3,
-                                DeploymentUnitTypes.Cannon => 4,
-                                _ => throw Error(BackendErrorCodes.ValidationFailed)
-                            };
-                            units.Add(command.SlotId, new DeployedUnit(command.SlotId, command.UnitType!, 1));
-                            break;
-                        case DeploymentKinds.Upgrade:
-                            if (unit == null)
-                            {
-                                throw Error(BackendErrorCodes.NoUnitInSlot);
-                            }
-
-                            if (unit.Level >= 3)
-                            {
-                                throw Error(BackendErrorCodes.MaxLevel);
-                            }
-
-                            cost = 3;
-                            units[command.SlotId] = unit with { Level = unit.Level + 1 };
-                            break;
-                        default:
-                            throw Error(BackendErrorCodes.ValidationFailed);
-                    }
-
-                    if (remaining < cost)
-                    {
-                        throw Error(BackendErrorCodes.InsufficientReinforcement);
-                    }
-
-                    remaining -= cost;
-                    expectedSeq++;
+                    else throw Error(BackendErrorCodes.UnknownCommand);
+                    if (remaining < 0) throw Error(BackendErrorCodes.InsufficientReinforcement);
                 }
 
-                _units = Array.AsReadOnly(units.Values.OrderBy(unit => unit.SlotId).ToArray());
+                foreach (var item in levels) _levels[item.Key] = item.Value;
+                var deployment = new ConfirmedWave(_wave, _wave == 1 ? _reinforcement : _granted,
+                    Array.AsReadOnly(request.Commands.ToArray()));
+                _waves.Add(deployment);
+                _granted = 0;
+                _nextSeq = seq;
                 _reinforcement = remaining;
-                _nextSeq = expectedSeq;
                 _phase = AttemptPhases.WaveRunning;
-                return new StartWaveResponse(true, _reinforcement, _units, _phase);
+                return new StartWaveResponse(true, remaining, deployment, _phase);
             }
 
             public ReportWaveResponse ReportWave(ReportWaveRequest request)
             {
                 RequireWave(AttemptPhases.WaveRunning, request.Wave);
-                if (request.BaseHpAfter < 0 || request.BaseHpAfter > _initialBaseHp || request.Ticks < 0 ||
-                    request.Leaked.Normal < 0 || request.Leaked.Fast < 0 || request.Leaked.Tank < 0 ||
+                if (request.TownHallHpAfter < 0 || request.TownHallHpAfter > _initialBaseHp || request.Ticks < 0 ||
+                    request.EnemyKillsByType.Values.Any(n => n < 0) ||
                     string.IsNullOrWhiteSpace(request.SimHash))
                 {
                     throw Error(BackendErrorCodes.ValidationFailed);
                 }
 
-                _baseHp = request.BaseHpAfter;
+                _baseHp = request.TownHallHpAfter;
                 if (_baseHp == 0 || _wave == _waveCount)
                 {
                     _combatOutcome = _baseHp == 0 ? CombatOutcomes.Lost : CombatOutcomes.Won;
@@ -267,7 +243,7 @@ namespace DaoTriThuc.Infrastructure.Mock
                 }
 
                 return new ReportWaveResponse(true, _phase, _wave, _baseHp, _combatOutcome,
-                    Array.Empty<GrantedReward>(), _combatOutcome == CombatOutcomes.Won && _units.Count == 0);
+                    Array.Empty<GrantedReward>(), _combatOutcome == CombatOutcomes.Won && _levels.Count == 0);
             }
 
             public FinishAttemptResponse Finish(int balance)
@@ -286,7 +262,7 @@ namespace DaoTriThuc.Infrastructure.Mock
                 Completed = true;
                 return new FinishAttemptResponse(new FinishedLearning(learning.Met, learning.Threshold, learning.Passed,
                     Array.AsReadOnly(results)), new FinishedCombat(_combatOutcome, _baseHp),
-                    Array.Empty<FinishedReward>(), balance, null);
+                    Array.Empty<FinishedReward>(), balance, null, Array.Empty<RepairQuote>());
             }
 
             private void RequireWave(string phase, int wave)

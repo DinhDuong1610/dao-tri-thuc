@@ -3,38 +3,64 @@
   "state": "active",
   "phase": "questions",
   "currentWave": 2,
-  "reinforcement": 4,
-  "baseHp": 9,
+  "reinforcement": 1,
+  "baseHp": 48,
   "results": [
     {
-      "requirementId": "00000000-0000-4000-8000-000000000100",
+      "requirementId": "00000000-0000-4000-8000-000000001000",
       "outcome": "first_try"
     },
     {
-      "requirementId": "00000000-0000-4000-8000-000000000101",
+      "requirementId": "00000000-0000-4000-8000-000000001004",
       "outcome": "first_try"
     },
     {
-      "requirementId": "00000000-0000-4000-8000-000000000102",
+      "requirementId": "00000000-0000-4000-8000-000000001008",
       "outcome": "first_try"
     }
   ],
   "pendingQuestion": {
-    "requirementId": "00000000-0000-4000-8000-000000000103",
-    "questionVersionId": "00000000-0000-4000-8000-000000000207",
+    "requirementId": "00000000-0000-4000-8000-000000001012",
+    "questionVersionId": "00000000-0000-4000-8000-000000001013",
+    "role": "original",
     "kind": "shortAnswer",
-    "prompt": "Chương trình in ra giá trị nào?",
-    "codeBlock": "print(7 * 2)",
-    "options": null,
-    "role": "variant"
+    "prompt": "Lệnh sau in ra giá trị nào?",
+    "codeBlock": "print(8 / 2)",
+    "options": null
   },
-  "units": [
+  "waves": [
     {
-      "slotId": 2,
-      "unitType": "archer",
-      "level": 2
+      "wave": 1,
+      "reinforcement": 12,
+      "commands": [
+        {
+          "seq": 1,
+          "kind": "placeTower",
+          "slotId": 1,
+          "towerType": "bolt_tower"
+        },
+        {
+          "seq": 2,
+          "kind": "placeTower",
+          "slotId": 5,
+          "towerType": "cannon_tower"
+        },
+        {
+          "seq": 3,
+          "kind": "buySquad",
+          "squadId": 1,
+          "squadType": "guard_squad"
+        },
+        {
+          "seq": 4,
+          "kind": "setRally",
+          "squadId": 1,
+          "rallyPointId": 3
+        }
+      ]
     }
   ],
+  "expectedSeq": 5,
   "learning": {
     "met": 3,
     "threshold": 6,

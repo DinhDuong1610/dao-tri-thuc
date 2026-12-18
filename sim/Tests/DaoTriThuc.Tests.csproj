@@ -16,6 +16,7 @@
     <None Include="../../content/test-vectors/audit/*.json" Link="audit/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../BalanceRunner/BalanceRunner.csproj" />
     <ProjectReference Include="../Domain/DaoTriThuc.Domain.csproj" />
+    <ProjectReference Include="../InfrastructureMock/DaoTriThuc.Infrastructure.Mock.csproj" />
     <ProjectReference Include="../Application/DaoTriThuc.Application.csproj" />
   </ItemGroup>
 </Project>

@@ -106,6 +106,16 @@ Với contest: `"contest": { "contestId", "state", "closesAt", "scored": true|fa
 
 ## 5. Game — lượt chơi (EF, học sinh)
 
+### Thay đổi v2
+
+T-210 thay giao thức trận v1 theo D-29. Phiên bản cấu hình trận lấy từ `combat.json` (schema 2, hiện là `1.1.0`). Ví dụ phiên bản trong §3 chỉ minh họa. Lệnh cũ `place/upgrade`, mảng `units` và phép tính `leaked × baseDamage` hết hiệu lực. Client cần dùng đúng cấu hình trước khi phát lại. Các file [mẫu API](../../content/examples/api/) chứa payload đầy đủ, đoạn dưới rút gọn danh sách.
+
+- Đầu lượt chụp seed uint32, bố cục và HP thực tế, phần trăm Xưởng, trạng thái hư và cấu hình. Đổi đảo sau đó chỉ ảnh hưởng lượt mới. Khi resume, trường ngoài cùng giữ giá trị đầu lượt, `state` chứa số dư và HP mới nhất.
+- Nhiệm vụ, luyện tập và lượt bù dùng `buildings` đang đặt theo §6, gồm Nhà chính. Lấy footprint sau xoay theo island.json, dùng viền chuẩn như `IslandRules.ToBattle`. Nhà chính dùng ô chiến đấu trong layout và `baseHp` riêng. HP đầu lượt bằng 100/50/25% theo trạng thái, chia xuống tối thiểu 1. `workshopLevel` là cấp có hiệu lực, `workshopPct` đã tính bonus. Xưởng đổ nát cho 0.
+- Contest dùng nguyên `standard` với Nhà chính đầy, Xưởng 0%. Danh sách kèm theo là công trình mẫu ngoài tường, cổng và Nhà chính, ID lấy từ config. Không làm hư đảo thật. Điểm HP theo T-209 tạm tính `floor(hp × 10 / config.baseHp)`. Hệ số hiển thị chỉ áp dụng khi vẽ UI.
+
+Khi contest còn `scheduled`, `closesAt` trong nhiệm vụ và snapshot khu vực là null cho đến khi mở.
+
 ### `attempt-start`
 Request `{ "assignmentId": "…", "practice": false, "idempotencyKey": "…" }`
 - Server tự chọn `mode`: contest đang `open` → `contest`; contest đã `finalized` và em chưa có lượt tính điểm → `makeup`; đã có khóa `learning` và `practice=true` → `practice`; còn lại `mission`.
@@ -115,8 +125,11 @@ Response
 ```json
 {
   "attemptId": "…", "resumed": false, "mode": "mission",
-  "seed": 2918273, "configVersion": "0.1.0", "layoutId": "standard",
-  "workshopLevel": 1, "baseHp": 10, "reinforcement": 6, "waveCount": 3,
+  "seed": 3160741461, "configVersion": "1.1.0", "layoutId": "standard",
+  "workshopLevel": 0, "workshopPct": 0, "baseHp": 60, "baseHpDisplayMultiplier": 10,
+  "buildings": [
+    { "id": "…", "type": "town_hall", "level": 2, "cell": [21,6], "rotation": 0, "stored": false, "status": "intact", "repairCost": 0 }
+  ], "reinforcement": 6, "waveCount": 3,
   "passThreshold": 6, "requirementCount": 8, "mandatoryRequirementIds": [],
   "groups": [
     { "wave": 1, "requirements": [
@@ -134,16 +147,24 @@ Request `{ "attemptId": "…" }` → `AttemptState`:
 ```json
 {
   "attemptId": "…", "state": "active", "phase": "questions", "currentWave": 2,
-  "reinforcement": 4, "baseHp": 9,
+  "reinforcement": 1, "baseHp": 48,
   "results": [ { "requirementId": "…", "outcome": "first_try" } ],
   "pendingQuestion": { "requirementId": "…", "questionVersionId": "…", "role": "variant", "kind": "…", "prompt": "…", "codeBlock": null, "options": [] },
-  "units": [ { "slotId": 1, "unitType": "archer", "level": 2 } ],
+  "expectedSeq": 5,
+  "waves": [ { "wave": 1, "reinforcement": 12, "commands": [
+    { "seq": 1, "kind": "placeTower", "slotId": 1, "towerType": "bolt_tower" },
+    { "seq": 2, "kind": "placeTower", "slotId": 5, "towerType": "cannon_tower" },
+    { "seq": 3, "kind": "buySquad", "squadId": 1, "squadType": "guard_squad" },
+    { "seq": 4, "kind": "setRally", "squadId": 1, "rallyPointId": 3 }
+  ] } ],
   "learning": { "met": 4, "threshold": 6, "passed": false, "mandatoryMissing": [] },
   "combatOutcome": "pending",
   "contestClosesAt": null
 }
 ```
-`pendingQuestion` là câu đang chờ trả lời (gốc tiếp theo hoặc biến thể sau câu sai); null khi không ở pha câu hỏi.
+`pendingQuestion` là câu đang chờ trả lời (gốc tiếp theo hoặc biến thể sau câu sai); null ngoài `questions` và `review` hoặc khi đã hết câu.
+- `waves` lưu từng đợt đã triển khai theo thứ tự, kể cả đợt đang chạy và lô rỗng. `expectedSeq` là số lệnh kế tiếp. `waves[].reinforcement` theo log T-206 là số dư trước mua ở đợt 1, từ đợt 2 chỉ là phần cấp thêm. `state.reinforcement` luôn là số dư hiện tại.
+- Khi mất kết nối, dùng snapshot từ `attempt-start` (nếu mất thì gọi lại với khóa mới cho cùng assignment), lấy trạng thái mới nhất. Ở `wave_running`, chạy hết các đợt trước bằng `StartNextWave`, khởi tạo lại đợt hiện tại ở tick 0, không ghi lại lệnh. C# dùng `BattleReplay.Restore`.
 
 ### `answer-submit`
 Request `{ "attemptId": "…", "questionVersionId": "…", "answer": { "optionId": "a" } , "idempotencyKey": "…" }` — `answer` là một trong `{ "optionId": "a" }`, `{ "value": true }`, `{ "text": "6" }`.
@@ -170,30 +191,38 @@ Response
 - Lỗi: `ATTEMPT_NOT_ACTIVE`, `QUESTION_NOT_EXPECTED` (không phải `pendingQuestion`), `CONTEST_CLOSED` (attempt bị khóa), `WRONG_PHASE`.
 
 ### `wave-start`
+
 Request
 ```json
-{ "attemptId": "…", "wave": 1,
-  "commands": [ { "seq": 1, "kind": "place", "slotId": 2, "unitType": "archer" }, { "seq": 2, "kind": "upgrade", "slotId": 2 } ],
-  "idempotencyKey": "…" }
+{ "attemptId": "…", "wave": 1, "commands": [
+  { "seq": 1, "kind": "placeTower", "slotId": 5, "towerType": "cannon_tower" },
+  { "seq": 2, "kind": "upgradeTower", "slotId": 5 },
+  { "seq": 3, "kind": "buySquad", "squadId": 1, "squadType": "guard_squad" },
+  { "seq": 4, "kind": "setRally", "squadId": 1, "rallyPointId": 3 }
+], "idempotencyKey": "…" }
 ```
-- `seq` tăng liên tục trong attempt; `commands` có thể rỗng.
-- Server kiểm toàn bộ lô (nguyên tử): pha `deploying`, đợt đúng, ô 1..5, ô trống khi `place`, có quân khi `upgrade`, cấp ≤ 3, đủ tiếp viện.
-
-Response `{ "accepted": true, "reinforcement": 0, "units": [ { "slotId": 2, "unitType": "archer", "level": 2 } ], "phase": "wave_running" }`
-Lỗi: `INSUFFICIENT_REINFORCEMENT`, `INVALID_SLOT`, `SLOT_OCCUPIED`, `NO_UNIT_IN_SLOT`, `MAX_LEVEL`, `WRONG_PHASE`, `SEQ_GAP` (`details.expectedSeq`).
+- Chỉ gửi các trường của đúng nhánh trên. `wave` từ 1. `seq` từ 1 tăng liên tục toàn lượt. Lô có thể rỗng. Server kiểm nguyên tử pha `deploying`, đúng đợt, thứ tự, bệ, loại, cấp, ngân sách, trần đội còn sống, ID đội dương chưa dùng và điểm tập kết. Mua đội mặc định tại `layout.rallyPoints[0].id`, đổi miễn phí bằng `setRally` ngay trong lô hoặc ở pha triển khai sau.
+- Response `{ "accepted": true, "reinforcement": 1, "deployment": { "wave": 1, "reinforcement": 12, "commands": [...] }, "phase": "wave_running" }`. Bên ngoài là số dư sau mua, `deployment` là mục mới của `waves`.
+- Lỗi `WRONG_PHASE`, `SEQ_GAP` (details.expectedSeq), hoặc mã sim viết hoa `UNKNOWN_COMMAND`, `UNKNOWN_SLOT`, `OCCUPIED_SLOT`, `UNKNOWN_TOWER_TYPE`, `MISSING_TOWER`, `TOWER_LEVEL_LIMIT`, `INSUFFICIENT_REINFORCEMENT`, `INVALID_SQUAD_ID`, `SQUAD_LIMIT`, `UNKNOWN_SQUAD_TYPE`, `UNKNOWN_SQUAD`, `UNKNOWN_RALLY_POINT`.
 
 ### `wave-checkpoint`
-Request `{ "attemptId": "…", "wave": 1, "baseHpAfter": 9, "leaked": { "normal": 1, "fast": 0, "tank": 0 }, "ticks": 812, "simHash": "9f2c…", "idempotencyKey": "…" }`
 
+Request rút gọn từ [đợt 1](../../content/examples/api/wave-checkpoint.request.json)
+```json
+{ "attemptId": "…", "wave": 1, "townHallHpAfter": 48,
+  "enemyKillsByType": {"normal": 16, "fast": 4, "tank": 0, "breaker": 0, "flyer": 0},
+  "robotsAliveBySquad": {"1": 4}, "lowestStructureHp": { "wall-0-1": 45 },
+  "ticks": 1624, "simHash": "4968…", "idempotencyKey": "…" }
+```
 Response
 ```json
-{ "accepted": true, "phase": "questions", "currentWave": 2, "baseHp": 9,
+{ "accepted": true, "phase": "questions", "currentWave": 2, "baseHp": 48,
   "combatOutcome": "pending", "rewards": [], "flagged": false }
 ```
-- Đợt cuối còn máu → `combatOutcome: "won"`, `rewards` có thể gồm `combat_first` (20); `phase: "review"` nếu còn requirement chưa làm, ngược lại `"result"`.
-- `baseHpAfter = 0` → `"lost"`, `phase: "review"`.
-- Từ chối (400 `IMPLAUSIBLE_RESULT`, `details.rule`): máu tăng, âm, `leaked` vượt số quái đợt, `baseHpBefore − baseHpAfter ≠ Σ leaked × baseDamage`. Gắn cờ (vẫn nhận): thắng khi không có quân.
-- `WRONG_PHASE` nếu chưa `wave-start`.
+- Dùng nguyên kết quả `CombatState.GetResult()` và `TickCount` của đợt. Ba object phải đủ khóa kể cả số 0. Số quái chết tính riêng đợt, khóa đội là ID thập phân, HP tối thiểu tích lũy cả lượt gồm tường và cổng. Nhà chính chỉ ở `townHallHpAfter`. Hash SHA-256 hex của sim.
+- Sai đợt hoặc chưa triển khai → `WRONG_PHASE`. Theo GAME_RULES §3.7–3.8, C+ trả 400 `IMPLAUSIBLE_RESULT` với `details.rule` là tên trường khi thiếu/thừa khóa, giá trị âm, HP Nhà chính tăng, số chết vượt số sinh từng loại, robot sống lại hoặc vượt quân số, HP công trình tăng so với lần xác nhận trước hoặc lúc đầu, hay báo thắng với Nhà chính 0. Server tự suy kết quả. Gắn `flagged: true` nhưng vẫn nhận khi thắng không triển khai gì hoặc thua mà công trình ngoài Nhà chính đều nguyên vẹn. Mock chạy lại sim cục bộ và từ chối mọi sai lệch ở cả sáu trường, giữ trạng thái đã xác nhận để gửi lại.
+- Còn máu sau đợt cuối → `won`, có thể cấp `combat_first`. Hết máu → `lost`. Nếu còn câu thì chuyển `review`, vẫn chấm và thưởng học, không cấp tiếp viện. Hết câu chuyển `result`. Nếu còn đợt và còn máu thì tăng đợt, về `questions`.
+- Xuất audit T-206 theo [log chuẩn](../../content/test-vectors/audit/matched.json). Chụp config, isContest, workshopPct, startingTownHallHp, structures đã tính footprint và HP. Đổi wave → index, kind → type, towerType → towerId, squadType → squadTypeId, thêm rallyPointId mặc định khi mua, setRally → setRallyPoint. Giữ thứ tự lệnh. `reported.won` là HP cuối đợt > 0. Lưu ticks riêng.
 
 ### `attempt-finish`
 Request `{ "attemptId": "…", "idempotencyKey": "…" }` — gọi khi người chơi rời màn kết quả (hoặc bỏ phần ôn).
@@ -201,14 +230,18 @@ Response
 ```json
 { "learning": { "met": 6, "threshold": 6, "passed": true,
     "results": [ { "requirementId": "…", "title": "…", "outcome": "after_retry" } ] },
-  "combat": { "outcome": "won", "baseHp": 7 },
+  "combat": { "outcome": "won", "baseHp": 48 },
   "rewards": [ { "kind": "learning_first", "amount": 80 }, { "kind": "combat_first", "amount": 20 } ],
   "balance": 135,
-  "contest": { "score": 74, "provisionalRank": 2 } }
+  "contest": { "score": 84, "provisionalRank": 2 }, "repair": [] }
 ```
 `rewards` = mọi thưởng đã phát trong attempt (để màn Kết quả hiển thị). `contest` null khi không phải contest.
 
+`repair` là mảng `{ "buildingId": "…", "status": "damaged", "cost": 5 }`. Server gộp HP thấp nhất với HP Nhà chính theo ID, tính một lần trên snapshot bằng `PreviewDamage` và `CombatRepair`, phân bổ theo tỉ lệ trong trần `repair.maxPerAttempt` (20). Bỏ tường, cổng, công trình cất và nguyên vẹn. Contest, lượt hết hạn hoặc chưa chạy đợt nào không tạo hư hại. Ghi trạng thái và phí theo ID khi kết thúc, tăng layoutVersion nếu thay đổi. Chưa trừ tiền. Lấy lại đảo trước khi sửa.
+
 ## 6. Game — đảo (RPC công khai `island_command`)
+
+Bổ sung cho `get_island` ở §4 và mọi DTO chứa công trình. Mỗi phần tử `buildings` có thêm `status` (`intact`, `damaged`, `ruined`) và `repairCost` nguyên không âm, bằng 0 khi nguyên vẹn. Công trình cất có `cell: null`. Khách không nhận số dư.
 
 Request `island_command(p jsonb)`:
 ```json
@@ -221,10 +254,11 @@ Request `island_command(p jsonb)`:
 | `save_layout` | `placements: [ { buildingId, cell, rotation } ]` | miễn phí; gửi mọi công trình đang đặt |
 | `store` | `buildingId` | không cho thiết yếu |
 | `place_stored` | `buildingId`, `cell`, `rotation` | miễn phí |
+| `repair` | `buildingId` | kiểm version và số dư, trừ đúng phí đã phân bổ và đổi về intact, repairCost 0 cùng giao dịch. Không đổi điểm hay cấp. Gửi lại cùng khóa trả kết quả cũ. |
 | `rename` | `name` | chỉ khi chưa đặt tên |
 
 Response `{ "island": <như get_island>, "balance": 15, "ledgerEntry": { "delta": -60, "kind": "build" } | null }`
-Lỗi: `INSUFFICIENT_MATERIALS`, `INVALID_PLACEMENT` (`details.reason`: `out_of_bounds`/`blocked_cell`/`overlap`/`not_edge`), `LIMIT_REACHED`, `LEVEL_CAP`, `NOT_STORABLE`, `NAME_REJECTED` (`details.reason`: `length`/`blocked_word`), `NAME_ALREADY_SET`, `VERSION_CONFLICT`.
+Lỗi: `REPAIR_REQUIRED` khi nâng công trình hư, `NOT_DAMAGED`, `INVALID_BUILDING`, `INVALID_LAYOUT`, `NOT_MOVABLE`, `NOT_STORED`, `MAX_LEVEL`, `INSUFFICIENT_MATERIALS`, `INVALID_PLACEMENT` (`details.reason`: `out_of_bounds`/`blocked_cell`/`overlap`/`not_edge`), `LIMIT_REACHED`, `LEVEL_CAP`, `NOT_STORABLE`, `NAME_REJECTED` (`details.reason`: `length`/`blocked_word`), `NAME_ALREADY_SET`, `VERSION_CONFLICT`.
 
 ## 7. Web giáo viên
 
@@ -273,7 +307,9 @@ Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board
 | `content/test-vectors/rewards.json` | lịch sử claim + sự kiện → thưởng | T-207 |
 | `content/test-vectors/costs.json` | lệnh đảo → hợp lệ/chi phí/điểm xây dựng | T-208 |
 | `content/test-vectors/contest.json` | kết quả → điểm, hạng, thưởng | T-209 |
-| `content/examples/api/*.json` | request/response mẫu mỗi endpoint mục 2–7 | T-211 (CX-1), CX-2 kiểm khớp |
+| `content/examples/api/*.json` | request/response mẫu mỗi endpoint mục 2–7 | T-211 và T-210 (trận v2), CX-2 kiểm khớp |
+| `content/test-vectors/repair.json` | phân loại hư, trần và chia phí | T-205b |
+| `content/test-vectors/audit/matched.json` | log phát lại chiến đấu | T-206 |
 
 ## 11. Việc còn mở cho CX-2 khi rà
 1. Chấm trong EF (TS) hay hàm SQL — hợp đồng không đổi, chọn theo test vector.
