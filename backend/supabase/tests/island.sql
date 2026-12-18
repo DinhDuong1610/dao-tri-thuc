@@ -158,6 +158,7 @@ select is(get_region_snapshot(0)#>>'{me,rank}','1','rank');
 select is(jsonb_array_length(get_region_snapshot(0)->'islands'),2,'class only');
 select is(get_region_snapshot((select max(id) from activity_events))->'events','[]'::jsonb,'exclusive cursor');
 select is(jsonb_array_length(get_region_snapshot((select max(id)-1 from activity_events))->'events'),1,'new event only');
+select is((get_island(auth.uid())->>'balance')::int,(get_wallet(0)->>'balance')::int,'owner sees balance');
 select pg_temp.login('peer');
 select ok(not get_island(pg_temp.uid('me'))?'balance','peer sees no funds');
 select throws_ok($$select pg_temp.act(jsonb_build_object('kind','repair','buildingId',
