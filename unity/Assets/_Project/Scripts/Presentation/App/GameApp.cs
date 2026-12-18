@@ -1,0 +1,287 @@
+﻿using UnityEngine;
+using UnityEngine.UIElements;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Infrastructure.Mock;
+using DaoTriThuc.Domain.Combat.Core;
+using DaoTriThuc.Domain.Island;
+using DaoTriThuc.Presentation.Combat;
+using Newtonsoft.Json;
+#endif
+
+namespace DaoTriThuc.Presentation.App
+{
+    public sealed partial class GameApp : MonoBehaviour
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public VisualTreeAsset[] Templates;
+        public TextAsset Vietnamese;
+        public CombatPlayground Stage;
+        public GameObject[] Buildings;
+        public GameObject IslandBase;
+        readonly ISessionStore session = new InMemorySessionStore();
+        readonly CancellationTokenSource lifetime = new();
+        CancellationToken Token => lifetime.Token;
+        FullMockBackend mock;
+        IBackendClient api;
+        CombatConfig config;
+        IslandRules rules;
+        StudentProfile student;
+        GetIslandResponse home;
+        Dictionary<string, string> vi;
+        VisualElement root, page, overlay;
+        float nextPoll;
+        public bool Busy { get; private set; }
+        Action retry;
+        public void RetryConnection() => retry?.Invoke();
+        public string ScreenId => page?.name;
+        public string OverlayId => overlay?.name;
+        public VisualElement Ui => overlay ?? page;
+        public static string Key() => Guid.NewGuid().ToString();
+        public void FailNext() => mock.FailNextCall("INTERNAL");
+        public int Latency { set => mock.SimulatedLatencyMs = value; }
+
+#if UNITY_EDITOR
+        public void LoadEditorAssets()
+        {
+            const string dir = "Assets/_Project/";
+            Templates = Directory.GetFiles(dir + "UI/UXML", "*.uxml", SearchOption.AllDirectories)
+                .Select(x => UnityEditor.AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(x.Replace('\\', '/'))).ToArray();
+            Vietnamese = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(dir + "Data/Localization/vi.json");
+            IslandBase = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(dir + "Art/Prefabs/Environment/PF_Env_IslandBase.prefab");
+            Buildings = Directory.GetFiles(dir + "Art/Prefabs/Buildings", "*.prefab")
+                .Select(x => UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(x.Replace('\\', '/'))).ToArray();
+        }
+#endif
+
+        void Start()
+        {
+            root = GetComponent<UIDocument>().rootVisualElement;
+#if UNITY_EDITOR
+            if (!Vietnamese) LoadEditorAssets();
+            string content = Path.Combine(UnityEngine.Application.dataPath, "../../content");
+#else
+            string content = Path.Combine(UnityEngine.Application.streamingAssetsPath, "mock");
+#endif
+            vi = JsonConvert.DeserializeObject<Dictionary<string, string>>(Vietnamese.text);
+            Page("SCR-BOOT");
+            Show(page, "btn-retry", false);
+            string combat = File.ReadAllText(Path.Combine(content, "config/combat.json"));
+            config = CombatConfig.Parse(combat);
+            rules = IslandRules.Parse(File.ReadAllText(Path.Combine(content, "config/island.json")), combat);
+            api = mock = new FullMockBackend(content) { SimulatedLatencyMs = UnityEngine.Application.isEditor ? 0 : 140 };
+            Run(async () =>
+            {
+                await api.GetAppConfigAsync(new(), Token);
+                Login();
+            });
+            BeginCapture();
+        }
+
+        void OnDestroy()
+        {
+            lifetime.Cancel();
+            view?.Dispose();
+            if (models) Destroy(models);
+        }
+
+        VisualElement Component(VisualElement parent, string id)
+        {
+            var element = Templates.Single(t => t.name == id).Instantiate();
+            parent.Add(element);
+            return element;
+        }
+
+        VisualElement Tree(string id)
+        {
+            var tree = Templates.Single(t => t.name == id).Instantiate();
+            tree.name = id;
+            tree.StretchToParentSize();
+            tree.pickingMode = PickingMode.Ignore;
+            root.Add(tree);
+            return tree;
+        }
+
+        void Page(string id)
+        {
+            Close();
+            page?.RemoveFromHierarchy();
+            view?.Dispose();
+            view = null;
+            runner = null;
+            paused = false;
+            if (models) Destroy(models);
+            tags.Clear();
+            if (ScreenId == "SCR-REGION") RestoreCamera();
+            page = Tree(id);
+        }
+
+        void Close()
+        {
+            overlay?.RemoveFromHierarchy();
+            overlay = null;
+        }
+
+        VisualElement Open(string id)
+        {
+            Close();
+            return overlay = Tree(id);
+        }
+
+        public static T Need<T>(VisualElement scope, string id) where T : VisualElement =>
+            scope.Q<T>(id) ?? throw new InvalidOperationException(scope.name + " / " + id + " / " + typeof(T).Name);
+        static void Show(VisualElement scope, string id, bool on) =>
+            Need<VisualElement>(scope, id).style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        static void Set(VisualElement scope, string id, string value) => Need<Label>(scope, id).text = value;
+        static Button Bind(VisualElement scope, string id, Action action)
+        {
+            var button = Need<Button>(scope, id);
+            button.clicked += action;
+            return button;
+        }
+        static Button Choice(VisualElement host, string title, Action action)
+        {
+            var b = new Button(action) { text = title };
+            b.style.minHeight = 38;
+            b.style.fontSize = 17;
+            b.style.whiteSpace = WhiteSpace.Normal;
+            b.style.color = Color.white;
+            b.style.backgroundColor = new Color(.04f, .27f, .38f, .97f);
+            host.Add(b);
+            return b;
+        }
+
+        void Toast(string message)
+        {
+            var toast = Tree("OVL-TOAST");
+            var list = Need<VisualElement>(toast, "list-toasts");
+            list.Clear();
+            var line = new Label(message);
+            line.style.backgroundColor = new Color(.03f, .14f, .21f, .98f);
+            line.style.color = Color.white;
+            line.style.fontSize = 19;
+            line.style.paddingTop = line.style.paddingBottom = 12;
+            line.style.whiteSpace = WhiteSpace.Normal;
+            list.Add(line);
+            toast.schedule.Execute(toast.RemoveFromHierarchy).StartingIn(2800);
+        }
+
+        public static string Route(string code) => code switch
+        {
+            "INTERNAL" or "TIMEOUT" or "NETWORK" => "OVL-RECONNECT",
+            "UNAUTHENTICATED" => "SCR-LOGIN",
+            "VERSION_CONFLICT" or "QUESTION_NOT_EXPECTED" or "WRONG_PHASE" or "SEQ_GAP" => "reload",
+            "CONTEST_CLOSED" => "SCR-CONTEST",
+            "CLIENT_OUTDATED" or "CONFIG_MISMATCH" => "update",
+            _ => "OVL-TOAST"
+        };
+
+        string Message(string code)
+        {
+            string key = code switch
+            {
+                "OCCUPIED_SLOT" => "TOWER_SLOT_OCCUPIED",
+                "SQUAD_LIMIT" => "SQUAD_CAP_REACHED",
+                "TOWER_LEVEL_LIMIT" => "TOWER_MAX_LEVEL",
+                "UNKNOWN_RALLY_POINT" => "INVALID_RALLY_POINT",
+                "REPAIR_REQUIRED" => "BUILDING_DAMAGED",
+                _ => code
+            };
+            return vi.TryGetValue("error." + key, out var text) ? text : "Thao tác chưa hợp lệ. Em thử lại nhé.";
+        }
+
+        void Run(Func<Task> work) => _ = Execute(work);
+        async Task Execute(Func<Task> work)
+        {
+            if (Busy || !this) return;
+            Busy = true;
+            var waiting = new Label("Đang lưu…");
+            waiting.style.position = Position.Absolute;
+            waiting.style.top = 12;
+            waiting.style.left = Length.Percent(45);
+            waiting.style.backgroundColor = Color.black;
+            waiting.style.color = Color.white;
+            root.Add(waiting);
+            waiting.schedule.Execute(() => waiting.text = "Mạng hơi chậm, em chờ chút nhé.").StartingIn(8000);
+            root.SetEnabled(false);
+            try { await work(); }
+            catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                if (!this) return;
+                var error = ex as BackendException;
+                string code = error?.Code ?? (ex is IOException or TimeoutException ? "NETWORK" : "CLIENT");
+                string route = error?.HttpStatus >= 500 ? "OVL-RECONNECT" : Route(code);
+                if (code == "CLIENT") Debug.LogException(ex);
+                _ = api.LogClientErrorAsync(new("0.1.0", ScreenId, code, ""), Token);
+                switch (route)
+                {
+                    case "OVL-RECONNECT":
+                        var dialog = Tree(route);
+                        var previous = overlay;
+                        overlay = dialog;
+                        page.SetEnabled(false);
+                        previous?.SetEnabled(false);
+                        void Dismiss()
+                        {
+                            Close();
+                            overlay = previous;
+                            previous?.SetEnabled(true);
+                            page.SetEnabled(true);
+                        }
+                        retry = () =>
+                        {
+                            retry = null;
+                            Dismiss();
+                            if (runner != null) Run(Resume);
+                            else Run(work);
+                        };
+                        Bind(dialog, "btn-retry-now", RetryConnection);
+                        Bind(dialog, "btn-quit", () => { Dismiss(); Login(); });
+                        break;
+                    case "SCR-LOGIN": Login(); break;
+                    case "update":
+                        Page("SCR-BOOT");
+                        Set(page, "lbl-status", Message(code));
+                        Show(page, "btn-retry", false);
+                        break;
+                    case "reload":
+                        root.schedule.Execute(() => { if (ScreenId == "SCR-PVE") Run(Resume); else Run(Island); });
+                        break;
+                    case "SCR-CONTEST": root.schedule.Execute(() => Run(Contest)); break;
+                    default:
+                        if (runner?.State.IsFinished == true)
+                        {
+                            Pause(true);
+                            Toast(Message(code));
+                            break;
+                        }
+                        if (ScreenId == "SCR-PVE" && state?.Phase == "deploying")
+                        {
+                            Show(page, "panel-deploy-error", true);
+                            Set(page, "lbl-deploy-error", Message(code));
+                            Show(page, "overlay-deploy-pending", false);
+                        }
+                        else Toast(Message(code));
+                        break;
+                }
+            }
+            finally
+            {
+                Busy = false;
+                waiting.RemoveFromHierarchy();
+                root.SetEnabled(true);
+            }
+        }
+#else
+        // T-402 will supply the production backend here.
+        void Start() => GetComponent<UIDocument>().rootVisualElement.Add(new Label("Chưa cấu hình máy chủ."));
+#endif
+    }
+}

@@ -1,0 +1,277 @@
+﻿#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using DaoTriThuc.Application.Ports;
+using DaoTriThuc.Presentation.Combat;
+using UnityEngine;
+using UnityEngine.UIElements;
+using DaoTriThuc.Domain.Combat.Core;
+using DaoTriThuc.Domain.Combat.Map;
+using DaoTriThuc.Domain.Economy;
+using DaoTriThuc.Domain.Island;
+using Command = DaoTriThuc.Application.Ports.IslandCommand;
+namespace DaoTriThuc.Presentation.App
+{
+    public sealed partial class GameApp
+    {
+        GameObject models;
+        readonly List<(VisualElement label, Transform anchor)> tags = new();
+        Camera WorldCamera => Stage ? Stage.ViewCamera : Camera.main;
+        public GetIslandResponse Home => home;
+
+        static string Title(string type) => type switch
+        {
+            "town_hall" => "Nhà chính",
+            "barracks" => "Doanh trại",
+            "storage" => "Kho",
+            "workshop" => "Xưởng",
+            "crystal" => "Pha lê",
+            "dock" => "Bến tàu",
+            "tree" => "Cây",
+            "crate" => "Thùng",
+            "watchtower" => "Tháp canh",
+            _ => "Nhà"
+        };
+
+        void DrawIsland(GetIslandResponse data, bool mine)
+        {
+            models = new GameObject("Island buildings");
+            var camera = WorldCamera;
+            if (Stage)
+            {
+                var rotation = Quaternion.Euler(52, 315, 0);
+                camera.transform.SetPositionAndRotation(Stage.Focus + rotation * Stage.Offset, rotation);
+            }
+            else if (camera)
+            {
+                var center = new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * .0005f;
+                camera.transform.position = center + new Vector3(0, 18, -10);
+                camera.transform.LookAt(center);
+                camera.orthographic = true;
+                camera.orthographicSize = Mathf.Max(8, center.x * .85f);
+            }
+            foreach (var b in (data?.Buildings ?? start.Buildings).Where(x => !x.Stored))
+            {
+                string key = b.Type switch
+                {
+                    "town_hall" => "TownHall",
+                    "watchtower" => "Watchtower",
+                    _ => char.ToUpperInvariant(b.Type[0]) + b.Type.Substring(1)
+                };
+                var prefab = Buildings.First(x => x.name == "PF_Bld_" + key || x.name == $"PF_Bld_{key}_L{b.Level}");
+                var point = CombatView.Point(rules.Grid.Center(new GridCell(b.Cell[0], b.Cell[1])));
+                var size = rules.Catalog[b.Type];
+                var offset = new Vector3(size.Width - 1, 0, size.Height - 1) * (rules.Grid.CellMm * .0005f);
+                point += b.Rotation % 2 == 0 ? offset : new Vector3(offset.z, 0, offset.x);
+                var model = Instantiate(prefab, point, Quaternion.Euler(0, 90 * b.Rotation, 0), models.transform);
+                if (data == null) continue;
+                var label = Choice(page, Title(b.Type) + " · " + b.Level +
+                    (b.Status == "intact" ? "" : " · " + vi["repair.state." + b.Status]),
+                    () => { if (mine && overlay == null) UpgradePanel(b); });
+                if (b.Status != "intact") label.style.backgroundColor = new Color(.67f, .23f, .09f);
+                label.style.position = Position.Absolute;
+                label.style.fontSize = 14;
+                label.style.minHeight = 28;
+                tags.Add((label, model.transform));
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (tags.Count == 0 || !WorldCamera) return;
+            foreach (var (label, anchor) in tags)
+            {
+                var world = anchor.position + Vector3.up * 1.2f;
+                var v = WorldCamera.WorldToViewportPoint(world);
+                label.style.display = v.z > 0 && v.x >= 0 && v.x <= 1 && v.y >= 0 && v.y <= 1
+                    ? DisplayStyle.Flex : DisplayStyle.None;
+                var point = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, world, WorldCamera);
+                label.style.left = point.x - label.layout.width / 2;
+                label.style.top = point.y;
+            }
+        }
+
+        async Task Island()
+        {
+            home = await api.GetIslandAsync(new(student.Id), Token);
+            RenderHome();
+        }
+
+        void RenderHome()
+        {
+            Page("SCR-ISLAND");
+            Hud(home.Balance.Value, GoRegion);
+            Set(page, "lbl-island-name", home.Name);
+            Set(page, "lbl-island-level", $"Cấp {home.IslandLevel} · {home.BuildScore} điểm");
+            Show(page, "bar-island-level", false);
+            Show(page, "lbl-missions-badge", false);
+            int count = home.Buildings.Count(b => b.Status != "intact");
+            Show(page, "btn-menu-repair", count > 0);
+            Set(page, "lbl-repair-badge", count.ToString());
+            Bind(page, "btn-menu-repair", Repairs);
+            Bind(page, "btn-menu-missions", GoMissions);
+            Bind(page, "btn-menu-contest", () => Run(Contest));
+            Bind(page, "btn-menu-build", () => BuildPanel(null));
+            DrawIsland(home, true);
+        }
+
+        IslandState Snapshot() => new(home.LayoutVersion, home.Buildings.Select(b => new Building(
+            b.Id, b.Type, b.Level, b.Stored ? null : new GridCell(b.Cell[0], b.Cell[1]), b.Rotation, 0,
+            Enum.Parse<StructureRepairStatus>(b.Status, true), b.RepairCost)));
+
+        void SendIsland(Command command, Func<Task> next = null)
+        {
+            var request = new IslandCommandRequest(Key(), home.LayoutVersion, command);
+            Run(async () =>
+            {
+                home = (await api.IslandCommandAsync(request, Token)).Island;
+                if (next != null) await next();
+                else RenderHome();
+            });
+        }
+
+        void BuildPanel(IslandBuilding moving)
+        {
+            var panel = Open("PNL-BUILD");
+            Bind(panel, "btn-close", Close);
+            Bind(panel, "btn-cancel-build", Close);
+            var list = Empty(panel, "list-catalog");
+            var marker = new Label { pickingMode = PickingMode.Ignore };
+            marker.style.position = Position.Absolute;
+            marker.style.fontSize = 18;
+            marker.style.color = Color.white;
+            marker.style.paddingLeft = marker.style.paddingRight = 8;
+            marker.style.paddingTop = marker.style.paddingBottom = 6;
+            panel.Insert(0, marker);
+            var snapshot = Snapshot();
+            int x = moving?.Cell?[0] ?? 4, y = moving?.Cell?[1] ?? 1, rotation = moving?.Rotation ?? 0;
+            string type = moving?.Type ?? "workshop";
+            Command command = null;
+            var confirm = Bind(panel, "btn-confirm-build", () => SendIsland(command));
+            void PreviewCell()
+            {
+                var cell = new GridCell(x, y);
+                var pair = new[] { x, y };
+                DaoTriThuc.Domain.Island.IslandCommand preview;
+                if (moving == null)
+                {
+                    preview = new Build("preview", type, cell, rotation);
+                    command = new("build", type, pair, rotation);
+                }
+                else if (moving.Stored)
+                {
+                    preview = new PlaceStored(new Placement(moving.Id, cell, rotation));
+                    command = new("place_stored", Cell: pair, Rotation: rotation, BuildingId: moving.Id);
+                }
+                else
+                {
+                    var placements = home.Buildings.Where(b => !b.Stored).Select(b => b.Id == moving.Id
+                        ? new BuildingPlacement(b.Id, pair, rotation) : new BuildingPlacement(b.Id, b.Cell, b.Rotation)).ToArray();
+                    preview = new SaveLayout(placements.Select(p => new Placement(p.BuildingId,
+                        new GridCell(p.Cell[0], p.Cell[1]), p.Rotation)).ToArray());
+                    command = new("save_layout", Placements: placements);
+                }
+                var result = rules.Preview(snapshot, new Wallet(home.Balance.Value), home.LayoutVersion, preview);
+                var position = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel,
+                    CombatView.Point(rules.Grid.Center(cell)), WorldCamera);
+                marker.style.left = position.x - 50;
+                marker.style.top = position.y - 16;
+                marker.style.backgroundColor = result.Valid ? new Color(.02f, .45f, .25f) : new Color(.72f, .16f, .12f);
+                marker.text = (result.Valid ? "Đặt được" : "Bị chặn") + $" · {rotation * 90}°";
+                var hint = Need<Label>(panel, "lbl-preview-status");
+                hint.text = $"Xem trước · {Title(type)} ({x}, {y}) · {90 * rotation}°\n" +
+                    (result.Valid ? "Có thể đặt" : Message(result.Error));
+                hint.style.whiteSpace = WhiteSpace.Normal;
+                hint.style.color = result.Valid ? new Color(.12f, .85f, .44f) : new Color(1, .38f, .28f);
+                Set(panel, "lbl-cost", result.Valid ? $"Chi phí {result.Cost}" : "Chưa thể đặt");
+                Set(panel, "lbl-balance-after", result.Valid ? $"Còn lại {home.Balance - result.Cost}" : "");
+                confirm.SetEnabled(result.Valid);
+            }
+            void Move(int dx, int dy)
+            {
+                x = Mathf.Clamp(x + dx, 0, rules.Grid.Columns - 1);
+                y = Mathf.Clamp(y + dy, 0, rules.Grid.Rows - 1);
+                PreviewCell();
+            }
+            var arrows = new VisualElement();
+            arrows.style.flexDirection = FlexDirection.Row;
+            list.Add(arrows);
+            Choice(arrows, "←", () => Move(-1, 0));
+            Choice(arrows, "→", () => Move(1, 0));
+            Choice(arrows, "↑", () => Move(0, 1));
+            Choice(arrows, "↓", () => Move(0, -1));
+            Bind(panel, "btn-rotate", () => { rotation = (rotation + 1) % 4; PreviewCell(); });
+            if (moving == null)
+            {
+                foreach (var b in home.Buildings.Where(b => b.Stored))
+                    Choice(list, "Đặt lại · " + Title(b.Type), () => BuildPanel(b));
+                foreach (var entry in rules.Catalog.Values.Where(t => t.Category != "essential"))
+                    Choice(list, Title(entry.Type), () => { type = entry.Type; PreviewCell(); });
+            }
+            PreviewCell();
+        }
+
+        void UpgradePanel(IslandBuilding b)
+        {
+            var panel = Open("PNL-UPGRADE");
+            Bind(panel, "btn-close", Close);
+            var result = rules.Preview(Snapshot(), new Wallet(home.Balance.Value), home.LayoutVersion, new Upgrade(b.Id));
+            Set(panel, "lbl-building-name", Title(b.Type));
+            Set(panel, "lbl-level-current", "Cấp " + b.Level);
+            Set(panel, "lbl-level-next", result.Valid ? "Cấp " + (b.Level + 1) : "—");
+            Set(panel, "lbl-effect", $"Ô ({b.Cell[0]}, {b.Cell[1]}) · {90 * b.Rotation}°");
+            Set(panel, "lbl-cost", result.Valid ? $"Phí nâng {result.Cost}" : "");
+            Set(panel, "lbl-balance-after", result.Valid ? $"Còn {home.Balance - result.Cost}" : "");
+            Show(panel, "lbl-blocked-reason", !result.Valid);
+            if (!result.Valid) Set(panel, "lbl-blocked-reason", Message(result.Error));
+            Show(panel, "badge-damage-state", b.Status != "intact");
+            Show(panel, "btn-repair-building", b.Status != "intact");
+            Set(panel, "lbl-damage-state", vi["repair.state." + b.Status]);
+            Set(panel, "lbl-repair-btn", "Sửa · " + b.RepairCost);
+            Bind(panel, "btn-repair-building", () => RepairOne(b.Id));
+            Bind(panel, "btn-upgrade", () => SendIsland(new("upgrade", BuildingId: b.Id))).SetEnabled(result.Valid);
+            var host = Need<VisualElement>(panel, "panel-upgrade");
+            if (rules.Catalog[b.Type].Movable) Choice(host, "Di chuyển / Xoay", () => BuildPanel(b));
+            if (rules.Catalog[b.Type].Storable) Choice(host, "Cất", () => SendIsland(new("store", BuildingId: b.Id)));
+        }
+
+        public void RepairOne(string id) => SendIsland(new("repair", BuildingId: id));
+        public void Repairs()
+        {
+            var panel = Open("PNL-REPAIR");
+            Bind(panel, "btn-close", Close);
+            var list = Empty(panel, "list-repair-items");
+            var damaged = home.Buildings.Where(b => b.Status != "intact").ToArray();
+            int total = damaged.Sum(b => b.RepairCost);
+            foreach (var b in damaged)
+            {
+                var row = Component(list, "RepairRow");
+                Set(row, "lbl-building-name", $"{Title(b.Type)} · Cấp {b.Level}");
+                Set(row, "lbl-damage-state", vi["repair.state." + b.Status]);
+                Set(row, "lbl-repair-effect", "Khôi phục công trình cho trận sau");
+                Set(row, "lbl-repair-cost", b.RepairCost + " vật liệu");
+                Bind(row, "btn-repair-one", () => RepairOne(b.Id)).SetEnabled(b.RepairCost <= home.Balance);
+            }
+            Show(panel, "lbl-repair-empty", damaged.Length == 0);
+            Set(panel, "lbl-repair-summary", $"{damaged.Length} công trình cần sửa");
+            Set(panel, "lbl-repair-cap-note", $"Trần mỗi lượt trận {config.Repair.MaxPerAttempt} vật liệu");
+            Set(panel, "lbl-repair-total-cost", $"Tổng phí {total} vật liệu");
+            Set(panel, "lbl-repair-balance-after", total <= home.Balance ? $"Còn lại {home.Balance - total}" : Message("INSUFFICIENT_MATERIALS"));
+            int index = 0;
+            var keys = damaged.Select(_ => Key()).ToArray();
+            Bind(panel, "btn-repair-all", () => Run(async () =>
+            {
+                while (index < damaged.Length)
+                {
+                    var req = new IslandCommandRequest(keys[index], home.LayoutVersion, new("repair", BuildingId: damaged[index].Id));
+                    home = (await api.IslandCommandAsync(req, Token)).Island;
+                    index++;
+                }
+                RenderHome();
+            })).SetEnabled(damaged.Length > 0 && total <= home.Balance);
+        }
+    }
+}
+#endif
