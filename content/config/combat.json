@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "configVersion": "1.0.0",
-  "status": "rules-v2-values-pending-balance-T-206",
+  "configVersion": "1.1.0",
+  "status": "balanced-T-206",
   "docs": "docs/design/GAME_RULES.md#3",
   "tickMs": 50,
   "baseHp": 60,
@@ -19,7 +19,7 @@
       "id": "cannon_tower",
       "cost": 4,
       "hp": 90,
-      "attack": {"damage": 12, "rangeMm": 6000, "cooldownMs": 1600, "splashRadiusMm": 2200, "armorPiercing": true}
+      "attack": {"damage": 12, "rangeMm": 8500, "cooldownMs": 1600, "splashRadiusMm": 2200, "armorPiercing": true}
     },
     {
       "id": "frost_tower",
@@ -73,12 +73,12 @@
       "enabled": true,
       "hp": 18,
       "armor": 0,
-      "speedMmPerS": 1500,
+      "speedMmPerS": 1200,
       "damage": 2,
       "rangeMm": 1000,
       "cooldownMs": 1000,
       "aggroMm": 3000,
-      "buildingAggroMm": 1600,
+      "buildingAggroMm": 750,
       "structureDamagePct": 100
     },
     {
@@ -87,40 +87,40 @@
       "enabled": true,
       "hp": 12,
       "armor": 0,
-      "speedMmPerS": 2600,
-      "damage": 1,
+      "speedMmPerS": 1950,
+      "damage": 2,
       "rangeMm": 1000,
       "cooldownMs": 800,
       "aggroMm": 3000,
-      "buildingAggroMm": 1600,
+      "buildingAggroMm": 750,
       "structureDamagePct": 100
     },
     {
       "id": "tank",
       "code": "t",
       "enabled": true,
-      "hp": 50,
+      "hp": 100,
       "armor": 4,
-      "speedMmPerS": 900,
+      "speedMmPerS": 1050,
       "damage": 4,
       "rangeMm": 1000,
       "cooldownMs": 1400,
       "aggroMm": 3000,
-      "buildingAggroMm": 1600,
+      "buildingAggroMm": 750,
       "structureDamagePct": 100
     },
     {
       "id": "breaker",
       "code": "b",
       "enabled": true,
-      "hp": 37,
+      "hp": 24,
       "armor": 1,
       "speedMmPerS": 1050,
       "damage": 3,
       "rangeMm": 1000,
       "cooldownMs": 1500,
       "aggroMm": 3000,
-      "buildingAggroMm": 1600,
+      "buildingAggroMm": 750,
       "structureDamagePct": 300
     },
     {
@@ -134,14 +134,14 @@
       "rangeMm": 1500,
       "cooldownMs": 1000,
       "aggroMm": 3000,
-      "buildingAggroMm": 1600,
+      "buildingAggroMm": 750,
       "structureDamagePct": 100
     }
   ],
   "waves": [
     {
       "index": 1,
-      "spawnIntervalMs": 950,
+      "spawnIntervalMs": 3200,
       "sequence": "nnnnfnnnnnfnfnnnnfnn",
       "spawnGroups": [
         {"spawnPointId": "monster_gate", "count": 8},
@@ -151,8 +151,8 @@
     },
     {
       "index": 2,
-      "spawnIntervalMs": 900,
-      "sequence": "nfnnftnnbnnfnftfnnbfnnfnnftnnf",
+      "spawnIntervalMs": 1900,
+      "sequence": "nnnnnnnnnnnfnftfnnbfbnfnnfnnnf",
       "spawnGroups": [
         {"spawnPointId": "monster_gate", "count": 9},
         {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
@@ -163,8 +163,8 @@
     },
     {
       "index": 3,
-      "spawnIntervalMs": 850,
-      "sequence": "tnfnbnfnftnbfnftffnbtnnfnfbntnfnfbbfnnft",
+      "spawnIntervalMs": 1250,
+      "sequence": "tnfnnnfnftntfnftffnbbnnfnfnnfnfnnftttttt",
       "spawnGroups": [
         {"spawnPointId": "monster_gate", "count": 10},
         {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},

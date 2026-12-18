@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "configVersion": "1.0.0",
+  "configVersion": "1.1.0",
   "cases": [
     {
       "id": "no-deployment",
@@ -15,17 +15,17 @@
       "expected": [
         {
           "waveIndex": 1,
-          "ticks": 721,
+          "ticks": 975,
           "townHallHpAfter": 0,
           "enemyKillsByType": {
             "normal": 0,
-            "fast": 0,
+            "fast": 1,
             "tank": 0,
             "breaker": 0,
             "flyer": 0
           },
           "lowestStructureHp": {
-            "barracks": 0,
+            "barracks": 100,
             "crate": 20,
             "house": 40,
             "storage": 65,
@@ -36,8 +36,8 @@
             "wall-0-11": 45,
             "wall-0-12": 45,
             "wall-0-13": 45,
-            "wall-0-2": 0,
-            "wall-0-4": 0,
+            "wall-0-2": 45,
+            "wall-0-4": 45,
             "wall-0-5": 45,
             "wall-0-6": 45,
             "wall-0-7": 45,
@@ -45,13 +45,136 @@
             "wall-0-9": 45,
             "wall-1-0": 45,
             "wall-1-13": 45,
-            "wall-10-0": 0,
+            "wall-10-0": 45,
             "wall-10-13": 45,
-            "wall-11-0": 0,
+            "wall-11-0": 45,
             "wall-11-13": 45,
-            "wall-12-0": 0,
+            "wall-12-0": 45,
             "wall-12-13": 45,
-            "wall-13-0": 1,
+            "wall-13-0": 45,
+            "wall-13-13": 45,
+            "wall-14-0": 45,
+            "wall-14-13": 45,
+            "wall-15-0": 45,
+            "wall-15-13": 45,
+            "wall-16-0": 45,
+            "wall-16-13": 45,
+            "wall-17-0": 45,
+            "wall-17-13": 45,
+            "wall-18-0": 45,
+            "wall-18-13": 45,
+            "wall-19-0": 45,
+            "wall-2-0": 45,
+            "wall-2-13": 45,
+            "wall-20-0": 45,
+            "wall-20-13": 21,
+            "wall-21-0": 45,
+            "wall-21-13": 45,
+            "wall-22-0": 45,
+            "wall-22-13": 45,
+            "wall-23-0": 45,
+            "wall-23-1": 45,
+            "wall-23-10": 45,
+            "wall-23-11": 45,
+            "wall-23-12": 45,
+            "wall-23-13": 45,
+            "wall-23-2": 45,
+            "wall-23-3": 45,
+            "wall-23-4": 45,
+            "wall-23-5": 45,
+            "wall-23-6": 45,
+            "wall-23-7": 45,
+            "wall-23-8": 45,
+            "wall-23-9": 45,
+            "wall-3-0": 45,
+            "wall-3-13": 45,
+            "wall-4-0": 45,
+            "wall-4-13": 45,
+            "wall-5-0": 45,
+            "wall-5-13": 45,
+            "wall-6-0": 45,
+            "wall-6-13": 45,
+            "wall-7-0": 45,
+            "wall-7-13": 45,
+            "wall-8-13": 45,
+            "wall-9-0": 0,
+            "wall-9-13": 45,
+            "watchtower": 60,
+            "west_gate": 0,
+            "workshop": 70
+          },
+          "robotsAliveBySquad": {},
+          "won": false,
+          "simHash": "8286db249c7fb2b9fdbe384ddbb063cd4dd7d0f584f233940bf5b026f9725d10"
+        }
+      ]
+    },
+    {
+      "id": "towers-only",
+      "seed": 745,
+      "waves": [
+        {
+          "index": 1,
+          "reinforcement": 12,
+          "commands": [
+            {
+              "type": "placeTower",
+              "slotId": 1,
+              "towerId": "cannon_tower"
+            },
+            {
+              "type": "placeTower",
+              "slotId": 4,
+              "towerId": "bolt_tower"
+            },
+            {
+              "type": "placeTower",
+              "slotId": 5,
+              "towerId": "frost_tower"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "waveIndex": 1,
+          "ticks": 1769,
+          "townHallHpAfter": 0,
+          "enemyKillsByType": {
+            "normal": 15,
+            "fast": 4,
+            "tank": 0,
+            "breaker": 0,
+            "flyer": 0
+          },
+          "lowestStructureHp": {
+            "barracks": 100,
+            "crate": 20,
+            "house": 40,
+            "storage": 65,
+            "tree": 25,
+            "wall-0-0": 45,
+            "wall-0-1": 45,
+            "wall-0-10": 45,
+            "wall-0-11": 45,
+            "wall-0-12": 45,
+            "wall-0-13": 45,
+            "wall-0-2": 45,
+            "wall-0-4": 45,
+            "wall-0-5": 45,
+            "wall-0-6": 45,
+            "wall-0-7": 45,
+            "wall-0-8": 45,
+            "wall-0-9": 45,
+            "wall-1-0": 45,
+            "wall-1-13": 45,
+            "wall-10-0": 45,
+            "wall-10-13": 45,
+            "wall-11-0": 45,
+            "wall-11-13": 45,
+            "wall-12-0": 45,
+            "wall-12-13": 45,
+            "wall-13-0": 45,
             "wall-13-13": 45,
             "wall-14-0": 45,
             "wall-14-13": 45,
@@ -100,135 +223,12 @@
             "wall-9-0": 0,
             "wall-9-13": 45,
             "watchtower": 60,
-            "west_gate": 0,
-            "workshop": 11
-          },
-          "robotsAliveBySquad": {},
-          "won": false,
-          "simHash": "037af7871e3aef474db41938357a31fb91e2be1e659cdefd6653e6e27126c394"
-        }
-      ]
-    },
-    {
-      "id": "towers-only",
-      "seed": 745,
-      "waves": [
-        {
-          "index": 1,
-          "reinforcement": 12,
-          "commands": [
-            {
-              "type": "placeTower",
-              "slotId": 1,
-              "towerId": "cannon_tower"
-            },
-            {
-              "type": "placeTower",
-              "slotId": 4,
-              "towerId": "bolt_tower"
-            },
-            {
-              "type": "placeTower",
-              "slotId": 5,
-              "towerId": "frost_tower"
-            }
-          ]
-        }
-      ],
-      "expected": [
-        {
-          "waveIndex": 1,
-          "ticks": 929,
-          "townHallHpAfter": 0,
-          "enemyKillsByType": {
-            "normal": 10,
-            "fast": 2,
-            "tank": 0,
-            "breaker": 0,
-            "flyer": 0
-          },
-          "lowestStructureHp": {
-            "barracks": 0,
-            "crate": 20,
-            "house": 40,
-            "storage": 65,
-            "tree": 25,
-            "wall-0-0": 45,
-            "wall-0-1": 45,
-            "wall-0-10": 45,
-            "wall-0-11": 45,
-            "wall-0-12": 45,
-            "wall-0-13": 45,
-            "wall-0-2": 0,
-            "wall-0-4": 0,
-            "wall-0-5": 45,
-            "wall-0-6": 45,
-            "wall-0-7": 45,
-            "wall-0-8": 45,
-            "wall-0-9": 45,
-            "wall-1-0": 45,
-            "wall-1-13": 45,
-            "wall-10-0": 0,
-            "wall-10-13": 45,
-            "wall-11-0": 0,
-            "wall-11-13": 45,
-            "wall-12-0": 0,
-            "wall-12-13": 45,
-            "wall-13-0": 0,
-            "wall-13-13": 45,
-            "wall-14-0": 0,
-            "wall-14-13": 45,
-            "wall-15-0": 1,
-            "wall-15-13": 45,
-            "wall-16-0": 45,
-            "wall-16-13": 45,
-            "wall-17-0": 45,
-            "wall-17-13": 45,
-            "wall-18-0": 45,
-            "wall-18-13": 0,
-            "wall-19-0": 45,
-            "wall-2-0": 45,
-            "wall-2-13": 45,
-            "wall-20-0": 45,
-            "wall-20-13": 0,
-            "wall-21-0": 45,
-            "wall-21-13": 45,
-            "wall-22-0": 45,
-            "wall-22-13": 45,
-            "wall-23-0": 45,
-            "wall-23-1": 45,
-            "wall-23-10": 45,
-            "wall-23-11": 45,
-            "wall-23-12": 45,
-            "wall-23-13": 45,
-            "wall-23-2": 45,
-            "wall-23-3": 45,
-            "wall-23-4": 45,
-            "wall-23-5": 45,
-            "wall-23-6": 45,
-            "wall-23-7": 45,
-            "wall-23-8": 45,
-            "wall-23-9": 45,
-            "wall-3-0": 45,
-            "wall-3-13": 45,
-            "wall-4-0": 45,
-            "wall-4-13": 45,
-            "wall-5-0": 45,
-            "wall-5-13": 45,
-            "wall-6-0": 45,
-            "wall-6-13": 45,
-            "wall-7-0": 0,
-            "wall-7-13": 45,
-            "wall-8-13": 45,
-            "wall-9-0": 0,
-            "wall-9-13": 45,
-            "watchtower": 60,
-            "west_gate": 0,
+            "west_gate": 61,
             "workshop": 70
           },
           "robotsAliveBySquad": {},
           "won": false,
-          "simHash": "e9404e2d0ed5f6bb7f4612ed00db04423b77aa757a2be1d979d563ec5e4f83e5"
+          "simHash": "318510eec927c36a6e04a4b8ea1b6a079015bb7af90a7961811de9e545c2be57"
         }
       ]
     },
@@ -264,17 +264,17 @@
       "expected": [
         {
           "waveIndex": 1,
-          "ticks": 804,
+          "ticks": 1739,
           "townHallHpAfter": 0,
           "enemyKillsByType": {
-            "normal": 9,
-            "fast": 2,
+            "normal": 15,
+            "fast": 4,
             "tank": 0,
             "breaker": 0,
             "flyer": 0
           },
           "lowestStructureHp": {
-            "barracks": 0,
+            "barracks": 100,
             "crate": 20,
             "house": 40,
             "storage": 65,
@@ -285,8 +285,8 @@
             "wall-0-11": 45,
             "wall-0-12": 45,
             "wall-0-13": 45,
-            "wall-0-2": 0,
-            "wall-0-4": 0,
+            "wall-0-2": 45,
+            "wall-0-4": 45,
             "wall-0-5": 45,
             "wall-0-6": 45,
             "wall-0-7": 45,
@@ -294,15 +294,15 @@
             "wall-0-9": 45,
             "wall-1-0": 45,
             "wall-1-13": 45,
-            "wall-10-0": 0,
+            "wall-10-0": 45,
             "wall-10-13": 45,
-            "wall-11-0": 0,
+            "wall-11-0": 45,
             "wall-11-13": 45,
-            "wall-12-0": 0,
+            "wall-12-0": 45,
             "wall-12-13": 45,
-            "wall-13-0": 0,
+            "wall-13-0": 45,
             "wall-13-13": 45,
-            "wall-14-0": 7,
+            "wall-14-0": 45,
             "wall-14-13": 45,
             "wall-15-0": 45,
             "wall-15-13": 45,
@@ -358,7 +358,7 @@
             "3": 2
           },
           "won": false,
-          "simHash": "ff665d2a6d0436022057301188c4d37cc3803bc87b964d8b9f7a1fbdeba08004"
+          "simHash": "0372daad730473d77d2802e46eedec7ff1a72e97789db20f91f3a209a1dbb347"
         }
       ]
     },
@@ -402,62 +402,62 @@
       "expected": [
         {
           "waveIndex": 2,
-          "ticks": 1521,
+          "ticks": 1573,
           "townHallHpAfter": 0,
           "enemyKillsByType": {
-            "normal": 12,
-            "fast": 9,
-            "tank": 1,
+            "normal": 18,
+            "fast": 7,
+            "tank": 0,
             "breaker": 0,
             "flyer": 0
           },
           "lowestStructureHp": {
-            "barracks": 0,
+            "barracks": 100,
             "crate": 20,
             "house": 40,
-            "storage": 0,
-            "tree": 25,
+            "storage": 65,
+            "tree": 0,
             "wall-0-0": 45,
             "wall-0-1": 45,
-            "wall-0-10": 9,
+            "wall-0-10": 45,
             "wall-0-11": 45,
             "wall-0-12": 45,
             "wall-0-13": 45,
-            "wall-0-2": 0,
-            "wall-0-4": 0,
-            "wall-0-5": 0,
-            "wall-0-6": 0,
-            "wall-0-7": 0,
-            "wall-0-8": 0,
-            "wall-0-9": 0,
+            "wall-0-2": 45,
+            "wall-0-4": 45,
+            "wall-0-5": 45,
+            "wall-0-6": 45,
+            "wall-0-7": 45,
+            "wall-0-8": 45,
+            "wall-0-9": 45,
             "wall-1-0": 45,
             "wall-1-13": 45,
-            "wall-10-0": 0,
-            "wall-10-13": 45,
-            "wall-11-0": 0,
-            "wall-11-13": 18,
-            "wall-12-0": 0,
+            "wall-10-0": 45,
+            "wall-10-13": 27,
+            "wall-11-0": 45,
+            "wall-11-13": 0,
+            "wall-12-0": 45,
             "wall-12-13": 0,
-            "wall-13-0": 0,
+            "wall-13-0": 45,
             "wall-13-13": 0,
-            "wall-14-0": 0,
+            "wall-14-0": 45,
             "wall-14-13": 0,
-            "wall-15-0": 0,
+            "wall-15-0": 45,
             "wall-15-13": 0,
-            "wall-16-0": 0,
+            "wall-16-0": 45,
             "wall-16-13": 0,
-            "wall-17-0": 0,
+            "wall-17-0": 45,
             "wall-17-13": 0,
-            "wall-18-0": 0,
+            "wall-18-0": 45,
             "wall-18-13": 0,
-            "wall-19-0": 0,
+            "wall-19-0": 45,
             "wall-2-0": 45,
             "wall-2-13": 45,
-            "wall-20-0": 0,
+            "wall-20-0": 45,
             "wall-20-13": 0,
-            "wall-21-0": 0,
+            "wall-21-0": 45,
             "wall-21-13": 45,
-            "wall-22-0": 0,
+            "wall-22-0": 45,
             "wall-22-13": 45,
             "wall-23-0": 45,
             "wall-23-1": 45,
@@ -486,15 +486,15 @@
             "wall-8-13": 45,
             "wall-9-0": 0,
             "wall-9-13": 45,
-            "watchtower": 0,
-            "west_gate": 0,
+            "watchtower": 60,
+            "west_gate": 63,
             "workshop": 70
           },
           "robotsAliveBySquad": {
             "1": 3
           },
           "won": false,
-          "simHash": "e4c4b3fdaca58a4571edc60aabc6b7fce0da56745a71bef037e93a560e641140"
+          "simHash": "a606d06fd7d0fb44fca6a5d1d3ce4803ffd2882998ae79e9784f49308072860c"
         }
       ]
     },
@@ -564,7 +564,7 @@
           },
           "robotsAliveBySquad": {},
           "won": false,
-          "simHash": "782245ac40a110a718793ad02a72ca23341d2448170ebabf03ee3b0413ef1387"
+          "simHash": "d1710642abf9569cf95e032cc4d313fbb54644c725e917d003bbe676c0e92079"
         }
       ]
     },
@@ -629,7 +629,7 @@
           "lowestStructureHp": {},
           "robotsAliveBySquad": {},
           "won": true,
-          "simHash": "796d3134b9b1a9e2293da8bcdedbbb2ec329c7ff9ead44acfe262c2fd4dd65db"
+          "simHash": "8b82ede42dc58cebf422d454cef79c4a514cf16e7824f42479a574fbdc369b38"
         }
       ]
     },
@@ -725,7 +725,7 @@
           },
           "robotsAliveBySquad": {},
           "won": true,
-          "simHash": "bfd906b7cb4e6dd72d1ad4c395f0290e8f9a6dc7e580dbc0b96803df31cbef60"
+          "simHash": "a9341c9db0d8ef76aa3806d8e67ee41d4470d2bfaf29a51cb19036f6f09b0c68"
         },
         {
           "waveIndex": 2,
@@ -745,7 +745,7 @@
             "1": 4
           },
           "won": true,
-          "simHash": "b5287dc3fe1878992f59fa866c1e4891b973f959d48c1c0b8d1674a044e2755b"
+          "simHash": "3069c19bc29ec69ed22f295afe311872a7c6f8723fa0b597c0e56d2597ec8288"
         }
       ]
     },
@@ -831,7 +831,7 @@
           },
           "robotsAliveBySquad": {},
           "won": false,
-          "simHash": "0ac324e33773da48f28bde7ea85eb875fba2de22ed824a2d3cab6fea99497f59",
+          "simHash": "970fe3711ff6d6578459a2f6c203da9721211039fe76e094f021d760a5559a95",
           "repair": [
             {
               "structureId": "dock",
