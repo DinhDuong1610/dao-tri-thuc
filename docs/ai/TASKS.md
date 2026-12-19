@@ -76,8 +76,8 @@ Chỉ CL-1 sửa (commit thẳng lên `dev` với khóa ghi, P-21). Nguồn: [BA
 | T-503 | Web: RPC đọc cho giáo viên + nối Supabase thật + bảng màu T-502 | CX-2 (hồ sơ 2) | `dtt-wt/T-503-webapi` | docs/ai/tasks/T-503.md | Done | #105 |
 | T-503b | EF accounts-create/reset-pin/set-status | CX-2 (hồ sơ 2) | – | docs/ai/tasks/T-503b.md | Done | #107 |
 | T-503c | `content-import` import `web/src/content/*` ngoài `backend/` → CLI không deploy được; cần bản sao sinh tự động trong `_shared` + kiểm CI | – | – | – | Done | #110 · đã deploy content-import lên dev |
-| T-438 | Contest đánh trên đảo thật (D-34) | CX-3 (hồ sơ 1) | `dtt-wt/T-438-contest` | docs/ai/tasks/T-438.md | Assigned | D-34 |
-| T-439 | Dữ liệu demo: Lớp 8A1, bộ đề Ôn tập Python 8, đảo có công trình + vật liệu, DEMO.md | CX-2 (hồ sơ 2) | `dtt-wt/T-439-demo` | docs/ai/tasks/T-439.md | Assigned | PM 19/12 |
+| T-438 | Contest đánh trên đảo thật (D-34) | CX-3 (hồ sơ 1) | `dtt-wt/T-438-contest` | docs/ai/tasks/T-438.md | Done | #112 · đã deploy dev (kèm migration sửa ràng buộc) |
+| T-439 | Dữ liệu demo: Lớp 8A1, bộ đề Ôn tập Python 8, đảo có công trình + vật liệu, DEMO.md | CX-2 (hồ sơ 2) | `dtt-wt/T-439-demo` | docs/ai/tasks/T-439.md | Done | #111 · đã seed Lớp 8A1 lên dev |
 | T-436 | Biển khu vực + độ nhạy zoom | CX-3 (hồ sơ 1) | `dtt-wt/T-436-sea` | docs/ai/tasks/T-436.md | Done | #106 |
 | T-437 | Trận hợp lý: lối vào, đi theo ô, phá công trình trước Nhà chính, chia làn, lính đuổi quái | subagent Claude | `dtt-wt/T-437-combat` | docs/ai/tasks/T-437.md | Done | #108 (+#109 config_version 2.0.0) |
 | T-437b | Hiển thị trận theo D-33: cảnh vào cổng, Nhà chính 2×2, khe bãi biển | sau T-437 | – | – | Done | gộp vào #108 |
