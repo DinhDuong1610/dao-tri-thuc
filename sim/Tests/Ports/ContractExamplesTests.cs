@@ -54,7 +54,9 @@ namespace DaoTriThuc.Tests.Ports
             var required = _endpoints.Keys.SelectMany(endpoint =>
                 new[] { endpoint + ".request.json", endpoint + ".response.json" });
             var discovered = Directory.EnumerateFiles(root, "*.json", SearchOption.AllDirectories)
-                .Select(file => Path.GetRelativePath(root, file));
+                .Select(file => Path.GetRelativePath(root, file))
+                // Teacher-web examples (web/) have no game client endpoint.
+                .Where(path => !path.StartsWith("web" + Path.DirectorySeparatorChar, StringComparison.Ordinal));
             return required.Union(discovered).OrderBy(path => path, StringComparer.Ordinal);
         }
 

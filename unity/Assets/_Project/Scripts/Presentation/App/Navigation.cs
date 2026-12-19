@@ -13,7 +13,7 @@ namespace DaoTriThuc.Presentation.App
     {
         RenderTexture islandBackdrop;
 
-        void SceneBackdrop(VisualElement host, bool map)
+        void SceneBackdrop(VisualElement host)
         {
             if (!islandBackdrop)
             {
@@ -46,7 +46,7 @@ namespace DaoTriThuc.Presentation.App
             var image = new Image { image = islandBackdrop, scaleMode = ScaleMode.ScaleAndCrop,
                 pickingMode = PickingMode.Ignore };
             image.StretchToParentSize();
-            image.style.opacity = map ? .15f : .8f;
+            image.style.opacity = .8f;
             host.Insert(0, image);
         }
 
@@ -60,7 +60,7 @@ namespace DaoTriThuc.Presentation.App
             tutorialStep = 0;
             Result = null;
             Page("SCR-LOGIN");
-            SceneBackdrop(Need<VisualElement>(page, "root-scr-login"), false);
+            SceneBackdrop(Need<VisualElement>(page, "root-scr-login"));
             Show(page, "lbl-error", false);
             Set(page, "lbl-version", Debug.isDebugBuild ? ClientVersion + " · Dev" : ClientVersion);
             var pin = Need<TextField>(page, "txt-password");
@@ -218,16 +218,13 @@ namespace DaoTriThuc.Presentation.App
             var cam = WorldCamera;
             var position = cam.transform.position;
             var rotation = cam.transform.rotation;
-            var color = cam.backgroundColor;
             var flags = cam.clearFlags;
             restoreCamera = () =>
             {
                 cam.transform.SetPositionAndRotation(position, rotation);
                 cam.clearFlags = flags;
-                cam.backgroundColor = color;
             };
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(.08f, .48f, .64f);
+            cam.clearFlags = CameraClearFlags.Skybox;
 
             models = new GameObject("Region islands");
         }
@@ -244,21 +241,19 @@ namespace DaoTriThuc.Presentation.App
                 return bounds;
             }
             var size = BoundsOfIsland().size;
-            island.transform.localScale *= 9f / Mathf.Max(.01f, size.x, size.z);
-            island.transform.position += point - BoundsOfIsland().center;
+            float scaleFactor = IslandDiameter / Mathf.Max(.01f, size.x, size.z);
+            island.transform.localScale *= scaleFactor;
+            var center = BoundsOfIsland().center;
+            center.y = -3f * scaleFactor; // BeautySceneBuilder.SeaLevel
+            island.transform.position += point - center;
             // Region summaries have no peer layouts. Only the student's full island is available here.
             if (!mine || home == null) return island.transform;
-            var bounds = BoundsOfIsland();
-            var grid = new GameObject("Region buildings").transform;
-            grid.SetParent(island.transform, true);
-            float scale = Mathf.Min(bounds.size.x / rules.Grid.WidthMm, bounds.size.z / rules.Grid.HeightMm) * 1000f;
-            grid.position = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z)
-                - new Vector3(rules.Grid.WidthMm, 0, rules.Grid.HeightMm) * (.0005f * scale);
+            // The island mesh and the home grid already share the same local origin.
+            var grid = island.transform;
             foreach (var b in home.Buildings.Where(b => !b.Stored))
             {
-                var model = BuildingModels.Spawn(Buildings, BuildingModels.Name(b.Type, b.Level),
-                    grid.position + BuildingPoint(b) * scale, grid, b.Rotation * 90);
-                model.transform.localScale *= scale;
+                BuildingModels.Spawn(Buildings, BuildingModels.Name(b.Type, b.Level),
+                    grid.TransformPoint(BuildingPoint(b)), grid, b.Rotation * 90);
             }
             return island.transform;
         }
@@ -302,7 +297,7 @@ namespace DaoTriThuc.Presentation.App
 
             var backdrop = new VisualElement { name = target + "-loading" };
             backdrop.StretchToParentSize();
-            backdrop.style.backgroundColor = new Color(.08f, .48f, .64f);
+            backdrop.style.backgroundImage = OceanGradient();
             root.Add(backdrop);
             pendingLabel.text = message;
             pendingLabel.BringToFront();
@@ -331,9 +326,13 @@ namespace DaoTriThuc.Presentation.App
         async Task LoadRegion()
         {
             var snapshot = await api.GetRegionSnapshotAsync(new(0), Token);
-            bool refresh = ScreenId == "SCR-REGION" && rig;
+            ShowRegion(snapshot);
+        }
+
+        void ShowRegion(GetRegionSnapshotResponse snapshot)
+        {
+            bool refresh = ScreenId == "SCR-REGION" && rig && signs.Count == snapshot.Islands.Count;
             Page("SCR-REGION");
-            SceneBackdrop(Need<VisualElement>(page, "root-scr-region"), true);
             Ocean();
             nextPoll = Time.unscaledTime + 4;
             Hud(snapshot.Me.Balance, GoHome);
@@ -347,16 +346,18 @@ namespace DaoTriThuc.Presentation.App
             Bind(page, "btn-open-contest", () => Run(() => LoadContest(snapshot.ActiveContest?.ContestId)));
             var tagsHost = Need<VisualElement>(page, "slot-island-tags");
             int count = snapshot.Islands.Count();
-            int columns = Mathf.Min(5, Mathf.Max(1, count));
+            int columns = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(count)));
             int index = 0;
             var sea = new Bounds(new Vector3(500, 0, 500), Vector3.zero);
             var points = new Dictionary<int, Vector3>();
             foreach (var item in snapshot.Islands.OrderBy(i => i.Slot))
             {
                 int col = index % columns;
-                var point = new Vector3(500 + col * 12, 0, 500 + index / columns * 23 + col % 2 * 9);
+                int row = index / columns;
+                int inRow = Mathf.Min(columns, count - row * columns);
+                var point = new Vector3(500 + (col + (columns - inRow) * .5f) * 14, 0, 500 + row * 13);
                 points[item.Slot] = point;
-                sea.Encapsulate(new Bounds(point, new Vector3(11, 0, 14)));
+                sea.Encapsulate(new Bounds(point, new Vector3(13, 0, 13)));
                 index++;
             }
             if (!refresh) ConfigureCamera(sea, .34f);
@@ -384,6 +385,7 @@ namespace DaoTriThuc.Presentation.App
             }
             if (!snapshot.Islands.Any(i => i.StudentId != student.Id))
                 ranks.Add(new Label(vi["scr-region.lbl-empty.text"]));
+            DrawRegionSea(sea);
             var feed = Empty(page, "list-activity");
             if (!snapshot.Events.Any()) feed.Add(new Label(vi["region.noActivity"]));
             foreach (var e in snapshot.Events.Reverse())

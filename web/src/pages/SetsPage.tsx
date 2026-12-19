@@ -54,7 +54,7 @@ export function SetsPage() {
             </THead>
             <TBody>
               {data.flatMap((s) =>
-                [...s.versions].reverse().map((v, i) => (
+                [...s.versions].sort((a, b) => b.versionNo - a.versionNo).map((v, i) => (
                   <TR key={v.setVersionId} className={i > 0 ? 'text-muted' : undefined}>
                     <TD className="pl-5 font-medium" title={s.title}>{i === 0 ? truncate(s.title, 32) : <span className="pl-4 text-[13px]">phiên bản cũ</span>}</TD>
                     <TD className="font-mono text-[13px]">{s.code}</TD>
@@ -65,7 +65,7 @@ export function SetsPage() {
                       {v.status === 'approved' ? (
                         <Badge tone="success" icon={<CheckCircle2 />}>Đã duyệt</Badge>
                       ) : (
-                        <Badge tone="info" icon={<FlaskConical />} title="Bộ đề tổng hợp để dùng thử">Dùng thử</Badge>
+                        <Badge tone="info" icon={<FlaskConical />} title="Bộ đề tổng hợp để dùng thử">Đề thử</Badge>
                       )}
                     </TD>
                     <TD className="pr-5 text-right">

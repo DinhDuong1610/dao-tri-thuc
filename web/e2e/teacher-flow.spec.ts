@@ -1,12 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-/** Smoke toàn luồng giáo viên trên API giả + ảnh màn chính 1440×900 cho báo cáo T-501. */
-const SHOTS = resolve(import.meta.dirname, '../../docs/ai/reports/T-501')
-mkdirSync(SHOTS, { recursive: true })
-const shot = (page: Page, name: string) => page.screenshot({ path: resolve(SHOTS, `${name}.png`) })
+/** Keep mock screenshots and printable slips in Playwright's per-test output. */
+const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`) })
 const DEMO = { email: 'gv.demo@daotrithuc.test', password: 'demo-1234' }
 
 test('luồng giáo viên: đăng nhập → lớp → học sinh → phiếu → nhập đề → giao → contest → báo cáo → CSV', async ({ page }) => {
@@ -42,7 +39,7 @@ test('luồng giáo viên: đăng nhập → lớp → học sinh → phiếu �
   await expect(page.getByTestId('slips').getByRole('region')).toHaveCount(6)
   await shot(page, '05-login-slips')
   await page.emulateMedia({ media: 'print' })
-  await page.pdf({ path: resolve(SHOTS, 'login-slips.pdf'), format: 'A4', printBackground: true }).catch(() => undefined)
+  await page.pdf({ path: test.info().outputPath('login-slips.pdf'), format: 'A4', printBackground: true }).catch(() => undefined)
   await page.emulateMedia({ media: 'screen' })
   await page.getByRole('link', { name: 'Quay lại' }).click()
   await expect(page.getByRole('cell', { name: 'khoi.tran' })).toBeVisible()
