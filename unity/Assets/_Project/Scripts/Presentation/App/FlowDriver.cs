@@ -51,6 +51,8 @@ namespace DaoTriThuc.Presentation.App
                         throw new InvalidOperationException($"Building outside {id}: {anchor.name}");
                 }
             }
+            if (id is "BattleOverview" or "HallSiege" or "BaseHit" or "ContestOverview" or "ContestBattle" or "ContestSiege")
+                CheckBattleHall(id);
             if (id == "Deploy")
             {
                 var actions = Need<VisualElement>(page, "list-tower-cards")
@@ -69,6 +71,26 @@ namespace DaoTriThuc.Presentation.App
                 for (int y = h - 1; y >= 0; y--) file.Write(pixels, y * w * 3, w * 3);
             }
             finally { Destroy(image); }
+        }
+
+        void CheckBattleHall(string frame)
+        {
+            var layout = runner.State.Layout;
+            var hall = start.Buildings.Single(b => b.Type == "town_hall" && !b.Stored);
+            var models = BattleHalls().Where(t => t.gameObject.activeInHierarchy).ToArray();
+            if (models.Length != 1 || models[0].name != BuildingModels.Name(hall.Type, hall.Level) + "(Clone)" ||
+                layout.TownHallCell != new GridCell(hall.Cell[0], hall.Cell[1]))
+                throw new InvalidOperationException($"{frame}: expected one level {hall.Level} hall at {layout.TownHallCell}, found {models.Length}.");
+
+            var planes = GeometryUtility.CalculateFrustumPlanes(WorldCamera);
+            var meshes = models[0].GetComponentsInChildren<MeshRenderer>().Where(r =>
+                r.enabled && r.isVisible && !r.forceRenderingOff && GeometryUtility.TestPlanesAABB(planes, r.bounds)).ToArray();
+            if (meshes.Length == 0) throw new InvalidOperationException($"{frame}: town hall culled.");
+            var bounds = meshes[0].bounds;
+            foreach (var mesh in meshes) bounds.Encapsulate(mesh.bounds);
+            var offset = bounds.center - CombatView.HallCenter(layout);
+            if (Mathf.Abs(offset.x) > .25f || Mathf.Abs(offset.z) > .25f)
+                throw new InvalidOperationException($"{frame}: town hall offset {offset}.");
         }
 
         public bool TutorialVerified { get; private set; }
@@ -160,7 +182,7 @@ namespace DaoTriThuc.Presentation.App
             var siege = start with { Buildings = start.Buildings.Append(
                 new IslandBuilding("siege-watch", "watchtower", 1, new[] { 20, 6 }, 0, false)).ToArray() };
             runner = new CombatRunner(BattleReplay.Restore(siege, state with { Waves = new[] { empty } }, config, rules));
-            view = new CombatView(Stage, runner, siege.Buildings);
+            view = CreateBattleView(siege.Buildings);
             ApplyAudio();
             var sim = runner.State;
             var landing = timeline.Landings[0];
@@ -602,6 +624,11 @@ namespace DaoTriThuc.Presentation.App
                 || (interrupt && !Recovered)) throw new InvalidOperationException("Flow validation failed");
             if (capturePath != null)
             {
+                // Move the real storehouse into guard range before the contest snapshot.
+                var storage = home.Buildings.Single(b => b.Type == "storage");
+                var move = new IslandPlacement(rules, Snapshot(), home.Balance.Value, storage.Type, storage.Id);
+                move.Preview(new GridCell(19, 6), 0);
+                SendIsland(move.Drop() ?? throw new InvalidOperationException("Cannot move contest storehouse."));
                 Run(Contest);
                 Expect("SCR-CONTEST");
                 yield return Frame("Contest");
@@ -612,6 +639,44 @@ namespace DaoTriThuc.Presentation.App
                 if (Need<Label>(page, "lbl-contest-state").text != "Đang mở")
                     throw new InvalidOperationException("Contest did not open.");
                 yield return Frame("ContestOpen");
+                PressAction("btn-start-attempt");
+                Expect("SCR-MISSION-PREVIEW");
+                yield return Frame("ContestPreview");
+                BeginMission();
+                for (int i = 0; i < 6 && state.PendingQuestion is PendingQuestion question; i++)
+                {
+                    if (question.Kind == "shortAnswer") Submit(new Answer(Text: answers[state.Results.Count]));
+                    else
+                    {
+                        PressAction("btn-answer-a");
+                        PressAction("btn-submit-answer");
+                    }
+                    Recover();
+                }
+                FastForward = false;
+                Launch();
+                if (start.Mode != AttemptModes.Contest || runner == null ||
+                    !runner.State.Layout.Structures.Any(s => home.Buildings.Any(b => b.Id == s.Id)))
+                    throw new InvalidOperationException("Contest did not load the student's island.");
+                yield return new WaitUntil(() => Tick >= 30);
+                paused = true;
+                var battle = runner.State;
+                var store = battle.Structures.Single(s => s.Placement.Id == storage.Id);
+                int before = store.Hp;
+                yield return Frame("ContestOverview");
+                rig.SetView(CombatView.HallCenter(battle.Layout), 24, 30);
+                yield return Frame("ContestBattle");
+                while (!battle.IsFinished && store.Hp == before)
+                {
+                    runner.Advance(config.TickMs / 1000d, view.AfterTick);
+                    if (Tick % 60 == 0) yield return null;
+                }
+                if (store.Hp >= before) throw new InvalidOperationException("Missing contest storehouse hit.");
+                Health(battle.TownHallHp);
+                Progress();
+                rig.SetView(CombatView.Point(store.Position), 22, 55);
+                yield return Frame("ContestSiege");
+                paused = false;
                 mock.CloseContest();
                 Run(Contest);
                 Expect("SCR-CONTEST");
@@ -621,7 +686,6 @@ namespace DaoTriThuc.Presentation.App
                 GoHome();
                 Expect("SCR-ISLAND");
                 // Use earned materials and a confirmed upgrade to show a non-zero score.
-                var storage = home.Buildings.Single(b => b.Type == "storage");
                 SendIsland(new("upgrade", BuildingId: storage.Id), Region);
                 Expect("SCR-REGION");
                 if (home.BuildScore <= 0) throw new InvalidOperationException("Upgrade did not change score");

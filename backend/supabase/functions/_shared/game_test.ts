@@ -44,6 +44,8 @@ Deno.test("contest win with no deployment is flagged, mandatory miss blocks lear
   const { call, answer } = client(c);
   const a = await call("attempt-start");
   equal(a.mode, "contest");
+  equal(a.buildings, start.buildings);
+  const barracks = a.buildings.find((b: Building) => b.type === "barracks");
   await answer(false);
   equal((await answer(false)).requirementOutcome, "not_met");
   for (const wave of [1, 2, 3]) {
@@ -52,7 +54,7 @@ Deno.test("contest win with no deployment is flagged, mandatory miss blocks lear
     const result = await call("wave-checkpoint", {
       wave,
       townHallHpAfter: 45,
-      lowestStructureHp: c.game!.battle.hp,
+      lowestStructureHp: { ...c.game!.battle.hp, [barracks.id]: 0 },
       enemyKillsByType: { normal: 0, fast: 0, tank: 0, breaker: 0, flyer: 0 },
       robotsAliveBySquad: {},
       ticks: 1200,
@@ -339,7 +341,7 @@ function rejects(code: string, fn: () => unknown) {
   throw Error("Expected " + code);
 }
 Deno.test("deployment checks squad limit, reused IDs, towers, funds and rally points", () => {
-  const battle = snapshot(start.buildings, false);
+  const battle = snapshot(start.buildings);
   function batch(items: object[], money = 50) {
     const funds = new Funds(money, 2);
     funds.enter("Deploying");
@@ -374,7 +376,7 @@ Deno.test("deployment checks squad limit, reused IDs, towers, funds and rally po
   equal(batch([{ ...squad, squadId: 3 }])[0].cost, 4);
 });
 Deno.test("checkpoint checks all maps, previous HP, hash and tick count", () => {
-  const b = snapshot(start.buildings, false);
+  const b = snapshot(start.buildings);
   b.robots = { "1": 4 };
   checkpoint(b, report, 60);
   for (
@@ -399,7 +401,13 @@ Deno.test("checkpoint checks all maps, previous HP, hash and tick count", () => 
 Deno.test("contest, makeup, practice rotation, locked and abandoned snapshots", () => {
   const c = context();
   c.kind = "contest";
-  c.buildings = [];
+  const [hall, barracks, storage] = start.buildings;
+  c.buildings = [
+    { ...hall, status: "damaged" },
+    { ...barracks, status: "ruined" },
+    { ...storage, type: "workshop", level: 2, cell: [12, 3] },
+    { ...storage, id: uuid(), stored: true },
+  ];
   const r = { practice: false } as Input;
   const begin = () => transition("attempt-start", r, c).game;
   c.contestState = "scheduled";
@@ -407,7 +415,13 @@ Deno.test("contest, makeup, practice rotation, locked and abandoned snapshots", 
   c.contestState = "open";
   const contest = begin();
   equal(contest.mode, "contest");
-  equal(contest.battle.workshopPct, 0);
+  equal(contest.battle.buildings, c.buildings.slice(0, 3));
+  equal(contest.battle.workshopPct, 30);
+  equal(contest.battle.baseHp, Math.floor(bundle.combat.baseHp / 2));
+  equal(contest.battle.structures[0].ruinedAtAttemptStart, true);
+  equal(contest.battle.structures[1].column, 12);
+  c.buildings[2].status = "ruined";
+  equal(begin().battle.workshopPct, 0);
   c.contestState = "finalized";
   c.played = true;
   rejects("CONTEST_ALREADY_PLAYED", begin);

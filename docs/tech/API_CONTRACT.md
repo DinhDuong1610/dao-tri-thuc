@@ -115,8 +115,8 @@ Làm rõ T-306. `scored` cho biết học sinh đã bắt đầu lượt tính �
 T-210 thay giao thức trận v1 theo D-29. Phiên bản cấu hình trận lấy từ `combat.json` (schema 2, hiện là `1.1.0`). Ví dụ phiên bản trong §3 chỉ minh họa. Lệnh cũ `place/upgrade`, mảng `units` và phép tính `leaked × baseDamage` hết hiệu lực. Client cần dùng đúng cấu hình trước khi phát lại. Các file [mẫu API](../../content/examples/api/) chứa payload đầy đủ, đoạn dưới rút gọn danh sách.
 
 - Đầu lượt chụp seed uint32, bố cục và HP thực tế, phần trăm Xưởng, trạng thái hư và cấu hình. Đổi đảo sau đó chỉ ảnh hưởng lượt mới. Khi resume, trường ngoài cùng giữ giá trị đầu lượt, `state` chứa số dư và HP mới nhất.
-- Nhiệm vụ, luyện tập và lượt bù dùng `buildings` đang đặt theo §6, gồm Nhà chính. Lấy footprint sau xoay theo island.json, dùng viền chuẩn như `IslandRules.ToBattle`. Nhà chính dùng ô chiến đấu trong layout và `baseHp` riêng. HP đầu lượt bằng 100/50/25% theo trạng thái, chia xuống tối thiểu 1. `workshopLevel` là cấp có hiệu lực, `workshopPct` đã tính bonus. Xưởng đổ nát cho 0.
-- Contest dùng nguyên `standard` với Nhà chính đầy, Xưởng 0%. Danh sách kèm theo là công trình mẫu ngoài tường, cổng và Nhà chính, ID lấy từ config. Không làm hư đảo thật. Điểm HP theo T-209 tạm tính `floor(hp × 10 / config.baseHp)`. Hệ số hiển thị chỉ áp dụng khi vẽ UI.
+- Nhiệm vụ, luyện tập, contest và lượt bù dùng `buildings` đang đặt theo §6, gồm Nhà chính. Lấy footprint sau xoay theo island.json, dùng viền chuẩn như `IslandRules.ToBattle`. Nhà chính dùng ô chiến đấu trong layout và `baseHp` riêng. HP đầu lượt bằng 100/50/25% theo trạng thái, chia xuống tối thiểu 1. `workshopLevel` là cấp có hiệu lực, `workshopPct` đã tính bonus. Xưởng đổ nát cho 0.
+- Contest tính điểm giữ nguyên trạng thái và phí sửa trên đảo (D-34). `layoutId` chỉ định lưới và viền chiến trường. Dùng `buildings` của lượt để dựng lại đảo, kể cả khi `layoutId` là `standard`. Điểm HP theo T-209 tạm tính `floor(hp × 10 / config.baseHp)`. Hệ số hiển thị chỉ áp dụng khi vẽ UI.
 
 Khi contest còn `scheduled`, `closesAt` trong nhiệm vụ và snapshot khu vực là null cho đến khi mở.
 

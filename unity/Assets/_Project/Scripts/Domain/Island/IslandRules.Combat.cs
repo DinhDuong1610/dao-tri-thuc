@@ -13,13 +13,8 @@ namespace DaoTriThuc.Domain.Island
             Array.AsReadOnly(state.Buildings.Where(item => !item.Stored)
                 .Select(item => Footprint(item).WithRepairStatus(_combat, item.Status)).ToArray());
 
-        public IslandBattle ToBattle(IslandState state, bool contest = false)
+        public IslandBattle ToBattle(IslandState state)
         {
-            if (contest)
-            {
-                return new IslandBattle(_combat.StandardLayout, new CombatAttemptOptions(IsContest: true));
-            }
-
             var structures = ToStructures(state);
             var hall = structures.Single(item => item.Type == "town_hall");
             var layout = _combat.StandardLayout.WithIslandStructures(structures.Where(item => item != hall));

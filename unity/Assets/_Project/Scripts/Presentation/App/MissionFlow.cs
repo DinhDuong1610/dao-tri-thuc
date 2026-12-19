@@ -119,10 +119,31 @@ namespace DaoTriThuc.Presentation.App
                     foreach (var dock in Stage.Landings)
                         bounds.Encapsulate(dock.transform.position - dock.transform.forward * 5);
                     ConfigureCamera(bounds, 0);
-                    view = new CombatView(Stage, runner, start.Buildings);
+                    view = CreateBattleView(start.Buildings);
                     ApplyAudio();
                 }
             }
+        }
+
+        // CombatView owns a scene root per wave. A disposed wave can still exist until end of frame.
+        IEnumerable<Transform> BattleHalls() => Stage.gameObject.scene.GetRootGameObjects()
+            .Where(root => root.name == "Wave")
+            .SelectMany(root => root.transform.Cast<Transform>())
+            .Where(child => child.name.StartsWith("PF_Bld_TownHall_L", StringComparison.Ordinal));
+
+        CombatView CreateBattleView(IReadOnlyList<IslandBuilding> buildings)
+        {
+            var battle = new CombatView(Stage, runner, buildings);
+            // Keep the cheapest mesh at full-island zoom, even on Low. Only change live instances.
+            foreach (var hall in BattleHalls())
+            foreach (var group in hall.GetComponentsInChildren<LODGroup>())
+            {
+                var levels = group.GetLODs();
+                if (levels.Length == 0 || levels[^1].screenRelativeTransitionHeight == 0) continue;
+                levels[^1].screenRelativeTransitionHeight = 0;
+                group.SetLODs(levels);
+            }
+            return battle;
         }
 
         string HallHealth(int hp) =>

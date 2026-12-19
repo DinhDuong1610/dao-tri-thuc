@@ -172,6 +172,11 @@ namespace DaoTriThuc.Tests.Mock
             Assert.That(replay, Is.EqualTo(result));
             Assert.That(result.Island.LayoutVersion, Is.EqualTo(island.LayoutVersion + 1));
             Assert.That(result.Balance, Is.EqualTo(island.Balance - 10));
+            var contest = (await backend.GetMissionsAsync(new GetMissionsRequest(), _ct)).Items.Single(x => x.Contest != null);
+            var start = await backend.StartAttemptAsync(new StartAttemptRequest(contest.AssignmentId, false, "contest"), _ct);
+            Assert.That(start.Mode, Is.EqualTo(AttemptModes.Contest));
+            Assert.That(start.WorkshopPct, Is.EqualTo(15));
+            Assert.That(start.Buildings, Is.EqualTo(result.Island.Buildings));
             var error = Assert.ThrowsAsync<BackendException>(async () => await backend.IslandCommandAsync(
                 build with { Command = build.Command with { Cell = new[] { 4, 2 } } }, _ct));
             Assert.That(error!.Code, Is.EqualTo(BackendErrorCodes.IdempotencyMismatch));
@@ -206,7 +211,7 @@ namespace DaoTriThuc.Tests.Mock
             Assert.That(region.Islands.Count, Is.EqualTo(6));
             Assert.That(island.IslandId, Is.EqualTo(login.Student.IslandId));
 
-            var mission = (await backend.GetMissionsAsync(new GetMissionsRequest(), _ct)).Items.Single();
+            var mission = (await backend.GetMissionsAsync(new GetMissionsRequest(), _ct)).Items.Single(x => x.Kind == AssignmentKinds.Mission);
             var request = new StartAttemptRequest(mission.AssignmentId, false, "attempt");
             var attempt = await backend.StartAttemptAsync(request, _ct);
             var resumed = await backend.StartAttemptAsync(request with { IdempotencyKey = "resume" }, _ct);

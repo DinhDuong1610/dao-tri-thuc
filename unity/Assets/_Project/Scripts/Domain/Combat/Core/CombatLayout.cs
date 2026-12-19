@@ -29,7 +29,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         public IReadOnlyList<RallyPoint> RallyPoints { get; }
         public IReadOnlyList<StructurePlacement> Structures { get; }
 
-        /// <summary>Replaces contest buildings with an island snapshot. Island footprints take priority at the perimeter.</summary>
+        /// <summary>Replaces preset buildings with an island snapshot. Island footprints take priority at the perimeter.</summary>
         public CombatLayout WithIslandStructures(IEnumerable<StructurePlacement> structures)
         {
             if (structures is null)

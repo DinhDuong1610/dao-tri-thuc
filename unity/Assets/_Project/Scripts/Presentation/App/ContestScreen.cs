@@ -28,6 +28,8 @@ namespace DaoTriThuc.Presentation.App
             Refresh();
         }
 
+        const string ContestIslandHint = "Trận contest diễn ra trên đảo của em — không bị hư công trình";
+
         Task Contest() => LoadContest(null);
 
         async Task RefreshClosedContest()
@@ -69,6 +71,12 @@ namespace DaoTriThuc.Presentation.App
             page.Q(className: "scr-contest__timer-box").style.display =
                 closesAt == null ? DisplayStyle.None : DisplayStyle.Flex;
             Set(page, "lbl-my-score", model.Detail);
+            if (contest != null && !contest.MakeupAvailable)
+            {
+                var hint = new Label(ContestIslandHint) { style = { whiteSpace = WhiteSpace.Normal } };
+                hint.AddToClassList("t-caption");
+                Need<Label>(page, "lbl-my-score").parent.Add(hint);
+            }
             Bind(page, "btn-back", () => Run(Island));
             var play = Bind(page, "btn-start-attempt", () => Preview(item));
             string reason = board?.State switch

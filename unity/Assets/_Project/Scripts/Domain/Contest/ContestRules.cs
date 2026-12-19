@@ -25,10 +25,7 @@ namespace DaoTriThuc.Domain.Contest
             MinMinutes = duration.Get("min").Int(1);
             MaxMinutes = duration.Get("max").Int(MinMinutes);
             DefaultMinutes = duration.Get("default").Int(MinMinutes, MaxMinutes);
-            CombatJsonValue normalized = root.Get("normalized");
-            if (normalized.Get("workshopLevel").Int() != 0 ||
-                normalized.Get("layoutId").String() != combat.StandardLayout.Id ||
-                !root.Get("autoFinalizeOnClose").Bool() || !root.Get("topRequiresPositiveScore").Bool() ||
+            if (!root.Get("autoFinalizeOnClose").Bool() || !root.Get("topRequiresPositiveScore").Bool() ||
                 root.Get("rankingMethod").String() != "standardCompetition" ||
                 !root.Get("badgeTiers").Array(x => x.String()).SequenceEqual(new[] { "gold", "silver", "bronze" }))
             {
@@ -45,7 +42,6 @@ namespace DaoTriThuc.Domain.Contest
         public int DefaultMinutes { get; }
         public int BaseHp { get; }
         public int WaveCount { get; }
-        public CombatAttemptOptions CombatOptions => new CombatAttemptOptions(IsContest: true, StartingTownHallHp: BaseHp);
 
         public int Score(int firstTry, int afterRetry, int townHallHp, bool won)
         {
