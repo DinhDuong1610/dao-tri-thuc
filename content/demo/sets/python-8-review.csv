@@ -1,0 +1,99 @@
+﻿ma_yeu_cau,ten_yeu_cau,dot,thu_tu,ma_cau,vai_tro,dang_cau,de_bai,ma_python,lua_chon_a,lua_chon_b,lua_chon_c,lua_chon_d,dap_an,hien_thi_dap_an,loi_giai,bo_qua_hoa_thuong,gop_khoang_trang
+r01-types,Biến và kiểu dữ liệu,1,1,q01,gốc,ngắn,Đoạn mã sau in ra gì?,"x = '8'
+print(x + '2')",,,,,82,82,Hai toán hạng đều là chuỗi nên dấu + nối chúng lại.,,
+,,,,q01v1,biến thể,chọn,Đoạn mã sau in ra gì?,"so = '12'
+print(int(so) + 3)",123,15,12,,b,,int chuyển chuỗi thành số nguyên trước khi cộng.,,
+,,,,q01v2,biến thể,đúng sai,Đoạn mã sau in ra 4. Đúng hay sai?,"x = 4
+x = x + 1
+print(x)",,,,,Sai,,Vế phải dùng giá trị cũ rồi gán 5 cho x.,,
+,,,,q01v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"a = 7
+b = a
+a = 2
+print(b)",,,,,7,7,Gán lại a không làm thay đổi số đã gán cho b.,,
+r02-math,Phép toán với số,1,2,q02,gốc,chọn,Đoạn mã sau in ra gì?,print(29 % 6),4,4.8,5,,c,,29 bằng 4 lần 6 cộng 5. Dấu % lấy phần dư.,,
+,,,,q02v1,biến thể,ngắn,Đoạn mã sau in ra gì?,print(29 // 6),,,,,4,4,Chia 29 đồ vật thành các nhóm 6 được 4 nhóm đầy đủ.,,
+,,,,q02v2,biến thể,đúng sai,Đoạn mã sau in ra 14. Đúng hay sai?,print(2 + 3 * 4),,,,,Đúng,,Phép nhân thực hiện trước nên kết quả là 2 + 12.,,
+,,,,q02v3,biến thể,ngắn,Đoạn mã sau in ra gì?,print((2 + 3) ** 2),,,,,25,25,Tính trong ngoặc được 5 rồi bình phương 5.,,
+r03-strings,Chỉ số và lát cắt chuỗi,1,3,q03,gốc,đúng sai,Đoạn mã sau in ra 2. Đúng hay sai?,print(len('8 A')),,,,,Sai,,Khoảng trắng cũng là một ký tự nên độ dài là 3.,,
+,,,,q03v1,biến thể,chọn,Đoạn mã sau in ra gì?,"s = 'bien'
+print(s[-1])",n,b,e,,a,,Chỉ số -1 trỏ tới ký tự cuối chuỗi.,,
+,,,,q03v2,biến thể,ngắn,Đoạn mã sau in ra gì?,"s = 'Python'
+print(s[1])",,,,,y,y,"Chỉ số 0 là P, chỉ số 1 là y.",,
+,,,,q03v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"s = 'Python'
+print(s[1:4])",,,,,yth,yth,"Lát cắt lấy các ký tự ở chỉ số 1, 2 và 3.",,
+r04-branch,Rẽ nhánh với if và else,2,4,q04,gốc,ngắn,Đoạn mã sau in ra gì?,"diem = 5
+if diem >= 5:
+    print('Đạt')
+else:
+    print('Chưa đạt')",,,,,Đạt,Đạt,Dấu >= bao gồm cả trường hợp bằng 5.,,
+,,,,q04v1,biến thể,chọn,Đoạn mã sau in ra gì?,"n = 13
+if n % 2 == 0:
+    print('Chẵn')
+else:
+    print('Lẻ')",Chẵn,Lẻ,13,,b,,13 chia 2 dư 1 nên chương trình chạy nhánh else.,,
+,,,,q04v2,biến thể,đúng sai,Đoạn mã sau in ra 1. Đúng hay sai?,"x = 8
+if 5 < x < 10:
+    print(1)
+else:
+    print(0)",,,,,Đúng,,8 vừa lớn hơn 5 vừa nhỏ hơn 10.,,
+,,,,q04v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"a = 3
+b = 6
+if a > b:
+    b = a
+print(b)",,,,,6,6,Điều kiện sai nên b giữ nguyên giá trị.,,
+r05-range,Vòng lặp for và range,2,5,q05,gốc,chọn,Đoạn mã sau in ra gì?,"dem = 0
+for i in range(2, 9, 2):
+    dem += 1
+print(dem)",3,5,4,,c,,"Các giá trị 2, 4, 6 và 8 tạo ra bốn lượt lặp.",,
+,,,,q05v1,biến thể,ngắn,Đoạn mã sau in ra gì?,"s = 0
+for i in range(1, 5):
+    s += i
+print(s)",,,,,10,10,Cận cuối 5 bị loại nên tổng là 1 + 2 + 3 + 4.,,
+,,,,q05v2,biến thể,đúng sai,Đoạn mã sau in ra 3. Đúng hay sai?,"for i in range(3):
+    x = i
+print(x)",,,,,Sai,,range(3) kết thúc ở 2 nên x nhận giá trị cuối là 2.,,
+,,,,q05v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"s = 0
+for i in range(5, 0, -2):
+    s += i
+print(s)",,,,,9,9,"Bước -2 tạo dãy giảm gồm 5, 3 và 1.",,
+r06-while,Điều kiện dừng của while,2,6,q06,gốc,ngắn,Đoạn mã sau in ra gì?,"n = 1
+while n < 10:
+    n *= 2
+print(n)",,,,,16,16,"n lần lượt tăng thành 2, 4, 8 rồi 16 mới đủ để dừng.",,
+,,,,q06v1,biến thể,chọn,Đoạn mã sau in ra gì?,"x = 7
+while x >= 3:
+    x -= 2
+print(x)",1,3,5,,a,,"Khi x bằng 3, điều kiện vẫn đúng nên x giảm tiếp còn 1.",,
+,,,,q06v2,biến thể,đúng sai,Đoạn mã sau in ra 0. Đúng hay sai?,"x = 0
+while x > 0:
+    x += 1
+print(x)",,,,,Đúng,,Điều kiện sai ngay từ đầu nên thân vòng lặp không chạy.,,
+,,,,q06v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"n = 20
+dem = 0
+while n > 1:
+    n //= 2
+    dem += 1
+print(dem)",,,,,4,4,"Sau bốn lần chia lấy phần nguyên, n lần lượt là 10, 5, 2 và 1.",,
+r07-list,Đọc và cập nhật danh sách,3,7,q07,gốc,đúng sai,Đoạn mã sau in ra 6. Đúng hay sai?,"a = [2, 4, 6]
+a.pop()
+print(a[-1])",,,,,Sai,,pop() bỏ phần tử cuối là 6 nên phần tử cuối mới là 4.,,
+,,,,q07v1,biến thể,chọn,Đoạn mã sau in ra gì?,"a = [4, 6]
+a.append(8)
+print(len(a))",2,3,8,,b,,append thêm một phần tử vào cuối danh sách có hai phần tử.,,
+,,,,q07v2,biến thể,ngắn,Đoạn mã sau in ra gì?,"a = [3, 5, 7]
+a[1] = 9
+print(sum(a))",,,,,19,19,Phần tử thứ hai đổi thành 9 nên tổng là 3 + 9 + 7.,,
+,,,,q07v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"a = [2, 5, 8, 3]
+print(max(a[1:3]))",,,,,8,8,Lát cắt chứa 5 và 8. Số lớn hơn là 8.,,
+r08-functions,Tham số và giá trị trả về của hàm,3,8,q08,gốc,chọn,Đoạn mã sau in ra gì?,"def hieu(a, b):
+    return a - b
+print(hieu(3, 8))",5,11,-5,,c,,Tham số a nhận 3 và b nhận 8 nên hiệu âm.,,
+,,,,q08v1,biến thể,ngắn,Đoạn mã sau in ra gì?,"def gap_doi(x):
+    return x * 2
+print(gap_doi(6))",,,,,12,12,Hàm nhận x bằng 6 và trả về 6 nhân 2.,,
+,,,,q08v2,biến thể,đúng sai,Đoạn mã sau in ra 4. Đúng hay sai?,"def tang(x):
+    return x + 1
+print(tang(tang(2)))",,,,,Đúng,,"Lời gọi bên trong trả về 3, lời gọi bên ngoài trả về 4.",,
+,,,,q08v3,biến thể,ngắn,Đoạn mã sau in ra gì?,"def tinh(x, k=3):
+    return x * k
+print(tinh(4, 2))",,,,,8,8,Đối số 2 thay cho giá trị mặc định của k.,,
