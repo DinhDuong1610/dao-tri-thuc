@@ -165,23 +165,23 @@ namespace DaoTriThuc.Tests.Contest
         }
 
         [Test]
-        public void ScoredAttemptUsesStandardCombat()
+        public void StartingHealthLimitsTheFirstCheckpoint()
         {
             _session.Schedule();
             _session.Open();
-            var options = _session.Start("s", "An", "a");
-            var layout = _combat.StandardLayout.WithIslandStructures(Array.Empty<StructurePlacement>());
-            var state = new CombatState(_combat, layout, 1, Array.Empty<DeployCommand>(), 1, options);
-            Assert.That(state.Layout, Is.SameAs(_combat.StandardLayout));
-            Assert.That(state.TownHallHp, Is.EqualTo(_combat.BaseHp));
-            Assert.That(state.WorkshopPct, Is.Zero);
+            Assert.Throws<ArgumentOutOfRangeException>(() => _session.Start("s", "An", "a", 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _session.Start("s", "An", "a", _combat.BaseHp + 1));
+            _session.Start("s", "An", "a", 30);
+            Assert.That(_session.Result("a").Score, Is.EqualTo(5));
+            Assert.Throws<ArgumentException>(() => _session.ConfirmWave("a", 1, 31));
+            _session.ConfirmWave("a", 1, 12);
+            Assert.That(_session.Result("a").Score, Is.EqualTo(2));
         }
 
         [Test]
         public void OnlyConfirmedProgressBeforeDeadlineCounts()
         {
             Start();
-            Assert.That(_rules.CombatOptions, Is.EqualTo(new CombatAttemptOptions(IsContest: true, StartingTownHallHp: 60)));
             Assert.Throws<InvalidOperationException>(() => _session.Start("s", "", "b"));
             Assert.Throws<InvalidOperationException>(() => _session.Start("t", "", "a"));
             Assert.Throws<ArgumentException>(() => _session.ConfirmRequirement("a", "unknown", RequirementState.FirstTry));

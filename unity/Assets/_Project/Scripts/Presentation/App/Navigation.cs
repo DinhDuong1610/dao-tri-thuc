@@ -545,7 +545,8 @@ namespace DaoTriThuc.Presentation.App
             Set(page, "lbl-mission-title", mission.Title);
             string progress = MissionProgress(mission);
             string deadline = Deadline(mission.DueAt ?? mission.Contest?.ClosesAt);
-            Set(page, "lbl-goal", progress.Length > 0 ? progress : "Ôn Python và bảo vệ Nhà chính");
+            Set(page, "lbl-goal", mission.Contest is { MakeupAvailable: false } ? ContestIslandHint :
+                progress.Length > 0 ? progress : "Ôn Python và bảo vệ Nhà chính");
             Set(page, "lbl-waves", $"{config.Waves.Count} đợt" + (deadline.Length > 0 ? " · " + deadline : ""));
             bool practice = mission.Contest == null ? mission.PracticeAvailable :
                 !mission.Contest.MakeupAvailable && mission.LearningRewardClaimed;

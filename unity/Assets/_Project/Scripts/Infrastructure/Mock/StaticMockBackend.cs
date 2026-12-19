@@ -18,7 +18,8 @@ namespace DaoTriThuc.Infrastructure.Mock
         private readonly Dictionary<string, MockAttempt> _attempts = new Dictionary<string, MockAttempt>();
         private readonly List<WalletEntry> _ledger = new List<WalletEntry>();
         private readonly GetIslandResponse[] _islands;
-        private MockAttempt? _activeAttempt;
+        private MockAttempt? Active(string assignment) =>
+            _attempts.Values.SingleOrDefault(a => a.Assignment == assignment && !a.Completed);
         private int _balance = _startingBalance;
 
         public StaticMockBackend() : this(new XorShift32Random(211))
@@ -62,8 +63,11 @@ namespace DaoTriThuc.Infrastructure.Mock
         public Task<GetMissionsResponse> GetMissionsAsync(GetMissionsRequest request, CancellationToken ct) =>
             Call(() => new GetMissionsResponse(Array.AsReadOnly(new[]
             {
-                new MissionItem(Id(22), AssignmentKinds.Mission, _missionTitle, null, false, false, _activeAttempt?.Id,
-                    true, 3, null)
+                new MissionItem(Id(22), AssignmentKinds.Mission, _missionTitle, null, false, false, Active(Id(22))?.Id,
+                    true, 3, null),
+                new MissionItem(Id(23), AssignmentKinds.Contest, _missionTitle, null, false, false, Active(Id(23))?.Id,
+                    false, 0, new MissionContest(Id(24), ContestStates.Open, "2026-11-28T08:30:00Z",
+                        _attempts.Values.Any(a => a.Assignment == Id(23)), false))
             })), ct);
 
         public Task<GetWalletResponse> GetWalletAsync(GetWalletRequest request, CancellationToken ct) =>

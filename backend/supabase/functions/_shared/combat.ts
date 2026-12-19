@@ -32,26 +32,12 @@ export type Building = Structure & {
   repairCost: number;
   stored: boolean;
 };
-export function snapshot(real: Building[], contest: boolean) {
-  const buildings: Building[] = contest
-    ? layout.structures.filter((s) => s.type !== "gate" && s.type !== "wall")
-      .map(({ id, type, level, cell }) => ({
-        id,
-        type,
-        level,
-        cell,
-        rotation: 0,
-        stored: false,
-        status: "intact",
-        repairCost: 0,
-      }))
-    : real.filter((b) => !b.stored);
+export function snapshot(real: Building[]) {
+  const buildings = real.filter((b) => !b.stored);
   const occupied = new Set<string>();
   const placements = buildings.map((b) => {
     const [column, row] = b.cell;
-    const footprint = contest
-      ? layout.structures.find((s) => s.id === b.id)!.footprint
-      : island.catalog.find((s) => s.type === b.type)!.footprint;
+    const footprint = island.catalog.find((s) => s.type === b.type)!.footprint;
     const [width, height] = b.rotation % 2
       ? [...footprint].reverse()
       : footprint;
@@ -96,17 +82,14 @@ export function snapshot(real: Building[], contest: boolean) {
   for (const s of layout.structures) {
     if (s.type === "gate" && !occupied.has(s.cell.join())) hp[s.id] = maxHp(s);
   }
-  const workshopLevel = contest
-    ? 0
-    : buildings.find((b) => b.type === "workshop" && b.status !== "ruined")
+  const workshopLevel =
+    buildings.find((b) => b.type === "workshop" && b.status !== "ruined")
       ?.level ?? 0;
   const workshopPct = workshopLevel *
     island.catalog.find((s) => s.type === "workshop")!.effect!
       .damagePctPerLevel;
-  const baseHp = contest
-    ? combat.baseHp
-    : placements.find((p) => p.type === "town_hall")?.startingHp ??
-      fail("CONFIG_MISMATCH");
+  const baseHp = placements.find((p) => p.type === "town_hall")?.startingHp ??
+    fail("CONFIG_MISMATCH");
   return {
     buildings,
     structures,

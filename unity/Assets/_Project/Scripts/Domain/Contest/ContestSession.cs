@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using DaoTriThuc.Domain.Combat.Core;
 using DaoTriThuc.Domain.Common;
 using DaoTriThuc.Domain.Content;
 using DaoTriThuc.Domain.Economy;
@@ -124,9 +123,15 @@ namespace DaoTriThuc.Domain.Contest
             Phase = ContestPhase.Finalized;
         }
 
-        public CombatAttemptOptions Start(string studentId, string name, string attemptId)
+        public void Start(string studentId, string name, string attemptId, int? startingTownHallHp = null)
         {
             RequireOpen();
+            int hp = startingTownHallHp ?? _rules.BaseHp;
+            if (hp <= 0 || hp > _rules.BaseHp)
+            {
+                throw new ArgumentOutOfRangeException(nameof(startingTownHallHp));
+            }
+
             if (string.IsNullOrWhiteSpace(studentId) || string.IsNullOrWhiteSpace(attemptId) ||
                 _attempts.ContainsKey(attemptId) || !_started.Add(studentId))
             {
@@ -134,8 +139,7 @@ namespace DaoTriThuc.Domain.Contest
             }
 
             _attemptIds.Add(attemptId);
-            _attempts.Add(attemptId, new Entry(studentId, name, _rules.BaseHp));
-            return _rules.CombatOptions;
+            _attempts.Add(attemptId, new Entry(studentId, name, hp));
         }
 
         public void ConfirmRequirement(string attemptId, string requirementId, RequirementState outcome)

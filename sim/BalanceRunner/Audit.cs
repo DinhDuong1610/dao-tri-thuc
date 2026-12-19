@@ -16,7 +16,6 @@ namespace DaoTriThuc.BalanceRunner
             uint seed = log.GetProperty("seed").GetUInt32();
             var snapshot = log.GetProperty("snapshot");
             var config = CombatConfig.Parse(snapshot.GetProperty("config").GetRawText());
-            bool contest = snapshot.GetProperty("isContest").GetBoolean();
             int workshop = Int(snapshot, "workshopPct");
             int hp = Int(snapshot, "startingTownHallHp");
             var layout = config.StandardLayout;
@@ -38,7 +37,7 @@ namespace DaoTriThuc.BalanceRunner
                 var commands = wave.GetProperty("commands").EnumerateArray().Select(c => Command(c, index)).ToArray();
                 int grant = Int(wave, "reinforcement");
                 state = state == null
-                    ? new CombatState(config, layout, seed, commands, index, new CombatAttemptOptions(grant, workshop, contest, hp))
+                    ? new CombatState(config, layout, seed, commands, index, new CombatAttemptOptions(grant, workshop, hp))
                     : state.StartNextWave(commands, grant);
                 Matrix.Finish(state);
                 var result = state.GetResult();

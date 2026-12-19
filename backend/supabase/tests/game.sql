@@ -131,5 +131,45 @@ update students set locked_until=now()-interval '1 second' where username='one';
 update app.login_limits set locked_until=now()-interval '1 second';
 select ok(game_login('one',(game_login('one')->>'lease')::uuid,true)?'serverTime','login succeeds after expiry');
 select is((select failed_logins from students where username='one'),0,'successful login clears failures');
+insert into assignments(id,class_id,set_version_id,kind,title,created_by)
+    values(pg_temp.uid('competition'),pg_temp.uid('class'),pg_temp.uid('version'),'contest','Contest',pg_temp.uid('teacher'));
+insert into contests(assignment_id,state,duration_minutes,opened_at,closes_at)
+    values(pg_temp.uid('competition'),'open',15,now(),now()+interval '15 minutes');
+insert into buildings(id,island_id,type,level,cell_x,cell_y,invested,status,repair_cost) values
+    (pg_temp.uid('hall'),pg_temp.uid('island'),'town_hall',1,21,6,0,'damaged',5),
+    (pg_temp.uid('shop'),pg_temp.uid('island'),'workshop',2,12,3,90,'intact',0);
+
+create function pg_temp.contest_island() returns setof text language plpgsql as $$
+declare
+    u uuid:=pg_temp.uid('one');
+    aid uuid:=pg_temp.uid('scored');
+    req jsonb:=jsonb_build_object('assignmentId',pg_temp.uid('competition'),'idempotencyKey',gen_random_uuid());
+    prep jsonb:=game_command(u,'attempt-start',req);
+    placed jsonb:=prep#>'{context,buildings}';
+    structures jsonb:=jsonb_build_array(jsonb_build_object('id',pg_temp.uid('shop'),'column',12,'row',3));
+    projection jsonb:=jsonb_build_object('attemptId',aid,'mode','contest','seed',42,'configVersion','1.2.0',
+        'baseHp',30,'battle',jsonb_build_object('buildings',placed,'structures',structures,'workshopLevel',2,'workshopPct',30));
+begin
+    return next ok(placed @> '[{"type":"town_hall","status":"damaged"},{"type":"workshop","level":2,"cell":[12,3]}]',
+        'contest loads placed buildings and damage');
+    perform game_command(u,'attempt-start',req,prep->>'version',jsonb_build_object('game',projection,
+        'config','{"baseHp":60}'::jsonb,'response','{"layoutId":"island","reinforcement":6}'::jsonb));
+    return next ok(exists(select from attempts where id=aid and buildings_snapshot=placed and workshop_level=2
+        and workshop_pct=30 and starting_town_hall_hp=30 and layout_id='island'),'contest persists island snapshot');
+    return next is((select score from app.contest_scores((select id from contests
+        where assignment_id=pg_temp.uid('competition'))) where student_id=u),5::bigint,'HP points use full health');
+    return next is(game_audit(aid)#>'{snapshot,structures}',structures,'contest audit replays island');
+    req:=jsonb_build_object('attemptId',aid,'idempotencyKey',gen_random_uuid());
+    prep:=game_command(u,'attempt-finish',req);
+    projection:=projection||'{"phase":"result","currentWave":1,"funds":{"balance":0},"baseHp":0,"combatOutcome":"lost"}';
+    perform game_command(u,'attempt-finish',req,prep->>'version',jsonb_build_object('game',projection,'passed',false,
+        'response',jsonb_build_object('repair',jsonb_build_array(jsonb_build_object(
+            'buildingId',pg_temp.uid('hall'),'status','ruined','cost',15)))));
+    return next is((select state from attempts where id=aid),'completed','contest finish committed');
+    return next ok(exists(select from buildings where id=pg_temp.uid('hall') and status='damaged' and repair_cost=5),
+        'contest cannot overwrite existing damage or fees');
+end;
+$$;
+select * from pg_temp.contest_island();
 select * from finish();
 rollback;

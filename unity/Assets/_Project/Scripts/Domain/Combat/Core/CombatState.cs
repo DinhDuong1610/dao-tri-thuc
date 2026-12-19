@@ -43,7 +43,7 @@ namespace DaoTriThuc.Domain.Combat.Core
                 throw new ArgumentNullException(nameof(layout));
             }
 
-            Layout = options.IsContest ? config.StandardLayout : layout;
+            Layout = layout;
             WaveConfig wave = config.Waves.SingleOrDefault(item => item.Index == waveIndex)
                 ?? throw new ArgumentOutOfRangeException(nameof(waveIndex));
             if (commands is null)
@@ -53,7 +53,7 @@ namespace DaoTriThuc.Domain.Combat.Core
 
             WaveIndex = waveIndex;
             CommandLog = Array.AsReadOnly(commands.Where(command => command.WaveIndex == waveIndex).ToArray());
-            TownHallHp = previous?.TownHallHp ?? (options.IsContest ? config.BaseHp : options.StartingTownHallHp ?? config.BaseHp);
+            TownHallHp = previous?.TownHallHp ?? options.StartingTownHallHp ?? config.BaseHp;
             if (TownHallHp <= 0 || TownHallHp > config.BaseHp)
             {
                 throw new ArgumentOutOfRangeException(nameof(options), "Initial Town Hall HP must be between 1 and baseHp.");
@@ -137,7 +137,7 @@ namespace DaoTriThuc.Domain.Combat.Core
 
         private int InitialWorkshopBonus(CombatAttemptOptions options)
         {
-            if (options.IsContest || options.WorkshopPct == 0)
+            if (options.WorkshopPct == 0)
             {
                 return 0;
             }

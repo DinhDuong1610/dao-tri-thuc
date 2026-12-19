@@ -28,7 +28,7 @@ namespace DaoTriThuc.Infrastructure.Mock
                 Mode = mode;
                 Seed = server._random.NextUInt();
                 Island = server._island;
-                Battle = server._rules.ToBattle(Island, mode == RewardMode.Contest);
+                Battle = server._rules.ToBattle(Island);
                 Hp = Battle.Options.StartingTownHallHp ?? server._combat.BaseHp;
                 Funds = new ReinforcementLedger(Id, server._combat.Reinforcement);
                 Learning = new LearningAttempt(Id, server._set, server._retryLimit, mode == RewardMode.Practice, server._variants);
@@ -93,18 +93,15 @@ namespace DaoTriThuc.Infrastructure.Mock
                 else throw Error(BackendErrorCodes.AssignmentNotAvailable);
 
                 var a = new Attempt(this, request.AssignmentId, mode);
-                if (mode == RewardMode.Contest) _contest.Start(Student, _names[0], a.Id);
+                if (mode == RewardMode.Contest) _contest.Start(Student, _names[0], a.Id, a.Hp);
                 _attempts.Add(a.Id, a);
                 return Start(a, false);
             }), ct);
 
         private StartAttemptResponse Start(Attempt a, bool resumed)
         {
-            bool contest = a.Mode == RewardMode.Contest;
-            var buildings = contest ? a.Battle.Layout.Structures.Where(x => x.Type is not ("wall" or "gate"))
-                .Select(x => new IslandBuilding(x.Id, x.Type, x.Level, Cell(x.Cell), 0, false)).ToArray()
-                : a.Island.Buildings.Where(x => !x.Stored).Select(ToDto).ToArray();
-            int workshop = contest ? 0 : buildings.SingleOrDefault(x => x.Type == "workshop" && x.Status != "ruined")?.Level ?? 0;
+            var buildings = a.Island.Buildings.Where(x => !x.Stored).Select(ToDto).ToArray();
+            int workshop = buildings.SingleOrDefault(x => x.Type == "workshop" && x.Status != "ruined")?.Level ?? 0;
             return new StartAttemptResponse(a.Id, resumed, a.Mode.ToString().ToLowerInvariant(), a.Seed,
                 _combat.ConfigVersion, a.Battle.Layout.Id, workshop, a.Battle.Options.StartingTownHallHp ?? _combat.BaseHp,
                 _combat.Reinforcement.Initial, _set.WaveCount, _set.PassThreshold, _set.Requirements.Count,

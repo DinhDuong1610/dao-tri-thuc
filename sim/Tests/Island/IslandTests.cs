@@ -154,7 +154,6 @@ namespace DaoTriThuc.Tests.Island
             var restored = Run(stored.Island, new PlaceStored(new Placement("w", new GridCell(12, 3), 3)));
             Assert.That(restored.Cost, Is.Zero);
             Assert.That(_rules.ToBattle(restored.Island).Options.WorkshopPct, Is.EqualTo(30));
-            Assert.That(_rules.ToBattle(restored.Island, true).Options.WorkshopPct, Is.Zero);
             Assert.That(start.Buildings.Count, Is.EqualTo(3));
         }
 

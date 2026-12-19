@@ -228,6 +228,53 @@ namespace DaoTriThuc.Tests.Mock
         }
 
         [Test]
+        public async Task ReplayUsesIslandSnapshotAndSupportsLegacyContestWithoutHall()
+        {
+            _backend.OpenContest();
+            var start = await Start(_contest);
+            await AnswerGroup(start.AttemptId);
+            await _backend.StartWaveAsync(new StartWaveRequest(start.AttemptId, 1, Plan(1), Key()), default);
+            var state = await State(start.AttemptId);
+            var replay = BattleReplay.Restore(start, state, _combat, _rules);
+            Assert.That(replay.Layout, Is.Not.SameAs(_combat.StandardLayout));
+            var hall = start.Buildings.Single(b => b.Type == "town_hall");
+            Assert.That(hall.Cell, Is.EqualTo(new[] { replay.Layout.TownHallCell.Column, replay.Layout.TownHallCell.Row }));
+            Assert.That(replay.Structures.Any(s => s.Placement.Type == "town_hall"), Is.False);
+            Assert.That(replay.TownHallHp, Is.EqualTo(start.BaseHp));
+            var legacy = start with { Buildings = start.Buildings.Where(b => b.Type != "town_hall").ToArray() };
+            Assert.That(BattleReplay.Restore(legacy, state, _combat, _rules).Layout, Is.SameAs(_combat.StandardLayout));
+        }
+
+        [Test]
+        public async Task ContestClosedBeforeFirstCheckpointScoresStartingHealth()
+        {
+            await Play(await Start(_mission), false);
+            _backend.OpenContest();
+            var start = await Start(_contest);
+            Assert.That(start.BaseHp, Is.EqualTo(_combat.BaseHp / 4));
+            _backend.CloseContest();
+            var board = await _backend.GetContestBoardAsync(new GetContestBoardRequest(_contest.Contest!.ContestId), default);
+            Assert.That(board.Rows.Single(x => x.StudentId == _student).Score, Is.EqualTo(start.BaseHp * 10 / _combat.BaseHp));
+        }
+
+        [Test]
+        public async Task ContestLossPreservesDamageFromPreviousMission()
+        {
+            await Play(await Start(_mission), false);
+            var before = await Island();
+            Assert.That(before.Buildings.Single(b => b.Type == "town_hall").Status, Is.EqualTo("ruined"));
+            _backend.OpenContest();
+            var contest = await Start(_contest);
+            Assert.That(contest.BaseHp, Is.EqualTo(_combat.BaseHp / 4));
+            var lost = await Play(contest, false);
+            Assert.That(lost.Repair, Is.Empty);
+            var after = await Island();
+            Assert.That(after.LayoutVersion, Is.EqualTo(before.LayoutVersion));
+            Assert.That(after.Buildings.Select(b => (b.Id, b.Status, b.RepairCost)),
+                Is.EqualTo(before.Buildings.Select(b => (b.Id, b.Status, b.RepairCost))));
+        }
+
+        [Test]
         public async Task MissionConstructionContestPracticeAndRepairShareOneWallet()
         {
             var mission = await Play(await Start(_mission), true);
@@ -241,9 +288,12 @@ namespace DaoTriThuc.Tests.Mock
             Assert.That(upgraded.Balance, Is.EqualTo(10));
             _backend.OpenContest();
             var contest = await Start(_contest);
-            Assert.That(contest.WorkshopPct, Is.Zero);
+            Assert.That(contest.WorkshopPct, Is.EqualTo(30));
+            Assert.That(contest.WorkshopLevel, Is.EqualTo(2));
+            Assert.That(contest.Buildings.Single(x => x.Id == workshop.Id).Cell, Is.EqualTo(new[] { 12, 3 }));
             var finish = await Play(contest, true);
             Assert.That(finish.Repair, Is.Empty);
+            Assert.That((await Island()).LayoutVersion, Is.EqualTo(upgraded.Island.LayoutVersion));
             Assert.That(finish.Contest!.Score, Is.EqualTo(100 + finish.Combat.BaseHp * 10 / _combat.BaseHp));
             Assert.That(finish.Contest.ProvisionalRank, Is.EqualTo(1));
             _backend.CloseContest();

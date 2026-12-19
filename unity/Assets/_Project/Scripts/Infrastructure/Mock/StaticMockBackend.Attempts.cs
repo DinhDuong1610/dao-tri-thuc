@@ -20,20 +20,19 @@ namespace DaoTriThuc.Infrastructure.Mock
         public Task<StartAttemptResponse> StartAttemptAsync(StartAttemptRequest request, CancellationToken ct) =>
             Call(() => Write(request.IdempotencyKey, request, () =>
             {
-                if (request.AssignmentId != Id(22))
-                {
+                bool contest = request.AssignmentId == Id(23);
+                if (!contest && request.AssignmentId != Id(22))
                     throw Error(BackendErrorCodes.AssignmentNotAvailable);
-                }
 
-                bool resumed = _activeAttempt != null;
-                if (_activeAttempt == null)
-                {
-                    var attempt = new MockAttempt(_keys.NewKey(), request.Practice ? AttemptModes.Practice : AttemptModes.Mission);
-                    _attempts.Add(attempt.Id, attempt);
-                    _activeAttempt = attempt;
-                }
+                var active = Active(request.AssignmentId);
+                if (active != null) return active.StartResponse(true);
+                if (contest && _attempts.Values.Any(a => a.Assignment == request.AssignmentId))
+                    throw Error(BackendErrorCodes.ContestAlreadyPlayed);
 
-                return _activeAttempt.StartResponse(resumed);
+                var mode = contest ? AttemptModes.Contest : request.Practice ? AttemptModes.Practice : AttemptModes.Mission;
+                var attempt = new MockAttempt(_keys.NewKey(), request.AssignmentId, mode, _islands[0].Buildings);
+                _attempts.Add(attempt.Id, attempt);
+                return attempt.StartResponse(false);
             }), ct);
 
         public Task<AttemptState> GetAttemptStateAsync(GetAttemptStateRequest request, CancellationToken ct) =>
@@ -58,7 +57,6 @@ namespace DaoTriThuc.Infrastructure.Mock
             Call(() => Write(request.IdempotencyKey, request, () =>
             {
                 var response = ActiveAttempt(request.AttemptId).Finish(_balance);
-                _activeAttempt = null;
                 return response;
             }), ct);
 
@@ -91,12 +89,25 @@ namespace DaoTriThuc.Infrastructure.Mock
             private string _combatOutcome = CombatOutcomes.Pending;
             private int _wave = 1;
             private int _reinforcement = _initialReinforcement;
-            private int _baseHp = _initialBaseHp;
+            private int _baseHp;
+            private readonly int _startingHp;
+            private readonly int _workshop;
+            private readonly IReadOnlyList<IslandBuilding> _buildings;
+            public string Assignment { get; }
 
-            public MockAttempt(string id, string mode)
+            public MockAttempt(string id, string assignment, string mode, IReadOnlyList<IslandBuilding> buildings)
             {
                 Id = id;
                 _mode = mode;
+                Assignment = assignment;
+                _buildings = Array.AsReadOnly(buildings.Where(b => !b.Stored).ToArray());
+                _workshop = _buildings.FirstOrDefault(b => b.Type == "workshop" && b.Status != "ruined")?.Level ?? 0;
+                _baseHp = _startingHp = _initialBaseHp / (_buildings.Single(b => b.Type == "town_hall").Status switch
+                {
+                    "damaged" => 2,
+                    "ruined" => 4,
+                    _ => 1
+                });
                 _groups = Array.AsReadOnly(Enumerable.Range(1, _waveCount).Select(wave =>
                     new AttemptGroup(wave, Array.AsReadOnly(Enumerable.Range((wave - 1) * 3,
                         wave == _waveCount ? 2 : 3).Select(index => new AttemptRequirement(
@@ -118,8 +129,8 @@ namespace DaoTriThuc.Infrastructure.Mock
             }
 
             public StartAttemptResponse StartResponse(bool resumed) => new StartAttemptResponse(Id, resumed, _mode,
-                2918273, "1.1.0", "standard", 0, _initialBaseHp, _initialReinforcement, _waveCount, _passThreshold, _requirementCount,
-                Array.Empty<string>(), _groups, Snapshot(), 10, 0, CreateIsland(1).Buildings);
+                2918273, "1.1.0", "standard", _workshop, _startingHp, _initialReinforcement, _waveCount, _passThreshold, _requirementCount,
+                Array.Empty<string>(), _groups, Snapshot(), 10, _workshop * 15, _buildings);
 
             public AttemptState Snapshot() => new AttemptState(Id,
                 Completed ? AttemptStatuses.Completed : AttemptStatuses.Active, _phase, _wave, _reinforcement, _baseHp,

@@ -93,7 +93,7 @@ namespace DaoTriThuc.Tests.Combat
         }
 
         [Test]
-        public void WorkshopBonusUsesAttemptSnapshotAndContestUsesZero()
+        public void WorkshopBonusUsesAttemptSnapshot()
         {
             CombatConfig config = Arena("t");
             CombatLayout layout = config.StandardLayout.WithIslandStructures(new[]
@@ -102,13 +102,10 @@ namespace DaoTriThuc.Tests.Combat
             });
             var commands = new DeployCommand[] { new DeployCommand.PlaceTower(1, 1, "bolt_tower"), new DeployCommand.UpgradeTower(1, 1) };
             var normal = new CombatState(config, layout, 1, commands, 1, new CombatAttemptOptions(6, WorkshopPct: 25));
-            var contest = new CombatState(config, layout, 1, commands, 1, new CombatAttemptOptions(6, WorkshopPct: 25, IsContest: true));
             normal.Tick();
-            contest.Tick();
 
             Assert.That(normal.Enemies.Single().Hp, Is.EqualTo(36)); // floor(10 * 1.25 * 1.5) - 4
-            Assert.That(contest.Enemies.Single().Hp, Is.EqualTo(39));
-            Assert.That(contest.Layout, Is.SameAs(config.StandardLayout));
+            Assert.That(normal.Layout, Is.SameAs(layout));
         }
 
         [Test]

@@ -35,8 +35,8 @@ namespace DaoTriThuc.Application.Ports
                 throw new ArgumentException("Expected a running wave for this attempt.", nameof(state));
 
             var layout = config.StandardLayout;
-            bool contest = start.Mode == AttemptModes.Contest;
-            if (!contest)
+            // Older snapshots have no town hall and use the preset layout.
+            if (start.Buildings.Any(b => b.Type == "town_hall"))
             {
                 var island = new IslandState(0, start.Buildings.Select(b => new Building(b.Id, b.Type, b.Level,
                     new GridCell(b.Cell![0], b.Cell[1]), b.Rotation, 0, Enum.Parse<StructureRepairStatus>(b.Status, true))));
@@ -49,7 +49,7 @@ namespace DaoTriThuc.Application.Ports
                 var commands = wave.Commands.Select(c => ToCommand(c, wave.Wave, layout));
                 if (sim == null)
                     sim = new CombatState(config, layout, checked((uint)start.Seed), commands, 1,
-                        new CombatAttemptOptions(wave.Reinforcement, start.WorkshopPct, contest, start.BaseHp));
+                        new CombatAttemptOptions(wave.Reinforcement, start.WorkshopPct, start.BaseHp));
                 else
                 {
                     while (!sim.IsFinished) sim.Tick();

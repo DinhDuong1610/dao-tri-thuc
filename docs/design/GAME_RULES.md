@@ -79,7 +79,7 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 ### 3.2 Chiến trường
 - Lưới đảo 24×14, mỗi ô 2 m. Nhà chính chiếm 2×2 ô, lấy ô (21,6) làm góc dưới trái. Tầm đánh và bán kính bảo vệ tính tới điểm gần nhất trên hình chữ nhật của Nhà chính.
 - Ba lối vào trên viền tường gồm cổng chính (0,3) đi qua được và hai khe đổ bộ ở bãi biển (8,0), (19,13). Quái sinh tại ô lối vào. Cấm xây đè lên lối vào, cổng hoặc ba điểm tập kết, kể cả khi chỉ một phần công trình phủ ô cấm. Bến tàu có thể đặt sát khe về phía đất liền.
-- Nhiệm vụ thường và luyện tập: dùng **công trình thật của đảo** học sinh (vị trí, cấp) làm vật cản/mục tiêu. **Contest**: dùng bố cục và cấp công trình **chuẩn** của mẫu `standard` (công bằng), không gây hư hại cho đảo thật.
+- Nhiệm vụ, luyện tập, contest và lượt bù đều dùng **công trình thật của đảo** học sinh (vị trí, cấp) làm vật cản/mục tiêu. Chụp bố cục khi bắt đầu lượt và giữ nguyên khi tiếp tục (D-34).
 - Ô Nhà chính, bệ tháp (kể cả bệ trống), công trình hoặc tường còn máu: **chặn đường đi** (quái phải vòng hoặc đập). Ô đường lát chỉ là trang trí, không bắt buộc quái đi theo.
 
 ### 3.3 Tiếp viện (thuộc lượt — bất biến #3, giữ v1)
@@ -106,9 +106,9 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 | Pháo thủ | `cannon_squad` | 5 | 2 | đánh xa vùng, xuyên giáp |
 | Pháp sư băng | `frost_squad` | 4 | 2 | đánh xa, làm chậm |
 
-- Số tiểu đội tối đa cùng lúc = `squads.maxByBarracksLevel` (cấp 1: 2, cấp 2: 3, cấp 3: 4). Contest dùng cấp chuẩn (3 tiểu đội).
+- Số tiểu đội tối đa cùng lúc = `squads.maxByBarracksLevel` (cấp 1: 2, cấp 2: 3, cấp 3: 4).
 - Robot xuất hiện ở ô trống cạnh Doanh trại có đường tới điểm tập kết. Nếu không có cửa phù hợp, dùng ô cạnh Nhà chính, cuối cùng là chính điểm tập kết. Robot tự đuổi quái theo §3.6. Robot hết máu thì **ngã** tới hết attempt (mất). Đầu mỗi `Deploying`: robot còn sống **hồi đầy máu**; người chơi được đổi điểm tập kết miễn phí.
-- Không nâng tiểu đội trong 0.1 (giữ đơn giản); Xưởng +% sát thương áp cho cả tháp và robot (trừ contest).
+- Không nâng tiểu đội trong 0.1 (giữ đơn giản); Xưởng +% sát thương áp cho cả tháp và robot (kể cả contest).
 
 ### 3.5 Quái và đợt
 | Quái | ID | Đặc tính |
@@ -140,14 +140,15 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 ### 3.7 Công trình trong trận và hư hại sau trận (D-29)
 - Mỗi công trình có máu trong trận theo loại và cấp (`structures` trong config). Tường/cổng viền đảo là **đồ của mẫu chiến trường**: hồi nguyên sau mỗi trận, không tốn gì.
 - Tác dụng trong trận: Tháp canh tự bắn như tháp nỏ cấp 1 (tầm ngắn); Doanh trại là cửa xuất quân (đổ nát → tiểu đội mới xuất từ Nhà chính); Xưởng bị đổ nát **không** mất % sát thương trong trận đang diễn ra (snapshot đầu attempt). Nhà dân, kho, cây, thùng… chỉ là vật cản có máu.
-- **Sau trận** (thắng hoặc thua; chỉ nhiệm vụ thường và luyện tập), mỗi công trình nhận trạng thái theo máu thấp nhất trong attempt: `intact` (> 50%), `damaged` (1–50%), `ruined` (0).
+- **Sau trận** (thắng hoặc thua; nhiệm vụ thường, luyện tập và lượt bù), mỗi công trình nhận trạng thái theo máu thấp nhất trong attempt: `intact` (> 50%), `damaged` (1–50%), `ruined` (0).
 - **Sửa** (trên đảo, bất kỳ lúc nào): `damaged` = `repair.damagedPct` (5%) giá trị công trình, `ruined` = `repair.ruinedPct` (15%); giá trị = tổng giá đã trả cho các cấp (công trình khởi đầu dùng `repair.baseValue` theo loại); làm tròn lên, tối thiểu 1. **Tổng phí sửa phát sinh từ một attempt ≤ `repair.maxPerAttempt` (20 vật liệu)** — vượt thì giảm đều theo tỉ lệ.
 - Chưa sửa **vẫn chơi được**: không mất công trình, không giảm cấp, không giảm điểm xây dựng/cấp đảo; hiển thị nứt/khói/đổ nát; công trình `damaged` vào trận sau với 50% máu, `ruined` vào trận sau với 25% máu và **không** có tác dụng trận (Tháp canh không bắn, Doanh trại không xuất quân); không nâng cấp được tới khi sửa. Xưởng `ruined` → không cộng % sát thương ở attempt mới tới khi sửa.
+- Contest tính điểm áp dụng cùng mức máu đầu trận và hiệu ứng công trình như nhiệm vụ. Kết thúc hoặc khóa lượt giữ nguyên trạng thái và phí sửa trên đảo.
 - Không có hư hại khi chưa có đợt nào chạy (thoát ở `Questions` đợt 1); attempt bỏ dở quá hạn (3.10) không tạo hư hại.
 - Sửa là giao dịch server: kiểm số dư, trừ vật liệu + đổi trạng thái **nguyên tử**, gửi lại không trừ trùng (bất biến #6).
 
 ### 3.8 Xác thực trận — C+ (P-07, Q-23, cập nhật v2)
-- Server cấp seed, ghi snapshot cấu hình (`configVersion`, bố cục và cấp công trình dùng trong trận, trạng thái hư hại đầu trận, cấp Xưởng, chuẩn hóa hay không).
+- Server cấp seed, ghi snapshot cấu hình (`configVersion`, bố cục và cấp công trình dùng trong trận, trạng thái hư hại đầu trận, cấp Xưởng có hiệu lực).
 - **Lệnh triển khai do server kiểm và ghi trước mỗi đợt**: đủ tiếp viện, bệ hợp lệ/trống, loại tháp, cấp ≤ 3, số tiểu đội ≤ trần, điểm tập kết hợp lệ, đúng pha. Sai → từ chối.
 - Kết quả mỗi đợt do client báo: `townHallHpAfter`, số quái chết theo loại, robot còn sống theo tiểu đội, máu thấp nhất của từng công trình, `simHash`. Server **từ chối** kết quả không thể (máu Nhà chính tăng hoặc âm; chết > sinh; robot sống lại; máu công trình tăng trong attempt; thắng khi Nhà chính 0) và **gắn cờ** kết quả đáng ngờ (thắng khi không triển khai gì; không hư hại công trình nào khi thua). Audit `sim/BalanceRunner --audit` chạy lại log sau buổi.
 - Phí sửa tính **ở server** từ trạng thái hư hại đã nhận, theo 3.7 (có trần). Giới hạn đã biết: client có thể báo ít hư hại hơn thật — chỉ phát hiện ở audit; chấp nhận cho pilot.
@@ -216,7 +217,7 @@ Nguồn số trong `content/config/island.json`. Xây đủ số lượng tối 
 | ID | Tên | Giá theo cấp | Tối đa | Tác dụng |
 | --- | --- | --- | --- | --- |
 | `town_hall` | Nhà chính | khởi đầu cấp 2; cấp 3: 120; cấp 4: 200 | 1, không dời | Giới hạn cấp các công trình khác |
-| `workshop` | Xưởng | xây 60; cấp 2: 30; cấp 3: 80 | 1 | +15% sát thương mỗi cấp (nhiệm vụ thường + luyện tập, **không** contest) |
+| `workshop` | Xưởng | xây 60; cấp 2: 30; cấp 3: 80 | 1 | +15% sát thương mỗi cấp (kể cả contest) |
 | `barracks` | Doanh trại | khởi đầu cấp 1; cấp 2: 70; cấp 3: 120 | 1 | Cửa xuất quân; cấp → số tiểu đội tối đa (3.4) |
 | `storage` | Kho | khởi đầu cấp 1; cấp 2: 50; cấp 3: 90 | 1 | Uy tín |
 | `dock` | Bến thuyền | 80 | 1, ô mép đảo | Uy tín |
@@ -276,8 +277,8 @@ Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên b
 
 ### 7.2 Tham gia
 - Học sinh có **một attempt tính điểm**, bắt đầu khi contest `Open`. Không có lượt thứ hai tính điểm.
-- Chiến đấu dùng **chỉ số chuẩn hóa**: Xưởng cấp 0, mẫu `standard` (DEC-036).
-- Contest đóng khi attempt đang dở: attempt bị khóa ở trạng thái đã xác nhận cuối; requirement chưa làm = chưa đạt; không có thưởng thắng nếu trận chưa xong; máu Nhà chính = giá trị sau đợt đã xác nhận cuối (chưa đánh đợt nào = 10).
+- Chiến đấu trên đảo của học sinh theo §3.2 và §3.7, gồm cả Xưởng. Contest không gây thêm hư hại (D-34).
+- Contest đóng khi attempt đang dở: attempt bị khóa ở trạng thái đã xác nhận cuối; requirement chưa làm = chưa đạt; không có thưởng thắng nếu trận chưa xong; máu Nhà chính = giá trị sau đợt đã xác nhận cuối (chưa đánh đợt nào thì dùng máu đầu lượt).
 
 ### 7.3 Điểm (D-17)
 `điểm = 10 × số FirstTry + 6 × số AfterRetry + baseHp còn lại (0–10) + 20 nếu thắng`
@@ -290,7 +291,7 @@ Draft → Scheduled (giáo viên đặt thời lượng) → Open (giáo viên b
 - Huy hiệu hiện trên đảo và bảng, không cộng sức mạnh.
 
 ### 7.5 Vắng mặt
-- Sau Finalized, contest thành nhiệm vụ thường cho em **chưa bắt đầu** attempt: nhận thưởng hoàn thành cơ bản, không vào bảng contest, không thưởng hạng, chiến đấu không chuẩn hóa.
+- Sau Finalized, contest thành nhiệm vụ thường cho em **chưa bắt đầu** attempt: nhận thưởng hoàn thành cơ bản, không vào bảng contest, không thưởng hạng, áp dụng hư hại như nhiệm vụ thường.
 
 ## 8. Khu vực lớp và xếp hạng
 

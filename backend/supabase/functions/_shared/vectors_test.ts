@@ -138,7 +138,7 @@ Deno.test("battle uses catalog footprints and combat HP at every buildable level
         cell: [8, 1],
         rotation: 1,
       };
-      const battle = snapshot([hall, building], false);
+      const battle = snapshot([hall, building]);
       const { width, height } = battle.structures[0];
       equal([width, height], [...footprint].reverse(), type);
       if (!(hp[level - 1] > 0)) throw Error("Missing HP for " + type);
@@ -166,7 +166,7 @@ Deno.test("combat reserves every entrance and rally across the full footprint", 
       cell: [Math.max(0, cell[0] - 1), cell[1]],
     };
     try {
-      snapshot([hall, dock], false);
+      snapshot([hall, dock]);
       throw Error("Accepted reserved cell " + cell);
     } catch (error) {
       if (!(error instanceof Failure)) throw error;

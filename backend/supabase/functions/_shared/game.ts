@@ -85,7 +85,7 @@ function create(c: Context, r: Input) {
     else if (c.contestState === "finalized") mode = "makeup";
     else fail("CONTEST_NOT_OPEN");
   }
-  const battle = snapshot(c.buildings, mode === "contest");
+  const battle = snapshot(c.buildings);
   const list = c.requirements.map((req) => {
     const variants = req.questions.filter((q) => q.role === "variant");
     const index = mode === "practice"
