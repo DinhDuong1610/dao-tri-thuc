@@ -1,5 +1,12 @@
 # Handoff
 
+## 19/12/2026 (chiều) — CL-1: D-33 luật trận, biển khu vực, web nối server
+- Merge: #105 T-503, #106 T-436, #107 T-503b, #108 T-437 (D-33, config 2.0.0), #109 config_version 2.0.0.
+- Server dev: đã `db push` (teacher, combat_entries, accounts, config_version_2) và deploy 10 EF; **chưa deploy `content-import`** (T-503c). Đăng nhập thử 200, `get_app_config` = 2.0.0.
+- Bản chơi thử: `D:/IT/TRAINING/UNITY/dtt-play-dev` (commit 83f40fe, config 2.0.0).
+- Bẫy: worktree `--code-only` không tải LFS → trước khi chạy Unity phải `git lfs pull` (lỗi giống Library hỏng: Missing AudioClip, FreeType). Hook pre-commit rất chậm ở worktree có LFS (~10 phút).
+- Vòng UX sau: "Quái a/b" → "Đã hạ"; thanh máu quái; nâng tháp bằng nhấp tháp; công trình cũ trên ô cấm không tự dời.
+
 ## 19/12/2026 — CL-1: duyệt trải nghiệm vòng 1–2 (D-32), web giáo viên mở lại
 - PM chơi bản thật, chê trải nghiệm → D-32, chuẩn `docs/ux/GAMEPLAY_REVIEW.md`. Đã merge: #98 camera tự do, #99 thuyền đổ bộ + bệ sáng + HUD trận, #100 chọn/kéo-thả công trình, #101 câu hỏi/kết quả/thưởng, #103 gợi ý bước tiếp/contest/panel. CL-1 tự chạy EditMode 319/1 bỏ qua, PlayMode 4/4, Release sau mỗi lần gộp.
 - Bản chơi thử mới: `D:/IT/TRAINING/UNITY/dtt-play-dev/DaoTriThuc.exe` (commit 46c5299, giữ `supabase.json` dev).
