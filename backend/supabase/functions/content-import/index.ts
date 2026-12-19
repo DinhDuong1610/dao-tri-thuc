@@ -1,5 +1,5 @@
-import { validateQuestionSet } from "../../../../web/src/content/validate.ts";
-import { canonicalJson } from "../../../../web/src/content/canonical.ts";
+import { validateQuestionSet } from "../_shared/content/web/src/content/validate.ts";
+import { canonicalJson } from "../_shared/content/web/src/content/canonical.ts";
 
 const headers = {
   "Access-Control-Allow-Origin": "*",

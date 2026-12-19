@@ -1,7 +1,11 @@
 import { handle } from "./index.ts";
-import demo from "../../../../content/examples/sets/demo-python-operators.json" with {
-  type: "json",
-};
+
+const demo = JSON.parse(Deno.readTextFileSync(
+  new URL(
+    "../../../../content/examples/sets/demo-python-operators.json",
+    import.meta.url,
+  ),
+));
 
 function request(file: unknown) {
   return new Request("https://example.invalid", {
