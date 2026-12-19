@@ -13,10 +13,11 @@ const status: Record<string, number> = {
   RATE_LIMITED: 429,
   INTERNAL: 500,
 };
-const id = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const v4 =
+export const id =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const v4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-function version(value: unknown, min: string) {
+export function version(value: unknown, min: string) {
   if (typeof value !== "string" || !/^\d+\.\d+\.\d+$/.test(value)) {
     invalid("clientVersion");
   }
@@ -53,7 +54,7 @@ export interface Services {
     } | null
   >;
 }
-function supabase(): Services {
+export function supabase(): Services {
   const base = Deno.env.get("SUPABASE_URL")!,
     service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     anon = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -90,17 +91,11 @@ function supabase(): Services {
       return (await res.json()).id ?? fail("UNAUTHENTICATED");
     },
     async password(email, pin) {
-      const url = new URL(base);
-      const local =
-        ["localhost", "127.0.0.1", "kong", "supabase_kong_dao-tri-thuc"]
-          .includes(url.hostname) && !Deno.env.get("DENO_DEPLOYMENT_ID");
-      const pepper = Deno.env.get("DTT_PIN_PEPPER") ||
-        (local ? "local-development-only" : fail("INTERNAL"));
       const res = await call(
         "/auth/v1/token?grant_type=password",
         anon,
         "Bearer " + anon,
-        { email, password: pin + pepper },
+        { email, password: pinPassword(pin, base) },
       );
       if (res.status === 400 || res.status === 401) return null;
       if (res.status === 429) fail("RATE_LIMITED", { retryAfterSeconds: 60 });
@@ -108,6 +103,12 @@ function supabase(): Services {
       return res.json();
     },
   };
+}
+export function pinPassword(pin: string, base: string) {
+  const local = ["localhost", "127.0.0.1", "kong", "supabase_kong_dao-tri-thuc"]
+    .includes(new URL(base).hostname) && !Deno.env.get("DENO_DEPLOYMENT_ID");
+  return pin + (Deno.env.get("DTT_PIN_PEPPER") ||
+    (local ? "local-development-only" : fail("INTERNAL")));
 }
 function checked(x: RpcResponse) {
   if (x.error) {
@@ -217,17 +218,20 @@ export function handler(endpoint: string, svc = supabase()) {
         : await game(endpoint, p, req, svc);
       return Response.json(data);
     } catch (e) {
-      const error = e instanceof Failure ? e : new Failure("INTERNAL");
-      const code = error.message;
-      return Response.json({
-        error: {
-          code,
-          message: code === "INTERNAL"
-            ? "Lỗi máy chủ."
-            : "Yêu cầu không được chấp nhận.",
-          details: error.details,
-        },
-      }, { status: status[code] ?? 409 });
+      return errorResponse(e);
     }
   };
+}
+export function errorResponse(e: unknown) {
+  const error = e instanceof Failure ? e : new Failure("INTERNAL");
+  const code = error.message;
+  return Response.json({
+    error: {
+      code,
+      message: code === "INTERNAL"
+        ? "Lỗi máy chủ."
+        : "Yêu cầu không được chấp nhận.",
+      details: error.details,
+    },
+  }, { status: status[code] ?? 409 });
 }

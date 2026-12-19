@@ -281,9 +281,9 @@ Các RPC đọc bên dưới chỉ dành cho giáo viên đăng nhập. Danh sá
 | `get_class_assignments` | RPC | `{classId}` → `[{assignmentId,classId,kind,title,setVersionId,setTitle,versionNo,dueAt,createdAt,contestId,contestState,submittedCount,studentCount,startedCount,passedCount}]` | – |
 | `get_contest` | RPC | `{contestId}` → `{contestId,assignmentId,classId,title,state,durationMinutes,openedAt,closesAt,closedAt,serverNow,counts:{notStarted,inProgress,submitted}}` | – |
 | `get_class_rewards` | RPC | `{classId}` → `[{studentId,displayName,source,amount,at,contestTitle?,medal?,rank?}]` (mỗi lần phát thưởng một dòng) | – |
-| `accounts-create` | EF | `{classId, students:[{displayName, username?}], idempotencyKey}` → `[{studentId, username, pin}]` (PIN chỉ trả **một lần**) | `REGION_FULL` (> 16), `USERNAME_TAKEN` |
+| `accounts-create` | EF | `{classId, students:[{displayName, username?}], idempotencyKey}` → `[{studentId, username, pin}]` | `REGION_FULL` (> 16), `USERNAME_TAKEN` (409) |
 | `accounts-reset-pin` | EF | `{studentId, idempotencyKey}` → `{pin}` | – |
-| `accounts-set-status` | EF | `{studentId, status: active hoặc locked, idempotencyKey}` → `{status}` | – |
+| `accounts-set-status` | EF | `{studentId, status: active\|locked, idempotencyKey?}` → `{status}` | – |
 | `content-import` | EF | `{file: <question-set JSON theo content/schema/question-set.schema.json>, idempotencyKey}` → `{setId, setVersionId, versionNo, created: bool, warnings[]}` | `CONTENT_INVALID` (`details.errors[]`: `{path, code}`), `NOT_APPROVED` (thiếu `approval`), `VERSION_CONFLICT` (409) |
 | `get_sets` | RPC | – → `[{setId, code, title, versions:[{setVersionId, versionNo, importedAt, code, synthetic, requirementCount, questionCount, approvedBy?}]}]` | – |
 | `create_assignment` | RPC | `{classId, setVersionId, kind, title, dueAt?, contestDurationMinutes?}` → `{assignmentId, contestId?}` | `INVALID_DURATION` |
@@ -300,6 +300,13 @@ Web dùng `practice` cho nhiệm vụ thường, lưu thành `mission`. Contest 
 Xuất Excel/CSV: web tự tạo từ `report_assignment` và `get_contest_board`.
 
 Làm rõ T-306. Hai RPC công khai `contest_open(p jsonb)` và `contest_close(p jsonb)` nhận body PostgREST `{"p":{"contestId":"…","idempotencyKey":"…"}}`. Gửi khóa theo §1.3 để nhận lại kết quả khi thử lại. Nếu chỉ gửi `contestId` như bảng trên, mỗi lần gọi được kiểm theo trạng thái hiện tại. Chỉ giáo viên chủ lớp được mở từ `scheduled` và đóng contest. Đóng thủ công trả `finalized` ngay trong giao dịch, giữ `closesAt` là hạn ban đầu. Khi hết hạn, RPC đọc trả `closed` trong lúc chờ hàm nội bộ `app.contest_tick()` chạy mỗi phút để chốt và phát thưởng. Giáo viên chủ lớp cũng được đọc `get_contest_board`.
+
+### 7.1 Tài khoản học sinh
+
+- Ba EF yêu cầu JWT giáo viên chủ lớp chưa lưu trữ và header `x-dtt-client: web/<semver>`. RPC nội bộ `account_command` chỉ dành cho `service_role`. Sai lớp hoặc vai trò trả `FORBIDDEN`.
+- Mỗi lô có 1–16 học sinh, kể cả tài khoản đã khóa thì tổng sĩ số tối đa là 16. Tên hiển thị dài 2–40 ký tự sau khi trim và chuẩn hóa NFC. Username nhập tay theo `^[a-z0-9][a-z0-9._]{2,23}$` sau khi chuyển chữ thường, duy nhất toàn hệ thống. Nếu bỏ trống trường này bằng cách không gửi, máy chủ sinh `ten.ho` bỏ dấu và thêm số từ 2 khi trùng. Kết quả giữ thứ tự nhập.
+- PIN là chuỗi 6 chữ số, có thể bắt đầu bằng 0. Ngoại lệ §1.3 áp dụng khi gửi lại cùng khóa và nội dung đã xử lý thành công. Tạo lô trả lại từng `{studentId, username, pin: null, alreadyCreated: true}`. Đặt lại PIN trả `{pin: null, alreadyCreated: true}`. Không sinh lại PIN. Nếu mất phản hồi đầu, giáo viên cần đặt lại PIN bằng khóa mới. Cùng khóa khác nội dung trả `409 IDEMPOTENCY_MISMATCH`. Lệnh đang xử lý trả `429 RATE_LIMITED`.
+- Đặt lại PIN xóa bộ đếm và khóa tạm của §2, giữ trạng thái giáo viên đặt. Khóa tài khoản thu hồi phiên làm mới và ẩn hồ sơ khi đăng nhập, trả `INVALID_CREDENTIALS` theo §2 (vẫn áp dụng giới hạn thử và khóa tạm). JWT đã cấp có thể còn hạn đến lúc hết hiệu lực. Nên gửi khóa khi đổi trạng thái để lần thử lại không ghi đè thay đổi sau đó.
 
 ## 8. Vận hành
 
