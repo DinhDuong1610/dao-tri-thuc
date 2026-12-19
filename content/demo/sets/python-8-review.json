@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "code": "python-8-review",
+  "rewardScopeId": "python-8-review",
+  "title": "Ôn tập Python lớp 8",
+  "subject": "python",
+  "grade": 8,
+  "version": 1,
+  "passThreshold": 6,
+  "waveGroupSizes": [
+    3,
+    3,
+    2
+  ],
+  "mandatoryRequirementCodes": [],
+  "status": "synthetic",
+  "requirements": [
+    {
+      "code": "r01-types",
+      "title": "Biến và kiểu dữ liệu",
+      "waveGroup": 1,
+      "order": 1,
+      "questions": [
+        {
+          "code": "q01",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "x = '8'\nprint(x + '2')",
+          "acceptedAnswers": [
+            "82"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "82",
+          "explanation": "Hai toán hạng đều là chuỗi nên dấu + nối chúng lại."
+        },
+        {
+          "code": "q01v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "so = '12'\nprint(int(so) + 3)",
+          "options": [
+            {
+              "id": "a",
+              "text": "123"
+            },
+            {
+              "id": "b",
+              "text": "15"
+            },
+            {
+              "id": "c",
+              "text": "12"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "int chuyển chuỗi thành số nguyên trước khi cộng."
+        },
+        {
+          "code": "q01v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 4. Đúng hay sai?",
+          "codeBlock": "x = 4\nx = x + 1\nprint(x)",
+          "correctAnswer": false,
+          "explanation": "Vế phải dùng giá trị cũ rồi gán 5 cho x."
+        },
+        {
+          "code": "q01v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "a = 7\nb = a\na = 2\nprint(b)",
+          "acceptedAnswers": [
+            "7"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "7",
+          "explanation": "Gán lại a không làm thay đổi số đã gán cho b."
+        }
+      ]
+    },
+    {
+      "code": "r02-math",
+      "title": "Phép toán với số",
+      "waveGroup": 1,
+      "order": 2,
+      "questions": [
+        {
+          "code": "q02",
+          "role": "original",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "print(29 % 6)",
+          "options": [
+            {
+              "id": "a",
+              "text": "4"
+            },
+            {
+              "id": "b",
+              "text": "4.8"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "29 bằng 4 lần 6 cộng 5. Dấu % lấy phần dư."
+        },
+        {
+          "code": "q02v1",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "print(29 // 6)",
+          "acceptedAnswers": [
+            "4"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "4",
+          "explanation": "Chia 29 đồ vật thành các nhóm 6 được 4 nhóm đầy đủ."
+        },
+        {
+          "code": "q02v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 14. Đúng hay sai?",
+          "codeBlock": "print(2 + 3 * 4)",
+          "correctAnswer": true,
+          "explanation": "Phép nhân thực hiện trước nên kết quả là 2 + 12."
+        },
+        {
+          "code": "q02v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "print((2 + 3) ** 2)",
+          "acceptedAnswers": [
+            "25"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "25",
+          "explanation": "Tính trong ngoặc được 5 rồi bình phương 5."
+        }
+      ]
+    },
+    {
+      "code": "r03-strings",
+      "title": "Chỉ số và lát cắt chuỗi",
+      "waveGroup": 1,
+      "order": 3,
+      "questions": [
+        {
+          "code": "q03",
+          "role": "original",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 2. Đúng hay sai?",
+          "codeBlock": "print(len('8 A'))",
+          "correctAnswer": false,
+          "explanation": "Khoảng trắng cũng là một ký tự nên độ dài là 3."
+        },
+        {
+          "code": "q03v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "s = 'bien'\nprint(s[-1])",
+          "options": [
+            {
+              "id": "a",
+              "text": "n"
+            },
+            {
+              "id": "b",
+              "text": "b"
+            },
+            {
+              "id": "c",
+              "text": "e"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Chỉ số -1 trỏ tới ký tự cuối chuỗi."
+        },
+        {
+          "code": "q03v2",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "s = 'Python'\nprint(s[1])",
+          "acceptedAnswers": [
+            "y"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "y",
+          "explanation": "Chỉ số 0 là P, chỉ số 1 là y."
+        },
+        {
+          "code": "q03v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "s = 'Python'\nprint(s[1:4])",
+          "acceptedAnswers": [
+            "yth"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "yth",
+          "explanation": "Lát cắt lấy các ký tự ở chỉ số 1, 2 và 3."
+        }
+      ]
+    },
+    {
+      "code": "r04-branch",
+      "title": "Rẽ nhánh với if và else",
+      "waveGroup": 2,
+      "order": 4,
+      "questions": [
+        {
+          "code": "q04",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "diem = 5\nif diem >= 5:\n    print('Đạt')\nelse:\n    print('Chưa đạt')",
+          "acceptedAnswers": [
+            "Đạt"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "Đạt",
+          "explanation": "Dấu >= bao gồm cả trường hợp bằng 5."
+        },
+        {
+          "code": "q04v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "n = 13\nif n % 2 == 0:\n    print('Chẵn')\nelse:\n    print('Lẻ')",
+          "options": [
+            {
+              "id": "a",
+              "text": "Chẵn"
+            },
+            {
+              "id": "b",
+              "text": "Lẻ"
+            },
+            {
+              "id": "c",
+              "text": "13"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "13 chia 2 dư 1 nên chương trình chạy nhánh else."
+        },
+        {
+          "code": "q04v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 1. Đúng hay sai?",
+          "codeBlock": "x = 8\nif 5 < x < 10:\n    print(1)\nelse:\n    print(0)",
+          "correctAnswer": true,
+          "explanation": "8 vừa lớn hơn 5 vừa nhỏ hơn 10."
+        },
+        {
+          "code": "q04v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "a = 3\nb = 6\nif a > b:\n    b = a\nprint(b)",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "6",
+          "explanation": "Điều kiện sai nên b giữ nguyên giá trị."
+        }
+      ]
+    },
+    {
+      "code": "r05-range",
+      "title": "Vòng lặp for và range",
+      "waveGroup": 2,
+      "order": 5,
+      "questions": [
+        {
+          "code": "q05",
+          "role": "original",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "dem = 0\nfor i in range(2, 9, 2):\n    dem += 1\nprint(dem)",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "5"
+            },
+            {
+              "id": "c",
+              "text": "4"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Các giá trị 2, 4, 6 và 8 tạo ra bốn lượt lặp."
+        },
+        {
+          "code": "q05v1",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+          "acceptedAnswers": [
+            "10"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "10",
+          "explanation": "Cận cuối 5 bị loại nên tổng là 1 + 2 + 3 + 4."
+        },
+        {
+          "code": "q05v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 3. Đúng hay sai?",
+          "codeBlock": "for i in range(3):\n    x = i\nprint(x)",
+          "correctAnswer": false,
+          "explanation": "range(3) kết thúc ở 2 nên x nhận giá trị cuối là 2."
+        },
+        {
+          "code": "q05v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "s = 0\nfor i in range(5, 0, -2):\n    s += i\nprint(s)",
+          "acceptedAnswers": [
+            "9"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "9",
+          "explanation": "Bước -2 tạo dãy giảm gồm 5, 3 và 1."
+        }
+      ]
+    },
+    {
+      "code": "r06-while",
+      "title": "Điều kiện dừng của while",
+      "waveGroup": 2,
+      "order": 6,
+      "questions": [
+        {
+          "code": "q06",
+          "role": "original",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "n = 1\nwhile n < 10:\n    n *= 2\nprint(n)",
+          "acceptedAnswers": [
+            "16"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "16",
+          "explanation": "n lần lượt tăng thành 2, 4, 8 rồi 16 mới đủ để dừng."
+        },
+        {
+          "code": "q06v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "x = 7\nwhile x >= 3:\n    x -= 2\nprint(x)",
+          "options": [
+            {
+              "id": "a",
+              "text": "1"
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Khi x bằng 3, điều kiện vẫn đúng nên x giảm tiếp còn 1."
+        },
+        {
+          "code": "q06v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 0. Đúng hay sai?",
+          "codeBlock": "x = 0\nwhile x > 0:\n    x += 1\nprint(x)",
+          "correctAnswer": true,
+          "explanation": "Điều kiện sai ngay từ đầu nên thân vòng lặp không chạy."
+        },
+        {
+          "code": "q06v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "n = 20\ndem = 0\nwhile n > 1:\n    n //= 2\n    dem += 1\nprint(dem)",
+          "acceptedAnswers": [
+            "4"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "4",
+          "explanation": "Sau bốn lần chia lấy phần nguyên, n lần lượt là 10, 5, 2 và 1."
+        }
+      ]
+    },
+    {
+      "code": "r07-list",
+      "title": "Đọc và cập nhật danh sách",
+      "waveGroup": 3,
+      "order": 7,
+      "questions": [
+        {
+          "code": "q07",
+          "role": "original",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 6. Đúng hay sai?",
+          "codeBlock": "a = [2, 4, 6]\na.pop()\nprint(a[-1])",
+          "correctAnswer": false,
+          "explanation": "pop() bỏ phần tử cuối là 6 nên phần tử cuối mới là 4."
+        },
+        {
+          "code": "q07v1",
+          "role": "variant",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "a = [4, 6]\na.append(8)\nprint(len(a))",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "append thêm một phần tử vào cuối danh sách có hai phần tử."
+        },
+        {
+          "code": "q07v2",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "a = [3, 5, 7]\na[1] = 9\nprint(sum(a))",
+          "acceptedAnswers": [
+            "19"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "19",
+          "explanation": "Phần tử thứ hai đổi thành 9 nên tổng là 3 + 9 + 7."
+        },
+        {
+          "code": "q07v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "a = [2, 5, 8, 3]\nprint(max(a[1:3]))",
+          "acceptedAnswers": [
+            "8"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "8",
+          "explanation": "Lát cắt chứa 5 và 8. Số lớn hơn là 8."
+        }
+      ]
+    },
+    {
+      "code": "r08-functions",
+      "title": "Tham số và giá trị trả về của hàm",
+      "waveGroup": 3,
+      "order": 8,
+      "questions": [
+        {
+          "code": "q08",
+          "role": "original",
+          "kind": "singleChoice",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "def hieu(a, b):\n    return a - b\nprint(hieu(3, 8))",
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "11"
+            },
+            {
+              "id": "c",
+              "text": "-5"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Tham số a nhận 3 và b nhận 8 nên hiệu âm."
+        },
+        {
+          "code": "q08v1",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "def gap_doi(x):\n    return x * 2\nprint(gap_doi(6))",
+          "acceptedAnswers": [
+            "12"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "12",
+          "explanation": "Hàm nhận x bằng 6 và trả về 6 nhân 2."
+        },
+        {
+          "code": "q08v2",
+          "role": "variant",
+          "kind": "trueFalse",
+          "prompt": "Đoạn mã sau in ra 4. Đúng hay sai?",
+          "codeBlock": "def tang(x):\n    return x + 1\nprint(tang(tang(2)))",
+          "correctAnswer": true,
+          "explanation": "Lời gọi bên trong trả về 3, lời gọi bên ngoài trả về 4."
+        },
+        {
+          "code": "q08v3",
+          "role": "variant",
+          "kind": "shortAnswer",
+          "prompt": "Đoạn mã sau in ra gì?",
+          "codeBlock": "def tinh(x, k=3):\n    return x * k\nprint(tinh(4, 2))",
+          "acceptedAnswers": [
+            "8"
+          ],
+          "trimEdges": true,
+          "ignoreCase": false,
+          "collapseSpaces": false,
+          "answerDisplay": "8",
+          "explanation": "Đối số 2 thay cho giá trị mặc định của k."
+        }
+      ]
+    }
+  ]
+}
