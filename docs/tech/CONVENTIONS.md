@@ -39,6 +39,7 @@
 - Mọi bảng bật RLS; policy có test pgTAP.
 - Ghi tiền/thưởng chỉ qua function `SECURITY DEFINER` (có `SET search_path = ''`, revoke `PUBLIC`/`anon`) hoặc Edge Function; khóa idempotency `UNIQUE(user_id, key)`. Chi tiết: ARCHITECTURE mục 6.
 - Bí mật (`service_role`, mật khẩu) chỉ trong `.env.local` (gitignore) hoặc secret của Supabase; không bao giờ vào client hay repo.
+- Sửa validator bộ đề tại `web/src/content/`. Khi đổi validator, kiểu phụ thuộc, `content/schema/question-set.schema.json` hoặc `content/config/learning.json`, chạy `python tools/backend/sync-content-validator.py` từ gốc repo và đưa các bản sinh vào cùng PR. Thư mục `backend/supabase/functions/_shared/content/` giữ cấu trúc đường dẫn gốc để `content-import` đóng gói được cả hai file JSON. Kiểm tra bằng `deno test --allow-read backend/supabase/functions/content-import/bundle_test.ts`.
 
 ## Web
 - TypeScript strict; ESLint + Prettier; component theo shadcn/ui; gọi dữ liệu qua lớp `api/` duy nhất.
