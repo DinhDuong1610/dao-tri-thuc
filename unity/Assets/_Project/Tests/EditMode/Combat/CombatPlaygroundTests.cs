@@ -48,6 +48,31 @@ namespace DaoTriThuc.Tests.EditMode.Combat
         }
 
         [Test]
+        public void HallUsesWholeFootprintAndGateEntriesMatchCompletedTicks()
+        {
+            Assert.That(Vector3.Distance(CombatView.HallCenter(config.StandardLayout),
+                new Vector3(44, .06f, 14)), Is.LessThan(.0001f));
+            foreach (var wave in config.Waves)
+            {
+                var timeline = new BattleTimeline(wave, config.TickMs);
+                var sim = CombatReplay.Create(config, vectors, wave.Index, out _, out _);
+                var seen = new System.Collections.Generic.HashSet<int>();
+                int index = 0;
+                while (!sim.IsFinished)
+                {
+                    sim.Tick();
+                    foreach (var enemy in sim.Enemies)
+                    {
+                        if (enemy.BoatGroupId != null || !seen.Add(enemy.EntityId)) continue;
+                        Assert.That(timeline.GateEntries[index++],
+                            Is.EqualTo((enemy.SpawnPointId, enemy.Type.Code, sim.TickCount)));
+                    }
+                }
+                Assert.That(index, Is.EqualTo(timeline.GateEntries.Count));
+            }
+        }
+
+        [Test]
         public void PadsRequireEmptySlotOrUpgradeableTower()
         {
             Assert.That(BattleTimeline.CanUsePad(config, 0, 0, false), Is.False);

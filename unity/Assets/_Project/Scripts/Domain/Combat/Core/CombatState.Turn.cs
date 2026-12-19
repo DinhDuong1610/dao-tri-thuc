@@ -7,11 +7,109 @@ namespace DaoTriThuc.Domain.Combat.Core
 {
     public sealed partial class CombatState
     {
-        private readonly List<CombatUnit> _mobileUnits = new List<CombatUnit>();
         private readonly List<EnemyTarget> _enemyTargets = new List<EnemyTarget>();
         private readonly List<RobotTurn> _robotTurns = new List<RobotTurn>();
         private readonly List<DefenderHit> _defenderHits = new List<DefenderHit>();
         private readonly List<EnemyHit> _enemyHits = new List<EnemyHit>();
+
+        private GridCell Cell(PositionMm p)
+        {
+            Layout.Grid.TryGetCell(p, out GridCell cell);
+            return cell;
+        }
+
+        private int Index(PositionMm p) => Layout.Grid.IndexOf(Cell(p));
+
+        private void RebuildGoals()
+        {
+            _buildings.Clear();
+            _flow.ResetSources();
+            Array.Clear(_goals, 0, _goals.Length);
+            foreach (CombatStructure structure in Structures)
+            {
+                if (structure.Hp == 0 || structure.Placement.Type is "wall" or "gate") continue;
+                var target = new EnemyTarget(Structure: structure);
+                foreach (GridCell cell in StructureCells.For(structure.Placement))
+                    _buildings.Add((Layout.Grid.IndexOf(cell), target));
+            }
+
+            foreach (CombatTower tower in _towers)
+            {
+                if (tower.Hp > 0) _buildings.Add((Index(tower.Slot.Position), new EnemyTarget(Tower: tower)));
+            }
+
+            bool guarded = false;
+            foreach (var building in _buildings)
+            {
+                PositionMm point = building.Target.Point(_hall.Position, _hall);
+                if (DistanceSquared(point, _hall.NearestPoint(point)) <= Square(Config.HallGuardRadiusMm))
+                {
+                    guarded = true;
+                    AddApproaches(building.Cell, building.Target);
+                }
+            }
+
+            if (!guarded)
+            {
+                foreach (GridCell cell in StructureCells.For(Layout.Hall))
+                    AddApproaches(Layout.Grid.IndexOf(cell), new EnemyTarget(TownHall: true));
+            }
+
+            void AddApproaches(int index, EnemyTarget target)
+            {
+                foreach (int adjacent in _flow.Neighbors(index))
+                {
+                    if (!_goals[adjacent].HasValue || target.Id < _goals[adjacent].Id)
+                    {
+                        _flow.AddSource(adjacent);
+                        _goals[adjacent] = target;
+                    }
+                }
+            }
+        }
+
+        // Align with the corridor before turning. Even a mid-edge retarget uses one axis per tick.
+        private void Walk(CombatUnit unit, GridCell next, long budget)
+        {
+            PositionMm center = Layout.Grid.Center(Cell(unit.Position));
+            PositionMm end = Layout.Grid.Center(next);
+            if (end.X != center.X && unit.Position.Y != center.Y)
+                end = new PositionMm(unit.Position.X, center.Y);
+            else if (end.Y != center.Y && unit.Position.X != center.X)
+                end = new PositionMm(center.X, unit.Position.Y);
+            unit.MoveToward(end, budget);
+        }
+
+        private void Approach(CombatUnit unit, PositionMm point, long budget)
+        {
+            GridCell cell = Cell(unit.Position);
+            int size = Layout.Grid.CellMm;
+            int x = cell.Column * size;
+            int y = cell.Row * size;
+            int goalX = Math.Clamp(point.X, x, x + size - 1);
+            int goalY = Math.Clamp(point.Y, y, y + size - 1);
+            unit.MoveToward(new PositionMm(goalX, goalX == unit.Position.X ? goalY : unit.Position.Y), budget);
+        }
+
+        private void Follow(CombatUnit unit, int destination, PositionMm point, long budget)
+        {
+            int current = Index(unit.Position);
+            int[] steps = _flow.StepsTo(destination);
+            if (steps[current] == 0 || (steps[current] == 1 && _flow.IsBlocked(Layout.Grid.CellAt(destination))))
+            {
+                Approach(unit, point, budget);
+                return;
+            }
+
+            foreach (int next in _flow.Neighbors(current))
+            {
+                if (steps[next] < steps[current])
+                {
+                    Walk(unit, Layout.Grid.CellAt(next), budget);
+                    return;
+                }
+            }
+        }
 
         private void MoveEnemies()
         {
@@ -19,165 +117,101 @@ namespace DaoTriThuc.Domain.Combat.Core
             foreach (CombatEnemy enemy in _enemies)
             {
                 long budget = enemy.MovementBudget(Config.TickMs, TickCount);
-                EnemyTarget target = ChooseEnemyTarget(enemy, out GridCell? route);
+                EnemyTarget target = ChooseEnemyTarget(enemy, out int destination);
                 if (target.HasValue)
                 {
                     enemy.Destination = null;
-                    PositionMm point = target.Point(enemy.Position, _hallPosition);
+                    PositionMm point = target.Point(enemy.Position, _hall);
                     if (DistanceSquared(enemy.Position, point) > Square(enemy.Type.RangeMm))
                     {
-                        enemy.MoveToward(point, budget);
+                        if (enemy.Type.Id == "flyer") enemy.MoveToward(point, budget);
+                        else if (destination >= 0) Follow(enemy, destination, point, budget);
+                        else Approach(enemy, point, budget);
                     }
                 }
-                else if (route is GridCell destination)
+                else if (enemy.Destination is GridCell next)
                 {
-                    enemy.Destination = enemy.MoveToward(Layout.Grid.Center(destination), budget) ? null : destination;
+                    Walk(enemy, next, budget);
                 }
 
                 _enemyTargets.Add(target);
             }
         }
 
-        private EnemyTarget ChooseEnemyTarget(CombatEnemy enemy, out GridCell? route)
+        private EnemyTarget ChooseEnemyTarget(CombatEnemy enemy, out int destination)
         {
-            route = null;
-            if (enemy.Type.Id == "flyer")
-            {
-                return new EnemyTarget(TownHall: true);
-            }
+            destination = -1;
+            if (enemy.Type.Id == "flyer") return new EnemyTarget(TownHall: true);
 
             PositionMm position = enemy.Position;
-            CombatRobot? robot = NearestRobot(position, enemy.Type.AggroMm);
-            if (robot is not null)
-            {
-                return new EnemyTarget(Robot: robot);
-            }
-
-            GridCell? next = enemy.Destination;
-            if (next is null || DistanceSquared(position, Layout.Grid.Center(next.Value)) == 0)
-            {
-                next = _flow.TryGetNextCell(position, out GridCell cell) ? cell : (GridCell?)null;
-            }
-
-            if (next is GridCell step && _blockers[Layout.Grid.IndexOf(step)] is CombatStructure blocker)
-            {
-                return new EnemyTarget(Structure: blocker);
-            }
-
-            if (next is null)
-            {
-                return new EnemyTarget(TownHall: true);
-            }
-
-            EnemyTarget nearby = NearestBuilding(enemy);
-            // On the final approach the hall competes with nearby structures by distance.
-            if (next == Layout.TownHallCell && (!nearby.HasValue ||
-                DistanceSquared(position, _hallPosition) <= DistanceSquared(position, nearby.Point(position, _hallPosition))))
-            {
-                return new EnemyTarget(TownHall: true);
-            }
-
-            if (!nearby.HasValue)
-            {
-                route = next;
-            }
-
-            return nearby;
-        }
-
-        private CombatRobot? NearestRobot(PositionMm position, int range)
-        {
-            long best = Square(range);
+            int current = Index(position);
+            long best = Square(enemy.Type.AggroMm);
             CombatRobot? nearest = null;
             foreach (CombatSquad squad in _squads)
             {
                 foreach (CombatRobot robot in squad.Robots)
                 {
-                    if (robot.Hp > 0)
+                    if (robot.Hp == 0) continue;
+                    long distance = DistanceSquared(position, robot.Position);
+                    if (distance <= best && (nearest is null || distance < best) &&
+                        _flow.StepsTo(Index(robot.Position))[current] != int.MaxValue)
                     {
-                        long distance = DistanceSquared(position, robot.Position);
-                        // Squad and robot lists are in entity allocation order.
-                        if (distance <= best && (nearest is null || distance < best))
-                        {
-                            best = distance;
-                            nearest = robot;
-                        }
+                        nearest = robot;
+                        best = distance;
                     }
                 }
             }
 
-            return nearest;
-        }
+            if (nearest is not null)
+            {
+                destination = Index(nearest.Position);
+                return new EnemyTarget(Robot: nearest);
+            }
 
-        private EnemyTarget NearestBuilding(CombatEnemy enemy)
-        {
-            PositionMm position = enemy.Position;
-            bool breaker = enemy.Type.Id == "breaker";
-            long best = breaker ? long.MaxValue : Square(enemy.Type.BuildingAggroMm);
-            int bestId = int.MaxValue;
+            enemy.Destination = null;
+            if (_flow.TryGetNextCell(position, out GridCell next, enemy.EntityId % 3))
+            {
+                if (_blockers[Layout.Grid.IndexOf(next)] is CombatStructure blocker)
+                    return new EnemyTarget(Structure: blocker);
+                enemy.Destination = next;
+            }
+
             EnemyTarget target = default;
-            if (breaker)
+            best = enemy.Type.Id == "breaker" ? long.MaxValue : enemy.Type.BuildingAggroMm;
+            foreach (var building in _buildings)
             {
-                foreach (CombatStructure structure in Structures)
+                int[] route = _flow.StepsTo(building.Cell);
+                int steps = route[current];
+                if (steps == int.MaxValue) continue;
+                PositionMm point = building.Target.Point(position, _hall);
+                long distance = Math.Abs(position.X - point.X) + Math.Abs(position.Y - point.Y);
+                if (steps > 1)
                 {
-                    Consider(structure);
-                }
-            }
-            else
-            {
-                CombatGrid grid = Layout.Grid;
-                long range = enemy.Type.BuildingAggroMm;
-                int minX = (int)(Math.Max(0, position.X - range) / grid.CellMm);
-                int maxX = (int)(Math.Min(grid.WidthMm - 1L, position.X + range) / grid.CellMm);
-                int minY = (int)(Math.Max(0, position.Y - range) / grid.CellMm);
-                int maxY = (int)(Math.Min(grid.HeightMm - 1L, position.Y + range) / grid.CellMm);
-                for (int y = minY; y <= maxY; y++)
-                {
-                    for (int x = minX; x <= maxX; x++)
+                    // Count the actual first segment, whole cells and the final half cell to the face.
+                    int size = Layout.Grid.CellMm;
+                    foreach (int neighbor in _flow.Neighbors(current))
                     {
-                        CombatStructure? structure = _blockers[y * grid.Columns + x];
-                        if (structure is not null)
-                        {
-                            Consider(structure);
-                        }
+                        if (route[neighbor] != steps - 1) continue;
+                        PositionMm first = Layout.Grid.Center(Layout.Grid.CellAt(neighbor));
+                        distance = Math.Abs(position.X - first.X) + Math.Abs(position.Y - first.Y)
+                            + (steps - 2L) * size + size / 2;
+                        break;
                     }
+                }
+
+                if (distance < best || (distance == best && (!target.HasValue || building.Target.Id < target.Id)))
+                {
+                    best = distance;
+                    target = building.Target;
+                    destination = building.Cell;
                 }
             }
 
-            foreach (CombatTower tower in _towers)
-            {
-                if (tower.Hp > 0)
-                {
-                    long distance = DistanceSquared(position, tower.Slot.Position);
-                    if (distance < best || (distance == best && tower.EntityId < bestId))
-                    {
-                        best = distance;
-                        bestId = tower.EntityId;
-                        target = new EnemyTarget(Tower: tower);
-                    }
-                }
-            }
-
-            return target;
-
-            void Consider(CombatStructure structure)
-            {
-                if (structure.Hp > 0)
-                {
-                    long distance = DistanceSquared(position, structure.NearestPoint(position));
-                    if (distance < best || (distance == best && structure.EntityId < bestId))
-                    {
-                        best = distance;
-                        bestId = structure.EntityId;
-                        target = new EnemyTarget(Structure: structure);
-                    }
-                }
-            }
+            return target.HasValue ? target : _goals[current];
         }
 
         private void MoveRobots()
         {
-            _mobileUnits.Clear();
             _robotTurns.Clear();
             long leashSquared = Square(Config.Squads.LeashMm);
             foreach (CombatSquad squad in _squads)
@@ -186,37 +220,19 @@ namespace DaoTriThuc.Domain.Combat.Core
                 AttackConfig attack = squad.Type.Attack;
                 foreach (CombatRobot robot in squad.Robots)
                 {
-                    if (robot.Hp == 0)
-                    {
-                        continue;
-                    }
-
-                    CombatEnemy? target = DistanceSquared(robot.Position, rally) <= leashSquared
-                        ? ChooseDefenderTarget(robot.Position, attack, rally, leashSquared)
-                        : null;
-                    if (target is null)
-                    {
-                        robot.MoveToward(rally, robot.MovementBudget(squad.Type.SpeedMmPerS, Config.TickMs));
-                    }
-
-                    _mobileUnits.Add(robot);
+                    if (robot.Hp == 0) continue;
+                    CombatEnemy? target = ChooseDefenderTarget(robot.Position, attack, rally, leashSquared);
+                    PositionMm point = target?.Position ?? rally;
+                    if (target is null || DistanceSquared(robot.Position, point) > Square(attack.RangeMm))
+                        Follow(robot, Index(point), point, robot.MovementBudget(squad.Type.SpeedMmPerS, Config.TickMs));
                     _robotTurns.Add(new RobotTurn(robot, attack, target, rally));
-                }
-            }
-
-            // Ground separation must not deflect a flight or push units below it.
-            foreach (CombatEnemy enemy in _enemies)
-            {
-                if (enemy.Type.Id != "flyer")
-                {
-                    _mobileUnits.Add(enemy);
                 }
             }
         }
 
         private CombatEnemy? ChooseDefenderTarget(PositionMm position, AttackConfig attack, PositionMm? rally = null, long leashSquared = 0)
         {
-            long rangeSquared = Square(attack.RangeMm);
+            long rangeSquared = Square(rally is null ? attack.RangeMm : Config.Squads.AggroMm);
             long bestDistance = long.MaxValue;
             long bestFlow = long.MaxValue;
             CombatEnemy? target = null;
@@ -224,7 +240,8 @@ namespace DaoTriThuc.Domain.Combat.Core
             {
                 long distance = DistanceSquared(position, enemy.Position);
                 if (distance > rangeSquared || (enemy.Type.Id == "flyer" && !attack.CanHitFlyer) ||
-                    (rally is PositionMm point && DistanceSquared(point, enemy.Position) > leashSquared))
+                    (rally is PositionMm point && (DistanceSquared(point, enemy.Position) > leashSquared ||
+                        _flow.StepsTo(Index(enemy.Position))[Index(position)] == int.MaxValue)))
                 {
                     continue;
                 }
@@ -246,35 +263,6 @@ namespace DaoTriThuc.Domain.Combat.Core
             }
 
             return target;
-        }
-
-        private void SeparateUnits()
-        {
-            const int separationRadiusMm = 240;
-            const int separationNudgeMm = 12;
-            CombatGrid grid = Layout.Grid;
-            for (int i = 0; i < _mobileUnits.Count; i++)
-            {
-                CombatUnit first = _mobileUnits[i];
-                for (int j = i + 1; j < _mobileUnits.Count; j++)
-                {
-                    CombatUnit second = _mobileUnits[j];
-                    int dx = second.Position.X - first.Position.X;
-                    int dy = second.Position.Y - first.Position.Y;
-                    if (Math.Abs(dx) >= separationRadiusMm || Math.Abs(dy) >= separationRadiusMm ||
-                        dx * dx + dy * dy >= separationRadiusMm * separationRadiusMm)
-                    {
-                        continue;
-                    }
-
-                    // Coincident units use the first ID's parity to choose a stable axis.
-                    bool horizontal = (dx == 0 && dy == 0) ? first.EntityId % 2 == 0 : Math.Abs(dx) >= Math.Abs(dy);
-                    int x = horizontal ? (dx < 0 ? -separationNudgeMm : separationNudgeMm) : 0;
-                    int y = horizontal ? 0 : (dy < 0 ? -separationNudgeMm : separationNudgeMm);
-                    first.Nudge(grid, -x, -y);
-                    second.Nudge(grid, x, y);
-                }
-            }
         }
 
         private void ResolveAttacks()
@@ -318,7 +306,7 @@ namespace DaoTriThuc.Domain.Combat.Core
                 CombatEnemy enemy = _enemies[index];
                 EnemyTarget target = _enemyTargets[index];
                 if (enemy.ReadyAtTick <= TickCount && target.HasValue &&
-                    DistanceSquared(enemy.Position, target.Point(enemy.Position, _hallPosition)) <= Square(enemy.Type.RangeMm))
+                    DistanceSquared(enemy.Position, target.Point(enemy.Position, _hall)) <= Square(enemy.Type.RangeMm))
                 {
                     long damage = target.Robot is null
                         ? Math.Max(1, (long)enemy.Type.Damage * enemy.Type.StructureDamagePct / 100)
@@ -378,6 +366,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             else if (hit.Target.Tower is CombatTower tower)
             {
                 tower.ApplyDamage(hit.Damage);
+                if (tower.Hp == 0) _terrainChanged = true;
             }
             else if (hit.Target.Structure is CombatStructure structure)
             {
@@ -415,10 +404,11 @@ namespace DaoTriThuc.Domain.Combat.Core
             internal CombatStructure? Structure { get; }
             internal CombatTower? Tower { get; }
             private bool TownHall { get; }
+            internal int Id => Structure?.EntityId ?? Tower?.EntityId ?? 0;
             internal bool HasValue => Robot is not null || Structure is not null || Tower is not null || TownHall;
 
-            internal PositionMm Point(PositionMm from, PositionMm hall) =>
-                Robot?.Position ?? Structure?.NearestPoint(from) ?? Tower?.Slot.Position ?? hall;
+            internal PositionMm Point(PositionMm from, CombatStructure hall) =>
+                Robot?.Position ?? Structure?.NearestPoint(from) ?? Tower?.NearestPoint(from) ?? hall.NearestPoint(from);
         }
 
         private readonly struct RobotTurn

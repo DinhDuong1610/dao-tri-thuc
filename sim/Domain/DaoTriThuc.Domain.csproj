@@ -9,6 +9,7 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="DaoTriThuc.Tests" />
     <Compile Include="../../unity/Assets/_Project/Scripts/Domain/**/*.cs" />
   </ItemGroup>
 </Project>

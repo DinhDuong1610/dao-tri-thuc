@@ -77,9 +77,10 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 - Thua giữa chừng: nhóm câu chưa làm sang `Review`, vẫn chấm, không cấp tiếp viện.
 
 ### 3.2 Chiến trường
-- Trận diễn ra **trên lưới đảo 24×14** (ô 2 m). Mẫu chiến trường `standard` (P-29 sửa) khai báo: Nhà chính, **5 bệ tháp**, **tường + cổng viền đảo**, **2–3 điểm sinh quái** (cổng quái, bến đổ bộ), **3 điểm tập kết** quân.
+- Lưới đảo 24×14, mỗi ô 2 m. Nhà chính chiếm 2×2 ô, lấy ô (21,6) làm góc dưới trái. Tầm đánh và bán kính bảo vệ tính tới điểm gần nhất trên hình chữ nhật của Nhà chính.
+- Ba lối vào trên viền tường gồm cổng chính (0,3) đi qua được và hai khe đổ bộ ở bãi biển (8,0), (19,13). Quái sinh tại ô lối vào. Cấm xây đè lên lối vào, cổng hoặc ba điểm tập kết, kể cả khi chỉ một phần công trình phủ ô cấm. Bến tàu có thể đặt sát khe về phía đất liền.
 - Nhiệm vụ thường và luyện tập: dùng **công trình thật của đảo** học sinh (vị trí, cấp) làm vật cản/mục tiêu. **Contest**: dùng bố cục và cấp công trình **chuẩn** của mẫu `standard` (công bằng), không gây hư hại cho đảo thật.
-- Ô có công trình hoặc tường: **chặn đường đi** (quái phải vòng hoặc đập). Ô đường lát chỉ là trang trí, không bắt buộc quái đi theo.
+- Ô Nhà chính, bệ tháp (kể cả bệ trống), công trình hoặc tường còn máu: **chặn đường đi** (quái phải vòng hoặc đập). Ô đường lát chỉ là trang trí, không bắt buộc quái đi theo.
 
 ### 3.3 Tiếp viện (thuộc lượt — bất biến #3, giữ v1)
 - Đầu attempt: `reinforcement.initial`; mỗi requirement đạt trong `Questions`: +`perRequirementMet`, một lần cho mỗi `(attemptId, requirementId)`.
@@ -106,7 +107,7 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 | Pháp sư băng | `frost_squad` | 4 | 2 | đánh xa, làm chậm |
 
 - Số tiểu đội tối đa cùng lúc = `squads.maxByBarracksLevel` (cấp 1: 2, cấp 2: 3, cấp 3: 4). Contest dùng cấp chuẩn (3 tiểu đội).
-- Robot tự chọn mục tiêu (3.6), đuổi trong `squads.leashMm` quanh điểm tập kết rồi quay về. Robot hết máu thì **ngã** tới hết attempt (mất). Đầu mỗi `Deploying`: robot còn sống **hồi đầy máu**; người chơi được đổi điểm tập kết miễn phí.
+- Robot xuất hiện ở ô trống cạnh Doanh trại có đường tới điểm tập kết. Nếu không có cửa phù hợp, dùng ô cạnh Nhà chính, cuối cùng là chính điểm tập kết. Robot tự đuổi quái theo §3.6. Robot hết máu thì **ngã** tới hết attempt (mất). Đầu mỗi `Deploying`: robot còn sống **hồi đầy máu**; người chơi được đổi điểm tập kết miễn phí.
 - Không nâng tiểu đội trong 0.1 (giữ đơn giản); Xưởng +% sát thương áp cho cả tháp và robot (trừ contest).
 
 ### 3.5 Quái và đợt
@@ -118,22 +119,22 @@ Review → Result (gồm báo cáo hư hại công trình) → Island
 | Phá thành | `breaker` | sát thương lên công trình/tường ×3, ưu tiên công trình |
 | Bay (sau, nhóm B) | `flyer` | bỏ qua tường/vật cản; chỉ `bolt_tower` và `archer_squad` bắn được |
 
-- Đợt 1–3: số quái **mục tiêu 20/30/40** (chốt sau S-07), sinh theo chuỗi khai báo trong config, chia theo các điểm sinh; bến đổ bộ: một thuyền thả một nhóm 4–6 quái.
+- Đợt 1–3: số quái **19/30/40**, sinh theo chuỗi khai báo trong config, chia đều ba lối (7/6/6, 10/10/10, 14/13/13). Mỗi lối nhận tối đa 40% tổng quân theo lịch, chênh tối đa một con. Tại bến đổ bộ, một thuyền thả một nhóm 4–6 quái.
 - Giáp trừ phẳng mỗi đòn không xuyên giáp, tối thiểu 1. Làm chậm không cộng dồn, trúng lại làm mới.
 - Mỗi quái có máu, sát thương, tốc độ, tầm đánh, hồi chiêu, `structureDamagePct` (sát thương lên công trình theo %).
-- Quái **tới Nhà chính thì đánh Nhà chính** (không rời trận như v1). Nhà chính hết máu → thua. Máu Nhà chính `baseHp` (trị số mới, hiển thị ×10).
+- Quái mặt đất chỉ đánh Nhà chính khi hết mục tiêu bảo vệ (§3.6). Nhà chính hết máu → thua. Máu Nhà chính `baseHp` (trị số mới, hiển thị ×10).
 
 ### 3.6 Di chuyển và chọn mục tiêu (tất định)
-- **Trường hướng** (flow field) trên lưới: Dijkstra số nguyên từ ô Nhà chính; ô trống giá 1, ô công trình/tường giá `flow.blockedCellCost` (quái thà đập tường nếu vòng quá xa). Tính lại khi công trình/tường đổ nát.
-- Quái mỗi tick, theo thứ tự:
-  1. Có robot trong `aggroMm` → đánh robot gần nhất (đứng lại).
-  2. Ô kế tiếp theo trường hướng là công trình/tường còn máu → đánh nó.
-  3. `breaker`, hoặc quái có công trình trong `buildingAggroMm` → đánh công trình gần nhất.
-  4. Ngược lại đi theo trường hướng.
-- Robot: quái gần nhất trong tầm (trong vùng `leash`) → đánh; không có → về điểm tập kết.
-- Tháp: quái gần Nhà chính nhất (khoảng cách trường hướng nhỏ nhất) trong tầm → khoảng cách bình phương nhỏ nhất → `spawnId` nhỏ nhất.
-- Tách đám: đẩy nhẹ giữa các đơn vị gần nhau (số nguyên, thứ tự theo `entityId`) để không chồng lên nhau.
-- Thứ tự tick: sinh quái → tính lại trường hướng nếu cần → quái chọn mục tiêu/di chuyển → robot chọn mục tiêu/di chuyển → tách đám → hồi chiêu/tấn công (tháp theo `slotId`, rồi robot, rồi quái, theo `entityId`) → áp sát thương → loại đơn vị chết, công trình đổ nát → kiểm thắng/thua.
+- Dijkstra nhiều nguồn từ các ô kề công trình hoặc tháp sống trong `flow.hallGuardRadiusMm` quanh Nhà chính. Khi hết các mục tiêu bảo vệ này, chuyển nguồn sang ô kề Nhà chính. Tính lại khi công trình, tường hoặc tháp bị phá. Ô trống và cổng giá 1, tường giá `flow.wallCellCost`, công trình giá `flow.buildingCellCost`. Nhà chính và bệ tháp không thể đi xuyên. Khi nhiều hướng bằng giá, xoay thứ tự theo `spawnId % 3`.
+- Quái mặt đất xét lần lượt mỗi tick
+  1. Đuổi hoặc đánh robot gần nhất trong `aggroMm` có đường tới.
+  2. Phá vật cản sống nếu nó nằm ngay ô kế tiếp trên trường hướng. Đây là trường hợp duy nhất đánh tường.
+  3. Chọn công trình hoặc tháp sống gần nhất theo độ dài đường đi trong `buildingAggroMm`. Phá thành (`breaker`) bỏ giới hạn này. Loại tường và cổng khỏi danh sách.
+  4. Đi theo trường hướng, tới ô kề thì áp sát và đánh mục tiêu.
+- Robot chọn quái gần nhất trong `squads.aggroMm` quanh mình, miễn quái còn trong `squads.leashMm` quanh điểm tập kết và robot có thể đánh loại quái đó. Ngoài tầm đánh thì đuổi, hết mục tiêu thì về tập kết.
+- Khi đuổi, tiếp cận công trình hoặc về tập kết, dùng BFS bốn hướng qua ô trống theo thứ tự dưới, trái, phải, trên. Lưu đường theo ô đích tới khi vật cản thay đổi. Mỗi tick chỉ đi trên một trục, các đơn vị có thể cùng ô. Quái bay vẫn bay thẳng tới Nhà chính và bỏ qua vật cản, mục tiêu bảo vệ.
+- Tháp ưu tiên quái trong tầm có khoảng cách trường hướng nhỏ nhất, sau đó khoảng cách bình phương nhỏ nhất rồi `spawnId` nhỏ nhất.
+- Thứ tự tick: sinh quái → tính lại trường hướng nếu cần → quái chọn mục tiêu/di chuyển → robot chọn mục tiêu/di chuyển → hồi chiêu/tấn công (tháp theo `slotId`, rồi robot, rồi quái, theo `entityId`) → áp sát thương → loại đơn vị chết, công trình đổ nát → kiểm thắng/thua.
 - Mọi trị số nguyên (mm, ms bội tick, %); PRNG `XorShift32(seed)` nếu cần; công thức sát thương giữ v1: `dmg = base × (100 + workshopPct) × (100 + 50×(level−1)) / 10000`, không xuyên giáp `max(1, dmg − armor)`; lên công trình nhân `structureDamagePct/100`.
 
 ### 3.7 Công trình trong trận và hư hại sau trận (D-29)

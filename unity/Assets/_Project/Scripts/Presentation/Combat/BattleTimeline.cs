@@ -8,6 +8,7 @@ namespace DaoTriThuc.Presentation.Combat
     public sealed class BattleTimeline
     {
         public readonly List<(string group, string point, long tick)> Landings = new();
+        public readonly List<(string point, char code, long tick)> GateEntries = new();
         private readonly long[] spawns;
         public int Total => spawns.Length;
 
@@ -23,7 +24,12 @@ namespace DaoTriThuc.Presentation.Combat
                 if (group.BoatGroupId != null)
                     Landings.Add((group.BoatGroupId, group.SpawnPointId, first));
                 for (int i = 0; i < group.Count; i++)
-                    spawns[index++] = first + (group.BoatGroupId == null ? i * interval : 0);
+                {
+                    spawns[index] = first + (group.BoatGroupId == null ? i * interval : 0);
+                    if (group.BoatGroupId == null)
+                        GateEntries.Add((group.SpawnPointId, wave.Sequence[index], spawns[index]));
+                    index++;
+                }
             }
         }
 

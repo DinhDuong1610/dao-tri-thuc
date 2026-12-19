@@ -56,7 +56,25 @@ namespace DaoTriThuc.Presentation.App
         {
             models = new GameObject("Island buildings");
             FocusGrid();
-            foreach (var b in (data?.Buildings ?? start.Buildings).Where(x => !x.Stored))
+            var placed = (data?.Buildings ?? start.Buildings).Where(x => !x.Stored).ToArray();
+            if (Stage && Stage.WallTile)
+            {
+                // Keep the same gaps in deployment and battle. Legacy starting buildings
+                // replace any perimeter tiles under their footprint.
+                var occupied = new HashSet<GridCell>();
+                foreach (var b in placed)
+                {
+                    if (!rules.Catalog.TryGetValue(b.Type, out var size)) continue;
+                    for (int x = 0; x < size.Width; x++)
+                        for (int y = 0; y < size.Height; y++)
+                            occupied.Add(new GridCell(b.Cell[0] + (b.Rotation % 2 == 0 ? x : y),
+                                b.Cell[1] + (b.Rotation % 2 == 0 ? y : x)));
+                }
+                foreach (var tile in config.StandardLayout.Structures)
+                    if (tile.Type is "wall" or "gate" && !occupied.Contains(tile.Cell))
+                        CombatView.Perimeter(Stage, tile, rules.Grid, models.transform);
+            }
+            foreach (var b in placed)
             {
                 var point = BuildingPoint(b);
                 var model = BuildingModels.Spawn(Buildings, BuildingModels.Name(b.Type, b.Level),

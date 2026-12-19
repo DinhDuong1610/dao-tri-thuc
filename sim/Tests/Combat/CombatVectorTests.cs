@@ -43,11 +43,7 @@ namespace DaoTriThuc.Tests.Combat
             Assert.That(root["schemaVersion"]!.GetValue<int>(), Is.EqualTo(1));
             string published = root["configVersion"]!.GetValue<string>();
             string live = ReadConfig()["configVersion"]!.GetValue<string>();
-            // 1.2.1 only adds Group B structures. Existing combat and repair inputs are unchanged.
-            if (published != live)
-            {
-                Assert.That((published, live), Is.EqualTo(("1.2.0", "1.2.1")));
-            }
+            Assert.That(published, Is.EqualTo(live));
 
             return root["cases"]!.AsArray().Select(item =>
                 new TestCaseData(item!).SetArgDisplayNames(item!["id"]!.GetValue<string>()));
@@ -94,7 +90,7 @@ namespace DaoTriThuc.Tests.Combat
                 }
             }
 
-            CombatConfig config = CombatConfig.Parse(root.ToJsonString());
+            CombatConfig config = CombatConfigReader.Read(root.ToJsonString(), validateMap: vector["configPatch"] is null);
             CombatLayout layout = vector["structures"] is JsonNode structures
                 ? config.StandardLayout.WithIslandStructures(Structures(structures))
                 : config.StandardLayout;

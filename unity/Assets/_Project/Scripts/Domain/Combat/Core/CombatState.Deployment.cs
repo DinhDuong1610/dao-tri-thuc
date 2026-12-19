@@ -11,7 +11,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         {
             foreach (CombatTower tower in previous._towers)
             {
-                _towers.Add(new CombatTower(tower.EntityId, tower.Slot, tower.Type, tower.Level));
+                _towers.Add(new CombatTower(tower.EntityId, tower.Slot, tower.Type, Layout.Grid, tower.Level));
             }
 
             foreach (CombatSquad squad in previous._squads)
@@ -72,7 +72,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             TowerConfig type = Config.Towers.SingleOrDefault(item => item.Id == command.TowerId)
                 ?? throw new CombatDeploymentException(command, "unknown_tower_type", $"Unknown tower type '{command.TowerId}'.");
             Spend(command, type.Cost);
-            _towers.Add(new CombatTower(_nextEntityId++, slot, type));
+            _towers.Add(new CombatTower(_nextEntityId++, slot, type, Layout.Grid));
         }
 
         private void UpgradeTower(DeployCommand.UpgradeTower command)
@@ -106,7 +106,7 @@ namespace DaoTriThuc.Domain.Combat.Core
                 ?? throw new CombatDeploymentException(command, "unknown_squad_type", $"Unknown squad type '{command.SquadTypeId}'.");
             RallyPoint rally = FindRallyPoint(command, command.RallyPointId);
             Spend(command, type.Cost);
-            PositionMm door = SquadDoor();
+            PositionMm door = SquadDoor(rally);
             var robots = new List<CombatRobot>(type.RobotCount);
             for (int i = 0; i < type.RobotCount; i++)
             {
@@ -116,34 +116,27 @@ namespace DaoTriThuc.Domain.Combat.Core
             _squads.Add(new CombatSquad(command.SquadId, type, rally, robots));
         }
 
-        private PositionMm SquadDoor()
+        private PositionMm SquadDoor(RallyPoint rally)
         {
-            if (_barracks is null || _barracks.Hp == 0 || _barracks.Placement.RuinedAtAttemptStart)
-            {
-                return _hallPosition;
-            }
-
-            StructurePlacement placement = _barracks.Placement;
             CombatGrid grid = Layout.Grid;
-            int firstColumn = placement.Cell.Column - 1;
-            int lastColumn = placement.Cell.Column + placement.Width;
-            int firstRow = placement.Cell.Row - 1;
-            int lastRow = placement.Cell.Row + placement.Height;
-            for (int row = firstRow; row <= lastRow; row++)
+            int[] steps = _flow.StepsTo(grid.IndexOf(rally.Cell));
+            if (_barracks is not null && _barracks.Hp > 0 && !_barracks.Placement.RuinedAtAttemptStart &&
+                Door(_barracks.Placement) is PositionMm exit) return exit;
+            return Door(Layout.Hall) ?? grid.Center(rally.Cell);
+
+            PositionMm? Door(StructurePlacement placement)
             {
-                for (int column = firstColumn; column <= lastColumn; column++)
+                foreach (GridCell cell in StructureCells.For(placement))
                 {
-                    bool outsideRows = row == firstRow || row == lastRow;
-                    bool outsideColumns = column == firstColumn || column == lastColumn;
-                    var cell = new GridCell(column, row);
-                    if (outsideRows != outsideColumns && grid.Contains(cell) && _blockers[grid.IndexOf(cell)] is null)
+                    foreach (int index in _flow.Neighbors(grid.IndexOf(cell)))
                     {
-                        return grid.Center(cell);
+                        GridCell neighbor = grid.CellAt(index);
+                        if (!_flow.IsBlocked(neighbor) && steps[index] != int.MaxValue) return grid.Center(neighbor);
                     }
                 }
-            }
 
-            return _hallPosition;
+                return null;
+            }
         }
 
         private RallyPoint FindRallyPoint(DeployCommand command, int id) =>

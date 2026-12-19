@@ -12,6 +12,9 @@ namespace DaoTriThuc.Presentation.Combat
         private bool dead;
         private bool struck;
         private Vector3 origin;
+        private Transform leftLeg, rightLeg;
+        private Quaternion leftRest, rightRest;
+        private float stride;
         public Transform Pivot { get; private set; }
         public Transform Muzzle { get; private set; }
 
@@ -26,6 +29,13 @@ namespace DaoTriThuc.Presentation.Combat
             if (rig)
             {
                 actor.origin = rig.transform.localPosition;
+                actor.leftLeg = nodes.FirstOrDefault(n => n.name == "leg_L");
+                actor.rightLeg = nodes.FirstOrDefault(n => n.name == "leg_R");
+                if (actor.leftLeg && actor.rightLeg)
+                {
+                    actor.leftRest = actor.leftLeg.localRotation;
+                    actor.rightRest = actor.rightLeg.localRotation;
+                }
                 rig.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 foreach (var clip in rig.runtimeAnimatorController.animationClips)
                 {
@@ -41,21 +51,31 @@ namespace DaoTriThuc.Presentation.Combat
             return actor;
         }
 
-        public void Face(Vector3 direction)
+        public void Face(Vector3 direction, bool smooth = false)
         {
             direction.y = 0;
             if (direction.sqrMagnitude > 0.000001f)
-                Pivot.rotation = Quaternion.LookRotation(direction);
+                Pivot.rotation = smooth ? Quaternion.RotateTowards(Pivot.rotation,
+                    Quaternion.LookRotation(direction), 620 * Time.deltaTime) : Quaternion.LookRotation(direction);
         }
 
         public void Motion(bool moving, float time, float speed)
         {
             if (!animator || dead) return;
             animator.speed = speed;
-            // T-134/146 have idle but no locomotion clip for robots.
+            // Robot controllers have no run clip. Pose the rigid leg bones after the idle clip.
+            stride = moving ? Mathf.Sin(time * 13) * 32 : 0;
             if (attack != "Attack_Smash" && animator.transform != Pivot)
                 animator.transform.localPosition = origin + Vector3.up *
                     (moving ? Mathf.Abs(Mathf.Sin(time * 10)) * 0.09f : 0);
+        }
+
+        private void LateUpdate()
+        {
+            if (dead || !leftLeg || !rightLeg || !animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")) return;
+            var swing = Quaternion.AngleAxis(stride, Pivot.right);
+            leftLeg.rotation = swing * leftLeg.parent.rotation * leftRest;
+            rightLeg.rotation = Quaternion.Inverse(swing) * rightLeg.parent.rotation * rightRest;
         }
 
         public void Strike()

@@ -117,7 +117,7 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("b", root =>
             {
                 root["enemies"]![3]!["rangeMm"] = 1200;
-                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(23_000, 15_000);
+                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(25_000, 15_000);
                 root["towers"]![0]!["attack"]!["damage"] = 30;
             });
             var damaged = new StructurePlacement("workshop", "workshop", 1, new GridCell(10, 6), 1, 1, StartingHp: 9);
@@ -162,11 +162,11 @@ namespace DaoTriThuc.Tests.Combat
             {
                 root["towers"]![2]!["attack"]!["slowDurationMs"] = 150;
                 root["towers"]![2]!["attack"]!["cooldownMs"] = 100;
-                root["towers"]![2]!["attack"]!["rangeMm"] = 100;
+                root["towers"]![2]!["attack"]!["rangeMm"] = 1120;
                 root["enemies"]![2]!["buildingAggroMm"] = 0;
                 root["enemies"]![2]!["speedMmPerS"] = 1000;
-                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(21_010, 15_010);
-                root["layouts"]![0]!["slots"]![1]!["posMm"] = Pair(21_010, 15_010);
+                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(19_990, 15_010);
+                root["layouts"]![0]!["slots"]![1]!["posMm"] = Pair(19_990, 15_010);
             });
             CombatState state = Start(config, new DeployCommand.PlaceTower(1, 1, "frost_tower"),
                 new DeployCommand.PlaceTower(1, 2, "frost_tower"));
@@ -273,7 +273,7 @@ namespace DaoTriThuc.Tests.Combat
         }
 
         [TestCase(false, 75, 19_000, 13_000)]
-        [TestCase(true, 18, 43_000, 15_000)]
+        [TestCase(true, 18, 43_000, 11_000)]
         public void SquadSpawnsAtDoorOrHallAndMovesToUpdatedRally(bool ruined, int hp, int x, int y)
         {
             CombatConfig config = Arena();
@@ -295,7 +295,7 @@ namespace DaoTriThuc.Tests.Combat
             state.Tick();
             Assert.That(squad.Robots.Select(robot => SquaredDistance(robot.Position, rally)),
                 Is.All.LessThan(SquaredDistance(new PositionMm(x, y), rally)));
-            Assert.That(squad.Robots.Select(robot => (robot.Position.X, robot.Position.Y)).Distinct().Count(), Is.EqualTo(4));
+            Assert.That(squad.Robots.All(robot => robot.Position.X == x || robot.Position.Y == y), Is.True);
         }
 
         [TestCase("guard_squad")]
@@ -325,7 +325,8 @@ namespace DaoTriThuc.Tests.Combat
                 state.Tick();
             }
 
-            Assert.That(SquaredDistance(robot.Position, rally), Is.LessThan(distance));
+            Assert.That(SquaredDistance(robot.Position, rally), Is.LessThanOrEqualTo(distance));
+            Until(state, () => SquaredDistance(robot.Position, rally) == 0);
         }
 
         [TestCase("archer_squad", 6, 1, 0)]
@@ -364,9 +365,10 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("b", root =>
             {
                 root["layouts"]![0]!["townHallCell"] = Pair(12, 7);
-                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(21_000, 15_000);
+                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(19_000, 15_000);
                 root["towers"]![0]!["attack"]!["damage"] = 1;
-                root["flow"]!["blockedCellCost"] = 2;
+                root["flow"]!["wallCellCost"] = 2;
+                root["flow"]!["hallGuardRadiusMm"] = 500;
                 root["enemies"]![3]!["aggroMm"] = 5000;
             });
             CombatLayout layout = config.StandardLayout.WithIslandStructures(new[]
@@ -412,19 +414,20 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("b", root =>
             {
                 root["layouts"]![0]!["townHallCell"] = Pair(12, 7);
-                root["flow"]!["blockedCellCost"] = 2;
+                root["flow"]!["wallCellCost"] = 2;
+                root["flow"]!["hallGuardRadiusMm"] = 500;
             });
             var wall = new StructurePlacement("wall", "wall", 1, new GridCell(11, 7), 1, 1, StartingHp: 9);
             var house = new StructurePlacement("house", "house", 1, new GridCell(10, 6), 1, 1);
             CombatLayout layout = config.StandardLayout.WithIslandStructures(new[] { wall, house });
             var state = new CombatState(config, layout, 1, Array.Empty<DeployCommand>(), 1);
             var spawn = new GridCell(10, 7);
-            Assert.That(state.FlowDistanceAt(spawn), Is.EqualTo(3));
+            Assert.That(state.FlowDistanceAt(spawn), Is.EqualTo(2));
             state.Tick();
 
             Assert.That(state.Structures.Single(item => item.Placement.Id == "wall").Hp, Is.Zero);
             Assert.That(state.Structures.Single(item => item.Placement.Id == "house").Hp, Is.EqualTo(40));
-            Assert.That(state.FlowDistanceAt(spawn), Is.EqualTo(2));
+            Assert.That(state.FlowDistanceAt(spawn), Is.EqualTo(1));
             Assert.That(Finish(state).LowestStructureHp["wall"], Is.Zero);
         }
 
@@ -530,11 +533,12 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("n", root =>
             {
                 root["baseHp"] = 1;
+                root["flow"]!["hallGuardRadiusMm"] = 500;
                 root["enemies"]![0]!["hp"] = 1;
                 root["enemies"]![0]!["rangeMm"] = 2500;
                 root["enemies"]![0]!["buildingAggroMm"] = 0;
                 root["layouts"]![0]!["townHallCell"] = Pair(11, 7);
-                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(23_000, 15_000);
+                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(19_000, 15_000);
             });
             CombatWaveResult result = Finish(Start(config, new DeployCommand.PlaceTower(1, 1, "bolt_tower")));
             Assert.That(result.Lost, Is.True);

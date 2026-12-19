@@ -16,6 +16,7 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("nn", root =>
             {
                 root["towers"]![0]!["hp"] = 2;
+                root["enemies"]![0]!["buildingAggroMm"] = 1500;
                 root["enemies"]![0]!["hp"] = 10;
                 root["waves"]![0]!["spawnIntervalMs"] = 100;
             });
@@ -74,7 +75,7 @@ namespace DaoTriThuc.Tests.Combat
             CombatConfig config = Arena("b", root =>
             {
                 root["enemies"]![3]!["rangeMm"] = 1200;
-                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(23_000, 15_000);
+                root["layouts"]![0]!["slots"]![0]!["posMm"] = Pair(25_000, 15_000);
                 root["towers"]![0]!["attack"]!["damage"] = 100;
             });
             CombatLayout layout = config.StandardLayout.WithIslandStructures(new[]
@@ -92,7 +93,7 @@ namespace DaoTriThuc.Tests.Combat
             Assert.That(rejection!.Code, Is.EqualTo("insufficient_reinforcement"));
 
             CombatState next = state.StartNextWave(new[] { buy }, reinforcementGranted: 4);
-            PositionMm hall = layout.Grid.Center(layout.TownHallCell);
+            PositionMm hall = layout.Grid.Center(new GridCell(21, 5));
             Assert.That(next.Squads[0].Robots.Select(robot => (robot.Position.X, robot.Position.Y)), Is.All.EqualTo((hall.X, hall.Y)));
             Assert.That(next.Structures[0].Hp, Is.Zero);
             Assert.That(next.TownHallHp, Is.EqualTo(50));
@@ -104,7 +105,7 @@ namespace DaoTriThuc.Tests.Combat
             var (config, layout, commands) = CrowdScenario();
             var state = new CombatState(config, layout, 846u, commands, 3, new CombatAttemptOptions(16));
             state.Tick();
-            Assert.That(state.Squads.SelectMany(squad => squad.Robots).Select(robot => (robot.Position.X, robot.Position.Y)).Distinct().Count(),
+            Assert.That(state.Squads.SelectMany(squad => squad.Robots).Select(robot => robot.EntityId).Distinct().Count(),
                 Is.EqualTo(20));
             Until(state, () => state.Enemies.Count == 40, maxTicks: 40);
             Assert.That(state.Squads.Sum(squad => squad.Robots.Count(robot => robot.Hp > 0)), Is.EqualTo(20));

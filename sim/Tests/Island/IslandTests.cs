@@ -24,7 +24,7 @@ namespace DaoTriThuc.Tests.Island
             using var json = JsonDocument.Parse(Read("test-vectors/costs.json"));
             JsonElement data = json.RootElement;
             Assert.That(_rules.ConfigVersion, Is.EqualTo(data.GetProperty("configVersion").GetString()));
-            var published = Combat.CombatFixture.ForVersion(data.GetProperty("combatConfigVersion").GetString()!);
+            var published = CombatConfig.Parse(Read("config/combat.json"));
             Assert.That(_rules.Grid, Is.EqualTo(published.StandardLayout.Grid).UsingPropertiesComparer());
             var wallet = new Wallet(data.GetProperty("initial").GetProperty("balance").GetInt32());
             IslandState state = _rules.Starting;
@@ -41,15 +41,25 @@ namespace DaoTriThuc.Tests.Island
                 }
                 else
                 {
+                    // The SQL cost fixture predates D-33. Move its landing dock and attached extension inland together.
+                    GridCell PlacementCell()
+                    {
+                        var cell = command.GetProperty("cell");
+                        int x = cell[0].GetInt32(), y = cell[1].GetInt32();
+                        string id = kind == "build" ? command.GetProperty("id").GetString()! : Id();
+                        if ((id == "dock" && x == 8 && y == 0) || (id == "dock_grand" && y == 2)) y++;
+                        return new GridCell(x, y);
+                    }
+
                     IslandCommand action = kind switch
                     {
                         "build" => new Build(command.GetProperty("id").GetString()!, command.GetProperty("type").GetString()!,
-                            new GridCell(command.GetProperty("cell")[0].GetInt32(), command.GetProperty("cell")[1].GetInt32()),
+                            PlacementCell(),
                             command.GetProperty("rotation").GetInt32()),
                         "upgrade" => new Upgrade(Id()),
                         "repair" => new Repair(Id()),
                         "place_stored" => new PlaceStored(new Placement(Id(),
-                            new GridCell(command.GetProperty("cell")[0].GetInt32(), command.GetProperty("cell")[1].GetInt32()),
+                            PlacementCell(),
                             command.GetProperty("rotation").GetInt32())),
                         "store" => new Store(Id()),
                         _ => throw new FormatException(kind)
@@ -77,6 +87,14 @@ namespace DaoTriThuc.Tests.Island
 
         private IslandPreview Run(IslandState state, IslandCommand action) => _rules.Preview(state, _wallet, state.Version, action);
 
+        [Test]
+        public void EntrancesAndRalliesAreReserved()
+        {
+            var layout = CombatConfig.Parse(Read("config/combat.json")).StandardLayout;
+            foreach (var cell in layout.SpawnPoints.Select(p => p.Cell).Concat(layout.RallyPoints.Select(p => p.Cell)))
+                Assert.That(Run(_rules.Starting, new Build("tree", "tree", cell)).Reason, Is.EqualTo("blocked_cell"));
+        }
+
         [TestCase("library", 70, 60, 100)]
         [TestCase("forge", 60, 50, 90)]
         public void PrestigeLevelsFollowHallAndStorageHealth(string type, int build, int second, int third)
@@ -103,20 +121,20 @@ namespace DaoTriThuc.Tests.Island
         {
             var state = _rules.Starting;
             IslandPreview Apply(IslandCommand command) => _rules.Preview(state, _wallet, state.Version, command);
-            var grand = new Build("grand", "dock_grand", new GridCell(8, 2));
+            var grand = new Build("grand", "dock_grand", new GridCell(8, 3));
             Assert.That(Apply(grand).Error, Is.EqualTo("MISSING_PREREQUISITE"));
-            state = Apply(new Build("dock", "dock", new GridCell(8, 0), 1)).Island;
+            state = Apply(new Build("dock", "dock", new GridCell(8, 1), 1)).Island;
             state = Apply(grand).Island;
             Assert.That(state.BuildScore, Is.EqualTo(170));
             Assert.That(Apply(new Store("dock")).Error, Is.EqualTo("MISSING_PREREQUISITE"));
             var layout = state.Buildings.Select(item => new Placement(item.Id,
-                item.Id == "grand" ? new GridCell(9, 2) : item.Cell!.Value, item.Rotation)).ToArray();
+                item.Id == "grand" ? new GridCell(9, 3) : item.Cell!.Value, item.Rotation)).ToArray();
             Assert.That(Apply(new SaveLayout(layout)).Error, Is.EqualTo("MISSING_PREREQUISITE"));
             state = Apply(new Store("grand")).Island;
-            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(9, 2), 1))).Reason, Is.EqualTo("dock"));
-            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(7, 2), 1))).Valid, Is.True);
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(9, 3), 1))).Reason, Is.EqualTo("dock"));
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(8, 3), 1))).Valid, Is.True);
             state = Apply(new Store("dock")).Island;
-            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(8, 2), 0))).Reason, Is.EqualTo("dock"));
+            Assert.That(Apply(new PlaceStored(new Placement("grand", new GridCell(8, 3), 0))).Reason, Is.EqualTo("dock"));
         }
 
         [Test]

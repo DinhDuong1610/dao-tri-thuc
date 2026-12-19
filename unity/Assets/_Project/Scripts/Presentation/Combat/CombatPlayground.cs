@@ -18,6 +18,8 @@ namespace DaoTriThuc.Presentation.Combat
         public Vector3[] Feet;
         public GameObject[] Landings;
         public MeshCollider Beach;
+        public Mesh WallTile, OpenGate;
+        public Material Masonry;
         public GameObject[] Prefabs;
         public FxCatalog Fx;
         public Material Bars;
@@ -244,7 +246,7 @@ namespace DaoTriThuc.Presentation.Combat
             if (running)
             {
                 if (measure && State.TickCount > 0) samples.Add(Time.unscaledDeltaTime);
-                runner.Advance(Time.deltaTime, view.AfterTick);
+                view.Advance(Time.deltaTime);
                 peak = Mathf.Max(peak, State.Enemies.Count);
                 if (State.IsFinished) Finish();
             }

@@ -88,6 +88,12 @@ begin
     update wallets set balance=(vectors#>>'{initial,balance}')::int where student_id=u;
     for step in select * from jsonb_array_elements(vectors->'steps') loop
         n:=n+1; cmd:=step->'command'; code:=null; reason:=null; price:=0;
+        -- Keep the shared cost vector intact. Translate its pre-D-33 dock pair one cell inland.
+        if coalesce(cmd->>'id',cmd->>'buildingId')='dock' and cmd->'cell'='[8,0]'::jsonb then
+            cmd:=jsonb_set(cmd,'{cell,1}','1');
+        elsif cmd->>'id'='dock_grand' and cmd#>>'{cell,1}'='2' then
+            cmd:=jsonb_set(cmd,'{cell,1}','3');
+        end if;
         if cmd->>'kind'='damage' then
             update buildings set status=case when (cmd->'lowestHp'->>type)::int=0 then 'ruined' else 'damaged' end,
                 repair_cost=case type when 'barracks' then 2 else 18 end
@@ -134,6 +140,10 @@ create function pg_temp.edit(op text,t text,extra jsonb default '{}') returns js
 $$;
 set local role authenticated;
 select pg_temp.login('me');
+select throws_ok(format('select pg_temp.act(%L)',
+    jsonb_build_object('kind','build','type','crate','cell',cell,'rotation',0)),
+    'P0001','INVALID_PLACEMENT','reserved entry or rally '||cell::text)
+from jsonb_array_elements('[[0,3],[8,0],[19,13],[6,3],[10,9],[17,7]]') cell;
 select is(pg_temp.edit('store','workshop')#>>'{island,buildScore}','660','storage retains score');
 select ok((select stored and cell_x is null from buildings where type='workshop'),'stored off map');
 select is(pg_temp.edit('place_stored','workshop','{"cell":[12,3],"rotation":0}')->>'balance','10','place free');
@@ -185,11 +195,14 @@ reset role;
 set local role authenticated;
 select pg_temp.login('me');
 select throws_ok($$select pg_temp.edit('store','dock')$$,'P0001','MISSING_PREREQUISITE','cannot orphan grand dock');
-select throws_ok($$select pg_temp.edit('move','dock_grand','{"cell":[9,2]}')$$,
+select throws_ok($$select pg_temp.edit('move','dock_grand','{"cell":[9,3]}')$$,
     'P0001','MISSING_PREREQUISITE','diagonal contact is insufficient');
 select is(pg_temp.edit('store','dock_grand')->>'balance','10','store grand dock first');
-select is(pg_temp.edit('place_stored','dock_grand','{"cell":[7,2],"rotation":1}')->>'balance',
-    '10','rotated grand dock touches dock away from its anchor');
+select is(pg_temp.edit('move','dock','{"cell":[19,11],"rotation":1}')->>'balance',
+    '10','north dock footprint touches landing without covering it');
+select is(pg_temp.edit('move','dock','{"cell":[8,1],"rotation":1}')->>'balance','10','return to south shore');
+select is(pg_temp.edit('place_stored','dock_grand','{"cell":[8,3],"rotation":1}')->>'balance',
+    '10','rotated grand dock touches the inland end of the dock');
 reset role;
 update students set status='locked' where username='me';
 set local role authenticated;

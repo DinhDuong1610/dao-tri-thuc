@@ -119,26 +119,75 @@ namespace DaoTriThuc.Presentation.App
                 throw new InvalidOperationException("Missing map deployment");
         }
 
-        // A separate unguarded replay guarantees a real hall hit even when the planned defense is perfect.
+        IEnumerator CaptureGrid()
+        {
+            var grid = runner.State.Layout.Grid;
+            float size = grid.CellMm * .001f;
+            float w = grid.Columns * size, h = grid.Rows * size;
+            rig.enabled = false;
+            page.style.visibility = Visibility.Hidden;
+            WorldCamera.orthographic = true;
+            WorldCamera.orthographicSize = Mathf.Max(h / 2 + 3, (w / 2 + 3) / WorldCamera.aspect);
+            WorldCamera.transform.SetPositionAndRotation(new Vector3(w / 2, 65, h / 2), Quaternion.Euler(90, 0, 0));
+            var lines = new GameObject("Capture grid");
+            void Line(Vector3 from, Vector3 to)
+            {
+                var line = new GameObject("Grid").AddComponent<LineRenderer>();
+                line.transform.SetParent(lines.transform);
+                line.sharedMaterial = Stage.Bars;
+                line.startColor = line.endColor = new Color(.07f, .21f, .29f, .65f);
+                line.widthMultiplier = .042f;
+                line.SetPosition(0, from);
+                line.SetPosition(1, to);
+            }
+            for (int i = 0; i <= grid.Columns; i++) Line(new(i * size, 9, 0), new(i * size, 9, h));
+            for (int i = 0; i <= grid.Rows; i++) Line(new(0, 9, i * size), new(w, 9, i * size));
+            yield return Frame("TopDownGrid");
+            Destroy(lines);
+            WorldCamera.orthographic = false;
+            page.style.visibility = Visibility.Visible;
+            rig.enabled = true;
+            rig.ResetView();
+        }
+
         // No commands or checkpoints from this replay are sent to the backend.
         IEnumerator CaptureLanding()
         {
             paused = true;
             view.Dispose();
             var empty = state.Waves[0] with { Commands = Array.Empty<DeploymentCommand>() };
-            runner = new CombatRunner(BattleReplay.Restore(start, state with { Waves = new[] { empty } }, config, rules));
-            view = new CombatView(Stage, runner, start.Buildings);
+            // A real guard building within the hall radius, isolated from the live attempt.
+            var siege = start with { Buildings = start.Buildings.Append(
+                new IslandBuilding("siege-watch", "watchtower", 1, new[] { 20, 6 }, 0, false)).ToArray() };
+            runner = new CombatRunner(BattleReplay.Restore(siege, state with { Waves = new[] { empty } }, config, rules));
+            view = new CombatView(Stage, runner, siege.Buildings);
             ApplyAudio();
             var sim = runner.State;
             var landing = timeline.Landings[0];
             var dock = Stage.Landings.Single(x => x.name == landing.point).transform;
             Show(page, "panel-squad-hud", false);
             Set(page, "lbl-reinforce", sim.ReinforcementRemaining.ToString());
+            Progress();
+            yield return CaptureGrid();
+            var gate = sim.Layout.SpawnPoints.First(s => !s.IsLanding);
+            rig.SetView(CombatView.Point(sim.Layout.Grid.Center(gate.Cell)) + Vector3.left * 2, 19, 55);
+            view.Advance(1.35);
+            yield return Frame("GateEntry");
+            view.Advance(1.05);
+            bool capturedSiege = false;
+            var guard = sim.Structures.Single(s => s.Placement.Id == "siege-watch");
             rig.SetView(dock.position - dock.forward, 24, 0);
             long approach = landing.tick - 1400 / config.TickMs;
             while (!sim.IsFinished && (Tick < landing.tick || sim.TownHallHp == state.BaseHp))
             {
                 runner.Advance(config.TickMs / 1000d, view.AfterTick);
+                if (!capturedSiege && guard.Hp < guard.MaxHp)
+                {
+                    capturedSiege = true;
+                    rig.SetView(CombatView.Point(guard.Position), 21, 75);
+                    yield return Frame("HallSiege");
+                    rig.SetView(dock.position - dock.forward, 24, 0);
+                }
                 if (Tick == approach || Tick == landing.tick)
                 {
                     Health(sim.TownHallHp);
@@ -147,13 +196,17 @@ namespace DaoTriThuc.Presentation.App
                     {
                         runner.Advance(.45, view.AfterTick);
                         yield return Frame("BoatsDisembarking");
+                        runner.Advance(1.65, view.AfterTick);
+                        var gap = sim.Layout.SpawnPoints.Single(s => s.Id == landing.point);
+                        rig.SetView(CombatView.Point(sim.Layout.Grid.Center(gap.Cell)) - dock.forward * 2, 21, 18);
+                        yield return Frame("LandingGap");
                         rig.ResetView();
                     }
                 }
                 if (Tick % 60 == 0) yield return null;
             }
             if (sim.TownHallHp >= state.BaseHp) throw new InvalidOperationException("Missing hall hit");
-            rig.SetView(CombatView.Point(sim.Layout.Grid.Center(sim.Layout.TownHallCell)), 38, 0);
+            rig.SetView(CombatView.HallCenter(sim.Layout), 38, 0);
             Health(sim.TownHallHp);
             yield return Frame("BaseHit");
             rig.ResetView();
@@ -169,7 +222,7 @@ namespace DaoTriThuc.Presentation.App
                 Need<Label>(page, "lbl-wave-banner").parent.style.display = DisplayStyle.None;
             }
             long robot = -100, tower = -100;
-            bool archers = false;
+            bool archers = false, chased = false;
             var sim = runner.State;
             while (!sim.IsFinished)
             {
@@ -183,12 +236,26 @@ namespace DaoTriThuc.Presentation.App
                     });
                 });
                 if (sim.IsFinished) break;
+                if (capturePath != null && wave == 1 && !chased)
+                {
+                    var moving = sim.Squads.SelectMany(s => s.Robots).FirstOrDefault(r =>
+                        r.Hp > 0 && !r.Position.Equals(runner.Previous(r)) && Tick > 20);
+                    if (moving != null)
+                    {
+                        chased = true;
+                        rig.SetView(CombatView.Point(moving.Position), 20, 15);
+                        yield return Frame("SquadChase");
+                        rig.ResetView();
+                    }
+                }
                 if (wave == 1 && !archers && robot == Tick)
                 {
                     archers = true;
                     yield return Frame("Archers");
                 }
-                if (Tick - Math.Min(tower, robot) <= 4 && sim.Enemies.Count >= 4)
+                // Separate lanes can engage at different times. Capture an actual hit
+                // once both defender types have attacked, even if the first lane is clear.
+                if (Math.Min(tower, robot) > 0 && Math.Max(tower, robot) == Tick && sim.Enemies.Count > 0)
                 {
                     Health(sim.TownHallHp);
                     if (wave == 1)

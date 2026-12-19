@@ -30,8 +30,8 @@ namespace DaoTriThuc.Tests.Combat
             CombatLayout layout = config.StandardLayout;
 
             Assert.That(config.SchemaVersion, Is.EqualTo(2));
-            Assert.That(config.ConfigVersion, Is.EqualTo("1.2.1"));
-            Assert.That(config.Waves.Select(wave => wave.Sequence.Length), Is.EqualTo(new[] { 20, 30, 40 }));
+            Assert.That(config.ConfigVersion, Is.EqualTo("2.0.0"));
+            Assert.That(config.Waves.Select(wave => wave.Sequence.Length), Is.EqualTo(new[] { 19, 30, 40 }));
             EnemyConfig flyer = config.Enemies.Single(enemy => enemy.Id == "flyer");
             Assert.That(flyer.Enabled, Is.True);
             Assert.That(config.Waves.Select(wave => wave.Sequence.Count(code => code == flyer.Code)), Is.EqualTo(new[] { 0, 2, 4 }));
@@ -142,8 +142,8 @@ namespace DaoTriThuc.Tests.Combat
             var standingState = new CombatState(config, standing, 0, commands, 1);
             var ruinedState = new CombatState(config, ruins, 0, commands, 1);
 
-            Assert.That(standingState.FlowDistanceAt(source), Is.EqualTo(4));
-            Assert.That(ruinedState.FlowDistanceAt(source), Is.EqualTo(2));
+            Assert.That(standingState.FlowDistanceAt(source), Is.Zero);
+            Assert.That(ruinedState.FlowDistanceAt(source), Is.EqualTo(1));
             Assert.That(ruinedState.Structures.Single(item => item.Placement.Id == "house").LowestHp, Is.Zero);
         }
 

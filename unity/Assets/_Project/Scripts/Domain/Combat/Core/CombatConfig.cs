@@ -9,7 +9,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         internal CombatConfig(int schemaVersion, string configVersion, string status, int tickMs, int baseHp,
             int baseHpDisplayMultiplier, ReinforcementConfig reinforcement, UpgradeConfig upgrade,
             IReadOnlyList<TowerConfig> towers, SquadConfig squads, IReadOnlyList<EnemyConfig> enemies,
-            IReadOnlyList<WaveConfig> waves, IReadOnlyList<StructureConfig> structures, int blockedCellCost,
+            IReadOnlyList<WaveConfig> waves, IReadOnlyList<StructureConfig> structures, int wallCellCost, int buildingCellCost, int hallGuardRadiusMm,
             RepairConfig repair, IReadOnlyList<CombatLayout> layouts, int? watchtowerRangeMm)
         {
             SchemaVersion = schemaVersion;
@@ -25,7 +25,9 @@ namespace DaoTriThuc.Domain.Combat.Core
             Enemies = enemies;
             Waves = waves;
             Structures = structures;
-            BlockedCellCost = blockedCellCost;
+            WallCellCost = wallCellCost;
+            BuildingCellCost = buildingCellCost;
+            HallGuardRadiusMm = hallGuardRadiusMm;
             Repair = repair;
             Layouts = layouts;
             WatchtowerRangeMm = watchtowerRangeMm;
@@ -44,7 +46,9 @@ namespace DaoTriThuc.Domain.Combat.Core
         public IReadOnlyList<EnemyConfig> Enemies { get; }
         public IReadOnlyList<WaveConfig> Waves { get; }
         public IReadOnlyList<StructureConfig> Structures { get; }
-        public int BlockedCellCost { get; }
+        public int WallCellCost { get; }
+        public int BuildingCellCost { get; }
+        public int HallGuardRadiusMm { get; }
         public RepairConfig Repair { get; }
         public IReadOnlyList<CombatLayout> Layouts { get; }
         public int? WatchtowerRangeMm { get; }
@@ -62,13 +66,15 @@ namespace DaoTriThuc.Domain.Combat.Core
 
     public sealed class SquadConfig
     {
-        internal SquadConfig(int leashMm, IReadOnlyList<int> maxByBarracksLevel, IReadOnlyList<SquadTypeConfig> types)
+        internal SquadConfig(int aggroMm, int leashMm, IReadOnlyList<int> maxByBarracksLevel, IReadOnlyList<SquadTypeConfig> types)
         {
+            AggroMm = aggroMm;
             LeashMm = leashMm;
             MaxByBarracksLevel = maxByBarracksLevel;
             Types = types;
         }
 
+        public int AggroMm { get; }
         public int LeashMm { get; }
         public IReadOnlyList<int> MaxByBarracksLevel { get; }
         public IReadOnlyList<SquadTypeConfig> Types { get; }

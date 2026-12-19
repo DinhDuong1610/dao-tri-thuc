@@ -59,9 +59,57 @@ namespace DaoTriThuc.EditorTools.Combat
             game.ConfigJson = File.ReadAllText(Path.Combine(content, "config/combat.json"));
             game.Vectors = File.ReadAllText(Path.Combine(content, "test-vectors/sim-v2.json"));
             var config = CombatConfig.Parse(game.ConfigJson);
+            // Clear only the three approach corridors. G1 scatter predates the landings.
+            foreach (var plant in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (!plant || plant.name is not ("PF_Env_Palm" or "PF_Env_Bush")) continue;
+                var p = plant.position;
+                float clearance = plant.name == "PF_Env_Palm" ? 3f : 1.6f;
+                foreach (var spawn in config.StandardLayout.SpawnPoints)
+                {
+                    var entry = CombatView.Point(config.StandardLayout.Grid.Center(spawn.Cell));
+                    bool onPath = spawn.IsLanding
+                        ? Mathf.Abs(p.x - entry.x) < clearance && (spawn.Cell.Row == 0 ? p.z <= entry.z : p.z >= entry.z)
+                        : Mathf.Abs(p.z - entry.z) < clearance && p.x <= entry.x;
+                    if (!onPath) continue;
+                    Object.DestroyImmediate(plant.gameObject);
+                    break;
+                }
+            }
+            // G1 bakes an offset perimeter into both terrain LODs. Only the battle copy
+            // loses the raised masonry. Keep the original shoreline for ramp sampling.
+            int lodIndex = 0;
+            foreach (var lod in island.GetLODs())
+            {
+                var filter = lod.renderers.Single().GetComponent<MeshFilter>();
+                var ground = Object.Instantiate(filter.sharedMesh);
+                var vertices = ground.vertices.Select(filter.transform.TransformPoint).ToArray();
+                for (int s = 0; s < ground.subMeshCount; s++)
+                {
+                    var triangles = ground.GetTriangles(s);
+                    int count = 0;
+                    for (int i = 0; i < triangles.Length; i += 3)
+                    {
+                        if (vertices[triangles[i]].y > .12f || vertices[triangles[i + 1]].y > .12f ||
+                            vertices[triangles[i + 2]].y > .12f) continue;
+                        Array.Copy(triangles, i, triangles, count, 3);
+                        count += 3;
+                    }
+                    ground.SetTriangles(triangles, 0, count, s);
+                }
+                filter.sharedMesh = SaveAsset(ground, $"{Generated}/Beach{lodIndex++}.asset");
+                PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+            }
+            game.WallTile = SaveAsset(Masonry(false), Generated + "/WallTile.asset");
+            game.OpenGate = SaveAsset(Masonry(true), Generated + "/OpenGate.asset");
+            game.Masonry = Load<Material>(Root + "Art/Materials/M_Palette_Main.mat");
             game.Feet = config.StandardLayout.Slots.Select(slot =>
             {
                 var pad = GameObject.Find("PF_Env_Pedestal " + slot.Id);
+                var center = CombatView.Point(slot.Position);
+                center.y = pad.transform.position.y;
+                pad.transform.position = center;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(pad.transform);
                 return new Vector3(slot.Position.X * .001f,
                     pad.GetComponentsInChildren<Renderer>().Max(r => r.bounds.max.y), slot.Position.Y * .001f);
             }).ToArray();
@@ -97,6 +145,60 @@ namespace DaoTriThuc.EditorTools.Combat
             keeper.AddComponent<MeshFilter>().sharedMesh = surface.Mesh;
             keeper.AddComponent<MeshRenderer>().sharedMaterials = surface.Materials;
             if (!EditorSceneManager.SaveScene(scene, Scene)) throw new IOException(Scene);
+        }
+
+        // A shared two-metre module using the rock row of the project palette.
+        private static Mesh Masonry(bool gate)
+        {
+            var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+            var parts = new System.Collections.Generic.List<CombineInstance>();
+            var uv = new System.Collections.Generic.List<Vector2>();
+            void Brick(float x, float y, float width, float height, float depth, int shade, int paletteRow = 2)
+            {
+                parts.Add(new CombineInstance { mesh = cube, transform = Matrix4x4.TRS(
+                    new Vector3(x, y, 0), Quaternion.identity, new Vector3(width, height, depth)) });
+                uv.AddRange(Enumerable.Repeat(new Vector2((shade + .5f) / 16, 1 - (paletteRow + .5f) / 16), cube.vertexCount));
+            }
+            if (gate)
+            {
+                // The scenery prefab has a solid back. Leave a full cell open under the lintel.
+                foreach (int side in new[] { -1, 1 })
+                {
+                    float x = side * 1.46f;
+                    Brick(x, 1.45f, .86f, 3, 1.24f, 3);
+                    for (int i = 0; i < 8; i++)
+                        Brick(x, .19f + i * .38f, .9f, .36f, 1.28f, i % 3);
+                    Brick(x, .15f, .92f, .3f, 1.52f, 2);
+                    Brick(x, 3.2f, 1.12f, .34f, 1.52f, 1);
+                    Brick(x, 3.48f, 1.24f, .22f, 1.64f, 5, 4);
+                    Brick(x, 3.72f, .92f, .3f, 1.28f, 3, 4);
+                    Brick(x, 3.97f, .58f, .2f, .86f, 4, 4);
+                    Brick(x, 4.16f, .22f, .22f, .26f, 3, 7);
+                }
+                Brick(0, 2.88f, 2.12f, .48f, 1, 5, 3);
+                Brick(0, 3.19f, 2.12f, .16f, 1.16f, 4, 3);
+                Brick(0, 2.96f, .42f, .62f, 1.2f, 3, 7);
+                for (int i = -2; i <= 2; i++) Brick(i * .39f, 2.52f, .08f, .32f, .12f, 3);
+            }
+            else
+            {
+                Brick(0, .64f, 2, 1.4f, .86f, 3);
+                for (int row = 0; row < 4; row++)
+                {
+                    float y = .17f + row * .34f;
+                    int count = 2 + row % 2;
+                    float width = 2f / count;
+                    for (int i = 0; i < count; i++)
+                        Brick(-1 + width * (i + .5f), y, width - .018f, .324f, .96f, (row + i) % 3);
+                }
+                Brick(0, 1.44f, 2, .16f, 1.08f, 1);
+                Brick(-.5f, 1.7f, .54f, .36f, .94f, 0);
+                Brick(.5f, 1.7f, .54f, .36f, .94f, 0);
+            }
+            var result = new Mesh { name = gate ? "OpenGate" : "WallTile" };
+            result.CombineMeshes(parts.ToArray());
+            result.SetUVs(0, uv);
+            return result;
         }
 
         private static GameObject[] BuildLandings(MeshFilter terrain, CombatConfig config, GameObject prefab)

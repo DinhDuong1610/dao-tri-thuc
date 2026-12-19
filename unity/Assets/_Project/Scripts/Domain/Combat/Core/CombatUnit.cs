@@ -65,16 +65,6 @@ namespace DaoTriThuc.Domain.Combat.Core
             return false;
         }
 
-        internal void Nudge(CombatGrid grid, int x, int y)
-        {
-            grid.TryGetCell(Position, out GridCell cell);
-            int left = cell.Column * grid.CellMm;
-            int bottom = cell.Row * grid.CellMm;
-            Position = new PositionMm(
-                (int)Math.Clamp((long)Position.X + x, left, left + grid.CellMm - 1),
-                (int)Math.Clamp((long)Position.Y + y, bottom, bottom + grid.CellMm - 1));
-        }
-
         internal static long DistanceSquared(PositionMm first, PositionMm second)
         {
             long x = (long)first.X - second.X;

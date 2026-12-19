@@ -1,5 +1,14 @@
 import config from "./config.json" with { type: "json" };
 export const { combat, economy, island, learning, contest } = config;
+const standard = combat.layouts.find((layout) => layout.id === "standard")!;
+const reservedCells = new Set([
+  ...standard.spawnPoints,
+  ...standard.rallyPoints,
+  ...standard.structures.filter((s) => s.type === "gate"),
+].map((point) => point.cell.join()));
+export function reservedCombatCell(column: number, row: number) {
+  return reservedCells.has([column, row].join());
+}
 export type Answer = { optionId?: string; value?: boolean; text?: string };
 export type Key = {
   kind: string;

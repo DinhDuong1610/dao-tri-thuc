@@ -23,6 +23,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         public string Id { get; }
         public CombatGrid Grid { get; }
         public GridCell TownHallCell { get; }
+        internal StructurePlacement Hall => new StructurePlacement("town_hall", "town_hall", 1, TownHallCell, 2, 2);
         public IReadOnlyList<TowerSlot> Slots { get; }
         public IReadOnlyList<SpawnPoint> SpawnPoints { get; }
         public IReadOnlyList<RallyPoint> RallyPoints { get; }
@@ -43,6 +44,11 @@ namespace DaoTriThuc.Domain.Combat.Core
             }
 
             var occupied = new HashSet<GridCell>(buildings.SelectMany(StructureCells.For));
+            if (SpawnPoints.Any(p => occupied.Contains(p.Cell)) || RallyPoints.Any(p => occupied.Contains(p.Cell)))
+            {
+                throw new ArgumentException("Island structures cannot cover entrances or rally points.", nameof(structures));
+            }
+
             var perimeter = Structures.Where(structure => (structure.Type == "wall" || structure.Type == "gate") &&
                 !StructureCells.For(structure).Any(occupied.Contains));
             return new CombatLayout(Id, Grid, TownHallCell, Slots, SpawnPoints, RallyPoints, perimeter.Concat(buildings));

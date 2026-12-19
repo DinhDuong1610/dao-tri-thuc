@@ -12,6 +12,8 @@ namespace DaoTriThuc.Domain.Island
             CombatLayout layout = _combat.StandardLayout;
             var blocked = new HashSet<GridCell>(layout.Structures.Where(item => item.Type is "wall" or "gate")
                 .SelectMany(StructureCells.For));
+            blocked.UnionWith(layout.SpawnPoints.Select(point => point.Cell));
+            blocked.UnionWith(layout.RallyPoints.Select(point => point.Cell));
             foreach (TowerSlot slot in layout.Slots)
             {
                 Grid.TryGetCell(slot.Position, out GridCell cell);
@@ -81,7 +83,10 @@ namespace DaoTriThuc.Domain.Island
 
                 GridCell cell = footprint.Cell;
                 if (Catalog[item.Type].EdgeOnly && cell.Column != 0 && cell.Row != 0 &&
-                    cell.Column + footprint.Width != Grid.Columns && cell.Row + footprint.Height != Grid.Rows)
+                    cell.Column + footprint.Width != Grid.Columns && cell.Row + footprint.Height != Grid.Rows &&
+                    !StructureCells.For(footprint).Any(tile => _combat.StandardLayout.SpawnPoints.Any(point =>
+                        point.IsLanding && System.Math.Abs(tile.Column - point.Cell.Column) +
+                        System.Math.Abs(tile.Row - point.Cell.Row) == 1)))
                 {
                     return "not_edge";
                 }
