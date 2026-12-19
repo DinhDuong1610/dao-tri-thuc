@@ -2,6 +2,7 @@
     [string]$ProjectPath = "$PSScriptRoot/../../unity",
     [string]$Unity = 'D:/6000.0.85f1/Editor/Unity.exe',
     [string]$Out = "$PSScriptRoot/../../docs/ai/reports/T-433",
+    [switch]$RegionOnly,
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Stop'
@@ -50,9 +51,18 @@ foreach ($size in '1920x1080','1366x768','1440x900','1280x1024','1280x720') {
     $width, $height = [int[]]($size -split 'x')
     $target = (New-Item -ItemType Directory -Force -Path (Join-Path $folder $size)).FullName
     $start = [DateTime]::UtcNow
-    Invoke-FlowProcess $exe @('-screen-fullscreen','0','-screen-width',"$width",'-screen-height',"$height",
-        '-force-d3d11','-captureFlow',$target) (Join-Path $player "capture-$size.log") 'Normal'
-    foreach ($screen in 'Login','LoginError','Tutorial1','Tutorial3','Settings','Credits','Visit','RegionLoading','Region','RegionFar','RegionZoom','RegionHover','IslandRotated','IslandZoomClose','BattleOverview','Island','Hover','Selected','DragValid','DragInvalid','PlaceNew','BuildPortraits','MissionsEmpty','Missions','Preview','Reconnect','Question','QuestionShort','QuestionCode','FeedbackCorrect','FeedbackWrong','DeployPads','BoatsArriving','BoatsLanded','BoatsDisembarking','GateEntry','LandingGap','HallSiege','SquadChase','TopDownGrid','BattleHud','BaseHit','WaveBanner','Deploy','Archers','Battle','Battle2','Result','ResultLose','ResultWin','Reward','Repair','Contest','ContestOpen','ContestClosed','RegionUpgraded','IslandGroupB','BuildGroupB') {
+    $arguments = @('-screen-fullscreen','0','-screen-width',"$width",'-screen-height',"$height",
+        '-force-d3d11','-captureFlow',$target)
+    if ($RegionOnly) { $arguments += '-regionOnly' }
+    Invoke-FlowProcess $exe $arguments (Join-Path $player "capture-$size.log") 'Normal'
+    $screens = @('Login','LoginError','Tutorial1','Tutorial3','Settings','Credits','Visit','RegionLoading','Region','RegionFar','RegionZoom','RegionHover','IslandRotated','IslandZoomClose','BattleOverview','Island','Hover','Selected','DragValid','DragInvalid','PlaceNew','BuildPortraits','MissionsEmpty','Missions','Preview','Reconnect','Question','QuestionShort','QuestionCode','FeedbackCorrect','FeedbackWrong','DeployPads','BoatsArriving','BoatsLanded','BoatsDisembarking','GateEntry','LandingGap','HallSiege','SquadChase','TopDownGrid','BattleHud','BaseHit','WaveBanner','Deploy','Archers','Battle','Battle2','Result','ResultLose','ResultWin','Reward','Repair','Contest','ContestOpen','ContestClosed','RegionUpgraded','IslandGroupB','BuildGroupB')
+    if ($RegionOnly) {
+        $screens = @('RegionLoading')
+        foreach ($suffix in '', '6', '16') {
+            foreach ($name in 'Region','RegionFar','RegionZoom','RegionHover') { $screens += "$name$suffix" }
+        }
+    }
+    foreach ($screen in $screens) {
         ConvertTo-FlowPng (Join-Path $target "$screen.rgb") $start $width $height
         $png = Get-Item -LiteralPath (Join-Path $target "$screen.png")
         if ($png.LastWriteTimeUtc -lt $start -or $png.Length -lt 1024) { throw "Missing frame $screen" }

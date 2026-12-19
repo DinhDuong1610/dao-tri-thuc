@@ -1,3 +1,4 @@
+import { canonicalJson } from '@/content/canonical'
 /**
  * API giả cho web giáo viên: lưu trong bộ nhớ + localStorage, dữ liệu hư cấu (seed.ts).
  * Mô phỏng hành vi server theo API_CONTRACT §1.3 (idempotency), §7 (lỗi riêng) để UI xử lý như thật.
@@ -74,6 +75,7 @@ const RANK_MATERIALS = [60, 40, 30]
 
 export class MockTeacherApi implements TeacherApi {
   readonly mode = 'mock' as const
+  private readonly replay = new Map<string, { request: string; response: unknown }>()
   private db: MockDb
   private readonly now: () => Date
   private readonly latency: number
@@ -92,7 +94,7 @@ export class MockTeacherApi implements TeacherApi {
     if (raw) {
       try {
         const parsed = JSON.parse(raw) as MockDb
-        if (parsed.version === 1) return parsed
+        if (parsed.version === 1) return { ...parsed, idempotency: {} }
       } catch {
         /* dữ liệu hỏng → seed lại */
       }
@@ -106,6 +108,7 @@ export class MockTeacherApi implements TeacherApi {
 
   /** Xóa dữ liệu demo, nạp lại seed. */
   reset() {
+    this.replay.clear()
     this.db = createSeed(this.now())
     this.save()
   }
@@ -121,14 +124,14 @@ export class MockTeacherApi implements TeacherApi {
   }
 
   private idempotent<T>(key: string, request: unknown, fn: () => T): T {
-    const body = JSON.stringify(request)
-    const hit = this.db.idempotency[key]
+    const body = canonicalJson(request)
+    const hit = this.replay.get(key)
     if (hit) {
       if (hit.request !== body) throw new ApiError('IDEMPOTENCY_MISMATCH', 'same key, different body', {}, 409)
       return hit.response as T
     }
     const response = fn()
-    this.db.idempotency[key] = { request: body, response }
+    this.replay.set(key, { request: body, response })
     return response
   }
 
@@ -233,6 +236,7 @@ export class MockTeacherApi implements TeacherApi {
   }
 
   async signOut(): Promise<void> {
+    this.replay.clear()
     this.memorySession = null
     this.storage?.removeItem(SESSION_KEY)
   }
@@ -249,7 +253,7 @@ export class MockTeacherApi implements TeacherApi {
   async getClass(classId: string): Promise<ClassDetail> {
     return this.call(() => {
       const c = this.classOrThrow(classId)
-      return { ...c, studentCount: this.studentsOf(classId).length }
+      return { ...c, maxStudents: 16, studentCount: this.studentsOf(classId).length }
     })
   }
 
@@ -271,8 +275,8 @@ export class MockTeacherApi implements TeacherApi {
   async getStudents(classId: string): Promise<StudentAccount[]> {
     return this.call(() => {
       this.classOrThrow(classId)
-      return this.studentsOf(classId).map(({ studentId, displayName, username, status, online, lastSeenAt }) => ({
-        studentId, displayName, username, status, online, lastSeenAt,
+      return this.studentsOf(classId).map(({ studentId, displayName, username, status, online, lastSeenAt, islandName }) => ({
+        studentId, displayName, username, status, online, lastSeenAt, islandName,
       }))
     })
   }
@@ -333,18 +337,18 @@ export class MockTeacherApi implements TeacherApi {
   async importContent(input: { file: QuestionSet; idempotencyKey: string }) {
     return this.call(() =>
       this.idempotent(input.idempotencyKey, { op: 'content-import', file: input.file }, () => {
+        const file = input.file
+        if (file.status === 'draft' || (file.status === 'approved' && !file.approval)) throw new ApiError('NOT_APPROVED')
         const errors = validateQuestionSet(input.file)
         if (errors.length) {
           throw new ApiError('CONTENT_INVALID', 'invalid', { errors: errors.map(({ path, code }) => ({ path, code })) }, 400)
         }
-        const file = input.file
-        if (file.status === 'draft' || (file.status === 'approved' && !file.approval)) throw new ApiError('NOT_APPROVED', 'not approved', {}, 400)
         const warnings = file.status === 'synthetic' ? ['SYNTHETIC_SET'] : []
         let set = this.db.sets.find((s) => s.code === file.code)
         if (set) {
           const same = set.versions.find((v) => v.data.version === file.version)
           if (same) {
-            if (JSON.stringify(same.data) !== JSON.stringify(file)) {
+            if (canonicalJson(same.data) !== canonicalJson(file)) {
               throw new ApiError('VERSION_CONFLICT', 'version exists with different content', { versionNo: same.versionNo }, 409)
             }
             return { setId: set.setId, setVersionId: same.setVersionId, versionNo: same.versionNo, created: false, warnings }
@@ -354,7 +358,7 @@ export class MockTeacherApi implements TeacherApi {
           this.db.sets.push(set)
         }
         set.title = file.title
-        const versionNo = Math.max(0, ...set.versions.map((v) => v.versionNo)) + 1
+        const versionNo = file.version
         const version = { setVersionId: uuid(), versionNo, importedAt: this.iso(), data: file }
         set.versions.push(version)
         return { setId: set.setId, setVersionId: version.setVersionId, versionNo, created: true, warnings }
@@ -368,6 +372,7 @@ export class MockTeacherApi implements TeacherApi {
         setId: s.setId, title: s.title, code: s.code,
         versions: s.versions.map((v) => ({
           setVersionId: v.setVersionId, versionNo: v.versionNo, importedAt: v.importedAt, status: v.data.status,
+          code: s.code, synthetic: v.data.status === 'synthetic', approvedBy: v.data.approval?.approvedBy,
           requirementCount: v.data.requirements.length,
           questionCount: v.data.requirements.reduce((n, r) => n + r.questions.length, 0),
         })),
@@ -384,7 +389,7 @@ export class MockTeacherApi implements TeacherApi {
       if (!title) throw new ApiError('VALIDATION_FAILED', 'title', { fields: ['title'] })
       if (input.kind === 'contest') {
         const d = input.contestDurationMinutes
-        if (!Number.isInteger(d) || (d as number) < 5 || (d as number) > 180) throw new ApiError('INVALID_DURATION', 'duration', { min: 5, max: 180 })
+        if (!Number.isInteger(d) || (d as number) < 5 || (d as number) > 45) throw new ApiError('INVALID_DURATION', 'duration', { min: 5, max: 45 })
       } else if (input.dueAt && new Date(input.dueAt).getTime() <= this.now().getTime()) {
         throw new ApiError('VALIDATION_FAILED', 'dueAt', { fields: ['dueAt'] })
       }
@@ -395,7 +400,7 @@ export class MockTeacherApi implements TeacherApi {
       if (input.kind === 'contest') {
         const contest: DbContest = {
           contestId: uuid(), assignmentId: assignment.assignmentId, classId: input.classId,
-          durationMinutes: input.contestDurationMinutes as number, state: 'draft', openedAt: null, closesAt: null, closedAt: null,
+          durationMinutes: input.contestDurationMinutes as number, state: 'scheduled', openedAt: null, closesAt: null, closedAt: null,
         }
         assignment.contestId = contest.contestId
         this.db.contests.push(contest)
@@ -415,6 +420,8 @@ export class MockTeacherApi implements TeacherApi {
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .map((a) => {
           const { set, version } = this.versionOrThrow(a.setVersionId)
+          const contest = a.contestId ? this.contestOrThrow(a.contestId) : null
+          const progress = contest && this.progress(contest)
           const started = students.filter((s) => this.attempts(s, a) > 0)
           const passed = started.filter((s) => {
             const met = version.data.requirements.filter((r) => ['firstTry', 'afterRetry'].includes(this.outcome(s, a, r.code))).length
@@ -423,7 +430,9 @@ export class MockTeacherApi implements TeacherApi {
           return {
             assignmentId: a.assignmentId, classId: a.classId, setVersionId: a.setVersionId, setTitle: set.title, versionNo: version.versionNo,
             kind: a.kind, title: a.title, dueAt: a.dueAt, createdAt: a.createdAt, contestId: a.contestId,
-            studentCount: students.length, startedCount: started.length, passedCount: passed.length,
+            contestState: contest?.state ?? null,
+            submittedCount: progress?.submitted ?? started.length,
+            studentCount: students.length, startedCount: progress?.started ?? started.length, passedCount: passed.length,
           }
         })
     })
@@ -507,14 +516,16 @@ export class MockTeacherApi implements TeacherApi {
         }
       })
       const active = students.filter((s) => s.attempts > 0)
-      const pct = (code: string, outcome: RequirementOutcome) =>
-        active.length ? Math.round((100 * active.filter((s) => s.requirements.find((r) => r.code === code)?.outcome === outcome).length) / active.length) : 0
       return {
-        students,
-        requirements: reqs.map((r) => {
-          const firstTryPct = pct(r.code, 'firstTry')
-          const afterRetryPct = pct(r.code, 'afterRetry')
-          return { code: r.code, title: r.title, firstTryPct, afterRetryPct, notMetPct: active.length ? Math.max(0, 100 - firstTryPct - afterRetryPct) : 0 }
+        students, notAttemptedCount: students.length - active.length,
+        requirements: reqs.map((r, index) => {
+          const outcomes = active.map((s) => s.requirements[index].outcome).filter((x) => x !== 'notAttempted')
+          const pct = (outcome: RequirementOutcome) =>
+            outcomes.length ? Math.round(100 * outcomes.filter((x) => x === outcome).length / outcomes.length) : 0
+          return {
+            code: r.code, title: r.title, firstTryPct: pct('firstTry'), afterRetryPct: pct('afterRetry'),
+            notMetPct: pct('notMet'), notAttemptedCount: students.length - outcomes.length,
+          }
         }),
       }
     })

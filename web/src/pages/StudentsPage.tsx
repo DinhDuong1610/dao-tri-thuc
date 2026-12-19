@@ -21,8 +21,6 @@ import { formatRelative, truncate } from '@/lib/format'
 import { newIdempotencyKey } from '@/lib/id'
 import { parseStudentList } from '@/lib/students'
 
-const MAX = 16
-
 export function StudentsPage() {
   const api = useApi()
   const navigate = useNavigate()
@@ -83,14 +81,14 @@ export function StudentsPage() {
         <div>
           <CardTitle>Tài khoản học sinh</CardTitle>
           <CardDescription>
-            <span className="tabular">{count}/{MAX}</span> học sinh. PIN chỉ hiện một lần khi tạo hoặc đặt lại — in phiếu ngay lúc đó.
+            <span className="tabular">{count}/{cls.maxStudents}</span> học sinh. PIN chỉ hiện một lần khi tạo hoặc đặt lại — in phiếu ngay lúc đó.
           </CardDescription>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" disabled={!data?.length} onClick={() => data && printSlips(data.map((s) => ({ displayName: s.displayName, username: s.username, pin: null })))}>
             <Printer /> In phiếu (không PIN)
           </Button>
-          <Button onClick={() => setBulkOpen(true)} disabled={count >= MAX} title={count >= MAX ? 'Lớp đã đủ 16 học sinh' : undefined}>
+          <Button onClick={() => setBulkOpen(true)} disabled={count >= cls.maxStudents} title={count >= cls.maxStudents ? `Lớp đã đủ ${cls.maxStudents} học sinh` : undefined}>
             <UserPlus /> Tạo hàng loạt
           </Button>
         </div>
@@ -148,6 +146,7 @@ export function StudentsPage() {
         onOpenChange={setBulkOpen}
         classId={cls.classId}
         existingCount={count}
+        maxStudents={cls.maxStudents}
         onCreated={async (accounts, names) => {
           setBulkOpen(false)
           setCreated({ accounts, names })
@@ -233,11 +232,12 @@ export function StudentsPage() {
   )
 }
 
-function BulkCreateDialog({ open, onOpenChange, classId, existingCount, onCreated }: {
+function BulkCreateDialog({ open, onOpenChange, classId, existingCount, maxStudents, onCreated }: {
   open: boolean
   onOpenChange: (v: boolean) => void
   classId: string
   existingCount: number
+  maxStudents: number
   onCreated: (accounts: CreatedAccount[], names: Record<string, string>) => void | Promise<void>
 }) {
   const api = useApi()
@@ -245,7 +245,7 @@ function BulkCreateDialog({ open, onOpenChange, classId, existingCount, onCreate
   const [pending, setPending] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const key = useRef<{ text: string; key: string } | null>(null)
-  const parsed = useMemo(() => (text.trim() ? parseStudentList(text, existingCount, MAX) : null), [text, existingCount])
+  const parsed = useMemo(() => (text.trim() ? parseStudentList(text, existingCount, maxStudents) : null), [text, existingCount, maxStudents])
 
   function close(v: boolean) {
     if (pending) return
@@ -288,7 +288,7 @@ function BulkCreateDialog({ open, onOpenChange, classId, existingCount, onCreate
       open={open}
       onOpenChange={close}
       title="Tạo tài khoản hàng loạt"
-      description={`Còn ${MAX - existingCount} chỗ trong lớp (tối đa ${MAX}).`}
+      description={`Còn ${maxStudents - existingCount} chỗ trong lớp (tối đa ${maxStudents}).`}
       footer={
         <>
           <Button variant="outline" onClick={() => close(false)} disabled={pending}>Hủy</Button>

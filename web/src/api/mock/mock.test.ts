@@ -42,12 +42,15 @@ describe('MockTeacherApi', () => {
   })
 
   it('tạo tài khoản: idempotent, REGION_FULL > 16, USERNAME_TAKEN', async () => {
-    const api = await signedIn()
+    localStorage.clear()
+    const api = new MockTeacherApi({ now, storage: localStorage })
+    await api.signIn(DEMO_TEACHER.email, DEMO_TEACHER.password)
     const { classId } = await api.createClass({ name: 'Lớp 7B' })
     const students = [{ displayName: 'Trần Minh Khôi' }, { displayName: 'Trần Minh Khôi' }]
     const a = await api.createAccounts({ classId, students, idempotencyKey: 'k1' })
     const b = await api.createAccounts({ classId, students, idempotencyKey: 'k1' })
     expect(b).toEqual(a)
+    expect(JSON.stringify(localStorage)).not.toContain('"pin":')
     expect(a.map((x) => x.username)).toEqual(['khoi.tran', 'khoi.tran2'])
     expect(a.every((x) => /^\d{4}$/.test(x.pin))).toBe(true)
     expect(await code(api.createAccounts({ classId, students: [{ displayName: 'X Y' }], idempotencyKey: 'k1' }))).toBe('IDEMPOTENCY_MISMATCH')
@@ -94,7 +97,7 @@ describe('MockTeacherApi', () => {
     expect(await code(api.createAssignment({ classId: cls.classId, setVersionId, kind: 'contest', title: 'C', contestDurationMinutes: 2 }))).toBe('INVALID_DURATION')
     const { contestId } = await api.createAssignment({ classId: cls.classId, setVersionId, kind: 'contest', title: 'C', contestDurationMinutes: 10 })
     expect(contestId).toBeTruthy()
-    expect((await api.getContest(contestId!)).state).toBe('draft')
+    expect((await api.getContest(contestId!)).state).toBe('scheduled')
     expect(await code(api.closeContest({ contestId: contestId! }))).toBe('INVALID_STATE')
     const opened = await api.openContest({ contestId: contestId! })
     expect(opened.state).toBe('open')
@@ -123,6 +126,8 @@ describe('MockTeacherApi', () => {
     const r = await api.reportAssignment({ assignmentId })
     expect(r.students.every((s) => s.attempts === 0)).toBe(true)
     expect(r.requirements).toHaveLength(8)
+    expect(r.notAttemptedCount).toBe(cls.studentCount)
+    expect(r.requirements[0]).toMatchObject({ firstTryPct: 0, afterRetryPct: 0, notMetPct: 0, notAttemptedCount: cls.studentCount })
     expect(await code(api.createAssignment({ classId: cls.classId, setVersionId: set.versions[0].setVersionId, kind: 'practice', title: 'P', dueAt: '2026-12-01T00:00:00Z' }))).toBe('VALIDATION_FAILED')
   })
 

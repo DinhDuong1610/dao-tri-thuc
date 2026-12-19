@@ -1,0 +1,11 @@
+[
+  {
+    "studentId": "10000000-0000-4000-8000-000000000003",
+    "displayName": "Học sinh mẫu",
+    "username": "demo",
+    "status": "active",
+    "online": true,
+    "lastSeenAt": "2026-12-19T02:00:00Z",
+    "islandName": "Đảo Mây"
+  }
+]

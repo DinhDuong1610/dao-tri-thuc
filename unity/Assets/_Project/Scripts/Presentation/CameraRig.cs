@@ -95,6 +95,12 @@ namespace DaoTriThuc.Presentation
             target = Clamp(Vector3.LerpUnclamped(Ground(pixel), center, desiredDistance / distance));
         }
 
+        public void Scroll(Vector2 pixel, float delta)
+        {
+            float ticks = Mathf.Abs(delta) >= 20 ? delta / 120f : delta;
+            Zoom(pixel, Mathf.Pow(.87f, Mathf.Clamp(ticks, -4f, 4f)));
+        }
+
         public void Rotate(float degrees) => desiredYaw += degrees;
         public void Pan(Vector3 delta, bool overUi) { if (!overUi) target = Clamp(target + delta); }
 
@@ -118,7 +124,7 @@ namespace DaoTriThuc.Presentation
             bool ui = OverUI(pixel);
             if (ui) { ConsumePointer(); return; }
             float wheel = mouse.scroll.ReadValue().y;
-            if (wheel != 0) Zoom(pixel, Mathf.Pow(.85f, Mathf.Clamp(wheel / 120, -4, 4)));
+            if (wheel != 0) Scroll(pixel, wheel);
             if (mouse.middleButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame ||
                 mouse.leftButton.wasPressedThisFrame)
             {

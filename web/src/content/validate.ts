@@ -4,9 +4,9 @@
  * content/schema/question-set.schema.json (giống bản Python). Lỗi SCHEMA chặn bước ngữ nghĩa.
  * Sửa luật ở đây thì phải sửa cả validate.py (test parity so với kết quả Python).
  */
-import schemaJson from '../../../content/schema/question-set.schema.json'
-import learningConfig from '../../../content/config/learning.json'
-import type { ContentErrorCode, ContentIssue } from './types'
+import schemaJson from '../../../content/schema/question-set.schema.json' with { type: 'json' }
+import learningConfig from '../../../content/config/learning.json' with { type: 'json' }
+import type { ContentErrorCode, ContentIssue } from './types.ts'
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json }
 type Schema = { [key: string]: unknown }

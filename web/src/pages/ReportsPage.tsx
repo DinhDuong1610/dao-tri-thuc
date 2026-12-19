@@ -33,8 +33,8 @@ export function matrixRows(report: AssignmentReport): Cell[][] {
 
 export function hardestRows(report: AssignmentReport): Cell[][] {
   return [
-    ['Mã yêu cầu', 'Yêu cầu', 'Đạt ngay (%)', 'Đạt sau sửa (%)', 'Chưa đạt (%)'],
-    ...hardest(report).map((r) => [r.code, r.title, r.firstTryPct, r.afterRetryPct, r.notMetPct]),
+    ['Mã yêu cầu', 'Yêu cầu', 'Đạt ngay (%)', 'Đạt sau sửa (%)', 'Chưa đạt (%)', 'Chưa làm (em)'],
+    ...hardest(report).map((r) => [r.code, r.title, r.firstTryPct, r.afterRetryPct, r.notMetPct, r.notAttemptedCount]),
   ]
 }
 
@@ -152,7 +152,7 @@ export function ReportsPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Yêu cầu hay sai nhất</CardTitle>
-                  <CardDescription>Tỉ lệ trên số em đã làm bài.</CardDescription>
+                  <CardDescription>Tỉ lệ tính trên số em đã làm từng yêu cầu. Có {data.report.notAttemptedCount} em chưa bắt đầu bài.</CardDescription>
                 </div>
                 <ExportButtons rows={() => hardestRows(data.report)} base={`yeu-cau-hay-sai-${base}`} />
               </CardHeader>
@@ -162,7 +162,7 @@ export function ReportsPage() {
                     <li key={r.code}>
                       <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="font-medium">{r.title} <span className="font-mono text-[12px] text-muted">{r.code}</span></span>
-                        <span className="tabular text-[13px] text-danger">{r.notMetPct}% chưa đạt</span>
+                        <span className="tabular text-[13px] text-danger">{r.notMetPct}% chưa đạt · {r.notAttemptedCount} chưa làm</span>
                       </div>
                       <div className="mt-1 flex h-2.5 overflow-hidden rounded-full bg-bg" aria-label={`${r.firstTryPct}% đạt ngay, ${r.afterRetryPct}% đạt sau sửa, ${r.notMetPct}% chưa đạt`} role="img">
                         <div className="bg-success" style={{ width: `${r.firstTryPct}%` }} />

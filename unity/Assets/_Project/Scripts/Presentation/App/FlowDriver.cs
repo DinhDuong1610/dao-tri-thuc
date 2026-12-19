@@ -15,6 +15,7 @@ namespace DaoTriThuc.Presentation.App
     public sealed partial class GameApp
     {
         string capturePath;
+        bool regionOnly;
         void BeginCapture()
         {
             var args = Environment.GetCommandLineArgs();
@@ -22,6 +23,7 @@ namespace DaoTriThuc.Presentation.App
             if (index < 0) return;
             UnityEngine.Application.runInBackground = true;
             capturePath = args[index + 1];
+            regionOnly = args.Contains("-regionOnly");
             UnityEngine.Application.logMessageReceived += AbortCapture;
             StartCoroutine(PlayThrough(true));
         }
@@ -37,6 +39,8 @@ namespace DaoTriThuc.Presentation.App
             yield return null;
             yield return null;
             yield return new WaitForEndOfFrame();
+            if (regionOnly && (!id.StartsWith("Region", StringComparison.Ordinal) || id == "RegionAllZero"))
+                yield break;
             if (id is "Island" or "IslandGroupB" or "Repair")
             {
                 float right = id == "Repair" ? .64f : 1f;
@@ -397,6 +401,31 @@ namespace DaoTriThuc.Presentation.App
                 if (hover != signs[0]) throw new InvalidOperationException("Region hit test failed");
                 yield return new WaitForSecondsRealtime(.25f);
                 yield return Frame("RegionHover");
+                if (regionOnly)
+                {
+                    var request = api.GetRegionSnapshotAsync(new(0), Token);
+                    yield return new WaitUntil(() => request.IsCompleted);
+                    var snapshot = request.GetAwaiter().GetResult();
+                    foreach (int count in new[] { 6, 16 })
+                    {
+                        var rows = snapshot.Islands.ToList();
+                        for (int i = rows.Count + 1; i <= count; i++)
+                            rows.Add(rows[1] with { Slot = i, StudentId = "capture-" + i,
+                                IslandName = "Đảo San Hô " + i, DisplayName = "Bạn " + i });
+                        ShowRegion(snapshot with { Islands = rows });
+                        nextPoll = float.PositiveInfinity;
+                        yield return Frame("Region" + count);
+                        rig.SetView(rig.Center, rig.Overview * 1.28f, 0);
+                        yield return Frame("RegionFar" + count);
+                        rig.SetView(signs[0].Point, rig.Overview * .48f, 0);
+                        yield return Frame("RegionZoom" + count);
+                        hover = signs[0];
+                        yield return new WaitForSecondsRealtime(.25f);
+                        yield return Frame("RegionHover" + count);
+                    }
+                    UnityEngine.Application.Quit(0);
+                    yield break;
+                }
                 captureHover = false;
             }
             GoHome();

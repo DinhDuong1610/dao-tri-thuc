@@ -19,7 +19,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true
-    api.getSession().then((s) => {
+    api.getSession().catch(() => null).then((s) => {
       if (alive) {
         setSession(s)
         setReady(true)

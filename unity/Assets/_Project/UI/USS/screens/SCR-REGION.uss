@@ -130,7 +130,7 @@
     min-height: 0;
 }
 .region-loading {
-    background-color: rgb(20, 122, 163);
+    background-color: transparent;
     flex-direction: row;
     align-items: center;
     padding: var(--space-3);
