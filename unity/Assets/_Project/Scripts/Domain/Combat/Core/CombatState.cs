@@ -20,7 +20,9 @@ namespace DaoTriThuc.Domain.Combat.Core
         private readonly CombatStructure? _barracks;
         private readonly CombatStructure[] _watchtowers;
         private readonly AttackConfig _watchtowerAttack;
-        private readonly PositionMm _hallPosition;
+        private readonly CombatStructure _hall;
+        private readonly List<(int Cell, EnemyTarget Target)> _buildings = new List<(int, EnemyTarget)>();
+        private readonly EnemyTarget[] _goals;
         private readonly CombatAttemptOptions _options;
         private int _nextSpawn;
         private int _nextEntityId = 1;
@@ -74,9 +76,12 @@ namespace DaoTriThuc.Domain.Combat.Core
             Towers = _towers.AsReadOnly();
             Squads = _squads.AsReadOnly();
             _enemyKills = config.Enemies.ToDictionary(enemy => enemy.Id, _ => 0, StringComparer.Ordinal);
-            _flow = new FlowField(Layout.Grid, Layout.TownHallCell, config.BlockedCellCost);
+            _flow = new FlowField(Layout.Grid, Layout.TownHallCell, config.BuildingCellCost);
             _blockers = new CombatStructure?[Layout.Grid.CellCount];
-            _hallPosition = Layout.Grid.Center(Layout.TownHallCell);
+            _goals = new EnemyTarget[Layout.Grid.CellCount];
+            _hall = new CombatStructure(0, Layout.Hall, config.BaseHp, Layout.Grid);
+            foreach (GridCell cell in StructureCells.For(Layout.Hall)) _flow.SetCost(cell, 0);
+            foreach (TowerSlot slot in Layout.Slots) _flow.SetCost(Cell(slot.Position), 0);
             Structures = CreateStructures(previous);
             WorkshopPct = previous?.WorkshopPct ?? InitialWorkshopBonus(options);
             _barracks = Structures.FirstOrDefault(item => item.Placement.Type == "barracks");
@@ -89,6 +94,7 @@ namespace DaoTriThuc.Domain.Combat.Core
             }
 
             ApplyDeployment();
+            RebuildGoals();
             BuildSchedule(wave);
         }
 
@@ -151,20 +157,15 @@ namespace DaoTriThuc.Domain.Combat.Core
             }
 
             SpawnDueEnemies();
-            _flow.Refresh();
             if (_terrainChanged)
             {
-                foreach (CombatEnemy enemy in _enemies)
-                {
-                    enemy.Destination = null;
-                }
+                RebuildGoals();
 
                 _terrainChanged = false;
             }
 
             MoveEnemies();
             MoveRobots();
-            SeparateUnits();
             ResolveAttacks();
             TickCount++;
         }
@@ -203,7 +204,7 @@ namespace DaoTriThuc.Domain.Combat.Core
         private IReadOnlyList<CombatStructure> CreateStructures(CombatState? previous)
         {
             var byType = Config.Structures.ToDictionary(item => item.Id, StringComparer.Ordinal);
-            var occupied = new HashSet<GridCell> { Layout.TownHallCell };
+            var occupied = new HashSet<GridCell>(StructureCells.For(Layout.Hall));
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var result = new List<CombatStructure>();
             foreach (StructurePlacement placement in Layout.Structures)
@@ -225,10 +226,10 @@ namespace DaoTriThuc.Domain.Combat.Core
                         throw new ArgumentException($"Overlapping combat structure '{placement.Id}'.", nameof(Layout));
                     }
 
-                    if (structure.Hp > 0)
+                    if (structure.Hp > 0 && placement.Type != "gate")
                     {
                         _blockers[Layout.Grid.IndexOf(cell)] = structure;
-                        _flow.SetBlocked(cell, true);
+                        _flow.SetCost(cell, placement.Type == "wall" ? Config.WallCellCost : Config.BuildingCellCost);
                     }
                 }
 

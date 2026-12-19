@@ -8,7 +8,7 @@ namespace DaoTriThuc.Domain.Combat.Core
 {
     internal static class CombatConfigReader
     {
-        internal static CombatConfig Read(string json)
+        internal static CombatConfig Read(string json, bool validateMap = true)
         {
             CombatJsonValue root = CombatJsonValue.Parse(json);
             int schema = root.Get("schemaVersion").Int(2, 2);
@@ -52,15 +52,21 @@ namespace DaoTriThuc.Domain.Combat.Core
                 throw root.Error("only bolt_tower and archer_squad must have canHitFlyer");
             }
 
-            ValidateWaves(root.Get("waves"), waves, enemies, layouts);
-            ValidateLayouts(root.Get("layouts"), layouts, structures);
+            if (validateMap)
+            {
+                ValidateWaves(root.Get("waves"), waves, enemies, layouts);
+                ValidateLayouts(root.Get("layouts"), layouts, structures);
+            }
+
+            CombatJsonValue flow = root.Get("flow");
 
             return new CombatConfig(schema, root.Get("configVersion").String(), root.Get("status").String(), tick,
                 root.Get("baseHp").Int(1), root.Get("baseHpDisplayMultiplier").Int(1),
                 new ReinforcementConfig(reinforcement.Get("initial").Int(), reinforcement.Get("perRequirementMet").Int()),
                 new UpgradeConfig(upgrade.Get("cost").Int(1), upgrade.Get("damagePctPerLevel").Int(), upgrade.Get("maxLevel").Int(1, 3)),
-                towers, new SquadConfig(squads.Get("leashMm").Int(1), squadLimits, squadTypes), enemies, waves, structures,
-                root.Get("flow").Get("blockedCellCost").Int(2), new RepairConfig(repair.Get("damagedPct").Int(0, 100),
+                towers, new SquadConfig(squads.Get("aggroMm").Int(1), squads.Get("leashMm").Int(1), squadLimits, squadTypes), enemies, waves, structures,
+                flow.Get("wallCellCost").Int(2), flow.Get("buildingCellCost").Int(2),
+                flow.Get("hallGuardRadiusMm").Int(1), new RepairConfig(repair.Get("damagedPct").Int(0, 100),
                     repair.Get("ruinedPct").Int(0, 100), repair.Get("maxPerAttempt").Int(1),
                     new ReadOnlyDictionary<string, int>(baseValue)), layouts, root.Optional("watchtowerRangeMm")?.Int(1));
         }
@@ -134,9 +140,9 @@ namespace DaoTriThuc.Domain.Combat.Core
 
             if (slots.Count != 5 || slots.Select(slot => slot.Id).Distinct().Count() != slots.Count ||
                 rallies.Count != 3 || rallies.Select(rally => rally.Id).Distinct().Count() != rallies.Count ||
-                spawns.Count < 2 || spawns.Count > 3 || spawns.Select(spawn => spawn.Id).Distinct(StringComparer.Ordinal).Count() != spawns.Count)
+                spawns.Count != 3 || spawns.Count(point => point.IsLanding) != 2 || spawns.Select(spawn => spawn.Id).Distinct(StringComparer.Ordinal).Count() != spawns.Count)
             {
-                throw item.Error("requires five unique slots, three unique rally points and two or three unique spawn points");
+                throw item.Error("requires five unique slots, three unique rally points and three unique spawn points");
             }
 
             return new CombatLayout(item.Get("id").String(), board, ReadCell(item.Get("townHallCell"), board),
@@ -191,6 +197,13 @@ namespace DaoTriThuc.Domain.Combat.Core
                     throw source.Error($"wave {wave.Index} requires one spawn assignment per enabled enemy in its sequence");
                 }
 
+                var counts = wave.SpawnGroups.GroupBy(group => group.SpawnPointId)
+                    .Select(group => group.Sum(item => item.Count)).ToArray();
+                if (counts.Length != 3 || counts.Max() - counts.Min() > 1 || counts.Max() * 5L > wave.Sequence.Length * 2L)
+                {
+                    throw source.Error($"wave {wave.Index} must balance all three entrances (at most 40% each)");
+                }
+
                 var boatIds = new HashSet<string>(StringComparer.Ordinal);
                 foreach (SpawnGroup group in wave.SpawnGroups)
                 {
@@ -217,7 +230,12 @@ namespace DaoTriThuc.Domain.Combat.Core
             var byType = structures.ToDictionary(item => item.Id, StringComparer.Ordinal);
             foreach (CombatLayout layout in layouts)
             {
-                var occupied = new HashSet<GridCell> { layout.TownHallCell };
+                var occupied = new HashSet<GridCell>(StructureCells.For(layout.Hall));
+                if (!StructureCells.Fits(layout.Grid, layout.Hall) ||
+                    layout.Slots.Any(slot => !layout.Grid.TryGetCell(slot.Position, out GridCell cell) || !occupied.Add(cell)))
+                {
+                    throw source.Error("invalid hall or tower footprints");
+                }
                 var ids = new HashSet<string>(StringComparer.Ordinal);
                 foreach (StructurePlacement placement in layout.Structures)
                 {
@@ -229,8 +247,13 @@ namespace DaoTriThuc.Domain.Combat.Core
                     }
                 }
 
-                if (layout.SpawnPoints.Any(point => occupied.Contains(point.Cell)) ||
-                    layout.RallyPoints.Any(point => occupied.Contains(point.Cell)))
+                var gates = layout.Structures.Where(item => item.Type == "gate").ToArray();
+                if (gates.Length != 1 || gates[0].Width != 1 || gates[0].Height != 1 ||
+                    layout.SpawnPoints.Any(point =>
+                        (point.Cell.Column != 0 && point.Cell.Row != 0 && point.Cell.Column != layout.Grid.Columns - 1 &&
+                            point.Cell.Row != layout.Grid.Rows - 1) ||
+                        (point.IsLanding ? !occupied.Add(point.Cell) : gates[0].Cell != point.Cell)) ||
+                    layout.RallyPoints.Any(point => !occupied.Add(point.Cell)))
                 {
                     throw source.Error($"layout '{layout.Id}' has a spawn or rally point on a structure");
                 }

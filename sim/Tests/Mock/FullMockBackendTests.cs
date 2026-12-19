@@ -137,7 +137,7 @@ namespace DaoTriThuc.Tests.Mock
         }
 
         [Test]
-        public void SamplePayloadsReplayThePublishedCheckpoint()
+        public void SampleDeploymentReplaysWithCurrentCombatRules()
         {
             var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
             T Read<T>(string name) => JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(
@@ -152,10 +152,12 @@ namespace DaoTriThuc.Tests.Mock
                 Reinforcement = accepted.Reinforcement,
                 Waves = new[] { accepted.Deployment }
             };
-            var report = Simulate(start, state, Combat.CombatFixture.ForVersion(start.ConfigVersion));
+            Assert.That(expected.TownHallHpAfter, Is.EqualTo(after.BaseHp));
+            var report = Simulate(start with { ConfigVersion = _combat.ConfigVersion }, state);
+            expected = JsonSerializer.Deserialize<ReportWaveRequest>(File.ReadAllText(Path.Combine(
+                TestPaths.RepositoryRoot(), "content", "test-vectors", "wave-checkpoint-v2.json")), options)!;
             Assert.That(report.SimHash, Is.EqualTo(expected.SimHash));
             Assert.That(report.Ticks, Is.EqualTo(expected.Ticks));
-            Assert.That(report.TownHallHpAfter, Is.EqualTo(after.BaseHp));
             Assert.That(report.TownHallHpAfter, Is.EqualTo(expected.TownHallHpAfter));
             Assert.That(report.EnemyKillsByType, Is.EquivalentTo(expected.EnemyKillsByType));
             Assert.That(report.RobotsAliveBySquad, Is.EquivalentTo(expected.RobotsAliveBySquad));

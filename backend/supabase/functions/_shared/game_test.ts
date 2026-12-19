@@ -26,7 +26,14 @@ const fixture = (name: string) =>
     ),
   );
 const start = fixture("attempt-start.response");
-const report = fixture("wave-checkpoint.request");
+const report = JSON.parse(
+  Deno.readTextFileSync(
+    new URL(
+      "../../../../content/test-vectors/wave-checkpoint-v2.json",
+      import.meta.url,
+    ),
+  ),
+);
 const commands = fixture("wave-start.request").commands;
 const uuid = () => crypto.randomUUID();
 
@@ -377,6 +384,7 @@ Deno.test("checkpoint checks all maps, previous HP, hash and tick count", () => 
       { lowestStructureHp: { ...b.hp, west_gate: 1 } },
       { enemyKillsByType: { ...report.enemyKillsByType, normal: 17 } },
       { enemyKillsByType: { ...report.enemyKillsByType, extra: 0 } },
+      { townHallHpAfter: 61 },
       { ticks: -1 },
       { simHash: "x" },
       { townHallHpAfter: 0, won: true },
@@ -384,7 +392,7 @@ Deno.test("checkpoint checks all maps, previous HP, hash and tick count", () => 
   ) {
     rejects(
       "IMPLAUSIBLE_RESULT",
-      () => checkpoint(b, { ...report, ...patch }, 48),
+      () => checkpoint(b, { ...report, ...patch }, 60),
     );
   }
 });

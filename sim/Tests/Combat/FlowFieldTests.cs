@@ -6,6 +6,19 @@ namespace DaoTriThuc.Tests.Combat
     public class FlowFieldTests
     {
         [Test]
+        public void PedestalRemainsSolidWhenAnOverlappingStructureFalls()
+        {
+            var grid = new CombatGrid(3, 1, 2000);
+            var field = new FlowField(grid, new GridCell(2, 0), 6);
+            var pad = new GridCell(1, 0);
+            field.SetCost(pad, 0);
+            field.SetBlocked(pad, true);
+            field.SetBlocked(pad, false);
+            Assert.That(field.DistanceAt(new GridCell(0, 0)), Is.EqualTo(long.MaxValue));
+            Assert.That(field.StepsTo(2)[0], Is.EqualTo(int.MaxValue));
+        }
+
+        [Test]
         public void RoutesAroundExpensiveBlockAndRefreshesWhenItFalls()
         {
             var grid = new CombatGrid(5, 3, 2000);

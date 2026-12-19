@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "configVersion": "1.2.1",
-  "status": "balanced-T-205c",
+  "configVersion": "2.0.0",
+  "status": "balanced-T-437",
   "docs": "docs/design/GAME_RULES.md#3",
   "tickMs": 50,
   "baseHp": 60,
@@ -29,7 +29,8 @@
     }
   ],
   "squads": {
-    "leashMm": 6000,
+    "aggroMm": 8000,
+    "leashMm": 10000,
     "maxByBarracksLevel": [2, 3, 4],
     "types": [
       {
@@ -141,10 +142,10 @@
   "waves": [
     {
       "index": 1,
-      "spawnIntervalMs": 3200,
-      "sequence": "nnnnfnnnnnfnfnnnnfnn",
+      "spawnIntervalMs": 3400,
+      "sequence": "nnnnfnnnnnfnfnnnnfn",
       "spawnGroups": [
-        {"spawnPointId": "monster_gate", "count": 8},
+        {"spawnPointId": "monster_gate", "count": 7},
         {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
         {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"}
       ]
@@ -152,26 +153,29 @@
     {
       "index": 2,
       "spawnIntervalMs": 1900,
-      "sequence": "nannnnnannnfnftfnnbfbnfnnfnnnf",
+      "sequence": "nannnannnnnfnftfnnnfnnfnnfnnnf",
       "spawnGroups": [
-        {"spawnPointId": "monster_gate", "count": 9},
-        {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
-        {"spawnPointId": "monster_gate", "count": 3},
-        {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"},
-        {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_2"}
+        {"spawnPointId": "monster_gate", "count": 6},
+        {"spawnPointId": "south_landing", "count": 5, "boatGroupId": "south_1"},
+        {"spawnPointId": "north_landing", "count": 5, "boatGroupId": "north_1"},
+        {"spawnPointId": "monster_gate", "count": 4},
+        {"spawnPointId": "south_landing", "count": 5, "boatGroupId": "south_2"},
+        {"spawnPointId": "north_landing", "count": 5, "boatGroupId": "north_2"}
       ]
     },
     {
       "index": 3,
-      "spawnIntervalMs": 1250,
-      "sequence": "tafnnafnftntfnftffnbbnafnfanfnfnnftttttt",
+      "spawnIntervalMs": 1100,
+      "sequence": "tafnnafnftntfbftffannnafnfnnftfttttttttt",
       "spawnGroups": [
-        {"spawnPointId": "monster_gate", "count": 10},
-        {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
-        {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"},
-        {"spawnPointId": "monster_gate", "count": 6},
-        {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_2"},
-        {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_2"}
+        {"spawnPointId": "monster_gate", "count": 7},
+        {"spawnPointId": "south_landing", "count": 5, "boatGroupId": "south_1"},
+        {"spawnPointId": "north_landing", "count": 5, "boatGroupId": "north_1"},
+        {"spawnPointId": "monster_gate", "count": 7},
+        {"spawnPointId": "south_landing", "count": 4, "boatGroupId": "south_2"},
+        {"spawnPointId": "north_landing", "count": 4, "boatGroupId": "north_2"},
+        {"spawnPointId": "south_landing", "count": 4, "boatGroupId": "south_3"},
+        {"spawnPointId": "north_landing", "count": 4, "boatGroupId": "north_3"}
       ]
     }
   ],
@@ -181,7 +185,7 @@
     {"id": "storage", "hpByLevel": [65, 90, 115]},
     {"id": "workshop", "hpByLevel": [70, 95, 130]},
     {"id": "dock", "hpByLevel": [55]},
-    {"id": "watchtower", "hpByLevel": [60]},
+    {"id": "watchtower", "hpByLevel": [48]},
     {"id": "house", "hpByLevel": [40]},
     {"id": "crystal", "hpByLevel": [30]},
     {"id": "tree", "hpByLevel": [25]},
@@ -199,7 +203,7 @@
     {"id": "wall", "hpByLevel": [45]},
     {"id": "gate", "hpByLevel": [65]}
   ],
-  "flow": {"blockedCellCost": 6},
+  "flow": {"wallCellCost": 12, "buildingCellCost": 6, "hallGuardRadiusMm": 8500},
   "repair": {
     "damagedPct": 5,
     "ruinedPct": 15,
@@ -242,9 +246,9 @@
         {"id": 5, "posMm": [37000, 19000]}
       ],
       "grid": {"cols": 24, "rows": 14, "cellMm": 2000},
-      "townHallCell": [21, 7],
+      "townHallCell": [21, 6],
       "spawnPoints": [
-        {"id": "monster_gate", "kind": "gate", "cell": [1, 3], "spreadMm": 350},
+        {"id": "monster_gate", "kind": "gate", "cell": [0, 3], "spreadMm": 350},
         {"id": "south_landing", "kind": "landing", "cell": [8, 0], "spreadMm": 450},
         {"id": "north_landing", "kind": "landing", "cell": [19, 13], "spreadMm": 450}
       ],
@@ -265,7 +269,7 @@
         {"id": "watchtower", "type": "watchtower", "level": 1, "cell": [22, 1], "footprint": [1, 1]},
         {"id": "house", "type": "house", "level": 1, "cell": [7, 6], "footprint": [1, 1]},
         {"id": "tree", "type": "tree", "level": 1, "cell": [13, 11], "footprint": [1, 1]},
-        {"id": "crate", "type": "crate", "level": 1, "cell": [17, 5], "footprint": [1, 1]}
+        {"id": "crate", "type": "crate", "level": 1, "cell": [16, 5], "footprint": [1, 1]}
       ]
     }
   ]

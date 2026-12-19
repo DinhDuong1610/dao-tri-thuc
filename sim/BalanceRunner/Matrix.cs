@@ -154,7 +154,8 @@ namespace DaoTriThuc.BalanceRunner
             var standard = config.StandardLayout;
             var cases = from level in new[] { 1, 2 }
                         let layout = level == 2 ? standard : standard.WithIslandStructures(
-                            standard.Structures.Select(s => s.Type == "barracks" ? s with { Level = level } : s))
+                            standard.Structures.Where(s => s.Type is not ("wall" or "gate"))
+                                .Select(s => s.Type == "barracks" ? s with { Level = level } : s))
                         from workshop in new[] { 0, max }
                         from seed in seeds
                         from strategy in new[] { "none", "cheap", "focus", "squads", "mixed", "ground", "poor" }

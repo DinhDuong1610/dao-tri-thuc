@@ -58,8 +58,8 @@ namespace DaoTriThuc.Tests.Contest
         public void SharedVectors()
         {
             Assert.That(_rules.ConfigVersion, Is.EqualTo(_data.GetProperty("configVersion").GetString()));
-            var published = Combat.CombatFixture.ForVersion(_data.GetProperty("combatConfigVersion").GetString()!);
-            Assert.That((_combat.BaseHp, _combat.Waves.Count), Is.EqualTo((published.BaseHp, published.Waves.Count)));
+            Assert.That(_combat.BaseHp, Is.EqualTo(_data.GetProperty("baseHp").GetInt32()));
+            Assert.That(_combat.Waves.Count, Is.EqualTo(_data.GetProperty("waveCount").GetInt32()));
             Assert.That(_economy.ConfigVersion, Is.EqualTo(_data.GetProperty("economyConfigVersion").GetString()));
             Assert.That(_rules.BaseHp, Is.EqualTo(_data.GetProperty("baseHp").GetInt32()));
             Assert.That(_rules.WaveCount, Is.EqualTo(_data.GetProperty("waveCount").GetInt32()));

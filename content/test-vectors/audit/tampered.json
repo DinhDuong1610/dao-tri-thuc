@@ -3,37 +3,66 @@
   "snapshot": {
     "config": {
       "schemaVersion": 2,
-      "configVersion": "1.1.0",
-      "status": "balanced-T-206",
+      "configVersion": "2.0.0",
+      "status": "balanced-T-437",
       "docs": "docs/design/GAME_RULES.md#3",
       "tickMs": 50,
       "baseHp": 60,
       "baseHpDisplayMultiplier": 10,
-      "reinforcement": {"initial": 6, "perRequirementMet": 2},
-      "upgrade": {"cost": 3, "damagePctPerLevel": 50, "maxLevel": 3},
+      "reinforcement": {
+        "initial": 6,
+        "perRequirementMet": 2
+      },
+      "upgrade": {
+        "cost": 3,
+        "damagePctPerLevel": 50,
+        "maxLevel": 3
+      },
       "towers": [
         {
           "id": "bolt_tower",
           "cost": 3,
           "hp": 70,
-          "attack": {"damage": 10, "rangeMm": 6500, "cooldownMs": 800, "canHitFlyer": true}
+          "attack": {
+            "damage": 10,
+            "rangeMm": 6500,
+            "cooldownMs": 800,
+            "canHitFlyer": true
+          }
         },
         {
           "id": "cannon_tower",
           "cost": 4,
           "hp": 90,
-          "attack": {"damage": 12, "rangeMm": 8500, "cooldownMs": 1600, "splashRadiusMm": 2200, "armorPiercing": true}
+          "attack": {
+            "damage": 12,
+            "rangeMm": 8500,
+            "cooldownMs": 1600,
+            "splashRadiusMm": 2200,
+            "armorPiercing": true
+          }
         },
         {
           "id": "frost_tower",
           "cost": 3,
           "hp": 65,
-          "attack": {"damage": 4, "rangeMm": 5500, "cooldownMs": 1000, "slowPct": 50, "slowDurationMs": 1500}
+          "attack": {
+            "damage": 4,
+            "rangeMm": 5500,
+            "cooldownMs": 1000,
+            "slowPct": 50,
+            "slowDurationMs": 1500
+          }
         }
       ],
       "squads": {
-        "leashMm": 6000,
-        "maxByBarracksLevel": [2, 3, 4],
+        "aggroMm": 8000,
+        "leashMm": 10000,
+        "maxByBarracksLevel": [
+          2,
+          3,
+          4
+        ],
         "types": [
           {
             "id": "guard_squad",
@@ -41,7 +70,11 @@
             "robotCount": 4,
             "hp": 34,
             "speedMmPerS": 2000,
-            "attack": {"damage": 6, "rangeMm": 1000, "cooldownMs": 900}
+            "attack": {
+              "damage": 6,
+              "rangeMm": 1000,
+              "cooldownMs": 900
+            }
           },
           {
             "id": "archer_squad",
@@ -49,7 +82,12 @@
             "robotCount": 3,
             "hp": 18,
             "speedMmPerS": 2200,
-            "attack": {"damage": 5, "rangeMm": 5000, "cooldownMs": 1000, "canHitFlyer": true}
+            "attack": {
+              "damage": 5,
+              "rangeMm": 5000,
+              "cooldownMs": 1000,
+              "canHitFlyer": true
+            }
           },
           {
             "id": "cannon_squad",
@@ -57,7 +95,13 @@
             "robotCount": 2,
             "hp": 22,
             "speedMmPerS": 1600,
-            "attack": {"damage": 9, "rangeMm": 4500, "cooldownMs": 1600, "splashRadiusMm": 1800, "armorPiercing": true}
+            "attack": {
+              "damage": 9,
+              "rangeMm": 4500,
+              "cooldownMs": 1600,
+              "splashRadiusMm": 1800,
+              "armorPiercing": true
+            }
           },
           {
             "id": "frost_squad",
@@ -65,7 +109,13 @@
             "robotCount": 2,
             "hp": 20,
             "speedMmPerS": 1900,
-            "attack": {"damage": 3, "rangeMm": 4200, "cooldownMs": 1200, "slowPct": 40, "slowDurationMs": 1500}
+            "attack": {
+              "damage": 3,
+              "rangeMm": 4200,
+              "cooldownMs": 1200,
+              "slowPct": 40,
+              "slowDurationMs": 1500
+            }
           }
         ]
       },
@@ -129,13 +179,13 @@
         {
           "id": "flyer",
           "code": "a",
-          "enabled": false,
+          "enabled": true,
           "hp": 16,
           "armor": 0,
           "speedMmPerS": 2200,
           "damage": 2,
           "rangeMm": 1500,
-          "cooldownMs": 1000,
+          "cooldownMs": 1600,
           "aggroMm": 3000,
           "buildingAggroMm": 750,
           "structureDamagePct": 100
@@ -144,55 +194,258 @@
       "waves": [
         {
           "index": 1,
-          "spawnIntervalMs": 3200,
-          "sequence": "nnnnfnnnnnfnfnnnnfnn",
+          "spawnIntervalMs": 3400,
+          "sequence": "nnnnfnnnnnfnfnnnnfn",
           "spawnGroups": [
-            {"spawnPointId": "monster_gate", "count": 8},
-            {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
-            {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"}
+            {
+              "spawnPointId": "monster_gate",
+              "count": 7
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 6,
+              "boatGroupId": "south_1"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 6,
+              "boatGroupId": "north_1"
+            }
           ]
         },
         {
           "index": 2,
           "spawnIntervalMs": 1900,
-          "sequence": "nnnnnnnnnnnfnftfnnbfbnfnnfnnnf",
+          "sequence": "nannnannnnnfnftfnnnfnnfnnfnnnf",
           "spawnGroups": [
-            {"spawnPointId": "monster_gate", "count": 9},
-            {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
-            {"spawnPointId": "monster_gate", "count": 3},
-            {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"},
-            {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_2"}
+            {
+              "spawnPointId": "monster_gate",
+              "count": 6
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 5,
+              "boatGroupId": "south_1"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 5,
+              "boatGroupId": "north_1"
+            },
+            {
+              "spawnPointId": "monster_gate",
+              "count": 4
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 5,
+              "boatGroupId": "south_2"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 5,
+              "boatGroupId": "north_2"
+            }
           ]
         },
         {
           "index": 3,
-          "spawnIntervalMs": 1250,
-          "sequence": "tnfnnnfnftntfnftffnbbnnfnfnnfnfnnftttttt",
+          "spawnIntervalMs": 1100,
+          "sequence": "tafnnafnftntfbftffannnafnfnnftfttttttttt",
           "spawnGroups": [
-            {"spawnPointId": "monster_gate", "count": 10},
-            {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_1"},
-            {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_1"},
-            {"spawnPointId": "monster_gate", "count": 6},
-            {"spawnPointId": "south_landing", "count": 6, "boatGroupId": "south_2"},
-            {"spawnPointId": "north_landing", "count": 6, "boatGroupId": "north_2"}
+            {
+              "spawnPointId": "monster_gate",
+              "count": 7
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 5,
+              "boatGroupId": "south_1"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 5,
+              "boatGroupId": "north_1"
+            },
+            {
+              "spawnPointId": "monster_gate",
+              "count": 7
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 4,
+              "boatGroupId": "south_2"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 4,
+              "boatGroupId": "north_2"
+            },
+            {
+              "spawnPointId": "south_landing",
+              "count": 4,
+              "boatGroupId": "south_3"
+            },
+            {
+              "spawnPointId": "north_landing",
+              "count": 4,
+              "boatGroupId": "north_3"
+            }
           ]
         }
       ],
       "structures": [
-        {"id": "town_hall", "hpByLevel": [60, 60, 60, 60]},
-        {"id": "barracks", "hpByLevel": [75, 100, 135]},
-        {"id": "storage", "hpByLevel": [65, 90, 115]},
-        {"id": "workshop", "hpByLevel": [70, 95, 130]},
-        {"id": "dock", "hpByLevel": [55]},
-        {"id": "watchtower", "hpByLevel": [60]},
-        {"id": "house", "hpByLevel": [40]},
-        {"id": "crystal", "hpByLevel": [30]},
-        {"id": "tree", "hpByLevel": [25]},
-        {"id": "crate", "hpByLevel": [20]},
-        {"id": "wall", "hpByLevel": [45]},
-        {"id": "gate", "hpByLevel": [65]}
+        {
+          "id": "town_hall",
+          "hpByLevel": [
+            60,
+            60,
+            60,
+            60
+          ]
+        },
+        {
+          "id": "barracks",
+          "hpByLevel": [
+            75,
+            100,
+            135
+          ]
+        },
+        {
+          "id": "storage",
+          "hpByLevel": [
+            65,
+            90,
+            115
+          ]
+        },
+        {
+          "id": "workshop",
+          "hpByLevel": [
+            70,
+            95,
+            130
+          ]
+        },
+        {
+          "id": "dock",
+          "hpByLevel": [
+            55
+          ]
+        },
+        {
+          "id": "watchtower",
+          "hpByLevel": [
+            48
+          ]
+        },
+        {
+          "id": "house",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "crystal",
+          "hpByLevel": [
+            30
+          ]
+        },
+        {
+          "id": "tree",
+          "hpByLevel": [
+            25
+          ]
+        },
+        {
+          "id": "crate",
+          "hpByLevel": [
+            20
+          ]
+        },
+        {
+          "id": "library",
+          "hpByLevel": [
+            65,
+            90,
+            115
+          ]
+        },
+        {
+          "id": "forge",
+          "hpByLevel": [
+            65,
+            90,
+            115
+          ]
+        },
+        {
+          "id": "windmill",
+          "hpByLevel": [
+            65
+          ]
+        },
+        {
+          "id": "fountain",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "dock_grand",
+          "hpByLevel": [
+            55
+          ]
+        },
+        {
+          "id": "statue",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "torch",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "fence_long",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "cart",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "class_flag",
+          "hpByLevel": [
+            40
+          ]
+        },
+        {
+          "id": "wall",
+          "hpByLevel": [
+            45
+          ]
+        },
+        {
+          "id": "gate",
+          "hpByLevel": [
+            65
+          ]
+        }
       ],
-      "flow": {"blockedCellCost": 6},
+      "flow": {
+        "wallCellCost": 12,
+        "buildingCellCost": 6,
+        "hallGuardRadiusMm": 8500
+      },
       "repair": {
         "damagedPct": 5,
         "ruinedPct": 15,
@@ -208,6 +461,16 @@
           "crystal": 15,
           "tree": 10,
           "crate": 5,
+          "library": 70,
+          "forge": 60,
+          "windmill": 45,
+          "fountain": 30,
+          "dock_grand": 90,
+          "statue": 20,
+          "torch": 5,
+          "fence_long": 5,
+          "cart": 10,
+          "class_flag": 10,
           "wall": 0,
           "gate": 0
         }
@@ -215,40 +478,954 @@
       "layouts": [
         {
           "id": "standard",
-          "pathWaypointsMm": [[0,7000],[502,7009],[1003,7046],[1500,7115],[1993,7208],[2486,7308],[2980,7395],[3479,7448],[3981,7450],[4480,7393],[4970,7284],[5450,7137],[5925,6974],[6401,6814],[6884,6678],[7377,6584],[7877,6546],[8379,6565],[8876,6631],[9370,6724],[9862,6823],[10356,6909],[10855,6969],[11356,6996],[11858,7008],[12356,7066],[12838,7206],[13295,7413],[13713,7689],[14086,8024],[14404,8412],[14658,8845],[14846,9309],[14958,9798],[15000,10298],[15028,10799],[15136,11289],[15295,11765],[15439,12246],[15488,12744],[15389,13234],[15178,13689],[14927,14124],[14693,14568],[14538,15044],[14525,15543],[14638,16031],[14799,16507],[14935,16990],[14996,17488],[15014,17990],[15099,18484],[15251,18962],[15481,19408],[15770,19817],[16122,20174],[16522,20477],[16964,20714],[17436,20881],[17928,20977],[18430,21001],[18931,21024],[19429,21089],[19920,21191],[20409,21307],[20901,21405],[21400,21453],[21901,21426],[22392,21321],[22867,21161],[23333,20974],[23801,20791],[24280,20642],[24774,20557],[25276,20552],[25774,20617],[26264,20724],[26753,20840],[27246,20934],[27745,20988],[28247,21000],[28746,20952],[29228,20814],[29677,20592],[30079,20293],[30421,19927],[30691,19505],[30881,19041],[30981,18549],[31000,18048],[31011,17546],[31096,17052],[31268,16581],[31522,16150],[31850,15771],[32241,15457],[32683,15220],[33161,15068],[33658,15005],[34160,14989],[34658,14931],[35149,14827],[35638,14712],[36133,14630],[36634,14628],[37126,14722],[37600,14886],[38065,15076],[38536,15250],[39024,15363],[39525,15380],[40022,15311],[40511,15197],[41001,15086],[41498,15017],[42000,15000]],
+          "pathWaypointsMm": [
+            [
+              0,
+              7000
+            ],
+            [
+              502,
+              7009
+            ],
+            [
+              1003,
+              7046
+            ],
+            [
+              1500,
+              7115
+            ],
+            [
+              1993,
+              7208
+            ],
+            [
+              2486,
+              7308
+            ],
+            [
+              2980,
+              7395
+            ],
+            [
+              3479,
+              7448
+            ],
+            [
+              3981,
+              7450
+            ],
+            [
+              4480,
+              7393
+            ],
+            [
+              4970,
+              7284
+            ],
+            [
+              5450,
+              7137
+            ],
+            [
+              5925,
+              6974
+            ],
+            [
+              6401,
+              6814
+            ],
+            [
+              6884,
+              6678
+            ],
+            [
+              7377,
+              6584
+            ],
+            [
+              7877,
+              6546
+            ],
+            [
+              8379,
+              6565
+            ],
+            [
+              8876,
+              6631
+            ],
+            [
+              9370,
+              6724
+            ],
+            [
+              9862,
+              6823
+            ],
+            [
+              10356,
+              6909
+            ],
+            [
+              10855,
+              6969
+            ],
+            [
+              11356,
+              6996
+            ],
+            [
+              11858,
+              7008
+            ],
+            [
+              12356,
+              7066
+            ],
+            [
+              12838,
+              7206
+            ],
+            [
+              13295,
+              7413
+            ],
+            [
+              13713,
+              7689
+            ],
+            [
+              14086,
+              8024
+            ],
+            [
+              14404,
+              8412
+            ],
+            [
+              14658,
+              8845
+            ],
+            [
+              14846,
+              9309
+            ],
+            [
+              14958,
+              9798
+            ],
+            [
+              15000,
+              10298
+            ],
+            [
+              15028,
+              10799
+            ],
+            [
+              15136,
+              11289
+            ],
+            [
+              15295,
+              11765
+            ],
+            [
+              15439,
+              12246
+            ],
+            [
+              15488,
+              12744
+            ],
+            [
+              15389,
+              13234
+            ],
+            [
+              15178,
+              13689
+            ],
+            [
+              14927,
+              14124
+            ],
+            [
+              14693,
+              14568
+            ],
+            [
+              14538,
+              15044
+            ],
+            [
+              14525,
+              15543
+            ],
+            [
+              14638,
+              16031
+            ],
+            [
+              14799,
+              16507
+            ],
+            [
+              14935,
+              16990
+            ],
+            [
+              14996,
+              17488
+            ],
+            [
+              15014,
+              17990
+            ],
+            [
+              15099,
+              18484
+            ],
+            [
+              15251,
+              18962
+            ],
+            [
+              15481,
+              19408
+            ],
+            [
+              15770,
+              19817
+            ],
+            [
+              16122,
+              20174
+            ],
+            [
+              16522,
+              20477
+            ],
+            [
+              16964,
+              20714
+            ],
+            [
+              17436,
+              20881
+            ],
+            [
+              17928,
+              20977
+            ],
+            [
+              18430,
+              21001
+            ],
+            [
+              18931,
+              21024
+            ],
+            [
+              19429,
+              21089
+            ],
+            [
+              19920,
+              21191
+            ],
+            [
+              20409,
+              21307
+            ],
+            [
+              20901,
+              21405
+            ],
+            [
+              21400,
+              21453
+            ],
+            [
+              21901,
+              21426
+            ],
+            [
+              22392,
+              21321
+            ],
+            [
+              22867,
+              21161
+            ],
+            [
+              23333,
+              20974
+            ],
+            [
+              23801,
+              20791
+            ],
+            [
+              24280,
+              20642
+            ],
+            [
+              24774,
+              20557
+            ],
+            [
+              25276,
+              20552
+            ],
+            [
+              25774,
+              20617
+            ],
+            [
+              26264,
+              20724
+            ],
+            [
+              26753,
+              20840
+            ],
+            [
+              27246,
+              20934
+            ],
+            [
+              27745,
+              20988
+            ],
+            [
+              28247,
+              21000
+            ],
+            [
+              28746,
+              20952
+            ],
+            [
+              29228,
+              20814
+            ],
+            [
+              29677,
+              20592
+            ],
+            [
+              30079,
+              20293
+            ],
+            [
+              30421,
+              19927
+            ],
+            [
+              30691,
+              19505
+            ],
+            [
+              30881,
+              19041
+            ],
+            [
+              30981,
+              18549
+            ],
+            [
+              31000,
+              18048
+            ],
+            [
+              31011,
+              17546
+            ],
+            [
+              31096,
+              17052
+            ],
+            [
+              31268,
+              16581
+            ],
+            [
+              31522,
+              16150
+            ],
+            [
+              31850,
+              15771
+            ],
+            [
+              32241,
+              15457
+            ],
+            [
+              32683,
+              15220
+            ],
+            [
+              33161,
+              15068
+            ],
+            [
+              33658,
+              15005
+            ],
+            [
+              34160,
+              14989
+            ],
+            [
+              34658,
+              14931
+            ],
+            [
+              35149,
+              14827
+            ],
+            [
+              35638,
+              14712
+            ],
+            [
+              36133,
+              14630
+            ],
+            [
+              36634,
+              14628
+            ],
+            [
+              37126,
+              14722
+            ],
+            [
+              37600,
+              14886
+            ],
+            [
+              38065,
+              15076
+            ],
+            [
+              38536,
+              15250
+            ],
+            [
+              39024,
+              15363
+            ],
+            [
+              39525,
+              15380
+            ],
+            [
+              40022,
+              15311
+            ],
+            [
+              40511,
+              15197
+            ],
+            [
+              41001,
+              15086
+            ],
+            [
+              41498,
+              15017
+            ],
+            [
+              42000,
+              15000
+            ]
+          ],
           "pathCorridorMm": 2000,
           "slots": [
-            {"id": 1, "posMm": [9000, 11000]},
-            {"id": 2, "posMm": [19000, 17000]},
-            {"id": 3, "posMm": [23000, 25000]},
-            {"id": 4, "posMm": [35000, 11000]},
-            {"id": 5, "posMm": [37000, 19000]}
+            {
+              "id": 1,
+              "posMm": [
+                9000,
+                11000
+              ]
+            },
+            {
+              "id": 2,
+              "posMm": [
+                19000,
+                17000
+              ]
+            },
+            {
+              "id": 3,
+              "posMm": [
+                23000,
+                25000
+              ]
+            },
+            {
+              "id": 4,
+              "posMm": [
+                35000,
+                11000
+              ]
+            },
+            {
+              "id": 5,
+              "posMm": [
+                37000,
+                19000
+              ]
+            }
           ],
-          "grid": {"cols": 24, "rows": 14, "cellMm": 2000},
-          "townHallCell": [21, 7],
+          "grid": {
+            "cols": 24,
+            "rows": 14,
+            "cellMm": 2000
+          },
+          "townHallCell": [
+            21,
+            6
+          ],
           "spawnPoints": [
-            {"id": "monster_gate", "kind": "gate", "cell": [1, 3], "spreadMm": 350},
-            {"id": "south_landing", "kind": "landing", "cell": [8, 0], "spreadMm": 450},
-            {"id": "north_landing", "kind": "landing", "cell": [19, 13], "spreadMm": 450}
+            {
+              "id": "monster_gate",
+              "kind": "gate",
+              "cell": [
+                0,
+                3
+              ],
+              "spreadMm": 350
+            },
+            {
+              "id": "south_landing",
+              "kind": "landing",
+              "cell": [
+                8,
+                0
+              ],
+              "spreadMm": 450
+            },
+            {
+              "id": "north_landing",
+              "kind": "landing",
+              "cell": [
+                19,
+                13
+              ],
+              "spreadMm": 450
+            }
           ],
-          "rallyPoints": [{"id": 1, "cell": [6, 3]}, {"id": 2, "cell": [10, 9]}, {"id": 3, "cell": [17, 7]}],
+          "rallyPoints": [
+            {
+              "id": 1,
+              "cell": [
+                6,
+                3
+              ]
+            },
+            {
+              "id": 2,
+              "cell": [
+                10,
+                9
+              ]
+            },
+            {
+              "id": 3,
+              "cell": [
+                17,
+                7
+              ]
+            }
+          ],
           "wallCells": [
-            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [9, 0], [10, 0], [11, 0], [12, 0],
-            [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 1],
-            [23, 1], [0, 2], [23, 2], [23, 3], [0, 4], [23, 4], [0, 5], [23, 5], [0, 6], [23, 6], [0, 7], [23, 7],
-            [0, 8], [23, 8], [0, 9], [23, 9], [0, 10], [23, 10], [0, 11], [23, 11], [0, 12], [23, 12], [0, 13], [1, 13],
-            [2, 13], [3, 13], [4, 13], [5, 13], [6, 13], [7, 13], [8, 13], [9, 13], [10, 13], [11, 13], [12, 13], [13, 13],
-            [14, 13], [15, 13], [16, 13], [17, 13], [18, 13], [20, 13], [21, 13], [22, 13], [23, 13]
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              17,
+              0
+            ],
+            [
+              18,
+              0
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              21,
+              0
+            ],
+            [
+              22,
+              0
+            ],
+            [
+              23,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              23,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              23,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              23,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              23,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              23,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              23,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              23,
+              10
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              23,
+              11
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              13
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              13
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              8,
+              13
+            ],
+            [
+              9,
+              13
+            ],
+            [
+              10,
+              13
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              15,
+              13
+            ],
+            [
+              16,
+              13
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              18,
+              13
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              22,
+              13
+            ],
+            [
+              23,
+              13
+            ]
           ],
           "structures": [
-            {"id": "west_gate", "type": "gate", "level": 1, "cell": [0, 3], "footprint": [1, 1]},
-            {"id": "barracks", "type": "barracks", "level": 2, "cell": [1, 1], "footprint": [2, 2]},
-            {"id": "storage", "type": "storage", "level": 1, "cell": [2, 7], "footprint": [2, 1]},
-            {"id": "workshop", "type": "workshop", "level": 1, "cell": [12, 3], "footprint": [2, 2]},
-            {"id": "watchtower", "type": "watchtower", "level": 1, "cell": [22, 1], "footprint": [1, 1]},
-            {"id": "house", "type": "house", "level": 1, "cell": [7, 6], "footprint": [1, 1]},
-            {"id": "tree", "type": "tree", "level": 1, "cell": [13, 11], "footprint": [1, 1]},
-            {"id": "crate", "type": "crate", "level": 1, "cell": [17, 5], "footprint": [1, 1]}
+            {
+              "id": "west_gate",
+              "type": "gate",
+              "level": 1,
+              "cell": [
+                0,
+                3
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "barracks",
+              "type": "barracks",
+              "level": 2,
+              "cell": [
+                1,
+                1
+              ],
+              "footprint": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "storage",
+              "type": "storage",
+              "level": 1,
+              "cell": [
+                2,
+                7
+              ],
+              "footprint": [
+                2,
+                1
+              ]
+            },
+            {
+              "id": "workshop",
+              "type": "workshop",
+              "level": 1,
+              "cell": [
+                12,
+                3
+              ],
+              "footprint": [
+                2,
+                2
+              ]
+            },
+            {
+              "id": "watchtower",
+              "type": "watchtower",
+              "level": 1,
+              "cell": [
+                22,
+                1
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "house",
+              "type": "house",
+              "level": 1,
+              "cell": [
+                7,
+                6
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "tree",
+              "type": "tree",
+              "level": 1,
+              "cell": [
+                13,
+                11
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": "crate",
+              "type": "crate",
+              "level": 1,
+              "cell": [
+                16,
+                5
+              ],
+              "footprint": [
+                1,
+                1
+              ]
+            }
           ]
         }
       ]
@@ -280,9 +1457,9 @@
         }
       ],
       "reported": {
-        "townHallHpAfter": 58,
+        "townHallHpAfter": 60,
         "enemyKillsByType": {
-          "normal": 16,
+          "normal": 15,
           "fast": 4,
           "tank": 0,
           "breaker": 0,
@@ -293,7 +1470,7 @@
         },
         "lowestStructureHp": {
           "barracks": 100,
-          "crate": 20,
+          "crate": 4,
           "house": 40,
           "storage": 65,
           "tree": 25,
@@ -329,12 +1506,12 @@
           "wall-17-0": 45,
           "wall-17-13": 45,
           "wall-18-0": 45,
-          "wall-18-13": 33,
+          "wall-18-13": 45,
           "wall-19-0": 45,
           "wall-2-0": 45,
           "wall-2-13": 45,
           "wall-20-0": 45,
-          "wall-20-13": 35,
+          "wall-20-13": 45,
           "wall-21-0": 45,
           "wall-21-13": 45,
           "wall-22-0": 45,
@@ -361,16 +1538,16 @@
           "wall-5-13": 45,
           "wall-6-0": 45,
           "wall-6-13": 45,
-          "wall-7-0": 0,
+          "wall-7-0": 45,
           "wall-7-13": 45,
           "wall-8-13": 45,
-          "wall-9-0": 0,
+          "wall-9-0": 45,
           "wall-9-13": 45,
-          "watchtower": 60,
+          "watchtower": 48,
           "west_gate": 65,
           "workshop": 70
         },
-        "simHash": "a12d8dac618af85fc51c639a8b402b4b60314b424234bd36d25541eb6ea1a480",
+        "simHash": "ee4f8c700cab2027ad75c1b43f30fa653280255e147a64a18581550a0971007d",
         "won": true
       }
     },
@@ -389,20 +1566,20 @@
         }
       ],
       "reported": {
-        "townHallHpAfter": 57,
+        "townHallHpAfter": 59,
         "enemyKillsByType": {
           "normal": 20,
           "fast": 7,
           "tank": 1,
-          "breaker": 2,
-          "flyer": 0
+          "breaker": 0,
+          "flyer": 2
         },
         "robotsAliveBySquad": {
           "1": 4
         },
         "lowestStructureHp": {
           "barracks": 100,
-          "crate": 20,
+          "crate": 4,
           "house": 40,
           "storage": 65,
           "tree": 25,
@@ -438,12 +1615,12 @@
           "wall-17-0": 45,
           "wall-17-13": 45,
           "wall-18-0": 45,
-          "wall-18-13": 15,
+          "wall-18-13": 45,
           "wall-19-0": 45,
           "wall-2-0": 45,
           "wall-2-13": 45,
           "wall-20-0": 45,
-          "wall-20-13": 17,
+          "wall-20-13": 45,
           "wall-21-0": 45,
           "wall-21-13": 45,
           "wall-22-0": 45,
@@ -470,16 +1647,16 @@
           "wall-5-13": 45,
           "wall-6-0": 45,
           "wall-6-13": 45,
-          "wall-7-0": 0,
+          "wall-7-0": 45,
           "wall-7-13": 45,
           "wall-8-13": 45,
-          "wall-9-0": 0,
+          "wall-9-0": 45,
           "wall-9-13": 45,
-          "watchtower": 60,
-          "west_gate": 0,
+          "watchtower": 48,
+          "west_gate": 65,
           "workshop": 70
         },
-        "simHash": "d45602168e7ac8b8b4ea064e8354f519e3150ceda47019bff18f623dc90be09f",
+        "simHash": "fc322d2e02d71bc101d5e2fd0612717136a26c89ea5c2c43dd286872a7b484dd",
         "won": true
       }
     },
@@ -493,20 +1670,20 @@
         }
       ],
       "reported": {
-        "townHallHpAfter": 58,
+        "townHallHpAfter": 60,
         "enemyKillsByType": {
-          "normal": 16,
-          "fast": 12,
-          "tank": 10,
-          "breaker": 2,
-          "flyer": 0
+          "normal": 10,
+          "fast": 11,
+          "tank": 14,
+          "breaker": 1,
+          "flyer": 4
         },
         "robotsAliveBySquad": {
-          "1": 4
+          "1": 2
         },
         "lowestStructureHp": {
           "barracks": 100,
-          "crate": 20,
+          "crate": 0,
           "house": 40,
           "storage": 65,
           "tree": 25,
@@ -542,12 +1719,12 @@
           "wall-17-0": 45,
           "wall-17-13": 45,
           "wall-18-0": 45,
-          "wall-18-13": 0,
+          "wall-18-13": 45,
           "wall-19-0": 45,
           "wall-2-0": 45,
           "wall-2-13": 45,
           "wall-20-0": 45,
-          "wall-20-13": 0,
+          "wall-20-13": 45,
           "wall-21-0": 45,
           "wall-21-13": 45,
           "wall-22-0": 45,
@@ -574,16 +1751,16 @@
           "wall-5-13": 45,
           "wall-6-0": 45,
           "wall-6-13": 45,
-          "wall-7-0": 0,
+          "wall-7-0": 45,
           "wall-7-13": 45,
           "wall-8-13": 45,
-          "wall-9-0": 0,
+          "wall-9-0": 45,
           "wall-9-13": 45,
-          "watchtower": 60,
-          "west_gate": 0,
+          "watchtower": 48,
+          "west_gate": 65,
           "workshop": 70
         },
-        "simHash": "a72ea1dfc8e57df82aa2782f48683ab8a274d728ccdf26af8defba163cd6b42b",
+        "simHash": "0294d85f258b1fc820b74cd194d2b2dffcdfd5b8d7418c57f37f09a7a42ca6cc",
         "won": true
       }
     }

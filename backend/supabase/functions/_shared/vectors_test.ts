@@ -1,4 +1,4 @@
-import { snapshot } from "./combat.ts";
+import { Failure, snapshot } from "./combat.ts";
 import { Funds, grade, rankReward, regrade, repair, rewards } from "./rules.ts";
 import config from "./config.json" with { type: "json" };
 function read(path: string) {
@@ -135,7 +135,7 @@ Deno.test("battle uses catalog footprints and combat HP at every buildable level
         id: type,
         type,
         level,
-        cell: [8, 0],
+        cell: [8, 1],
         rotation: 1,
       };
       const battle = snapshot([hall, building], false);
@@ -143,6 +143,35 @@ Deno.test("battle uses catalog footprints and combat HP at every buildable level
       equal([width, height], [...footprint].reverse(), type);
       if (!(hp[level - 1] > 0)) throw Error("Missing HP for " + type);
       equal(battle.hp[type], hp[level - 1], type);
+    }
+  }
+});
+Deno.test("combat reserves every entrance and rally across the full footprint", () => {
+  const layout = config.combat.layouts[0];
+  const hall = {
+    id: "hall",
+    type: "town_hall",
+    level: 1,
+    cell: layout.townHallCell,
+    rotation: 0,
+    status: "intact",
+    stored: false,
+    repairCost: 0,
+  };
+  for (const { cell } of [...layout.spawnPoints, ...layout.rallyPoints]) {
+    const dock = {
+      ...hall,
+      id: "dock",
+      type: "dock",
+      cell: [Math.max(0, cell[0] - 1), cell[1]],
+    };
+    try {
+      snapshot([hall, dock], false);
+      throw Error("Accepted reserved cell " + cell);
+    } catch (error) {
+      if (!(error instanceof Failure)) throw error;
+      equal(error.message, "INVALID_PLACEMENT");
+      equal(error.details.reason, "blocked_cell");
     }
   }
 });

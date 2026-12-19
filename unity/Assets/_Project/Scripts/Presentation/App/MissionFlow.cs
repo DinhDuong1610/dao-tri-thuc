@@ -548,7 +548,7 @@ namespace DaoTriThuc.Presentation.App
                 else
                 {
                     var layout = runner.State.Layout;
-                    var world = CombatView.Point(layout.Grid.Center(layout.TownHallCell)) + Vector3.up * 3;
+                    var world = CombatView.HallCenter(layout) + Vector3.up * 3;
                     var p = RuntimePanelUtils.CameraTransformWorldToPanel(root.panel, world, WorldCamera);
                     damageText.style.left = p.x - 24;
                     damageText.style.top = p.y - (options.reducedMotion ? 0 : age * 55);
@@ -557,7 +557,8 @@ namespace DaoTriThuc.Presentation.App
             if (Busy || overlay != null || paused) { view?.Render(); return; }
             if (ScreenId == "SCR-REGION" && Time.unscaledTime >= nextPoll) { _ = Execute(Region, polling: true); return; }
             if (runner == null) return;
-            runner.Advance(FastForward ? 5 : Time.deltaTime, s => view?.AfterTick(s));
+            if (view != null) view.Advance(FastForward ? 5 : Time.deltaTime);
+            else runner.Advance(FastForward ? 5 : Time.deltaTime);
             view?.Render();
             if (!runner.State.IsFinished)
             {

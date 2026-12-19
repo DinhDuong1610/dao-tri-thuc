@@ -11,26 +11,6 @@ namespace DaoTriThuc.Tests.Combat
         internal static JsonObject ReadConfig() =>
             JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "combat.json")))!.AsObject();
 
-        // Published checkpoints and shared vectors can predate the live wave roster.
-        internal static CombatConfig ForVersion(string version)
-        {
-            JsonObject current = ReadConfig();
-            if (current["configVersion"]!.GetValue<string>() == version)
-            {
-                return CombatConfig.Parse(current.ToJsonString());
-            }
-
-            string path = Path.Combine(AppContext.BaseDirectory, "audit", "matched.json");
-            JsonNode snapshot = JsonNode.Parse(File.ReadAllText(path))!["snapshot"]!["config"]!;
-            CombatConfig archived = CombatConfig.Parse(snapshot.ToJsonString());
-            Assert.That(archived.ConfigVersion, Is.EqualTo(version));
-            // Island and contest still run against the live rules. Check their shared inputs.
-            Assert.That(JsonNode.DeepEquals(snapshot["layouts"], current["layouts"]), Is.True);
-            Assert.That(archived.BaseHp, Is.EqualTo(current["baseHp"]!.GetValue<int>()));
-            Assert.That(archived.Waves.Count, Is.EqualTo(current["waves"]!.AsArray().Count));
-            return archived;
-        }
-
         internal static CombatConfig Arena(string sequence = "n", Action<JsonObject>? setup = null)
         {
             JsonObject root = ReadConfig();
@@ -39,8 +19,8 @@ namespace DaoTriThuc.Tests.Combat
             layout["structures"] = new JsonArray();
             layout["spawnPoints"]![0]!["cell"] = Pair(10, 7);
             layout["spawnPoints"]![0]!["spreadMm"] = 0;
-            layout["slots"]![0]!["posMm"] = Pair(21_000, 15_000);
-            layout["slots"]![1]!["posMm"] = Pair(21_000, 15_000);
+            layout["slots"]![0]!["posMm"] = Pair(19_000, 15_000);
+            layout["slots"]![1]!["posMm"] = Pair(19_000, 15_000);
             layout["rallyPoints"]![0]!["cell"] = Pair(10, 7);
             layout["rallyPoints"]![1]!["cell"] = Pair(11, 8);
             layout["rallyPoints"]![2]!["cell"] = Pair(17, 7);
@@ -55,7 +35,7 @@ namespace DaoTriThuc.Tests.Combat
             // Fixed target for armor, slow and upgrade arithmetic in the isolated arena.
             root["enemies"]![2]!["hp"] = 50;
             setup?.Invoke(root);
-            return CombatConfig.Parse(root.ToJsonString());
+            return CombatConfigReader.Read(root.ToJsonString(), validateMap: false);
         }
 
         internal static JsonArray Pair(int x, int y) => new JsonArray(JsonValue.Create(x), JsonValue.Create(y));

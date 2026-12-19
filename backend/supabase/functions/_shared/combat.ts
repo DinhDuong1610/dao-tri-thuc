@@ -4,6 +4,7 @@ import {
   type Funds,
   island,
   maxHp,
+  reservedCombatCell,
   type Structure,
 } from "./rules.ts";
 export class Failure extends Error {
@@ -64,6 +65,9 @@ export function snapshot(real: Building[], contest: boolean) {
     if (b.type !== "town_hall") {
       for (let x = column; x < column + width; x++) {
         for (let y = row; y < row + height; y++) {
+          if (reservedCombatCell(x, y)) {
+            fail("INVALID_PLACEMENT", { reason: "blocked_cell" });
+          }
           occupied.add([x, y].join());
         }
       }
@@ -232,6 +236,9 @@ export function checkpoint(b: Battle, r: Report, before: number) {
   );
   check("robotsAliveBySquad", r.robotsAliveBySquad, b.robots);
   check("lowestStructureHp", r.lowestStructureHp, b.hp);
+  for (const gate of layout.structures.filter((s) => s.type === "gate")) {
+    if (r.lowestStructureHp[gate.id] !== b.hp[gate.id]) reject("gate");
+  }
   b.robots = r.robotsAliveBySquad;
   b.hp = r.lowestStructureHp;
   return b.structures.every((s) => b.hp[s.id] === maxHp(s));
